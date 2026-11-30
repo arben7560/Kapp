@@ -3,6 +3,17 @@ export type HangulAudioSource = number;
 const SHARED_AE_E_SOUND = require("../../assets/audio/hangul/ae.mp3");
 
 export const HANGUL_AUDIO_BY_TEXT: Readonly<Record<string, HangulAudioSource>> = {
+  "batchim-liaison-toolbox-1": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-1.mp3"),
+  "batchim-liaison-toolbox-2": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-2.mp3"),
+  "batchim-liaison-toolbox-3": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-3.mp3"),
+  "batchim-liaison-toolbox-4": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-4.mp3"),
+  "batchim-toolbox-1": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-1.mp3"),
+  "batchim-toolbox-2": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-2.mp3"),
+  "batchim-toolbox-3": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-3.mp3"),
+  "batchim-toolbox-4": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-4.mp3"),
+  "batchim-toolbox-5": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-5.mp3"),
+  "batchim-toolbox-6": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-6.mp3"),
+  "batchim-toolbox-7": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-7.mp3"),
   가: require("../../assets/audio/hangul/ga.mp3"),
   가요: require("../../assets/audio/hangul/gayo.mp3"),
   각: require("../../assets/audio/hangul/gak.mp3"),

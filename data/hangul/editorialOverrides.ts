@@ -16,7 +16,7 @@ const SCENE_COPY: Record<string, SceneCopy> = {
     description:
       "Ces six voyelles sont tes grands repères. Une fois leurs formes et leurs sons bien installés, le reste du système vocalique devient beaucoup plus facile à lire.",
     instruction:
-      "Écoute-les plusieurs fois et résiste au réflexe de lire eo, eu ou u comme en français. Fais confiance au son coréen plutôt qu’aux lettres latines.",
+      "Écoute-les plusieurs fois puis répète. à noter que la voyelle eo se lit 'o' comme dans 'Porte'.",
   },
   "hangul_vowels_basic:y-vowels": {
     description:
@@ -45,8 +45,7 @@ const SCENE_COPY: Record<string, SceneCopy> = {
   "hangul_consonants_basic:cv-reading": {
     description:
       "Tu as maintenant assez de consonnes et de voyelles pour lire de vrais blocs CV. Ici, on assemble ce que tu connais déjà au lieu d’ajouter une nouvelle règle.",
-    instruction:
-      "Essaie d’abord de lire seul. Lance ensuite l’audio pour vérifier ton décodage, pas pour deviner la réponse à ta place.",
+    instruction: "Ecoute attentivement chaque proposition puis répète.",
   },
   "hangul_consonants_tense:tense-letters": {
     description:
@@ -64,7 +63,7 @@ const SCENE_COPY: Record<string, SceneCopy> = {
     description:
       "Ces mots sont construits uniquement avec des caractères que tu as déjà vus. Le défi consiste maintenant à repérer la consonne tendue au milieu d’une vraie lecture.",
     instruction:
-      "Lis d’abord sans romanisation, puis écoute. Si tu hésites, reviens à la première syllabe et concentre-toi sur son attaque.",
+      "Ecoute attentivement puis répète. Si besoin, reviens à la première syllabe et concentre-toi sur son attaque.",
   },
   "hangul_vowels_compound:e-vowels": {
     description:
@@ -118,7 +117,7 @@ const CARD_EXPLANATIONS: Record<string, string> = {
   "hangul_vowels_basic:blocks:guardian":
     "Au début d’un bloc, ㅇ sert simplement à donner une place à la voyelle : il ne produit aucun son. C’est pour cela que 아 commence directement par le son de ㅏ.",
   "hangul_vowels_basic:core-vowels:a":
-    "C’est un a bien ouvert, très proche du a de « ami ». Tu peux partir de ce repère français sans trop déformer le son.",
+    "C’est un a bien ouvert, très proche du a de « ami ».",
   "hangul_vowels_basic:core-vowels:eo":
     "Il n’existe pas d’équivalent français exact. Garde la mâchoire détendue et la langue un peu en arrière, puis laisse l’audio devenir ton vrai repère.",
   "hangul_vowels_basic:core-vowels:o":
@@ -128,7 +127,7 @@ const CARD_EXPLANATIONS: Record<string, string> = {
   "hangul_vowels_basic:core-vowels:eu":
     "Le son se fait avec les lèvres non arrondies et la langue reculée. Ne cherche pas un « eu » français parfait : écoute surtout la position plus neutre de la bouche.",
   "hangul_vowels_basic:core-vowels:i":
-    "C’est le repère le plus simple : un i clair, comme dans « idée ». Associe directement cette forme verticale au son i.",
+    "C’est le repère le plus simple : un i clair, comme dans « idée ».",
   "hangul_vowels_basic:y-vowels:ya":
     "Pars de ㅏ et remarque le deuxième petit trait : il ajoute un départ en y. ㅑ se lit donc ya.",
   "hangul_vowels_basic:y-vowels:yeo":
@@ -470,7 +469,9 @@ export function applyHangulEditorialOverrides() {
         }
 
         if (question.id.endsWith("-visual") || question.id.endsWith("-audio")) {
-          const card = scene.cards.find((item) => item.glyph === question.answer);
+          const card = scene.cards.find(
+            (item) => item.glyph === question.answer,
+          );
           if (!card) continue;
           question.explanation = question.id.endsWith("-audio")
             ? `Tu as entendu ${card.glyph}. ${card.explanation}`
