@@ -45,7 +45,7 @@ import {
   shuffleHangulQuestions,
 } from "../../lib/hangulQuiz";
 import { trackHangulExerciseCompleted } from "../../lib/immersionStreak";
-import { AppText } from "../app-text";
+import { AnimatedAppText, AppText } from "../app-text";
 import { AppBackButton } from "../ui/app-back-button";
 import { HangulAudioBadge } from "./HangulAudioBadge";
 import { HangulReplayButton } from "./HangulReplayButton";
@@ -110,6 +110,54 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
       ? responsive.getGridItemWidth(landscapeDiscoveryColumns, discoveryGridGap)
       : "100%";
   const { playAudio, stopAudio } = useHangulAudio();
+  const batchimHighlightValuesRef = React.useRef<Animated.Value[] | null>(null);
+  if (module.id === "hangul_batchim" && !batchimHighlightValuesRef.current) {
+    batchimHighlightValuesRef.current = Array.from(
+      { length: 7 },
+      () => new Animated.Value(0),
+    );
+  }
+  const activeBatchimHighlightRef = React.useRef<number | null>(null);
+  const highlightBatchimSegment = React.useCallback((index: number | null) => {
+    const previous = activeBatchimHighlightRef.current;
+    if (previous === index) return;
+    if (previous !== null) {
+      Animated.timing(batchimHighlightValuesRef.current![previous], {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: false,
+      }).start();
+    }
+    activeBatchimHighlightRef.current = index;
+    if (index !== null) {
+      Animated.timing(batchimHighlightValuesRef.current![index], {
+        toValue: 1,
+        duration: 140,
+        useNativeDriver: false,
+      }).start();
+    }
+  }, []);
+  const threeWayHighlightValuesRef = React.useRef<Record<string, Animated.Value[]>>({});
+  const activeThreeWayHighlightRef = React.useRef<{ cardId: string; index: number } | null>(null);
+  const highlightThreeWaySegment = React.useCallback((cardId: string, index: number | null) => {
+    const previous = activeThreeWayHighlightRef.current;
+    if (previous?.cardId === cardId && previous.index === index) return;
+    if (previous) {
+      Animated.timing(threeWayHighlightValuesRef.current[previous.cardId][previous.index], {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: false,
+      }).start();
+    }
+    activeThreeWayHighlightRef.current = index === null ? null : { cardId, index };
+    if (index !== null) {
+      Animated.timing(threeWayHighlightValuesRef.current[cardId][index], {
+        toValue: 1,
+        duration: 140,
+        useNativeDriver: false,
+      }).start();
+    }
+  }, []);
 
   const savedLesson = normalizeLesson(
     progress.hangulProgress.lessons[module.id],
@@ -257,7 +305,18 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   };
 
   const discover = (cardId: string, audio?: string) => {
-    if (audio) playAudio(audio);
+    if (audio) {
+      playAudio(
+        audio,
+        module.id === "hangul_batchim" &&
+          activeScene.id === "simple-final-spellings" &&
+          (cardId === "fg-k" || cardId === "fg-n" || cardId === "fg-t" || cardId === "fg-l" || cardId === "fg-m" || cardId === "fg-p" || cardId === "fg-ng")
+          ? highlightBatchimSegment
+          : module.id === "hangul_consonants_tense" && activeScene.id === "three-way"
+          ? (index) => highlightThreeWaySegment(cardId, index)
+          : undefined,
+      );
+    }
     Vibration.vibrate(8);
     updateLesson((current) => ({
       ...current,
@@ -895,6 +954,21 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
             >
               {activeScene.cards.map((item) => {
                 const discovered = !!lesson.discovered[item.id];
+                const isThreeWayCard =
+                  module.id === "hangul_consonants_tense" && activeScene.id === "three-way";
+                if (isThreeWayCard && !threeWayHighlightValuesRef.current[item.id]) {
+                  threeWayHighlightValuesRef.current[item.id] = Array.from(
+                    { length: 3 },
+                    () => new Animated.Value(0),
+                  );
+                }
+                const hasBatchimFinalExample =
+                  module.id === "hangul_batchim" &&
+                  activeScene.id === "simple-final-spellings" &&
+                  (item.id === "fg-k" || item.id === "fg-n" || item.id === "fg-t" || item.id === "fg-l" || item.id === "fg-m" || item.id === "fg-p" || item.id === "fg-ng");
+                const [exampleLines = "", exampleSummary = ""] = hasBatchimFinalExample
+                  ? cc(item, "explanation", item.explanation).split("\n\n")
+                  : [];
                 return (
                   <Pressable
                     key={item.id}
@@ -945,9 +1019,10 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                         ]}
                       >
                         <View
-                          style={
-                            isLandscape ? styles.glyphGroupLandscape : undefined
-                          }
+                          style={[
+                            styles.glyphGroup,
+                            isLandscape && styles.glyphGroupLandscape,
+                          ]}
                         >
                           <AppText
                             variant="koreanPrimary"
@@ -960,7 +1035,28 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                                 : styles.glyphIdle,
                             ]}
                           >
-                            {item.glyph}
+                            {isThreeWayCard
+                              ? item.glyph.split(" · ").map((syllable, index) => (
+                                  <React.Fragment key={syllable}>
+                                    {index > 0 ? " · " : null}
+                                    <AnimatedAppText
+                                      script="korean"
+                                      variant="koreanPrimary"
+                                      style={{
+                                        color: threeWayHighlightValuesRef.current[item.id][index].interpolate({
+                                          inputRange: [0, 1],
+                                          outputRange: [
+                                            discovered ? HANGUL_ACCENT : "rgba(241,245,249,0.82)",
+                                            "#FDBA74",
+                                          ],
+                                        }),
+                                      }}
+                                    >
+                                      {syllable}
+                                    </AnimatedAppText>
+                                  </React.Fragment>
+                                ))
+                              : item.glyph}
                           </AppText>
                           {showRomanization && item.romanization ? (
                             <AppText script={uiScript}
@@ -973,7 +1069,9 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                           ) : null}
                         </View>
                         {item.audio ? (
-                          <HangulAudioBadge accent={HANGUL_ACCENT} />
+                          <View style={styles.cardAudioBadge}>
+                            <HangulAudioBadge accent={HANGUL_ACCENT} />
+                          </View>
                         ) : null}
                       </View>
                       <View
@@ -989,7 +1087,52 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                         >
                           {cc(item, "label", item.label)}
                         </AppText>
-                        {discovered ? (
+                        {discovered && hasBatchimFinalExample ? (
+                          <View style={styles.batchimExampleCopy}>
+                            {exampleLines.split("\n").map((line, index) => {
+                              const spokenSyllable = item.id === "fg-t" || item.id === "fg-k" || item.id === "fg-n" || item.id === "fg-l" || item.id === "fg-m" || item.id === "fg-p" || item.id === "fg-ng"
+                                ? line.match(/^(.*?→\s*)([가-힣]+)(.*)$/u)
+                                : null;
+                              return (
+                                <AppText
+                                  key={line}
+                                  script={uiScript}
+                                  variant="cardTitle"
+                                  align={isLandscape ? "center" : undefined}
+                                  style={styles.batchimExampleLine}
+                                >
+                                  {spokenSyllable ? (
+                                    <>
+                                      {spokenSyllable[1]}
+                                      <AnimatedAppText
+                                        script="korean"
+                                        variant="cardTitle"
+                                        style={{
+                                          color: batchimHighlightValuesRef.current![index].interpolate({
+                                            inputRange: [0, 1],
+                                            outputRange: [TXT, "#FDBA74"],
+                                          }),
+                                        }}
+                                      >
+                                        {spokenSyllable[2]}
+                                      </AnimatedAppText>
+                                      {spokenSyllable[3]}
+                                    </>
+                                  ) : line}
+                                </AppText>
+                              );
+                            })}
+                            <AppText
+                              script={uiScript}
+                              variant="bodySecondary"
+                              tone="muted"
+                              align={isLandscape ? "center" : undefined}
+                              style={styles.batchimExampleSummary}
+                            >
+                              {exampleSummary}
+                            </AppText>
+                          </View>
+                        ) : discovered ? (
                           <AppText script={uiScript}
                             variant="bodySecondary"
                             tone="muted"
@@ -1882,10 +2025,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    gap: 14,
+    gap: 12,
   },
   cardTopLandscape: { alignItems: "center" },
-  glyphGroupLandscape: { flex: 1, alignItems: "center", paddingLeft: 34 },
+  glyphGroup: { flex: 1, minWidth: 0 },
+  glyphGroupLandscape: { alignItems: "center" },
+  cardAudioBadge: { width: 38, flexShrink: 0, alignItems: "flex-end" },
   glyph: { flexShrink: 1 },
   glyphIdle: { color: "rgba(241,245,249,0.82)" },
   glyphDiscovered: {
@@ -1899,6 +2044,12 @@ const styles = StyleSheet.create({
   cardCopyLandscape: { marginTop: 6, maxWidth: "100%", alignItems: "center" },
   cardLabel: { color: TXT },
   cardExplanation: { marginTop: 6, color: "rgba(241,245,249,0.84)" },
+  batchimExampleCopy: { marginTop: 12 },
+  batchimExampleLine: { marginBottom: 10, color: TXT },
+  batchimExampleSummary: {
+    marginTop: 4,
+    color: "rgba(241,245,249,0.84)",
+  },
   cardRevealHint: {
     marginTop: 8,
     color: "rgba(241,245,249,0.46)",

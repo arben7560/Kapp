@@ -33,6 +33,7 @@ const translatedChoiceLabels: Record<string, string> = {
   "Ils doivent toujours être distingués à l’oreille": "必ず耳だけで聞き分けなければならない",
   "ㅐ est muet": "ㅐ は発音しない",
   "Reconnaître l’orthographe": "つづりの違いを見分ける",
+  "Se fier uniquement au son": "音だけを頼りにする",
   "Deviner uniquement à l’oreille": "音だけで推測する",
   "Les ignorer": "無視する",
   "Sa prononciation varie selon la position": "位置によって発音が変わる",

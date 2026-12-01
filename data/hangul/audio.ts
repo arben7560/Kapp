@@ -3,10 +3,38 @@ export type HangulAudioSource = number;
 const SHARED_AE_E_SOUND = require("../../assets/audio/hangul/ae.mp3");
 
 export const HANGUL_AUDIO_BY_TEXT: Readonly<Record<string, HangulAudioSource>> = {
+  "batchim-final-d-닫": require("../../assets/audio/hangul/Seize-graphies-sept-sons/닫다.mp3"),
+  "batchim-final-d-옷": require("../../assets/audio/hangul/Seize-graphies-sept-sons/옷다.mp3"),
+  "batchim-final-d-있": require("../../assets/audio/hangul/Seize-graphies-sept-sons/있다.mp3"),
+  "batchim-final-d-늦": require("../../assets/audio/hangul/Seize-graphies-sept-sons/늦다.mp3"),
+  "batchim-final-d-쫓": require("../../assets/audio/hangul/Seize-graphies-sept-sons/쫓다.mp3"),
+  "batchim-final-d-붙": require("../../assets/audio/hangul/Seize-graphies-sept-sons/붙다.mp3"),
+  "batchim-final-d-놓": require("../../assets/audio/hangul/Seize-graphies-sept-sons/놓다.mp3"),
+  "batchim-final-l-달": require("../../assets/audio/hangul/Seize-graphies-sept-sons/달.mp3"),
+  "batchim-final-l-물": require("../../assets/audio/hangul/Seize-graphies-sept-sons/물.mp3"),
+  "batchim-final-m-밤": require("../../assets/audio/hangul/Seize-graphies-sept-sons/밤.mp3"),
+  "batchim-final-m-몸": require("../../assets/audio/hangul/Seize-graphies-sept-sons/몸.mp3"),
+  "batchim-final-p-밥": require("../../assets/audio/hangul/Seize-graphies-sept-sons/밥.mp3"),
+  "batchim-final-p-잎": require("../../assets/audio/hangul/Seize-graphies-sept-sons/잎.mp3"),
+  "batchim-final-ng-방": require("../../assets/audio/hangul/Seize-graphies-sept-sons/방.mp3"),
+  "batchim-final-ng-공": require("../../assets/audio/hangul/Seize-graphies-sept-sons/공.mp3"),
+  "consonnes-simple_가": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_가.mp3"),
+  "consonnes-aspirée_카": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_카.mp3"),
+  "consonnes-tendue_까": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_까.mp3"),
+  "consonnes-simple_다": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_다.mp3"),
+  "consonnes-aspirée_타": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_타.mp3"),
+  "consonnes-tendue_따": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_따.mp3"),
+  "consonnes-simple_바": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_바.mp3"),
+  "consonnes-aspirée_파": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_파.mp3"),
+  "consonnes-tendue_빠": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_빠.mp3"),
+  "consonnes-simple_자": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_자.mp3"),
+  "consonnes-aspirée_차": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_차.mp3"),
+  "consonnes-tendue_짜": require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_짜.mp3"),
   "batchim-liaison-toolbox-1": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-1.mp3"),
   "batchim-liaison-toolbox-2": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-2.mp3"),
   "batchim-liaison-toolbox-3": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-3.mp3"),
   "batchim-liaison-toolbox-4": require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-4.mp3"),
+  한국어: require("../../assets/audio/hangul/batchim-essentiel-liaison/batchim-toolbox-4.mp3"),
   "batchim-toolbox-1": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-1.mp3"),
   "batchim-toolbox-2": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-2.mp3"),
   "batchim-toolbox-3": require("../../assets/audio/hangul/batchim-essentiels/batchim-toolbox-3.mp3"),
@@ -31,7 +59,7 @@ export const HANGUL_AUDIO_BY_TEXT: Readonly<Record<string, HangulAudioSource>> =
   뇌: require("../../assets/audio/hangul/noe.mp3"),
   다: require("../../assets/audio/hangul/da.mp3"),
   달: require("../../assets/audio/hangul/dal.mp3"),
-  따: require("../../assets/audio/hangul/tta.mp3"),
+  따: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_따.mp3"),
   따다: require("../../assets/audio/hangul/ttada.mp3"),
   라: require("../../assets/audio/hangul/ra.mp3"),
   마: require("../../assets/audio/hangul/ma.mp3"),
@@ -39,7 +67,7 @@ export const HANGUL_AUDIO_BY_TEXT: Readonly<Record<string, HangulAudioSource>> =
   모자: require("../../assets/audio/hangul/moja.mp3"),
   문: require("../../assets/audio/hangul/mun.mp3"),
   물: require("../../assets/audio/hangul/mul.mp3"),
-  바: require("../../assets/audio/hangul/ba.mp3"),
+  바: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_바.mp3"),
   바다: require("../../assets/audio/hangul/bada.mp3"),
   밤: require("../../assets/audio/hangul/bam.mp3"),
   밥: require("../../assets/audio/hangul/bap.mp3"),
@@ -84,15 +112,15 @@ export const HANGUL_AUDIO_BY_TEXT: Readonly<Record<string, HangulAudioSource>> =
   의: require("../../assets/audio/hangul/ui.mp3"),
   의사: require("../../assets/audio/hangul/uisa.mp3"),
   이: require("../../assets/audio/hangul/i.mp3"),
-  자: require("../../assets/audio/hangul/ja.mp3"),
+  자: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/simple_자.mp3"),
   집: require("../../assets/audio/hangul/jip.mp3"),
   집에: require("../../assets/audio/hangul/jibe.mp3"),
   "아이가 집에 가요": require("../../assets/audio/hangul/aigajibegayo.mp3"),
-  짜: require("../../assets/audio/hangul/jja.mp3"),
+  짜: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/tendue_짜.mp3"),
   짜다: require("../../assets/audio/hangul/jjada.mp3"),
-  차: require("../../assets/audio/hangul/cha.mp3"),
+  차: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_차.mp3"),
   카: require("../../assets/audio/hangul/ka.mp3"),
-  타: require("../../assets/audio/hangul/ta.mp3"),
+  타: require("../../assets/audio/hangul/consonnes-simple-tendu-aspiré/aspirée_타.mp3"),
   파: require("../../assets/audio/hangul/pa.mp3"),
   포도: require("../../assets/audio/hangul/podo.mp3"),
   하: require("../../assets/audio/hangul/ha.mp3"),
@@ -115,4 +143,20 @@ export function getHangulAudioSequence(value: string): HangulAudioSource[] | nul
 
 export function hasHangulAudio(value: string) {
   return getHangulAudioSequence(value) !== null;
+}
+
+export function getHangulAudioSequenceGapMs(value: string, nextIndex: number) {
+  if (value.startsWith("batchim-final-d-닫|")) {
+    return nextIndex === 1 ? 1000 : 1300;
+  }
+  return value.startsWith("consonnes-simple_") ? 500 : 220;
+}
+
+export function getHangulTimedAudioCue(value: string, currentTime: number): number | null | undefined {
+  if (value !== "batchim-toolbox-1") return undefined;
+  // The source file contains 책, 밖, then 부엌 with long silences between them.
+  if (currentTime >= 0.1 && currentTime < 0.55) return 0;
+  if (currentTime >= 1.9 && currentTime < 2.35) return 1;
+  if (currentTime >= 3.35 && currentTime < 3.9) return 2;
+  return null;
 }

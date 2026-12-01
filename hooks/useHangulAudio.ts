@@ -7,6 +7,8 @@ import { useCallback, useEffect, useRef } from "react";
 
 import {
   getHangulAudioSequence,
+  getHangulAudioSequenceGapMs,
+  getHangulTimedAudioCue,
   hasHangulAudio,
   type HangulAudioSource,
 } from "../data/hangul/audio";
@@ -19,7 +21,6 @@ import type { MediaSessionLease } from "../lib/mediaSessionCore";
 
 type AudioSubscription = { remove: () => void };
 
-const HANGUL_AUDIO_SEQUENCE_GAP_MS = 220;
 let hangulOwnerSequence = 0;
 
 const didPlaybackFinish = (status: unknown) => {
@@ -52,8 +53,10 @@ export function useHangulAudio() {
   const sequenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef(0);
   const leaseRef = useRef<MediaSessionLease | null>(null);
+  const onSegmentChangeRef = useRef<((index: number | null) => void) | null>(null);
 
   const stopPlayer = useCallback(() => {
+    onSegmentChangeRef.current?.(null);
     if (sequenceTimerRef.current) {
       clearTimeout(sequenceTimerRef.current);
       sequenceTimerRef.current = null;
@@ -66,6 +69,7 @@ export function useHangulAudio() {
   }, []);
 
   const discardPlayer = useCallback(() => {
+    onSegmentChangeRef.current?.(null);
     if (sequenceTimerRef.current) {
       clearTimeout(sequenceTimerRef.current);
       sequenceTimerRef.current = null;
@@ -81,6 +85,7 @@ export function useHangulAudio() {
   const stopAudio = useCallback(() => {
     requestIdRef.current += 1;
     stopPlayer();
+    onSegmentChangeRef.current = null;
     const lease = leaseRef.current;
     leaseRef.current = null;
     if (lease) {
@@ -89,7 +94,7 @@ export function useHangulAudio() {
   }, [stopPlayer]);
 
   const playAudio = useCallback(
-    (value: string) => {
+    (value: string, onSegmentChange?: (index: number | null) => void) => {
       const sources = getHangulAudioSequence(value);
       stopAudio();
 
@@ -100,6 +105,7 @@ export function useHangulAudio() {
         return false;
       }
 
+      onSegmentChangeRef.current = onSegmentChange ?? null;
       const requestId = requestIdRef.current;
 
       const playSegment = (index: number) => {
@@ -147,6 +153,11 @@ export function useHangulAudio() {
                 return;
               }
 
+              if (typeof status.currentTime === "number") {
+                const cue = getHangulTimedAudioCue(value, status.currentTime);
+                if (cue !== undefined) onSegmentChangeRef.current?.(cue);
+              }
+
               if (!didPlaybackFinish(status)) return;
 
               stopPlayer();
@@ -162,10 +173,13 @@ export function useHangulAudio() {
               sequenceTimerRef.current = setTimeout(() => {
                 sequenceTimerRef.current = null;
                 playSegment(index + 1);
-              }, HANGUL_AUDIO_SEQUENCE_GAP_MS);
+              }, getHangulAudioSequenceGapMs(value, index + 1));
             },
           );
           player.play();
+          if (getHangulTimedAudioCue(value, 0) === undefined) {
+            onSegmentChangeRef.current?.(index);
+          }
         } catch {
           discardPlayer();
           const lease = leaseRef.current;

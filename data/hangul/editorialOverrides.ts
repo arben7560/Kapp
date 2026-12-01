@@ -261,19 +261,19 @@ const CARD_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:cvc-structure:ng":
     "Dans 강, ㅇ n’est plus muet : en finale, il donne le son ng. Le son résonne au fond de la bouche et ferme le bloc.",
   "hangul_batchim:simple-final-spellings:fg-k":
-    "En finale, ㄱ, ㄲ et ㅋ se rejoignent dans la même famille de son ㄱ, avec une fermeture de type k coupé. L’écriture change, mais la réalisation finale se regroupe.",
+    "ㄱ → 책 (livre)\nㄲ → 밖 (dehors)\nㅋ → 부엌 (cuisine)\n\nCes trois mots se terminent par le même son final ㄱ : un k coupé, sans relâchement.",
   "hangul_batchim:simple-final-spellings:fg-n":
-    "ㄴ conserve en finale une réalisation de type n. Ici, l’écriture et la famille de son restent donc très faciles à relier.",
+    "ㄴ → 안 (intérieur)\n\nDans 안, ㄴ ferme la syllabe avec le son final n.",
   "hangul_batchim:simple-final-spellings:fg-t":
-    "En finale, ㄷ, ㅅ, ㅆ, ㅈ, ㅊ, ㅌ et ㅎ rejoignent tous la famille ㄷ. Sept graphies différentes peuvent donc aboutir au même t final coupé.",
+    "ㄷ → 닫 (닫다, fermer)\nㅅ → 옷 (vêtement)\nㅆ → 있 (있다, être ou avoir)\nㅈ → 늦 (늦다, être en retard)\nㅊ → 쫓 (쫓다, poursuivre)\nㅌ → 붙 (붙다, coller)\nㅎ → 놓 (놓다, poser)\n\nChaque audio joue seulement la première syllabe. Malgré leurs écritures différentes, ces sept finales produisent le même son ㄷ : un t coupé.",
   "hangul_batchim:simple-final-spellings:fg-l":
-    "ㄹ garde en finale une réalisation de type l. Retrouve le même geste de langue que dans les exemples précédents.",
+    "ㄹ → 달 (lune)\nㄹ → 물 (eau)\n\nDans 달 et 물, ㄹ ferme la syllabe avec un son proche de l. La langue reste en contact à la fin du bloc.",
   "hangul_batchim:simple-final-spellings:fg-m":
-    "ㅁ se réalise comme m en finale. La fermeture des lèvres te donne un repère très clair à l’écoute.",
+    "ㅁ → 밤 (nuit)\nㅁ → 몸 (corps)\n\nDans 밤 et 몸, ㅁ ferme la syllabe avec le son final m. Les lèvres restent fermées à la fin du bloc.",
   "hangul_batchim:simple-final-spellings:fg-p":
-    "ㅂ et ㅍ rejoignent la même famille ㅂ en finale. Dans les deux cas, la syllabe se ferme sur un p coupé.",
+    "ㅂ → 밥 (riz cuit)\nㅍ → 잎 (feuille)\n\nDans 밥 et 잎, ㅂ et ㅍ produisent le même son final ㅂ : un p coupé, sans relâchement.",
   "hangul_batchim:simple-final-spellings:fg-ng":
-    "ㅇ donne le son ng lorsqu’il se trouve en finale. C’est l’autre grand rôle de cette consonne, très différent du ㅇ muet en début de bloc.",
+    "ㅇ → 방 (chambre)\nㅇ → 공 (balle)\n\nDans 방 et 공, ㅇ ferme la syllabe avec le son final ng.",
   "hangul_batchim:batchim-reading:bap":
     "Dans 밥, le ㅂ placé en bas du bloc ferme la syllabe avec une réalisation de type p. Repère d’abord cette finale avant de lire le mot entier.",
   "hangul_batchim:batchim-reading:jip":
