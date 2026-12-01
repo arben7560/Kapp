@@ -27,15 +27,15 @@
     "finishedSubtitle": "Parcours Hangul terminé · Revoir la lecture guidée",
     "resumeSubtitle": "Hangul · {{title}}",
     "assessmentTitle": "Évaluation Hangul",
-    "assessmentSubtitle": "Décodage cumulatif sans romanisation",
+    "assessmentSubtitle": "Évalue ta lecture sans romanisation",
     "assessmentRequirement": "l’évaluation Hangul",
     "bridgeTitle": "Lecture guidée",
     "bridgeSubtitle": "Lecture guidée, vocabulaire et écoute lente"
   },
   "lesson": {
     "gateEyebrow": "PROGRESSION GUIDÉE",
-    "gateTitle": "Une étape avant celle-ci",
-    "gateDescription": "Termine d’abord « {{title}} ». Les exemples n’utilisent que les caractères déjà étudiés.",
+    "gateTitle": "Termine d’abord l’étape précédente",
+    "gateDescription": "Termine d’abord « {{title}} » pour apprendre les lettres nécessaires.",
     "gateOpen": "OUVRIR {{title}}",
     "disableRomanization": "Désactiver l'aide latine",
     "enableRomanization": "Activer l'aide latine",
@@ -71,16 +71,16 @@
     "next": "SUIVANT",
     "finish": "TERMINER",
     "quizSuccess": "LECTURE RÉUSSIE",
-    "resultMasteredAfterCorrections": "Les sons manqués sont revenus dans la session. Tu peux continuer.",
+    "resultMasteredAfterCorrections": "Tu as corrigé tes erreurs. Tu peux continuer.",
     "resultMastered": "Lecture réussie. Tu peux continuer.",
     "resultTryAgain": "Revois les caractères signalés, puis recommence."
   },
   "assessment": {
     "eyebrow": "VALIDATION FINALE",
     "title": "Lire sans romanisation",
-    "description": "12 défis, majoritairement inédits. Il faut 11 bonnes réponses pour réussir.",
+    "description": "12 questions, dont la plupart sont nouvelles. Il te faut 11 bonnes réponses pour réussir.",
     "programTitle": "Au programme",
-    "program": "Reconnaissance visuelle · écoute · assemblage · lecture inédite · batchim · liaison",
+    "program": "Reconnaître les lettres · écouter · assembler · lire · batchim · liaison",
     "best": "Meilleur résultat : {{score}}/{{total}} · {{attempts}} tentative(s)",
     "completePrerequisite": "Termine d’abord « {{title}} ».",
     "start": "Commencer sans aide latine",
@@ -101,11 +101,11 @@
   "bridge": {
     "eyebrow": "LECTURE GUIDÉE",
     "title": "Lire des phrases complètes",
-    "description": "Lis chaque phrase, puis écoute-la. Observe les petits éléments attachés aux mots ; tu verras leur rôle plus tard.",
+    "description": "Lis chaque phrase, puis écoute-la. Observe les particules attachées aux mots : tu découvriras leur rôle en grammaire.",
     "firstPhrases": "PREMIÈRES PHRASES",
     "listen": "ÉCOUTER",
     "nextTitle": "Choisis la suite",
-    "nextDescription": "La grammaire est la prochaine étape recommandée pour comprendre l’ordre des mots et les petits éléments que tu viens d’observer.",
+    "nextDescription": "Continue avec la grammaire pour comprendre l’ordre des mots et le rôle des particules.",
     "goGrammar": "CONTINUER VERS LA GRAMMAIRE",
     "goHome": "RETOURNER À L’ACCUEIL",
     "lockedTitle": "Termine d’abord l’évaluation",
@@ -126,7 +126,7 @@
       },
       "r3": {
         "guide": "사과 + 와 · 우유 + 를 · 먹어요 · objets + verbe",
-        "meaning": "Je mange une pomme et du lait."
+        "meaning": "Je mange une pomme et je bois du lait."
       }
     }
   },
@@ -141,11 +141,11 @@
     },
     "character-to-sound": {
       "correct": "Tu as associé le caractère au bon son.",
-      "incorrect": "Repars du caractère et vérifie son son de référence."
+      "incorrect": "Regarde le caractère, puis réécoute son son."
     },
     "assemble": {
       "correct": "Le bloc est correctement construit.",
-      "incorrect": "Reconstruis le bloc dans l’ordre : consonne, voyelle, puis finale."
+      "incorrect": "Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un."
     },
     "layout": {
       "correct": "Tu as bien placé les éléments du bloc.",
@@ -157,11 +157,11 @@
     },
     "batchim": {
       "correct": "Tu as bien identifié la finale.",
-      "incorrect": "Isole la consonne finale avant de relire la syllabe."
+      "incorrect": "Repère la consonne en bas du bloc, puis relis la syllabe."
     },
     "contrast": {
       "correct": "Tu as bien distingué les sons.",
-      "incorrect": "Réécoute surtout l’attaque, la tension et le souffle."
+      "incorrect": "Réécoute le début de la syllabe : repère la tension et le souffle."
     }
   },
   "common": {
