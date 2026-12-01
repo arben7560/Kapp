@@ -143,7 +143,7 @@ const characterQuestions = (
         `${prefix}-${item.id}-visual`,
         "character-to-sound",
         usesConsonantModelA
-          ? "Les consonnes sont jouées avec ㅏ. Écoute les propositions, puis choisis la consonne."
+          ? "Écoute les syllabes avec ㅏ, puis choisis le son de la consonne."
           : "Écoute les propositions, puis choisis le son de ce caractère.",
         item.glyph,
         audioChoices,
@@ -155,7 +155,7 @@ const characterQuestions = (
         `${prefix}-${item.id}-audio`,
         "audio-to-character",
         usesConsonantModelA
-          ? "Les consonnes sont jouées avec ㅏ. Écoute, puis choisis la consonne entendue."
+          ? "Écoute la syllabe avec ㅏ, puis choisis la consonne entendue."
           : "Écoute, puis choisis le caractère entendu.",
         item.glyph,
         [o(item.glyph), ...others.map((candidate) => o(candidate.glyph))],
@@ -525,8 +525,8 @@ const consonantsBasic: HangulModule = {
   route: "/(tabs)/hangul/consonants-basic",
   nextRoute: "/(tabs)/hangul/consonants-tense",
   nextLabel: "LES CONSONNES TENDUES",
-  title: "Consonnes et blocs CV",
-  subtitle: "10 simples, 4 aspirées et assemblage",
+  title: "Consonnes et syllabes",
+  subtitle: "10 consonnes simples et 4 aspirées",
   icon: "ㄱ",
   accent: "#60A5FA",
   eyebrow: "ARCHITECTURE",
@@ -564,7 +564,7 @@ const consonantsBasic: HangulModule = {
     ),
     {
       id: "cv-reading",
-      title: "Assembler et lire CV",
+      title: "Assembler et lire des syllabes",
       koreanTitle: "가 · 노 · 차",
       description: "Assemble les consonnes avec les dix voyelles déjà connues.",
       instruction: "Lis d’abord sans aide, puis écoute pour vérifier.",
@@ -665,7 +665,7 @@ const tenseModule: HangulModule = {
   nextRoute: "/(tabs)/hangul/vowels-compound",
   nextLabel: "LES VOYELLES COMPOSÉES",
   title: "Consonnes tendues",
-  subtitle: "5 consonnes et contrastes essentiels",
+  subtitle: "5 consonnes doubles et leurs sons",
   icon: "ㄲ",
   accent: "#F472B6",
   eyebrow: "TENSION",
@@ -730,7 +730,7 @@ const tenseModule: HangulModule = {
         q(
           "three-kka",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㄲ",
           [o("ㄱ"), o("ㄲ"), o("ㅋ")],
           "까 commence par ㄲ.",
@@ -741,7 +741,7 @@ const tenseModule: HangulModule = {
         q(
           "three-ka",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㅋ",
           [o("ㄱ"), o("ㄲ"), o("ㅋ")],
           "카 commence par ㅋ.",
@@ -752,7 +752,7 @@ const tenseModule: HangulModule = {
         q(
           "three-da",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㄷ",
           [o("ㄷ"), o("ㄸ"), o("ㅌ")],
           "다 commence par ㄷ.",
@@ -763,7 +763,7 @@ const tenseModule: HangulModule = {
         q(
           "three-ppa",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㅃ",
           [o("ㅂ"), o("ㅃ"), o("ㅍ")],
           "빠 commence par ㅃ.",
@@ -774,7 +774,7 @@ const tenseModule: HangulModule = {
         q(
           "three-cha",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㅊ",
           [o("ㅈ"), o("ㅉ"), o("ㅊ")],
           "차 commence par ㅊ.",
@@ -785,7 +785,7 @@ const tenseModule: HangulModule = {
         q(
           "three-ssa",
           "contrast",
-          "Les consonnes sont jouées avec ㅏ. Quelle consonne commence la syllabe entendue ?",
+          "Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?",
           "ㅆ",
           [o("ㅅ"), o("ㅆ"), o("ㅈ")],
           "싸 commence par ㅆ.",
@@ -912,7 +912,7 @@ const eVowels = cards(
       "ㅖ",
       "ye",
       "YE",
-      "S’écrit comme ㅕ + ㅣ. Retient surtout sa forme écrite et les mots qui l’utilisent.",
+      "S’écrit comme ㅕ + ㅣ. Retiens surtout sa forme écrite et les mots qui l’utilisent.",
       "얘",
     ],
     [
@@ -960,7 +960,7 @@ const compoundModule: HangulModule = {
   scenes: [
     {
       id: "e-vowels",
-      title: "Les E en orthographe",
+      title: "Les voyelles aux sons proches",
       koreanTitle: "ㅐ · ㅔ · ㅒ · ㅖ · ㅚ",
       description:
         "ㅐ/ㅔ et ㅒ/ㅖ sont très souvent prononcées de manière identique en coréen moderne. Ici, l’objectif est surtout de reconnaître leur écriture.",
@@ -1052,7 +1052,7 @@ const compoundModule: HangulModule = {
     },
     {
       id: "w-vowels",
-      title: "Les glissements W et UI",
+      title: "Les autres voyelles composées",
       koreanTitle: "ㅘ · ㅙ · ㅝ · ㅞ · ㅟ · ㅢ",
       description:
         "Ces voyelles combinent deux mouvements. ㅙ, ㅚ et ㅞ peuvent sonner très proches en coréen moderne : l’orthographe reste le repère fiable.",
@@ -1136,7 +1136,7 @@ const compoundModule: HangulModule = {
             o("Se fier uniquement au son"),
             o("Les écrire au hasard"),
           ],
-          "Ces voyelles se prononcent souvent de manière très similaire. Il faut donc retenir lorthographe du mot.",
+          "Ces voyelles se prononcent souvent de manière très similaire. Il faut donc retenir l’orthographe du mot.",
           ["ㅙ", "ㅚ", "ㅞ"],
           "ㅙ · ㅚ · ㅞ",
         ),
@@ -1144,7 +1144,7 @@ const compoundModule: HangulModule = {
     },
     {
       id: "compound-reading",
-      title: "Lecture cumulative",
+      title: "Lire avec les voyelles composées",
       koreanTitle: "사과 · 의사 · 세계",
       description:
         "Ces mots utilisent l’alphabet complet, sans batchim nouveau.",
@@ -1188,7 +1188,7 @@ const compoundModule: HangulModule = {
         q(
           "cr-uisa",
           "read",
-          "Quel mot commence par ㅢ ?",
+          "Quel mot commence par une syllabe contenant ㅢ ?",
           "의사",
           [o("의사"), o("세계"), o("사과")],
           "의사 commence par 의.",
@@ -1285,7 +1285,7 @@ const batchimModule: HangulModule = {
   nextRoute: "/(tabs)/hangul/assessment",
   nextLabel: "L’ÉVALUATION FINALE",
   title: "Batchim essentiels",
-  subtitle: "Structure CVC et 7 sons finaux",
+  subtitle: "Consonnes finales et 7 sons",
   icon: "각",
   accent: "#34D399",
   eyebrow: "FINALES",
@@ -1293,7 +1293,7 @@ const batchimModule: HangulModule = {
   scenes: [
     {
       id: "cvc-structure",
-      title: "Construire un bloc CVC",
+      title: "Construire une syllabe avec un batchim",
       koreanTitle: "각 · 간 · 갇 · 갈 · 감 · 갑 · 강",
       description: "Un batchim est une consonne placée sous le bloc CV.",
       instruction: "Assemble 가, puis ajoute la finale sous le bloc.",
@@ -1380,7 +1380,7 @@ const batchimModule: HangulModule = {
     },
     {
       id: "simple-final-spellings",
-      title: "Seize graphies, sept sons",
+      title: "16 consonnes finales, 7 sons",
       koreanTitle: "ㄱ · ㄴ · ㄷ · ㄹ · ㅁ · ㅂ · ㅇ",
       description:
         "Les graphies simples se regroupent en sept réalisations finales.",
@@ -1525,7 +1525,7 @@ const batchimModule: HangulModule = {
     },
     {
       id: "batchim-reading",
-      title: "Lire des mots fermés",
+      title: "Lire des mots avec un batchim",
       koreanTitle: "밥 · 집 · 물 · 밤 · 문 · 강 · 옷",
       description: "Repère le batchim avant de chercher le sens.",
       instruction: "La traduction vient après le décodage.",
