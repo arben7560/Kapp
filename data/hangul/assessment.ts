@@ -96,7 +96,7 @@ export const HANGUL_ASSESSMENT_QUESTIONS: HangulQuestion[] = [
   {
     id: "assessment-final-nat",
     type: "batchim",
-    prompt: "Quel son entends-tu à la fin de 낮 ?",
+    prompt: "Quel son produit la consonne finale de 낮 ?",
     display: "낮",
     options: [o("ㄴ"), o("ㄷ"), o("ㅈ")],
     answer: "ㄷ",

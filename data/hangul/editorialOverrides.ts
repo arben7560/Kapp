@@ -160,7 +160,7 @@ const CARD_EXPLANATIONS: Record<string, string> = {
   "hangul_consonants_basic:simple-b:s":
     "ㅅ se prononce comme un s. Devant ㅣ ou une voyelle qui commence par y, son son se rapproche du « ch » français.",
   "hangul_consonants_basic:simple-b:j":
-    "ㅈ se prononce avec une brève fermeture suivie d’un relâchement, sans le souffle marqué de ㅊ. Écoute 자.",
+    "Pour prononcer ㅈ, bloque brièvement l’air, puis relâche-le avec peu de souffle. Écoute 자.",
   "hangul_consonants_basic:simple-b:h":
     "Laisse passer l’air pour produire le souffle de ㅎ. Écoute 하, puis répète.",
   "hangul_consonants_basic:aspirated:k":
