@@ -91,7 +91,7 @@ const VOCABULARY_COPY_BY_MODULE = {
     "Très respectueux, utile en contexte formel.": "相手への敬意を示す表現です。仕事や初対面など、改まった場面で使います。",
     "Ravi de te/vous rencontrer": "お会いできてうれしいです",
     "Forme polie mais plus naturelle au quotidien.": "「요」で終わる丁寧体です。日本語の「です・ます」に近いですが、親しさや上下関係に応じて表現を選びます。",
-    "Mon nom est Marc": "私の名前はマークです",
+    "Mon nom est Minji": "私の名前はミンジです",
     "Structure formelle pour se présenter.": "「제 이름은…」は「私の名前は…」という形です。「은/는」は日本語の「は」に近く、話題を示します。",
     "Je suis français": "私はフランス人です",
     "Phrase simple pour dire sa nationalité.": "「저는… 사람이에요」は「私は…人です」。「는」は日本語の「は」に近い話題の助詞です。",

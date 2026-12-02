@@ -913,7 +913,7 @@ const eVowels = cards(
       "ye",
       "YE",
       "S’écrit comme ㅕ + ㅣ. Retiens surtout sa forme écrite et les mots qui l’utilisent.",
-      "얘",
+      "예",
     ],
     [
       "oe",

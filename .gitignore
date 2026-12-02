@@ -45,3 +45,5 @@ app-example
 /android
 # Android release signing
 /keystore.properties
+/artifacts/hangul-audio-audit-*/
+/tmp/hangul-audio-export/

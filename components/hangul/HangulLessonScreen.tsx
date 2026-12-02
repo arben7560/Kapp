@@ -109,28 +109,21 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     isLandscape && landscapeDiscoveryColumns > 1
       ? responsive.getGridItemWidth(landscapeDiscoveryColumns, discoveryGridGap)
       : "100%";
-  const { playAudio, stopAudio } = useHangulAudio();
-  const batchimHighlightValuesRef = React.useRef<Animated.Value[] | null>(null);
-  if (module.id === "hangul_batchim" && !batchimHighlightValuesRef.current) {
-    batchimHighlightValuesRef.current = Array.from(
-      { length: 7 },
-      () => new Animated.Value(0),
-    );
-  }
-  const activeBatchimHighlightRef = React.useRef<number | null>(null);
-  const highlightBatchimSegment = React.useCallback((index: number | null) => {
+  const batchimHighlightValuesRef = React.useRef<Record<string, Animated.Value[]>>({});
+  const activeBatchimHighlightRef = React.useRef<{ cardId: string; index: number } | null>(null);
+  const highlightBatchimSegment = React.useCallback((cardId: string, index: number | null) => {
     const previous = activeBatchimHighlightRef.current;
-    if (previous === index) return;
-    if (previous !== null) {
-      Animated.timing(batchimHighlightValuesRef.current![previous], {
+    if (previous?.cardId === cardId && previous.index === index) return;
+    if (previous) {
+      Animated.timing(batchimHighlightValuesRef.current[previous.cardId][previous.index], {
         toValue: 0,
         duration: 180,
         useNativeDriver: false,
       }).start();
     }
-    activeBatchimHighlightRef.current = index;
+    activeBatchimHighlightRef.current = index === null ? null : { cardId, index };
     if (index !== null) {
-      Animated.timing(batchimHighlightValuesRef.current![index], {
+      Animated.timing(batchimHighlightValuesRef.current[cardId][index], {
         toValue: 1,
         duration: 140,
         useNativeDriver: false,
@@ -192,6 +185,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const activeScene =
     module.scenes.find((scene) => scene.id === activeSceneId) ??
     module.scenes[0];
+  const { playAudio, stopAudio } = useHangulAudio(activeScene.id);
   const lesson = normalizeLesson(progress.hangulProgress.lessons[module.id]);
   const questions = quizSession?.questions ?? [];
   const questionIndex = quizSession?.questionIndex ?? 0;
@@ -311,7 +305,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
         module.id === "hangul_batchim" &&
           activeScene.id === "simple-final-spellings" &&
           (cardId === "fg-k" || cardId === "fg-n" || cardId === "fg-t" || cardId === "fg-l" || cardId === "fg-m" || cardId === "fg-p" || cardId === "fg-ng")
-          ? highlightBatchimSegment
+          ? (index) => highlightBatchimSegment(cardId, index)
           : module.id === "hangul_consonants_tense" && activeScene.id === "three-way"
           ? (index) => highlightThreeWaySegment(cardId, index)
           : undefined,
@@ -969,6 +963,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                 const [exampleLines = "", exampleSummary = ""] = hasBatchimFinalExample
                   ? cc(item, "explanation", item.explanation).split("\n\n")
                   : [];
+                if (hasBatchimFinalExample && !batchimHighlightValuesRef.current[item.id]) {
+                  batchimHighlightValuesRef.current[item.id] = exampleLines.split("\n").map(
+                    () => new Animated.Value(0),
+                  );
+                }
                 return (
                   <Pressable
                     key={item.id}
@@ -1108,7 +1107,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                                         script="korean"
                                         variant="cardTitle"
                                         style={{
-                                          color: batchimHighlightValuesRef.current![index].interpolate({
+                                          color: batchimHighlightValuesRef.current[item.id][index].interpolate({
                                             inputRange: [0, 1],
                                             outputRange: [TXT, "#FDBA74"],
                                           }),

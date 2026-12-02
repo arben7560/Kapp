@@ -8,7 +8,6 @@ import { useCallback, useEffect, useRef } from "react";
 import {
   getHangulAudioSequence,
   getHangulAudioSequenceGapMs,
-  getHangulTimedAudioCue,
   hasHangulAudio,
   type HangulAudioSource,
 } from "../data/hangul/audio";
@@ -46,7 +45,7 @@ const didPlaybackFinish = (status: unknown) => {
   );
 };
 
-export function useHangulAudio() {
+export function useHangulAudio(sceneId?: string) {
   const ownerIdRef = useRef(`hangul-audio-${++hangulOwnerSequence}`);
   const playerRef = useRef<AudioPlayer | null>(null);
   const listenerRef = useRef<AudioSubscription | null>(null);
@@ -95,7 +94,7 @@ export function useHangulAudio() {
 
   const playAudio = useCallback(
     (value: string, onSegmentChange?: (index: number | null) => void) => {
-      const sources = getHangulAudioSequence(value);
+      const sources = getHangulAudioSequence(value, sceneId);
       stopAudio();
 
       if (!sources) {
@@ -153,11 +152,6 @@ export function useHangulAudio() {
                 return;
               }
 
-              if (typeof status.currentTime === "number") {
-                const cue = getHangulTimedAudioCue(value, status.currentTime);
-                if (cue !== undefined) onSegmentChangeRef.current?.(cue);
-              }
-
               if (!didPlaybackFinish(status)) return;
 
               stopPlayer();
@@ -173,13 +167,11 @@ export function useHangulAudio() {
               sequenceTimerRef.current = setTimeout(() => {
                 sequenceTimerRef.current = null;
                 playSegment(index + 1);
-              }, getHangulAudioSequenceGapMs(value, index + 1));
+              }, getHangulAudioSequenceGapMs(value));
             },
           );
           player.play();
-          if (getHangulTimedAudioCue(value, 0) === undefined) {
-            onSegmentChangeRef.current?.(index);
-          }
+          onSegmentChangeRef.current?.(index);
         } catch {
           discardPlayer();
           const lease = leaseRef.current;
@@ -220,7 +212,7 @@ export function useHangulAudio() {
         });
       return true;
     },
-    [discardPlayer, stopAudio, stopPlayer],
+    [discardPlayer, sceneId, stopAudio, stopPlayer],
   );
 
   useFocusEffect(
