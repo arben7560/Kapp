@@ -180,28 +180,28 @@ const SCENES = [
     image: require("../../../assets/images/office.jpg"),
     dialogue: [
       {
-        char: "Directeur",
+        char: "Seo-jun",
         kr: "정신 차리세요! 이게 최선입니까?",
         fr: "Reprends-toi ! C'est le mieux que tu puisses faire ?",
         side: "server",
         audio: TENSION_AUDIO.message1,
       },
       {
-        char: "Employée",
+        char: "Ha-eun",
         kr: "죄송합니다. 다시 하겠습니다.",
         fr: "Je suis désolé. Je vais recommencer.",
         side: "me",
         audio: TENSION_AUDIO.message2,
       },
       {
-        char: "Directeur",
+        char: "Seo-jun",
         kr: "이번엔 실망시키지 마세요.",
         fr: "Cette fois, ne me décevez pas.",
         side: "server",
         audio: TENSION_AUDIO.message3,
       },
       {
-        char: "Employée",
+        char: "Ha-eun",
         kr: "네, 꼭 해내겠습니다.",
         fr: "Oui, je vais absolument y arriver.",
         side: "me",
