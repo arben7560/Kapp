@@ -241,7 +241,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-function AirportLessonContent() {
+function AirportLessonContent({ embedded = false }: { embedded?: boolean }) {
   const pedagogicalFrame = usePedagogicalLayout();
   const { i18n } = useTranslation();
   const isJapanese = (i18n.resolvedLanguage ?? i18n.language) === "ja";
@@ -276,39 +276,8 @@ function AirportLessonContent() {
     });
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.bg}>
-        <ResponsiveImmersiveBackground
-          source={activeScene.image}
-          style={styles.bgLayer}
-          fadeDuration={0}
-          resizeMode="cover"
-        />
-        {previousBackground ? (
-          <Animated.View
-            pointerEvents="none"
-            style={[ABSOLUTE_FILL, { opacity: bgFadeAnim }]}
-          >
-            <ResponsiveImmersiveBackground
-              source={previousBackground}
-              style={styles.bgLayer}
-              fadeDuration={0}
-              resizeMode="cover"
-            />
-          </Animated.View>
-        ) : null}
-        <View style={styles.overlay} />
-
-        <ScrollView contentContainerStyle={[styles.scroll, pedagogicalFrame]}>
-          <View style={styles.header}>
-            <View style={styles.backBtn}>
-              <AppBackButton />
-            </View>
-
-            <AppText variant="sectionLabel" lineContract="singleLine" style={styles.headerTitle}>AÉROPORT</AppText>
-          </View>
-
+  const expressionContent = (
+    <>
           <View style={[styles.selectorRow, isJapanese && styles.selectorRowJapanese]}>
             {SCENES.map((scene) => (
               <Pressable
@@ -438,9 +407,57 @@ function AirportLessonContent() {
               })}
             </View>
           </View>
+    </>
+  );
+
+  // Embedded mode shares the missions screen's outer scroll and background.
+  if (embedded) return <View style={styles.embeddedExpressions}>{expressionContent}</View>;
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.bg}>
+        <ResponsiveImmersiveBackground
+          source={activeScene.image}
+          style={styles.bgLayer}
+          fadeDuration={0}
+          resizeMode="cover"
+        />
+        {previousBackground ? (
+          <Animated.View
+            pointerEvents="none"
+            style={[ABSOLUTE_FILL, { opacity: bgFadeAnim }]}
+          >
+            <ResponsiveImmersiveBackground
+              source={previousBackground}
+              style={styles.bgLayer}
+              fadeDuration={0}
+              resizeMode="cover"
+            />
+          </Animated.View>
+        ) : null}
+        <View style={styles.overlay} />
+
+        <ScrollView contentContainerStyle={[styles.scroll, pedagogicalFrame]}>
+          <View style={styles.header}>
+            <View style={styles.backBtn}>
+              <AppBackButton />
+            </View>
+
+            <AppText variant="sectionLabel" lineContract="singleLine" style={styles.headerTitle}>AÉROPORT</AppText>
+          </View>
+
+          {expressionContent}
         </ScrollView>
       </View>
     </SafeAreaView>
+  );
+}
+
+export function AirportExpressionsPanel() {
+  return (
+    <ContentLocalizationProvider pathname="/lesson/airport">
+      <AirportLessonContent embedded />
+    </ContentLocalizationProvider>
   );
 }
 
@@ -453,6 +470,7 @@ export default function AirportLessonScreen() {
 }
 
 const styles = StyleSheet.create({
+  embeddedExpressions: { width: "100%", paddingTop: 8, paddingBottom: 16 },
   container: { flex: 1, backgroundColor: COLORS.bg },
   bg: { flex: 1, position: "relative" },
   bgLayer: {
