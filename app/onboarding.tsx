@@ -313,77 +313,127 @@ function SpatialCard({
 }
 
 function SpatialCarousel({
-  selectedScene, onSelect, position, width, height, reduceMotion,
+  selectedScene, onSelect, position, width, height, reduceMotion, onTouchActiveChange,
 }: {
   selectedScene: SceneKey; onSelect: (scene: SceneKey) => void; position: SharedValue<number>;
-  width: number; height: number; reduceMotion: boolean;
+  width: number; height: number; reduceMotion: boolean; onTouchActiveChange: (active: boolean) => void;
 }) {
-  const dragStart = useRef(0);
   const step = Math.max(44, height * 0.28);
   const cardWidth = Math.min(width * 0.83, height * 0.82, 440);
   const cardHeight = Math.min(cardWidth * 0.52, height * 0.34);
+  const dragging = useSharedValue(false);
+  const gestureConfig = useRef({ step, reduceMotion });
+  gestureConfig.current = { step, reduceMotion };
+  // Keep the starting position and distance for the entire finger contact.
+  const drag = useRef<{ start: number; originDy: number; step: number; latest: number } | null>(null);
+
   const notifyIndex = useCallback((index: number) => {
     onSelect(SPATIAL_ORDER[wrapIndex(index)].key);
   }, [onSelect]);
 
-  // The selected scene follows the nearest card during both drag and momentum.
+  // Card transforms follow position on the UI thread, but React selection and
+  // haptics must not rerender the screen at each card crossed during a drag.
   useAnimatedReaction(
-    () => Math.round(position.value),
+    () => dragging.value ? null : Math.round(position.value),
     (current, previous) => {
-      if (current !== previous) runOnJS(notifyIndex)(current);
+      if (current !== null && current !== previous) runOnJS(notifyIndex)(current);
     },
     [notifyIndex],
   );
 
-  const settle = (target: number) => {
+  const settle = useCallback((target: number) => {
     cancelAnimation(position);
-    position.value = reduceMotion ? target : withTiming(target, {
+    position.value = gestureConfig.current.reduceMotion ? target : withTiming(target, {
       duration: 230, easing: Easing.out(Easing.cubic),
     });
-  };
+  }, [position]);
+
   const selectCard = (index: number) => {
+    if (drag.current !== null) return;
     const current = position.value;
     const target = index + 4 * Math.round((current - index) / 4);
     settle(target);
   };
-  const pan = PanResponder.create({
+
+  // PanResponder owns mutable gestureState. Recreating it on a React render
+  // loses accumulated dy while the same finger is still down. Keep exactly
+  // one responder across selection, layout and accessibility state changes.
+  const pan = useMemo(() => PanResponder.create({
     onMoveShouldSetPanResponderCapture: (_, gesture) =>
       Math.abs(gesture.dy) > 5 && Math.abs(gesture.dy) > Math.abs(gesture.dx) * 1.15,
     onPanResponderGrant: (_, gesture) => {
+      dragging.value = true;
       cancelAnimation(position);
-      dragStart.current = position.value + gesture.dy / step;
+      const start = position.value;
+      drag.current = {
+        start, originDy: gesture.dy, step: gestureConfig.current.step, latest: start,
+      };
+      onTouchActiveChange(true);
     },
     onPanResponderMove: (_, gesture) => {
-      // Unbounded travel: a single drag can pass any number of cards.
-      position.value = dragStart.current - gesture.dy / step;
+      const session = drag.current;
+      if (session === null) return;
+      session.latest = session.start - (gesture.dy - session.originDy) / session.step;
+      position.value = session.latest;
     },
     onPanResponderRelease: (_, gesture) => {
-      const current = dragStart.current - gesture.dy / step;
+      const session = drag.current;
+      drag.current = null;
+      if (session === null) {
+        dragging.value = false;
+        onTouchActiveChange(false);
+        return;
+      }
+      // The last delivered move is authoritative, even if release dy was reset.
+      const current = session.latest;
       position.value = current;
-      if (reduceMotion) {
+      dragging.value = false;
+      onTouchActiveChange(false);
+      if (gestureConfig.current.reduceMotion) {
         settle(Math.round(current));
         return;
       }
-      // PanResponder velocity is logical units/ms; withDecay uses units/sec.
-      const velocity = Math.max(-18, Math.min(18, -gesture.vy * 1000 / step));
+      const velocity = Math.max(-18, Math.min(18, -gesture.vy * 1000 / session.step));
       if (Math.abs(velocity) < 0.35) {
         settle(Math.round(current));
         return;
       }
       position.value = withDecay({ velocity, deceleration: 0.995 }, (finished) => {
-        if (finished) {
-          // A gentle final alignment only, never a one-card constraint.
+        if (finished && !dragging.value) {
           position.value = withTiming(Math.round(position.value), {
             duration: 220, easing: Easing.out(Easing.cubic),
           });
         }
       });
     },
-    onPanResponderTerminate: () => settle(Math.round(position.value)),
+    onPanResponderTerminate: () => {
+      const session = drag.current;
+      drag.current = null;
+      dragging.value = false;
+      onTouchActiveChange(false);
+      if (session !== null) settle(Math.round(session.latest));
+    },
     onPanResponderTerminationRequest: () => false,
-  });
+    onShouldBlockNativeResponder: () => true,
+  }), [position, dragging, settle, onTouchActiveChange]);
+
+  useEffect(() => () => {
+    cancelAnimation(position);
+    dragging.value = false;
+  }, [position, dragging]);
+
   return (
-    <View style={[styles.spatialStage, { width, height }]} {...pan.panHandlers}>
+    <View
+      style={[styles.spatialStage, { width, height }]}
+      {...pan.panHandlers}
+      onTouchStart={() => onTouchActiveChange(true)}
+      onTouchEnd={(event) => {
+        if (drag.current === null && event.nativeEvent.touches.length === 0) onTouchActiveChange(false);
+      }}
+      onTouchCancel={() => {
+        if (drag.current === null) onTouchActiveChange(false);
+      }}
+    >
       {SPATIAL_ORDER.map((scene, index) => (
         <SpatialCard
           key={scene.key} scene={scene} index={index} position={position}
@@ -409,6 +459,7 @@ export default function OnboardingScreen() {
   const modeOpen = useRef(false);
   const [selectedMode, setSelectedMode] = useState<ModeKey>("guided");
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [carouselTouchActive, setCarouselTouchActive] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
   const [headerHeight, setHeaderHeight] = useState(0);
   const [measuredWidth, setMeasuredWidth] = useState(0);
@@ -701,6 +752,7 @@ export default function OnboardingScreen() {
         <SpatialCarousel
           selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
           width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
+          onTouchActiveChange={setCarouselTouchActive}
         />
       </View>
       <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
@@ -754,7 +806,7 @@ export default function OnboardingScreen() {
         <ScrollView
           style={styles.spatialScroll}
           contentContainerStyle={styles.spatialScrollContent}
-          scrollEnabled={needsScroll}
+          scrollEnabled={needsScroll && !carouselTouchActive}
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
