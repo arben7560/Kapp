@@ -280,7 +280,7 @@ function SpatialCard({
       ]}>
         <Image
           source={SPATIAL_GLOW_SOURCE}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, { opacity: 0.62 }]}
           contentFit="fill"
           cachePolicy="memory"
           transition={0}
