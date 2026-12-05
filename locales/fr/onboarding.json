@@ -34,7 +34,10 @@
     "hubSubtitle": "Vocabulaire, suivi et progression",
     "continue": "Continuer",
     "returnWelcome": "Retour à l’accueil",
-    "tapToStart": "Appuie pour commencer"
+    "tapToStart": "Appuie pour commencer",
+    "hubButton": "Accéder au Hub",
+    "hubAlternative": "ou explore librement",
+    "hubButtonDescription": "Hangul, vocabulaire et progression"
   },
   "scenes": {
     "cafe": {
