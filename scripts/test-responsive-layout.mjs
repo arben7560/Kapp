@@ -313,6 +313,7 @@ test("onboarding spatial drag stays continuous across rerenders until finger rel
   let reactToPosition;
   const selections = [];
   const touchStates = [];
+  let starts = 0;
   const position = { value: 1 };
   const order = ["metro", "cafe", "restaurant", "airport"].map(key => ({ key }));
   const useMemo = (factory, deps) => {
@@ -354,6 +355,7 @@ test("onboarding spatial drag stays continuous across rerenders until finger rel
     selectedScene: "cafe", onSelect: scene => selections.push(scene), position,
     width: 320, height: 400, reduceMotion: false,
     onTouchActiveChange: active => touchStates.push(active),
+    onStart: () => { starts++; },
   };
   const render = overrides => {
     cursor = 0;
@@ -383,5 +385,13 @@ test("onboarding spatial drag stays continuous across rerenders until finger rel
   reactToPosition(prepareReaction(), null);
   assert.deepEqual(selections, ["cafe"]);
   assert.equal(touchStates.at(-1), false);
+  const settled = render({ selectedScene: "cafe" });
+  const cards = settled.children;
+  assert.ok(Array.isArray(cards));
+  cards[1].props.onPress();
+  assert.equal(starts, 1, "centered card starts the existing immersion flow");
+  cards[2].props.onPress();
+  assert.equal(starts, 1, "peripheral card only selects");
+  assert.equal(position.value, 6);
   assert.match(source, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
 });
