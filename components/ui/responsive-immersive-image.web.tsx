@@ -8,14 +8,16 @@ type Props = {
   style?: StyleProp<ViewStyle>;
   contentFit?: "cover";
   contentPosition?: "center";
+  blurRadius?: number;
 };
 
-export function ResponsiveImmersiveImage({ source, style }: Props) {
+export function ResponsiveImmersiveImage({ source, style, blurRadius }: Props) {
   return (
     <ResponsiveImmersiveBackground
       source={source}
       style={style}
       resizeMode="cover"
+      blurRadius={blurRadius}
       pointerEvents="none"
     />
   );
