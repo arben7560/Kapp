@@ -1,6 +1,5 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import {
@@ -12,27 +11,25 @@ import {
   Compass,
   Flame,
   Headphones,
-  MessageCircleMore,
-  ShieldCheck,
-  Sparkles,
+  BookOpen,
+  Mic,
+  Coffee,
+  TrainFront,
+  Utensils,
+  Plane,
+  Play,
   UserRound,
 } from "lucide-react-native";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Animated,
   AppState,
   Modal,
-  Easing,
-    Platform,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
-  type StyleProp,
-  type ViewStyle,
   type ViewProps,
 } from "react-native";
 
@@ -41,12 +38,11 @@ import {
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import { useStore, type Progress } from "../../_store";
-import { AppText, useJapaneseHeroTypography } from "../../components/app-text";
+import { AppText } from "../../components/app-text";
 import { HubModuleAccents } from "../../constants/theme";
 import { GRAMMAR_STAGE_BY_ID, GRAMMAR_STAGE_IDS } from "../../data/grammar";
 import {
   HANGUL_MODULES,
-  HANGUL_PROGRESS_IDS,
 } from "../../data/hangul/curriculum";
 import { aeroportMissions } from "../../data/lesson/aeroport/aeroportMissions";
 import { cafeMissions } from "../../data/lesson/cafe/cafeMissions";
@@ -70,7 +66,6 @@ import {
 } from "../../lib/accountProtectionPromptStorage";
 import type { DailyStreakState } from "../../lib/dailyStreak";
 import {
-  getGrammarJourneyCompletion,
   getGrammarStageState,
 } from "../../lib/grammar";
 import {
@@ -84,6 +79,8 @@ import { HomeLocalizationProvider } from "../../lib/i18n/HomeLocalizationProvide
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
 import { DEFAULT_LOCALE, isAppLocale } from "../../lib/i18n/config";
 import { buildProgressId } from "../../lib/progressIds";
+import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from "react-native-svg";
+import { getHubProgress, getHubMissionCount, HUB_SCENES } from "../../lib/hubProgress";
 
 // masked-view 0.3.2 still types its native ref with the removed NativeMethods API.
 const MaskedView = NativeMaskedView as unknown as React.ComponentType<
@@ -99,51 +96,15 @@ const BACKGROUND_SOURCE = require("../../assets/images/seoulhub.jpg");
 // SEOUL MIDNIGHT GLASS — TEST HOME
 // ──────────────────────────────────────────────
 
-const BG_DEEP = "#020306";
 const TXT = "#F5F7FA";
 const MUTED = "rgba(241,245,249,0.70)";
-const SOFT = "rgba(241,245,249,0.48)";
-const HAIRLINE = "rgba(255,255,255,0.10)";
-
 const CYAN = "#67E8F9";
 const PINK = "#F472B6";
-const TEAL = "#5EEAD4";
-
-const STREAK_ACCENT = HubModuleAccents.streak;
-
-const HUB_BACKGROUND_DARKNESS = 0.54;
-
 const SEOUL_TIME_FORMATTER = new Intl.DateTimeFormat("fr-FR", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-  timeZone: "Asia/Seoul",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Seoul",
 });
+function formatSeoulTime(date = new Date()) { return SEOUL_TIME_FORMATTER.format(date); }
 
-function formatSeoulTime(date = new Date()) {
-  return SEOUL_TIME_FORMATTER.format(date);
-}
-
-const ABSOLUTE_FILL = {
-  position: "absolute" as const,
-  top: 0,
-  right: 0,
-  bottom: 0,
-  left: 0,
-};
-
-function textGlow(color: string, radius: number) {
-  return {
-    textShadowColor: color,
-    textShadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    textShadowRadius: radius,
-  };
-}
-
-const HANGUL_PROGRESS_TOTAL = HANGUL_PROGRESS_IDS.length;
 type ListeningKey = Extract<DisplayMessage, { namespace: "listening" }>["key"];
 
 // ──────────────────────────────────────────────
@@ -631,62 +592,33 @@ function getDerivedResumeSequence(
 // HERO
 // ──────────────────────────────────────────────
 
-type SeoulHeroProps = {
-  cityTime: string;
-  landscape: boolean;
-};
-
-function SeoulHero({ cityTime, landscape }: SeoulHeroProps) {
+function SeoulHero({ compact }: { compact: boolean }) {
   const translate = useVocabularyText();
   const { i18n } = useTranslation("navigation");
   const isJapanese = (i18n.resolvedLanguage ?? i18n.language) === "ja";
-  const japaneseHeroTypography = useJapaneseHeroTypography();
-  const heroTypography = isJapanese ? japaneseHeroTypography : undefined;
+  const variant = compact ? "welcomeTitleCompact" : "welcomeTitle";
   return (
-    <View style={[styles.hero, landscape && styles.heroLandscape]}>
+    <View style={styles.hero}>
       <View style={styles.heroEyebrowRow}>
         <View style={styles.heroLiveDot} />
-
-        <AppText variant="sectionLabel" style={styles.heroEyebrow}>
-          LIVE FROM SEOUL
-        </AppText>
+        <AppText variant="sectionLabel" style={styles.heroEyebrow}>SÉOUL</AppText>
       </View>
-
       <View style={styles.heroTitleRow}>
-        <Text style={[styles.heroTitle, heroTypography, styles.heroTitleShadow]}>{translate("Tu es à")}{isJapanese ? "" : " "}</Text>
-
-        <MaskedView maskElement={<Text style={[styles.heroTitle, heroTypography]}>{translate("Séoul.")}</Text>}>
-          <LinearGradient
-            colors={[TEAL, CYAN, PINK]}
-            start={{
-              x: 0,
-              y: 0,
-            }}
-            end={{
-              x: 1,
-              y: 0,
-            }}
-          >
-            <Text style={[styles.heroTitle, heroTypography, styles.heroAccentPlaceholder]}>
-              {translate("Séoul.")}
-            </Text>
+        <AppText variant={variant} style={styles.white}>{translate("Tu es à")}{isJapanese ? "" : " "}</AppText>
+        <MaskedView maskElement={<AppText variant={variant}>{translate("Séoul.")}</AppText>}>
+          <LinearGradient colors={[CYAN, "#A3B4E6", PINK]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
+            <AppText variant={variant} style={{ opacity: 0 }}>{translate("Séoul.")}</AppText>
           </LinearGradient>
         </MaskedView>
       </View>
-
-      <AppText variant="bodySecondary" style={styles.heroSubtitle}>
-        {translate("{{time}} là-bas. La ville devient ton terrain d'apprentissage.").replace("{{time}}", cityTime)}
-      </AppText>
+      <AppText variant="body" style={styles.heroSubtitle}>Continue ton apprentissage en immersion.</AppText>
     </View>
   );
 }
 
-// ──────────────────────────────────────────────
-// HOME
-// ──────────────────────────────────────────────
-
 function HomeContent() {
   const { i18n } = useTranslation("listening");
+  const translateHubScene = useVocabularyText();
   const listenText = (key: ListeningKey, values?: Record<string, string | number>) =>
     resolveDisplayMessage({ namespace: "listening", key, values }, i18n);
   const { progress, setTrack, isHydrated } = useStore();
@@ -702,8 +634,10 @@ function HomeContent() {
   });
 
   const effectiveGap = isLandscape ? 14 : responsive.gridGap;
-  const { columns: gridColumns, itemWidth: gridItemWidth } =
-    responsive.getHubGrid(effectiveGap);
+  const { fontScale } = useWindowDimensions();
+  const tileColumns = fontScale > 1.2 || responsive.safeContentWidth < 300 ? 2 : 4;
+  const tileWidth = Math.max(1, (responsive.safeContentWidth - effectiveGap * (tileColumns - 1)) / tileColumns);
+  const hubProgress = getHubProgress(progress);
 
   const [resumeContext, setResumeContext] = useState<HomeResumeContext | null>(
     null,
@@ -775,57 +709,19 @@ function HomeContent() {
       })()
     : rawActiveSeq;
 
-  const activeSeqProgress = getSequenceProgress(activeSeq.trackKey, progress);
-
-  const activeSeqNarrative =
-    activeSeq.trackKey === "hangul" && (activeSeqProgress ?? 0) > 0
-      ? "Reprends ta session Hangul."
-      : activeSeq.narrative;
-
-  const pedagogicalSequences = SEQUENCES.filter(
-    (sequence) => sequence.type === "pedagogical",
-  );
-
-  const immersionSequences = SEQUENCES.filter(
-    (sequence) => sequence.type === "immersion",
-  ).map((sequence) => sequence.trackKey === "listen"
-    ? {
-        ...sequence,
-        title: listenText("home.title"),
-        label: listenText("home.title"),
-        place: listenText("home.place"),
-        narrative: listenText("home.narrative"),
-      }
-    : sequence);
-
-  const livePulse = useRef(new Animated.Value(0.35)).current;
-
-  // Live status pulse
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(livePulse, {
-          toValue: 1,
-          duration: 1700,
-          easing: Easing.inOut(Easing.sin),
-          useNativeDriver: Platform.OS !== "web",
-        }),
-
-        Animated.timing(livePulse, {
-          toValue: 0.35,
-          duration: 1700,
-          easing: Easing.inOut(Easing.sin),
-          useNativeDriver: Platform.OS !== "web",
-        }),
-      ]),
-    );
-
-    loop.start();
-
-    return () => {
-      loop.stop();
-    };
-  }, [livePulse]);
+  const activeScene = HUB_SCENES.find(scene => scene.track === activeSeq.trackKey);
+  const resumeCount = activeScene
+    ? getHubMissionCount(progress, activeScene.scene, activeSeq.routeParams?.mode === "real" ? "real" : "guided")
+    : hubProgress.rows.find(row => row.key === activeSeq.trackKey);
+  const activeSeqProgress = resumeCount && resumeCount.total > 0
+    ? resumeCount.completed / resumeCount.total
+    : null;
+  const activeSeqNarrative = activeSeq.trackKey === "hangul" && (activeSeqProgress ?? 0) > 0
+    ? "Reprends ta session Hangul."
+    : activeSeq.narrative;
+  // The reference's first four tiles are followed by the two other published courses.
+  const explorerSequences = ["hangul", "vocab", "listen", "dialogs", "grammar", "numbers"]
+    .map(track => SEQUENCES.find(sequence => sequence.trackKey === track)!);
 
   // Seoul time
   useEffect(() => {
@@ -982,187 +878,60 @@ function HomeContent() {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ResponsiveImmersiveBackground
-        source={BACKGROUND_SOURCE}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
-        {/* Background blur */}
-
-        <BlurView intensity={12} tint="dark" style={styles.bgBlur} />
-
-        {/* Main smoked overlay */}
-
-        <View style={styles.hubDarkOverlay} />
-
-        {/* Cinematic depth */}
-
+    <View style={styles.safe}>
+      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.bgImage} resizeMode="cover">
         <LinearGradient
-          colors={["rgba(2,3,6,0.14)", "rgba(2,3,6,0.16)", "rgba(2,3,6,0.74)"]}
-          locations={[0, 0.46, 1]}
-          style={StyleSheet.absoluteFill}
-          pointerEvents="none"
+          colors={["rgba(9,8,26,0.12)", "rgba(12,13,28,0.55)", "#0D1420"]}
+          locations={[0, 0.39, 0.84]} style={StyleSheet.absoluteFill} pointerEvents="none"
         />
+        <SafeAreaView style={styles.safeContent}>
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[
+            styles.scrollContent, isLandscape && styles.scrollContentLandscape,
+            { paddingHorizontal: responsive.horizontalPadding },
+          ]}>
+            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
+              <GlassHeader cityTime={seoulTime} isProtected={auth.isPermanentAccount}
+                onOpenProfile={() => router.push("/account")} />
+              <SeoulHero compact={responsive.isCompact || fontScale > 1.2} />
+              <HubProgressCard ratio={isHydrated ? hubProgress.ratio : null} onPress={() => router.push("/progression" as any)} />
 
-        {/* Ambient glass lighting */}
+              <HubSection title="CONTINUER" accent={PINK} />
+              <MainActionCard sequence={activeSeq} narrative={activeSeqNarrative}
+                progress={activeSeqProgress} count={resumeCount} scene={activeScene?.label}
+                onPress={() => openSequence(activeSeq)} />
 
-        <View style={styles.ambientGlowCyan} pointerEvents="none" />
+              <HubSection title="EXPLORER" accent={CYAN} />
+              <View style={[styles.tileGrid, { gap: effectiveGap }]}>
+                {explorerSequences.map(item => (
+                  <SequenceCard key={item.trackKey} item={item}
+                    width={tileWidth} onPress={() => openSequence(item)} />
+                ))}
+              </View>
 
-        <View style={styles.ambientGlowPink} pointerEvents="none" />
+              <HubSection title="IMMERSIONS" accent={PINK} />
+              <View style={[styles.tileGrid, { gap: effectiveGap }]}>
+                {HUB_SCENES.map(scene => (
+                  <Pressable key={scene.scene} accessibilityRole="link"
+                    accessibilityLabel={translateHubScene(scene.label)}
+                    onPress={() => router.push({ pathname: scene.route, params: { mode: "guided" } } as any)}
+                    style={({ pressed }) => [styles.tile, { width: tileWidth, backgroundColor: `${scene.accent}16`, borderColor: `${scene.accent}44` }, pressed && styles.pressablePressed]}>
+                    <HubIcon track={scene.track} color="#E5E8F4" size={27} />
+                    <AppText variant="bodySecondary" align="center" style={styles.tileLabel}>{scene.label}</AppText>
+                  </Pressable>
+                ))}
+              </View>
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[
-            styles.scrollContent,
-            isLandscape && styles.scrollContentLandscape,
-
-            {
-              paddingHorizontal: responsive.horizontalPadding,
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.contentFrame,
-
-              {
-                maxWidth: responsive.maxWidth,
-              },
-            ]}
-          >
-            {/* HEADER */}
-
-            <GlassHeader
-              compact={responsive.isCompact}
-              cityTime={seoulTime}
-              livePulse={livePulse}
-              isProtected={auth.isPermanentAccount}
-              onOpenProfile={() => router.push("/account")}
-            />
-
-            {/* HERO */}
-
-            <SeoulHero cityTime={seoulTime} landscape={isLandscape} />
-
-            {/* DAILY RHYTHM */}
-
-            <AnimatedFragment index={0}>
-              <DailyMomentumCard
-                compact={responsive.isCompact}
-                landscape={isLandscape}
-                streak={streak}
-                onPress={() => router.push("/streak")}
-              />
-            </AnimatedFragment>
-
-            {/* ACTIVE JOURNEY */}
-
-            <AnimatedFragment index={1}>
-              <MainActionCard
-                sequence={activeSeq}
-                narrative={activeSeqNarrative}
-                progress={activeSeqProgress}
-                landscape={isLandscape}
-                onPress={() => openSequence(activeSeq)}
-              />
-            </AnimatedFragment>
-
-            {/* PEDAGOGICAL */}
-
-            <SectionHeader
-              title="PARCOURS"
-              subtitle="Construis tes bases"
-              colors={[TEAL, CYAN]}
-              landscape={isLandscape}
-            />
-
-            <View
-              style={[
-                styles.grid,
-
-                gridColumns > 1 && styles.gridWide,
-
-                {
-                  gap: effectiveGap,
-                },
-              ]}
-            >
-              {pedagogicalSequences.map((sequence, index) => (
-                <AnimatedFragment
-                  key={sequence.trackKey}
-                  index={index + 2}
-                  style={
-                    gridColumns > 1
-                      ? {
-                          width: gridItemWidth,
-                        }
-                      : undefined
-                  }
-                >
-                  <SequenceCard
-                    item={sequence}
-                    isActive={sequence.trackKey === currentTrack}
-                    landscape={isLandscape}
-                    onPress={() => openSequence(sequence)}
-                  />
-                </AnimatedFragment>
-              ))}
+              <DailyMomentumCard streak={streak} onPress={() => router.push("/streak")} />
             </View>
-
-            {/* IMMERSION */}
-
-            <SectionHeader
-              title="IMMERSION"
-              subtitle="Vis le coréen"
-              colors={[CYAN, PINK]}
-              landscape={isLandscape}
-            />
-
-            <View
-              style={[
-                styles.grid,
-
-                gridColumns > 1 && styles.gridWide,
-
-                {
-                  gap: effectiveGap,
-                },
-              ]}
-            >
-              {immersionSequences.map((sequence, index) => (
-                <AnimatedFragment
-                  key={sequence.trackKey}
-                  index={index + 2 + pedagogicalSequences.length}
-                  style={
-                    gridColumns > 1
-                      ? {
-                          width: gridItemWidth,
-                        }
-                      : undefined
-                  }
-                >
-                  <SequenceCard
-                    item={sequence}
-                    isActive={sequence.trackKey === currentTrack}
-                    landscape={isLandscape}
-                    onPress={() => openSequence(sequence)}
-                  />
-                </AnimatedFragment>
-              ))}
-            </View>
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </SafeAreaView>
       </ResponsiveImmersiveBackground>
       <AccountProtectionModal
         visible={showProtectionPrompt && hubFocused && auth.isAnonymous && !auth.isLoading}
-        onProtect={() => {
-          dismissProtectionPrompt();
-          router.push("/account");
-        }}
+        onProtect={() => { dismissProtectionPrompt(); router.push("/account"); }}
         onDismiss={dismissProtectionPrompt}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -1178,115 +947,29 @@ export default function Home() {
 // GLASS HEADER
 // ──────────────────────────────────────────────
 
-function GlassHeader({
-  compact,
-  cityTime,
-  livePulse,
-  isProtected,
-  onOpenProfile,
-}: {
-  compact: boolean;
-  cityTime: string;
-  livePulse: Animated.Value;
-  isProtected: boolean;
-  onOpenProfile: () => void;
+function GlassHeader({ cityTime, isProtected, onOpenProfile }: {
+  cityTime: string; isProtected: boolean; onOpenProfile: () => void;
 }) {
   const translate = useVocabularyText();
   return (
-    <View style={styles.headerShell}>
-      <BlurView intensity={48} tint="dark" style={styles.headerBlur}>
-        <LinearGradient
-          colors={[
-            "rgba(255,255,255,0.10)",
-            "rgba(255,255,255,0.025)",
-            "rgba(4,8,18,0.26)",
-          ]}
-          locations={[0, 0.28, 1]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        <View style={styles.brandGroup}>
-          <AppText
-            variant="koreanPrimary"
-            script="korean"
-            lineContract="singleLine"
-            style={styles.headerCityKr}
-          >
-            서울
-          </AppText>
-
-          <AppText
-            variant="sectionLabel"
-            lineContract="singleLine"
-            style={styles.headerCityEn}
-          >
-            SÉOUL
-          </AppText>
+    <View style={styles.header}>
+      <View style={styles.brandGroup}>
+        <View style={styles.brandIcon}>
+          <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} />
+          <AppText variant="symbol" style={styles.white}>K</AppText>
         </View>
-
-        <View style={styles.headerCenter}>
-          <View style={styles.headerLiveRow}>
-            <Animated.View
-              style={[
-                styles.headerLiveDot,
-
-                {
-                  opacity: livePulse,
-                },
-              ]}
-            />
-
-            <AppText
-              variant="sectionLabel"
-              lineContract="singleLine"
-              style={styles.headerLiveText}
-            >
-              IMMERSION ACTIVE
-            </AppText>
-          </View>
-
-          {!compact ? (
-            <AppText
-              accessibilityLabel={translate("Heure à Séoul : {{time}}").replace("{{time}}", cityTime)}
-              variant="label"
-              lineContract="singleLine"
-              style={styles.headerTime}
-            >
-              {`${cityTime} · ${translate("SEOUL")}`}
-            </AppText>
-          ) : null}
-        </View>
-
-        <View style={styles.headerActionSlot}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={translate("Ouvrir mon profil")}
-            accessibilityValue={{ text: translate(isProtected ? "Compte protégé" : "Compte local") }}
-            accessibilityHint={translate("Ouvre la page Mon profil")}
-            hitSlop={4}
-            onPress={onOpenProfile}
-            style={({ pressed }) => [
-              styles.profileButton,
-              pressed && styles.profileButtonPressed,
-            ]}
-          >
-            <UserRound size={20} strokeWidth={1.9} color={CYAN} />
-            {isProtected ? (
-              <View style={styles.profileStatusDot} pointerEvents="none">
-                <View style={styles.profileStatusDotCore} />
-              </View>
-            ) : null}
-          </Pressable>
-        </View>
-      </BlurView>
+        <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
+      </View>
+      <Pressable accessibilityRole="button"
+        accessibilityLabel={translate("Ouvrir mon profil")}
+        accessibilityHint={translate("Ouvre la page Mon profil")}
+        accessibilityValue={{ text: translate(isProtected ? "Compte protégé" : "Compte local") }}
+        onPress={onOpenProfile} style={({ pressed }) => [styles.profileButton, pressed && styles.pressablePressed]}>
+        <UserRound size={23} strokeWidth={1.7} color="#EFF0FA" />
+        {isProtected && <View style={styles.profileStatusDot} pointerEvents="none" />}
+      </Pressable>
+      {/* Retain local Seoul time as accessible information without adding visual clutter. */}
+      <View accessible accessibilityLabel={translate("Heure à Séoul : {{time}}").replace("{{time}}", cityTime)} style={styles.a11yClock} />
     </View>
   );
 }
@@ -1370,1571 +1053,183 @@ function AccountProtectionModal({
   );
 }
 
-// ──────────────────────────────────────────────
-// DAILY MOMENTUM
-// ──────────────────────────────────────────────
-
-// ──────────────────────────────────────────────
-// DAILY MOMENTUM
-// ──────────────────────────────────────────────
-
-function DailyMomentumCard({
-  compact,
-  landscape,
-  streak,
-  onPress,
-}: {
-  compact: boolean;
-  landscape: boolean;
-  streak: DailyStreakState | null;
-  onPress: () => void;
-}) {
-  const translate = useVocabularyText();
-  const currentStreak = streak?.currentStreak ?? 0;
-  const freezesAvailable = streak?.freezesAvailable ?? 0;
-  const isValidated = streak?.isTodayCompleted ?? false;
-
-  const dayLabel = currentStreak > 1 ? "jours" : "jour";
-  const protectionLabel = freezesAvailable > 1 ? "protections" : "protection";
-  const dailySummary = translate("Rythme du jour. {{status}} Série de {{streak}} {{days}}. {{freezes}} {{protections}}.")
-    .replace("{{status}}", translate(isValidated ? "Journée validée." : "Journée à compléter."))
-    .replace("{{streak}}", String(currentStreak))
-    .replace("{{days}}", translate(dayLabel))
-    .replace("{{freezes}}", String(freezesAvailable))
-    .replace("{{protections}}", translate(protectionLabel));
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={dailySummary}
-      accessibilityHint={translate("Ouvre le détail de la série quotidienne")}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.dailyCardWrap,
-        pressed && styles.pressablePressed,
-      ]}
-    >
-      <BlurView
-        intensity={58}
-        tint="dark"
-        style={[
-          styles.dailyCard,
-          compact && styles.dailyCardCompact,
-          landscape && styles.dailyCardLandscape,
-        ]}
-      >
-        <LinearGradient
-          colors={[
-            STREAK_ACCENT.surfaceStrong,
-            "rgba(7,16,22,0.76)",
-            "rgba(2,3,6,0.88)",
-          ]}
-          locations={[0, 0.46, 1]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        {/* Halo d'ambiance */}
-
-        <View style={styles.dailyGlow} />
-
-        <View style={styles.glassTopHairline} />
-
-        {/* HEADER */}
-
-        <View
-          style={[
-            styles.dailyHeader,
-            landscape && styles.dailyHeaderLandscape,
-          ]}
-        >
-          <View style={styles.dailyKickerRow}>
-            <Sparkles size={18} strokeWidth={2} color={CYAN} />
-
-            <AppText variant="sectionLabel" style={styles.dailyKicker}>
-              RYTHME DU JOUR
-            </AppText>
-          </View>
-
-          <View style={styles.dailyArrow}>
-            <ChevronRight
-              size={19}
-              strokeWidth={2.2}
-              color="rgba(241,245,249,0.48)"
-            />
-          </View>
-        </View>
-
-        {/* INFORMATION PRINCIPALE */}
-
-        <View
-          style={[
-            styles.dailyMain,
-            landscape && styles.dailyMainLandscape,
-          ]}
-        >
-          <AppText variant="featureTitle" style={styles.dailyTitle}>
-            {isValidated ? "Journée validée" : "Continue ta journée"}
-          </AppText>
-
-          <AppText
-            variant="bodySecondary"
-            tone="muted"
-            style={styles.dailySubtitle}
-          >
-            {isValidated
-              ? "Ta série est protégée pour aujourd'hui."
-              : "Une activité suffit pour protéger ta série."}
-          </AppText>
-        </View>
-
-        {/* STATISTIQUES */}
-
-        <View style={styles.dailyStats}>
-          <View style={styles.dailyStat}>
-            <View
-              style={[
-                styles.dailyIconOrb,
-                isValidated && styles.dailyIconOrbActive,
-              ]}
-            >
-              <Flame
-                size={21}
-                strokeWidth={2.2}
-                color={
-                  isValidated ? STREAK_ACCENT.base : "rgba(241,245,249,0.48)"
-                }
-                fill={isValidated ? STREAK_ACCENT.base : "transparent"}
-              />
-            </View>
-
-            <View style={styles.dailyStatText}>
-              <AppText
-                variant="bodyStrong"
-                lineContract="singleLine"
-                style={styles.dailyStreakValue}
-              >
-                {currentStreak}
-              </AppText>
-
-              <AppText
-                variant="caption"
-                lineContract="singleLine"
-                style={styles.dailyStatLabel}
-              >
-                {dayLabel}
-              </AppText>
-            </View>
-          </View>
-
-          <View style={styles.dailyDivider} />
-
-          <View style={styles.dailyStat}>
-            <View style={styles.dailyIconOrb}>
-              <ShieldCheck size={21} strokeWidth={2.1} color={CYAN} />
-            </View>
-
-            <View style={styles.dailyStatText}>
-              <AppText
-                variant="bodyStrong"
-                lineContract="singleLine"
-                style={styles.dailyFreezeValue}
-              >
-                {freezesAvailable}
-              </AppText>
-
-              <AppText
-                variant="caption"
-                lineContract="singleLine"
-                style={styles.dailyStatLabel}
-              >
-                {protectionLabel}
-              </AppText>
-            </View>
-          </View>
-        </View>
-      </BlurView>
-    </Pressable>
-  );
+function HubIcon({ track, color, size = 28 }: { track: string; color: string; size?: number }) {
+  switch (track) {
+    case "hangul": return <AppText script="korean" variant="koreanPrimary" style={{ color }}>가</AppText>;
+    case "grammar": return <AppText script="korean" variant="koreanPrimary" style={{ color }}>문</AppText>;
+    case "numbers": return <AppText variant="symbol" style={{ color }}>123</AppText>;
+    case "vocab": return <BookOpen size={size} color={color} strokeWidth={1.65} />;
+    case "listen": return <Headphones size={size} color={color} strokeWidth={1.65} />;
+    case "dialogs": return <Mic size={size} color={color} strokeWidth={1.65} />;
+    case "cafe_ia": return <Coffee size={size} color={color} strokeWidth={1.65} />;
+    case "metro_ia": return <TrainFront size={size} color={color} strokeWidth={1.65} />;
+    case "restaurant_ia": return <Utensils size={size} color={color} strokeWidth={1.65} />;
+    case "aeroport_ia": return <Plane size={size} color={color} strokeWidth={1.65} />;
+    default: return <Compass size={size} color={color} strokeWidth={1.65} />;
+  }
 }
 
-// ──────────────────────────────────────────────
-// MAIN ACTION
-// ──────────────────────────────────────────────
-
-// ──────────────────────────────────────────────
-// MAIN ACTION
-// ──────────────────────────────────────────────
-
-function MainActionCard({
-  sequence,
-  narrative,
-  progress,
-  landscape,
-  onPress,
-}: any) {
-  const translate = useVocabularyText();
-  const { i18n } = useTranslation("listening");
-  const isListening = sequence.trackKey === "listen";
-  const listeningScript = isListening && i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const listenText = (key: ListeningKey, values?: Record<string, string | number>) =>
-    resolveDisplayMessage({ namespace: "listening", key, values }, i18n);
-  const displayLabel = sequence.label;
-
-  const resumeMeta = sequence.resumeMeta as string | undefined;
-
-  const isMission = sequence.trackKey.endsWith("_ia");
-  const resumeAnnouncement = translate("Reprendre {{kind}} {{title}}. {{narrative}}")
-    .replace("{{kind}}", translate(isMission ? "la mission" : "le parcours"))
-    .replace("{{title}}", translate(displayLabel))
-    .replace("{{narrative}}", translate(narrative));
-
-  const accent = sequence.hubAccent;
-
-  const progressAnim = useRef(new Animated.Value(0)).current;
-
-  const hasProgress = typeof progress === "number";
-  const progressValue = hasProgress ? Math.max(0, Math.min(1, progress)) : 0;
-
-  useEffect(() => {
-    if (!hasProgress) {
-      progressAnim.setValue(0);
-      return;
-    }
-
-    progressAnim.setValue(0);
-
-    Animated.timing(progressAnim, {
-      toValue: progressValue,
-      duration: 720,
-      delay: 180,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    }).start();
-  }, [hasProgress, progressAnim, progressValue]);
-
-  const animatedProgressWidth = progressAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0%", "100%"],
-  });
-
-  const displayedProgress = Math.round(progressValue * 100);
-
+function HubSection({ title, accent }: { title: string; accent: string }) {
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={isListening
-        ? listenText("home.resumeA11y", { title: displayLabel, narrative })
-        : resumeAnnouncement}
-      accessibilityHint={isListening ? listenText("home.resumeHint") : translate("Ouvre le parcours actif")}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.mainCardWrap,
-
-        {
-          borderColor: accent.featuredBorder,
-
-          boxShadow: `0px 12px 28px ${accent.featuredShadow}`,
-        },
-
-        pressed && styles.pressablePressed,
-      ]}
-    >
-      <BlurView
-        intensity={72}
-        tint="dark"
-        style={[styles.mainCard, landscape && styles.mainCardLandscape]}
-      >
-        <LinearGradient
-          colors={[
-            accent.surfaceStrong,
-            "rgba(8,10,16,0.64)",
-            "rgba(2,3,6,0.70)",
-          ]}
-          locations={[0, 0.46, 1]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        <View
-          style={[
-            styles.mainAmbientGlow,
-
-            {
-              backgroundColor: accent.base,
-
-              boxShadow: `0px 0px 54px ${accent.glow}`,
-            },
-          ]}
-        />
-
-        <View style={styles.glassTopHairline} />
-
-        <View
-          style={[
-            styles.mainCardTopRow,
-            landscape && styles.mainCardTopRowLandscape,
-          ]}
-        >
-          <View style={styles.mainCardKickerPill}>
-            <View
-              style={[
-                styles.mainCardKickerDot,
-
-                {
-                  backgroundColor: accent.base,
-                },
-              ]}
-            />
-
-            <AppText script={listeningScript} variant="sectionLabel" style={styles.mainCardKicker}>
-              {isListening ? listenText("home.continue") : isMission ? "MISSION EN COURS" : "À CONTINUER"}
-            </AppText>
-          </View>
-
-          <View
-            style={[
-              styles.mainArrowButton,
-
-              {
-                borderColor: accent.iconBorder,
-
-                backgroundColor: accent.iconSurface,
-              },
-            ]}
-          >
-            <ChevronRight size={19} color={accent.base} strokeWidth={2.3} />
-          </View>
-        </View>
-
-        <View style={styles.mainContent}>
-          <AppText script={listeningScript} variant="featureTitle" style={styles.mainTitle}>
-            {displayLabel}
-          </AppText>
-
-          <AppText
-            variant="bodySecondary"
-            tone="muted"
-            script={listeningScript}
-            style={styles.mainNarrative}
-          >
-            {resumeMeta ?? narrative}
-          </AppText>
-        </View>
-
-        {hasProgress ? (
-          <View
-            style={[
-              styles.mainProgressBlock,
-              landscape && styles.mainProgressBlockLandscape,
-            ]}
-          >
-            <View style={styles.mainProgressMeta}>
-              <AppText script={listeningScript} variant="caption" style={styles.mainProgressLabel}>
-                {isListening ? listenText("home.progress") : "PROGRESSION"}
-              </AppText>
-
-              <AppText
-                script={listeningScript}
-                variant="bodyStrong"
-                style={[
-                  styles.mainProgressValue,
-                  displayedProgress === 0 && styles.mainProgressValueStart,
-                ]}
-              >
-                {displayedProgress === 0
-                  ? (isListening ? listenText("home.start") : "Commencer")
-                  : `${displayedProgress}%`}
-              </AppText>
-            </View>
-
-            <View style={styles.mainProgressTrack}>
-              <Animated.View
-                style={[
-                  styles.mainProgressFill,
-
-                  {
-                    width: animatedProgressWidth,
-                  },
-                ]}
-              >
-                <LinearGradient
-                  colors={[accent.base, "rgba(255,255,255,0.90)"]}
-                  start={{
-                    x: 0,
-                    y: 0,
-                  }}
-                  end={{
-                    x: 1,
-                    y: 0,
-                  }}
-                  style={StyleSheet.absoluteFill}
-                />
-              </Animated.View>
-            </View>
-          </View>
-        ) : (
-          <View style={styles.mainFooterMeta}>
-            <AppText script={listeningScript} variant="caption" style={styles.mainFooterLabel}>
-              {isListening ? listenText("home.resumeImmersion") : "REPRENDRE L'IMMERSION"}
-            </AppText>
-
-            <View
-              style={[
-                styles.mainFooterLine,
-
-                {
-                  backgroundColor: accent.base,
-                },
-              ]}
-            />
-          </View>
-        )}
-      </BlurView>
-    </Pressable>
-  );
-}
-// ──────────────────────────────────────────────
-// SECTION HEADER
-// ──────────────────────────────────────────────
-
-function SectionHeader({
-  title,
-  subtitle,
-  colors,
-  landscape,
-}: {
-  title: string;
-  subtitle: string;
-  colors: [string, string];
-  landscape: boolean;
-}) {
-  return (
-    <View
-      style={[
-        styles.sectionHeader,
-        landscape && styles.sectionHeaderLandscape,
-      ]}
-    >
-      <View>
-        <AppText variant="sectionLabel" style={styles.sectionTitle}>
-          {title}
-        </AppText>
-
-        <AppText variant="caption" style={styles.sectionSubtitle}>
-          {subtitle}
-        </AppText>
-      </View>
-
-      <View style={styles.sectionLineWrap}>
-        <View style={styles.sectionLineBase} />
-
-        <LinearGradient
-          colors={["transparent", colors[0], colors[1]]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 0,
-          }}
-          style={styles.sectionLineGlow}
-        />
-      </View>
+    <View style={styles.sectionHeader}>
+      <View style={[styles.sectionMarker, { backgroundColor: accent }]} />
+      <AppText variant="sectionLabel" accessibilityRole="header" style={styles.sectionTitle}>{title}</AppText>
     </View>
   );
 }
 
-// ──────────────────────────────────────────────
-// ANIMATION WRAPPER
-// ──────────────────────────────────────────────
-
-function AnimatedFragment({
-  children,
-  index,
-  style,
-}: {
-  children: React.ReactNode;
-  index: number;
-  style?: StyleProp<ViewStyle>;
-}) {
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
-  const slideAnim = useRef(new Animated.Value(18)).current;
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 620,
-        delay: index * 90,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: Platform.OS !== "web",
-      }),
-
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 720,
-        delay: index * 90,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: Platform.OS !== "web",
-      }),
-    ]).start();
-  }, [fadeAnim, index, slideAnim]);
-
-  return (
-    <Animated.View
-      style={[
-        style,
-
-        {
-          opacity: fadeAnim,
-
-          transform: [
-            {
-              translateY: slideAnim,
-            },
-          ],
-        },
-      ]}
-    >
-      {children}
-    </Animated.View>
-  );
-}
-
-// ──────────────────────────────────────────────
-// PROGRESS
-// ──────────────────────────────────────────────
-
-function getSequenceProgress(trackKey: string, progress: any) {
-  if (trackKey === "grammar") {
-    return getGrammarJourneyCompletion(progress.grammarProgress);
-  }
-
-  if (trackKey !== "hangul") {
-    return null;
-  }
-
-  const completedHangulItems = HANGUL_PROGRESS_IDS.filter(
-    (id) => progress.completed?.[id],
-  ).length;
-
-  return Math.min(1, completedHangulItems / HANGUL_PROGRESS_TOTAL);
-}
-
-// ──────────────────────────────────────────────
-// ICONS
-// ──────────────────────────────────────────────
-
-function getSequenceIcon(trackKey: string) {
-  switch (trackKey) {
-    case "hangul":
-      return "가";
-
-    case "grammar":
-      return "문";
-
-    case "vocab":
-      return "dialogue";
-
-    case "numbers":
-      return "123";
-
-    case "dialogs":
-      return "compass";
-
-    case "listen":
-      return "headphones";
-
-    default:
-      return "•";
-  }
-}
-
-function SequenceIconGlyph({ icon, color }: { icon: string; color: string }) {
-  if (icon === "dialogue") {
-    return <MessageCircleMore color={color} size={22} strokeWidth={2.15} />;
-  }
-
-  if (icon === "compass") {
-    return <Compass color={color} size={22} strokeWidth={2.15} />;
-  }
-
-  if (icon === "headphones") {
-    return <Headphones color={color} size={21} strokeWidth={2.15} />;
-  }
-
-  return (
-    <AppText
-      variant="symbol"
-      style={[
-        styles.sequenceIconText,
-
-        {
-          color,
-        },
-
-        textGlow(color, 9),
-      ]}
-    >
-      {icon}
-    </AppText>
-  );
-}
-
-// ──────────────────────────────────────────────
-// SEQUENCE CARD
-// ──────────────────────────────────────────────
-
-function SequenceCard({ item, isActive, landscape, onPress }: any) {
+function HubProgressCard({ ratio, onPress }: { ratio: number | null; onPress: () => void }) {
   const translate = useVocabularyText();
-  const { i18n } = useTranslation("listening");
-  const isListening = item.trackKey === "listen";
-  const listeningScript = isListening && i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const accent = item.hubAccent;
-
-  const icon = getSequenceIcon(item.trackKey);
-
+  const percent = ratio === null ? "—" : `${Math.round(ratio * 100)} %`;
+  const length = 2 * Math.PI * 28;
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
-      accessibilityState={{
-        selected: isActive,
-      }}
-      accessibilityHint={isListening
-        ? resolveDisplayMessage({ namespace: "listening", key: "home.openHint" }, i18n)
-        : translate("Ouvre ce parcours")}
-      aria-selected={isActive}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.sequenceCardWrap,
-        landscape && styles.sequenceCardWrapLandscape,
-
-        isActive && {
-          borderColor: accent.selectedBorder,
-
-          boxShadow: `0px 12px 24px ${accent.selectedShadow}`,
-        },
-
-        pressed && styles.pressablePressed,
-      ]}
-    >
-      <BlurView
-        intensity={isActive ? 62 : 48}
-        tint="dark"
-        style={[
-          styles.sequenceCard,
-          landscape && styles.sequenceCardLandscape,
-        ]}
-      >
-        <LinearGradient
-          colors={[accent.surface, "rgba(5,7,12,0.62)", "rgba(2,3,6,0.66)"]}
-          locations={[0, 0.5, 1]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        <View
-          style={[
-            styles.sequenceAmbientGlow,
-
-            {
-              backgroundColor: accent.base,
-
-              boxShadow: `0px 0px 42px ${accent.glow}`,
-            },
-          ]}
-        />
-
-        <View style={styles.glassTopHairline} />
-
-        <View style={styles.sequenceTopRow}>
-          <View
-            style={[
-              styles.sequenceIconBox,
-
-              {
-                borderColor: accent.iconBorder,
-
-                backgroundColor: accent.iconSurface,
-
-                boxShadow: `0px 0px 14px ${
-                  isActive ? accent.iconShadowSelected : accent.iconShadow
-                }`,
-              },
-            ]}
-          >
-            <LinearGradient
-              colors={[
-                "rgba(255,255,255,0.18)",
-                "rgba(255,255,255,0.025)",
-                "transparent",
-              ]}
-              style={StyleSheet.absoluteFill}
-            />
-
-            <SequenceIconGlyph icon={icon} color={accent.base} />
-          </View>
-
-          <View style={styles.sequencePlacePill}>
-            <AppText
-              variant="sectionLabel"
-              lineContract="singleLine"
-              script={listeningScript}
-              style={styles.sequencePlace}
-            >
-              {item.place}
-            </AppText>
-          </View>
-        </View>
-
-        <View
-          style={[
-            styles.sequenceTextBlock,
-            landscape && styles.sequenceTextBlockLandscape,
-          ]}
-        >
-          <AppText script={listeningScript} variant="cardTitle" style={styles.sequenceTitle}>
-            {item.title}
-          </AppText>
-
-          <AppText
-            variant="bodySecondary"
-            tone="muted"
-            script={listeningScript}
-            style={styles.sequenceNarrative}
-          >
-            {item.narrative}
-          </AppText>
-        </View>
-
-        <View
-          style={[
-            styles.sequenceFooter,
-            landscape && styles.sequenceFooterLandscape,
-          ]}
-        >
-          <View style={styles.sequenceFooterLine}>
-            <View
-              style={[
-                styles.sequenceFooterAccent,
-
-                {
-                  backgroundColor: accent.base,
-                },
-              ]}
-            />
-          </View>
-
-          <View
-            style={[
-              styles.sequenceArrow,
-
-              isActive && {
-                borderColor: accent.iconBorder,
-
-                backgroundColor: accent.iconSurface,
-              },
-            ]}
-          >
-            <ChevronRight
-              size={17}
-              strokeWidth={2.2}
-              color={isActive ? accent.base : "rgba(241,245,249,0.48)"}
-            />
-          </View>
-        </View>
-      </BlurView>
+    <Pressable accessibilityRole="link" accessibilityLabel={`${translate("Ta progression")}, ${percent}`}
+      onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.progressCard, pressed && styles.pressablePressed]}>
+      <View style={styles.progressRing}>
+        <Svg width="100%" height="100%" viewBox="0 0 64 64">
+          <Defs><SvgLinearGradient id="hubRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0" stopColor={CYAN} /><Stop offset="1" stopColor={PINK} />
+          </SvgLinearGradient></Defs>
+          <Circle cx={32} cy={32} r={28} fill="none" stroke="rgba(226,232,248,0.20)" strokeWidth={3} />
+          {ratio !== null && ratio > 0 && <Circle cx={32} cy={32} r={28} fill="none" stroke="url(#hubRing)" strokeWidth={3.5}
+            strokeLinecap="round" strokeDasharray={[length, length]} strokeDashoffset={length * (1 - ratio)} rotation={-90} originX={32} originY={32} />}
+        </Svg>
+        <View style={styles.ringLabel} pointerEvents="none"><AppText variant="bodyStrong" style={styles.white}>{percent}</AppText></View>
+      </View>
+      <View style={styles.verticalRule} />
+      <View style={styles.flexCopy}>
+        <AppText variant="cardTitle" style={styles.white}>Ta progression</AppText>
+        <AppText variant="bodySecondary" style={styles.muted}>Hangul · Grammaire · Écoute · Immersions</AppText>
+      </View>
+      <ChevronRight size={22} strokeWidth={1.8} color="#CBD2E1" />
     </Pressable>
   );
 }
 
-// ──────────────────────────────────────────────
-// STYLES
-// ──────────────────────────────────────────────
+function MainActionCard({ sequence, narrative, progress, count, scene, onPress }: {
+  sequence: any; narrative: string; progress: number | null;
+  count?: { completed: number; total: number }; scene?: string; onPress: () => void;
+}) {
+  const translate = useVocabularyText();
+  const { i18n } = useTranslation("listening");
+  const isListening = sequence.trackKey === "listen";
+  const listenText = (key: ListeningKey, values?: Record<string, string | number>) =>
+    resolveDisplayMessage({ namespace: "listening", key, values }, i18n);
+  const displayLabel = sequence.label;
+  const accent = scene ? PINK : sequence.hubAccent.base;
+  const resumeTitle = scene ?? displayLabel;
+  const resumeSubtitle = scene && sequence.route?.endsWith("IA") ? displayLabel : sequence.resumeMeta ?? narrative;
+  const resumeAnnouncement = translate("Reprendre {{kind}} {{title}}. {{narrative}}")
+    .replace("{{kind}}", translate(scene ? "la mission" : "le parcours"))
+    .replace("{{title}}", translate(displayLabel)).replace("{{narrative}}", translate(narrative));
+  return (
+    <Pressable accessibilityRole="link" onPress={onPress}
+      accessibilityLabel={isListening ? listenText("home.resumeA11y", { title: displayLabel, narrative }) : resumeAnnouncement}
+      accessibilityHint={isListening ? listenText("home.resumeHint") : translate("Ouvre le parcours actif")}
+      style={({ pressed }) => [styles.glassCard, styles.resumeCard, pressed && styles.pressablePressed]}>
+      <View style={[styles.resumeIcon, { backgroundColor: `${accent}28`, borderColor: `${accent}45` }]}>
+        <HubIcon track={sequence.trackKey} color="#F1EAF8" size={34} />
+      </View>
+      <View style={styles.flexCopy}>
+        <AppText variant="sectionLabel" style={{ color: accent }}>{scene ? "IMMERSION" : "À CONTINUER"}</AppText>
+        <AppText variant="sectionTitle" style={styles.white}>{resumeTitle}</AppText>
+        <AppText variant="bodySecondary" style={styles.muted}>{resumeSubtitle}</AppText>
+        {progress !== null && count && count.total > 0 && (
+          <View style={styles.resumeProgress}>
+            <View style={styles.progressTrack}>
+              <View style={[styles.progressFill, { width: `${Math.max(0, Math.min(1, progress)) * 100}%` }]}>
+                <LinearGradient colors={[accent, "#F6A2D2"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
+              </View>
+            </View>
+            <AppText variant="caption" style={styles.muted}>{count.completed} / {count.total}</AppText>
+          </View>
+        )}
+      </View>
+      <View style={styles.playButton}><Play size={18} color="#F7F6FD" fill="#F7F6FD" /></View>
+    </Pressable>
+  );
+}
+
+function SequenceCard({ item, width, onPress }: { item: any; width: number; onPress: () => void }) {
+  const translate = useVocabularyText();
+  const label = item.trackKey === "dialogs" ? "Expression orale" : item.title;
+  const colors: Record<string, string> = { hangul: "#E38CB7", vocab: "#9E9CCF", listen: "#72BDCF", dialogs: "#72BDCF", grammar: "#B7A1E8", numbers: "#90A9D2" };
+  const accent = colors[item.trackKey] ?? CYAN;
+  return (
+    <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
+      accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
+      style={({ pressed }) => [styles.tile, { width, backgroundColor: `${accent}18`, borderColor: `${accent}3D` }, pressed && styles.pressablePressed]}>
+      <HubIcon track={item.trackKey} color="#E1E9F7" />
+      <AppText variant="bodySecondary" align="center" style={styles.tileLabel}>{label}</AppText>
+    </Pressable>
+  );
+}
+
+function DailyMomentumCard({ streak, onPress }: { streak: DailyStreakState | null; onPress: () => void }) {
+  const translate = useVocabularyText();
+  const currentStreak = streak?.currentStreak ?? 0;
+  const dayLabel = currentStreak > 1 ? "jours" : "jour";
+  const freezes = streak?.freezesAvailable ?? 0;
+  const dailySummary = translate("Rythme du jour. {{status}} Série de {{streak}} {{days}}. {{freezes}} {{protections}}.")
+    .replace("{{status}}", translate(streak?.isTodayCompleted ? "Journée validée." : "Journée à compléter."))
+    .replace("{{streak}}", String(currentStreak)).replace("{{days}}", translate(dayLabel))
+    .replace("{{freezes}}", String(freezes)).replace("{{protections}}", translate(freezes > 1 ? "protections" : "protection"));
+  return (
+    <Pressable accessibilityRole="link" accessibilityLabel={dailySummary}
+      accessibilityHint={translate("Ouvre le détail de la série quotidienne")}
+      onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.streakCard, pressed && styles.pressablePressed]}>
+      <Flame size={24} strokeWidth={1.8} color="#F6A96A" />
+      <View style={styles.flexCopy}>
+        <AppText variant="bodyStrong" style={styles.white}>Série quotidienne</AppText>
+        <AppText variant="bodySecondary" style={styles.muted}>{streak?.isTodayCompleted ? "Journée validée" : "Continue ta journée"}</AppText>
+      </View>
+      <AppText variant="bodyStrong" style={styles.white}>{currentStreak} {translate(dayLabel)}</AppText>
+      <ChevronRight size={19} color="#CBD2E1" />
+    </Pressable>
+  );
+}
 
 const styles = StyleSheet.create({
-  // ─────────────────────────────
-  // ROOT
-  // ─────────────────────────────
-
-  safe: {
-    flex: 1,
-    backgroundColor: BG_DEEP,
-  },
-
-  bgImage: {
-    flex: 1,
-    backgroundColor: BG_DEEP,
-    overflow: "hidden",
-  },
-
-  bgBlur: {
-    ...ABSOLUTE_FILL,
-  },
-
-  hubDarkOverlay: {
-    ...ABSOLUTE_FILL,
-
-    backgroundColor: `rgba(2,3,6,${HUB_BACKGROUND_DARKNESS})`,
-  },
-
-  ambientGlowCyan: {
-    position: "absolute",
-
-    top: 105,
-    right: -95,
-
-    width: 220,
-    height: 220,
-
-    borderRadius: 110,
-
-    backgroundColor: "rgba(103,232,249,0.055)",
-
-    boxShadow: "0px 0px 80px rgba(103,232,249,0.10)",
-  },
-
-  ambientGlowPink: {
-    position: "absolute",
-
-    top: 360,
-    left: -120,
-
-    width: 240,
-    height: 240,
-
-    borderRadius: 120,
-
-    backgroundColor: "rgba(244,114,182,0.04)",
-
-    boxShadow: "0px 0px 90px rgba(244,114,182,0.08)",
-  },
-
-  scrollContent: {
-    paddingTop: 8,
-    paddingBottom: 112,
-  },
-
-  scrollContentLandscape: {
-    paddingTop: 4,
-    paddingBottom: 64,
-  },
-
-  contentFrame: {
-    width: "100%",
-    alignSelf: "center",
-  },
-
-  pressablePressed: {
-    opacity: 0.82,
-
-    transform: [
-      {
-        scale: 0.992,
-      },
-    ],
-  },
-
-  glassTopHairline: {
-    position: "absolute",
-
-    top: 0,
-    left: 18,
-    right: 18,
-
-    height: 1,
-
-    backgroundColor: "rgba(255,255,255,0.17)",
-
-    opacity: 0.72,
-  },
-
-  // ─────────────────────────────
-  // HEADER
-  // ─────────────────────────────
-
-  headerShell: {
-    marginTop: 4,
-
-    borderRadius: 22,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.09)",
-
-    backgroundColor: "rgba(2,3,6,0.28)",
-
-    boxShadow: "0px 8px 24px rgba(0,0,0,0.20)",
-  },
-
-  headerBlur: {
-    minHeight: 58,
-
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  brandGroup: {
-    minWidth: 56,
-    alignItems: "flex-start",
-  },
-
-  headerCityKr: {
-    color: TXT,
-  },
-
-  headerCityEn: {
-    color: "rgba(255,255,255,0.48)",
-
-    marginTop: -1,
-  },
-
-  headerCenter: {
-    flex: 1,
-
-    alignItems: "center",
-    justifyContent: "center",
-
-    paddingHorizontal: 10,
-  },
-
-  headerLiveRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  headerLiveDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    backgroundColor: CYAN,
-
-    marginRight: 7,
-
-    boxShadow: "0px 0px 8px rgba(103,232,249,0.65)",
-  },
-
-  headerLiveText: {
-    color: "rgba(226,242,254,0.76)",
-  },
-
-  headerTime: {
-    marginTop: 3,
-
-    color: "rgba(226,242,254,0.38)",
-  },
-
-  headerActionSlot: {
-    width: 56,
-    minHeight: 44,
-
-    alignItems: "flex-end",
-    justifyContent: "flex-end",
-  },
-
-  profileButton: {
-    width: 44,
-    height: 44,
-
-    borderRadius: 18,
-
-    alignItems: "center",
-    justifyContent: "center",
-
-    borderWidth: 1,
-    borderColor: "rgba(103,232,249,0.20)",
-
-    backgroundColor: "rgba(103,232,249,0.075)",
-
-    boxShadow: "0px 5px 16px rgba(0,0,0,0.20)",
-  },
-
-  profileStatusDot: {
-    position: "absolute",
-    right: 5,
-    bottom: 5,
-
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-
-    alignItems: "center",
-    justifyContent: "center",
-
-    backgroundColor: "rgba(2,3,6,0.94)",
-
-    boxShadow: "0px 0px 8px rgba(74,222,128,0.42)",
-  },
-
-  profileStatusDotCore: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-
-    backgroundColor: "#4ADE80",
-  },
-
-  profileButtonPressed: {
-    opacity: 0.74,
-
-    transform: [{ scale: 0.96 }],
-  },
-
-  // ─────────────────────────────
-  // HERO
-  // ─────────────────────────────
-
-  hero: {
-    paddingHorizontal: 2,
-
-    marginTop: 66,
-    marginBottom: 34,
-  },
-
-  heroLandscape: {
-    marginTop: 24,
-    marginBottom: 20,
-    paddingHorizontal: 0,
-  },
-
-  heroEyebrowRow: {
-    flexDirection: "row",
-    alignItems: "center",
-
-    marginBottom: 11,
-  },
-
-  heroLiveDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    backgroundColor: TEAL,
-
-    marginRight: 7,
-
-    boxShadow: "0px 0px 8px rgba(94,234,212,0.72)",
-  },
-
-  heroEyebrow: {
-    color: "rgba(226,242,254,0.48)",
-
-    letterSpacing: 1.35,
-  },
-
-  heroTitleRow: {
-    flexDirection: "row",
-
-    flexWrap: "wrap",
-
-    alignItems: "baseline",
-  },
-
-  heroTitle: {
-    fontSize: 42,
-    lineHeight: 44,
-
-    fontWeight: "800",
-
-    letterSpacing: -0.8,
-
-    color: TXT,
-  },
-
-  heroTitleShadow: {
-    textShadowColor: "rgba(0,0,0,0.38)",
-
-    textShadowOffset: {
-      width: 0,
-      height: 2,
-    },
-
-    textShadowRadius: 8,
-  },
-
-  heroAccentPlaceholder: {
-    opacity: 0,
-  },
-
-  heroSubtitle: {
-    maxWidth: 560,
-
-    marginTop: 12,
-
-    color: "rgba(245,247,250,0.68)",
-  },
-
-  // ─────────────────────────────
-  // DAILY MOMENTUM
-  // ─────────────────────────────
-
-  // ─────────────────────────────
-  // DAILY MOMENTUM
-  // ─────────────────────────────
-
-  dailyCardWrap: {
-    marginBottom: 14,
-
-    borderRadius: 28,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(103,232,249,0.16)",
-
-    backgroundColor: "rgba(3,4,8,0.38)",
-
-    boxShadow: `0px 12px 30px ${STREAK_ACCENT.featuredShadow}`,
-  },
-
-  dailyCard: {
-    minHeight: 194,
-
-    paddingHorizontal: 22,
-    paddingTop: 20,
-    paddingBottom: 20,
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  dailyCardCompact: {
-    paddingHorizontal: 18,
-    paddingTop: 18,
-    paddingBottom: 18,
-  },
-
-  dailyCardLandscape: {
-    minHeight: 0,
-    paddingHorizontal: 18,
-    paddingTop: 16,
-    paddingBottom: 16,
-  },
-
-  dailyGlow: {
-    position: "absolute",
-
-    top: -78,
-    left: -54,
-
-    width: 190,
-    height: 190,
-
-    borderRadius: 95,
-
-    backgroundColor: STREAK_ACCENT.base,
-
-    opacity: 0.07,
-
-    boxShadow: `0px 0px 72px ${STREAK_ACCENT.glow}`,
-  },
-
-  dailyHeader: {
-    flexDirection: "row",
-
-    alignItems: "center",
-    justifyContent: "space-between",
-
-    marginBottom: 17,
-  },
-
-  dailyHeaderLandscape: {
-    marginBottom: 10,
-  },
-
-  dailyKickerRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 8,
-
-    flexShrink: 1,
-  },
-
-  dailyKicker: {
-    color: "rgba(241,245,249,0.52)",
-
-    letterSpacing: 1.35,
-  },
-
-  dailyArrow: {
-    width: 34,
-    height: 34,
-
-    borderRadius: 17,
-
-    alignItems: "center",
-    justifyContent: "center",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.075)",
-
-    backgroundColor: "rgba(255,255,255,0.025)",
-
-    marginLeft: 12,
-  },
-
-  dailyMain: {
-    width: "100%",
-
-    paddingRight: 4,
-
-    marginBottom: 21,
-  },
-
-  dailyMainLandscape: {
-    marginBottom: 14,
-  },
-
-  dailyTitle: {
-    color: TXT,
-
-    marginBottom: 5,
-  },
-  dailySubtitle: {
-    color: MUTED,
-
-    maxWidth: 480,
-
-    paddingRight: 10,
-  },
-
-  dailyStats: {
-    width: "100%",
-
-    minHeight: 54,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    borderTopWidth: 1,
-
-    borderTopColor: "rgba(255,255,255,0.07)",
-
-    paddingTop: 15,
-  },
-
-  dailyStat: {
-    flex: 1,
-
-    minWidth: 0,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-  },
-
-  dailyIconOrb: {
-    width: 40,
-    height: 40,
-
-    borderRadius: 20,
-
-    alignItems: "center",
-    justifyContent: "center",
-
-    flexShrink: 0,
-
-    borderWidth: 1,
-
-    borderColor: "rgba(103,232,249,0.10)",
-
-    backgroundColor: "rgba(103,232,249,0.045)",
-
-    marginRight: 10,
-  },
-
-  dailyIconOrbActive: {
-    borderColor: "rgba(103,232,249,0.18)",
-
-    backgroundColor: "rgba(103,232,249,0.075)",
-
-    boxShadow: `0px 0px 20px ${STREAK_ACCENT.glow}`,
-  },
-
-  dailyStatText: {
-    flexDirection: "row",
-
-    alignItems: "baseline",
-
-    flexShrink: 1,
-
-    minWidth: 0,
-  },
-
-  dailyStreakValue: {
-    color: TXT,
-
-    lineHeight: 20,
-
-    marginRight: 5,
-  },
-
-  dailyStatLabel: {
-    color: SOFT,
-
-    flexShrink: 1,
-  },
-
-  dailyDivider: {
-    width: 1,
-    height: 30,
-
-    flexShrink: 0,
-
-    backgroundColor: "rgba(255,255,255,0.08)",
-
-    marginHorizontal: 16,
-  },
-
-  dailyFreezeValue: {
-    color: TXT,
-
-    lineHeight: 20,
-
-    marginRight: 5,
-  },
-  // ─────────────────────────────
-  // MAIN ACTIVE CARD
-  // ─────────────────────────────
-
-  mainCardWrap: {
-    marginBottom: 6,
-
-    borderRadius: 30,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    backgroundColor: "rgba(2,3,6,0.30)",
-  },
-
-  mainCard: {
-    minHeight: 206,
-
-    padding: 20,
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  mainCardLandscape: {
-    minHeight: 180,
-    padding: 16,
-  },
-
-  mainAmbientGlow: {
-    position: "absolute",
-
-    top: -90,
-    right: -62,
-
-    width: 180,
-    height: 180,
-
-    borderRadius: 90,
-
-    opacity: 0.08,
-  },
-
-  mainCardTopRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    marginBottom: 22,
-  },
-
-  mainCardTopRowLandscape: {
-    marginBottom: 14,
-  },
-
-  mainCardKickerPill: {
-    minHeight: 30,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    paddingHorizontal: 10,
-
-    borderRadius: 999,
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.08)",
-
-    backgroundColor: "rgba(255,255,255,0.038)",
-  },
-
-  mainCardKickerDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    marginRight: 7,
-  },
-
-  mainCardKicker: {
-    color: "rgba(241,245,249,0.52)",
-  },
-
-  mainArrowButton: {
-    width: 38,
-    height: 38,
-
-    borderRadius: 19,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    borderWidth: 1,
-  },
-
-  mainContent: {
-    maxWidth: 620,
-  },
-
-  mainTitle: {
-    color: TXT,
-
-    marginBottom: 6,
-  },
-
-  mainNarrative: {
-    color: MUTED,
-
-    maxWidth: 560,
-  },
-
-  mainProgressBlock: {
-    marginTop: 24,
-  },
-
-  mainProgressBlockLandscape: {
-    marginTop: 16,
-  },
-
-  mainProgressMeta: {
-    flexDirection: "row",
-
-    justifyContent: "space-between",
-
-    alignItems: "center",
-
-    marginBottom: 8,
-  },
-
-  mainProgressLabel: {
-    color: SOFT,
-
-    letterSpacing: 0.8,
-  },
-
-  mainProgressValue: {
-    color: TXT,
-  },
-
-  mainProgressValueStart: {
-    color: "rgba(103,232,249,0.78)",
-
-    fontSize: 14,
-
-    letterSpacing: 0.15,
-  },
-
-  mainProgressTrack: {
-    height: 4,
-
-    borderRadius: 2,
-
-    overflow: "hidden",
-
-    backgroundColor: "rgba(255,255,255,0.08)",
-  },
-
-  mainProgressFill: {
-    height: "100%",
-
-    borderRadius: 2,
-  },
-
-  mainFooterMeta: {
-    marginTop: 26,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 9,
-  },
-
-  mainFooterLabel: {
-    color: SOFT,
-
-    letterSpacing: 0.65,
-  },
-
-  mainFooterLine: {
-    width: 34,
-    height: 1,
-
-    opacity: 0.72,
-  },
-
-  // ─────────────────────────────
-  // SECTIONS
-  // ─────────────────────────────
-
+  safe: { flex: 1, backgroundColor: "#0D1420" },
+  safeContent: { flex: 1 },
+  bgImage: { flex: 1, backgroundColor: "#0D1420" },
+  scrollContent: { flexGrow: 1, paddingTop: 16, paddingBottom: 32 },
+  scrollContentLandscape: { paddingTop: 12, paddingBottom: 24 },
+  contentFrame: { width: "100%", alignSelf: "center" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 44 },
+  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10 },
+  brandIcon: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  profileButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: "rgba(226,232,248,0.15)", backgroundColor: "rgba(118,116,161,0.13)", alignItems: "center", justifyContent: "center" },
+  profileStatusDot: { position: "absolute", bottom: 3, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: "#8BDCC3" },
+  a11yClock: { position: "absolute", width: 1, height: 1, opacity: 0 },
+  hero: { marginTop: 36, marginBottom: 38, gap: 9, paddingHorizontal: 3 },
+  heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  heroLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: CYAN },
+  heroEyebrow: { color: "#DFE7F7" },
+  heroTitleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline" },
+  heroSubtitle: { color: "rgba(232,232,246,0.76)", maxWidth: 560 },
+  white: { color: "#F7F6FD" },
+  muted: { color: "rgba(222,224,238,0.73)" },
+  glassCard: { borderWidth: 1, borderColor: "rgba(218,221,242,0.15)", borderRadius: 20, backgroundColor: "rgba(19,23,37,0.76)", overflow: "hidden" },
+  progressCard: { flexDirection: "row", alignItems: "center", padding: 14, gap: 11, minHeight: 90 },
+  progressRing: { width: 64, height: 64, position: "relative", flexShrink: 0 },
+  ringLabel: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center" },
+  verticalRule: { width: 1, alignSelf: "stretch", marginVertical: 5, backgroundColor: "rgba(226,232,248,0.11)" },
+  flexCopy: { flex: 1, minWidth: 0, gap: 3 },
+  sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 28, marginBottom: 12 },
+  sectionMarker: { width: 3, height: 18, borderRadius: 2 },
+  sectionTitle: { color: "rgba(237,235,247,0.85)" },
+  resumeCard: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, minHeight: 110 },
+  resumeIcon: { width: 62, height: 62, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  playButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.05)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  resumeProgress: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 5 },
+  progressTrack: { flex: 1, height: 4, borderRadius: 4, backgroundColor: "rgba(234,238,250,0.16)", overflow: "hidden" },
+  progressFill: { height: "100%", borderRadius: 4, overflow: "hidden" },
+  tileGrid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
+  tile: { minHeight: 91, borderRadius: 16, borderWidth: 1, paddingHorizontal: 4, paddingVertical: 13, alignItems: "center", justifyContent: "center", gap: 8 },
+  tileLabel: { color: "rgba(234,237,248,0.89)" },
+  streakCard: { marginTop: 24, flexDirection: "row", alignItems: "center", padding: 14, gap: 9, minHeight: 68 },
+  pressablePressed: { opacity: 0.82, transform: [{ scale: 0.985 }] },
   protectionBackdrop: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.72)",
@@ -2999,249 +1294,4 @@ const styles = StyleSheet.create({
   protectionPressed: { opacity: 0.82 },
   protectionLater: { alignSelf: "stretch", minHeight: 44, justifyContent: "center" },
 
-  sectionHeader: {
-    marginTop: 30,
-    marginBottom: 14,
-
-    flexDirection: "row",
-
-    alignItems: "flex-end",
-
-    gap: 14,
-  },
-
-  sectionHeaderLandscape: {
-    marginTop: 16,
-    marginBottom: 10,
-  },
-
-  sectionTitle: {
-    color: "rgba(241,245,249,0.54)",
-
-    letterSpacing: 1.15,
-  },
-
-  sectionSubtitle: {
-    color: "rgba(241,245,249,0.30)",
-
-    marginTop: 2,
-  },
-
-  sectionLineWrap: {
-    flex: 1,
-
-    height: 10,
-
-    justifyContent: "center",
-
-    position: "relative",
-
-    marginBottom: 2,
-  },
-
-  sectionLineBase: {
-    height: 1,
-
-    backgroundColor: "rgba(255,255,255,0.055)",
-  },
-
-  sectionLineGlow: {
-    position: "absolute",
-
-    right: 0,
-
-    width: 88,
-    height: 1,
-
-    opacity: 0.78,
-  },
-
-  // ─────────────────────────────
-  // GRID
-  // ─────────────────────────────
-
-  grid: {
-    gap: 15,
-  },
-
-  gridWide: {
-    flexDirection: "row",
-
-    flexWrap: "wrap",
-
-    alignItems: "stretch",
-  },
-
-  // ─────────────────────────────
-  // MODULE CARDS
-  // ─────────────────────────────
-
-  sequenceCardWrap: {
-    minHeight: 150,
-
-    borderRadius: 24,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    borderColor: HAIRLINE,
-
-    backgroundColor: "rgba(2,3,6,0.30)",
-
-    boxShadow: "0px 10px 24px rgba(0,0,0,0.24)",
-  },
-
-  sequenceCardWrapLandscape: {
-    minHeight: 138,
-    borderRadius: 20,
-  },
-
-  sequenceCard: {
-    flex: 1,
-
-    minHeight: 150,
-
-    padding: 15,
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  sequenceCardLandscape: {
-    minHeight: 138,
-    padding: 14,
-  },
-
-  sequenceAmbientGlow: {
-    position: "absolute",
-
-    top: -52,
-    right: -46,
-
-    width: 126,
-    height: 126,
-
-    borderRadius: 63,
-
-    opacity: 0.07,
-  },
-
-  sequenceTopRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    gap: 10,
-  },
-
-  sequenceIconBox: {
-    width: 42,
-    height: 42,
-
-    borderRadius: 15,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    borderWidth: 1,
-
-    overflow: "hidden",
-  },
-
-  sequenceIconText: {},
-
-  sequencePlacePill: {
-    maxWidth: "72%",
-
-    paddingHorizontal: 9,
-
-    paddingVertical: 5,
-
-    borderRadius: 999,
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.06)",
-
-    backgroundColor: "rgba(255,255,255,0.028)",
-  },
-
-  sequencePlace: {
-    color: "rgba(241,245,249,0.34)",
-  },
-
-  sequenceTextBlock: {
-    marginTop: 17,
-
-    paddingRight: 8,
-  },
-
-  sequenceTextBlockLandscape: {
-    marginTop: 13,
-  },
-
-  sequenceTitle: {
-    color: TXT,
-  },
-
-  sequenceNarrative: {
-    marginTop: 4,
-
-    color: "rgba(241,245,249,0.68)",
-  },
-
-  sequenceFooter: {
-    marginTop: "auto",
-
-    paddingTop: 15,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 10,
-  },
-
-  sequenceFooterLandscape: {
-    paddingTop: 12,
-  },
-
-  sequenceFooterLine: {
-    flex: 1,
-
-    height: 1,
-
-    backgroundColor: "rgba(255,255,255,0.055)",
-
-    overflow: "hidden",
-  },
-
-  sequenceFooterAccent: {
-    width: 34,
-    height: 1,
-
-    opacity: 0.7,
-  },
-
-  sequenceArrow: {
-    width: 30,
-    height: 30,
-
-    borderRadius: 15,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.065)",
-
-    backgroundColor: "rgba(255,255,255,0.025)",
-  },
 });
