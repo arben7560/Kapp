@@ -21,14 +21,14 @@ export function EntitlementBadge({ requiresPremium, hasPremiumAccess }: Props) {
   const label = t(premium ? "accessBadge.unlimited" : locked ? "accessBadge.premium" : "accessBadge.free");
   return (
     <View style={[styles.badge, { borderColor: color + "80" }]}>
-      {locked ? <LockKeyhole size={11} color={color} strokeWidth={2} /> :
+      {locked ? <LockKeyhole size={10} color={color} strokeWidth={2} /> :
         <View style={[styles.dot, { backgroundColor: color }]} />}
-      <AppText variant="caption" style={{ color, flexShrink: 1 }}>{label}</AppText>
+      <AppText variant="label" style={{ color, flexShrink: 1 }}>{label}</AppText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  badge: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 5, maxWidth: "100%", flexShrink: 1, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, backgroundColor: "rgba(16,17,31,0.88)" },
-  dot: { width: 6, height: 6, borderRadius: 3, flexShrink: 0 },
+  badge: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%", flexShrink: 1, paddingVertical: 3, paddingHorizontal: 6, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, backgroundColor: "rgba(16,17,31,0.88)" },
+  dot: { width: 5, height: 5, borderRadius: 2.5, flexShrink: 0 },
 });
