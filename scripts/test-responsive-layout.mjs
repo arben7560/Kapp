@@ -72,7 +72,7 @@ test("immersive routes share Web framing and retain the native ImageBackground",
   assert.match(web, /maskImage: edgeMask/u);
   assert.match(web, /WebkitMaskImage: edgeMask/u);
   assert.match(source("app/index.tsx"), /<ResponsiveImmersiveImage\s+source=\{HERO_IMAGE\}/u);
-  assert.match(source("app/onboarding.tsx"), /<ResponsiveImmersiveImage\s+source=\{SCENE_BACKGROUND\}/u);
+  assert.match(source("app/onboarding.tsx"), /<ResponsiveImmersiveImage\s+source=\{require\("\.\.\/assets\/images\/hero\.jpg"\)\}/u);
   assert.match(source("components/ui/responsive-immersive-image.tsx"), /export \{ Image as ResponsiveImmersiveImage \} from "expo-image"/u);
   assert.match(source("components/ui/responsive-immersive-image.web.tsx"), /<ResponsiveImmersiveBackground\b/u);
   assert.match(source("app/onboarding.tsx"), /<Image\s+source=\{scene.image\}/u);
