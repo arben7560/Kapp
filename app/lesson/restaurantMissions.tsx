@@ -1,14 +1,14 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { GuidedMissionsHeader } from "../../components/immersion/GuidedMissionsHeader";
+import { GuidedMissionsHeader, type ImmersionSection } from "../../components/immersion/GuidedMissionsHeader";
+import { RestaurantExpressionsPanel } from "./restaurant";
 import {
   GuidedMissionsScaffold,
   type GuidedMissionsGridLayout,
@@ -33,7 +33,7 @@ import { premiumRoute } from "../../lib/paywall/purchaseIntent";
 const restaurantBackground = require("../../assets/images/restaurant.jpg");
 const restaurantMissionImage = require("../../assets/images/restaurant-missions.jpg");
 
-const BG_DEEP = "#050508";
+const BG_DEEP = "#090617";
 const ORANGE = "#FB923C";
 
 const PEXELS_16_9 = {
@@ -64,6 +64,7 @@ function RestaurantMissionsContent() {
   const [selectedMission, setSelectedMission] =
     React.useState<RestaurantMission | null>(null);
   const responsive = useResponsiveLayout({ maxWidth: 860 });
+  const [section, setSection] = React.useState<ImmersionSection>("missions");
   const completeMissions = restaurantMissions.filter(
     (mission) => mission.missionKind === "complete",
   );
@@ -173,20 +174,14 @@ function RestaurantMissionsContent() {
   };
 
   return (
-    <ResponsiveImmersiveBackground source={restaurantBackground} style={styles.background}>
-      <BlurView
-        intensity={22}
-        tint="dark"
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
+    <ResponsiveImmersiveBackground source={restaurantBackground} style={styles.background} blurRadius={12}>
+      <StatusBar hidden />
       <LinearGradient
-        colors={["rgba(2,3,6,0.42)", "rgba(2,3,6,0.64)", "rgba(2,3,6,0.92)"]}
+        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
-      <View style={[styles.ambientGlow, { backgroundColor: `${ORANGE}0F` }]} />
 
       <SafeAreaView style={styles.safe}>
         <GuidedMissionsScaffold
@@ -198,10 +193,14 @@ function RestaurantMissionsContent() {
               intro="Apprends à commander un menu en immersion"
               landscape={isLandscape}
               onBack={handleBack}
+              section={section}
+              onSectionChange={setSection}
               title="Restaurant"
             />
           )}
-          renderMissions={({ columns, gap, isLandscape, itemStyle }) => (
+          renderMissions={({ columns, gap, isLandscape, itemStyle }) => section === "expressions" ? (
+            <RestaurantExpressionsPanel />
+          ) : (
             <>
             <MissionCollectionSectionHeader
               first
