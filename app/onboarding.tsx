@@ -4,7 +4,7 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { BookOpen, ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
+import { ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -789,33 +789,29 @@ export default function OnboardingScreen() {
           <AppText script={uiScript} variant="body" style={styles.spatialSubtitle}>
             {t("flow.subtitle")}
           </AppText>
+        </View>
+        <View style={styles.spatialHubAction}>
+          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
+            {t("flow.hubAlternative")}
+          </AppText>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t("flow.hubLabel")}
+            accessibilityLabel={t("flow.hubButton")}
             accessibilityHint={t("flow.hubHint")}
             onPress={openHub}
-            style={({ pressed }) => [styles.spatialHub, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}
           >
-            <BookOpen size={20} color={WHITE} strokeWidth={1.7} />
-            <AppText script={uiScript} variant="bodyStrong" style={styles.spatialWhite}>
-              {t("flow.hubTitle")}
+            <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+              {t("flow.hubButton")}
             </AppText>
-            <View style={styles.spatialDivider} />
-            <AppText script={uiScript} variant="bodySecondary" style={styles.spatialHubSubtitle}>
-              {t("flow.hubSubtitle")}
-            </AppText>
+            <View pointerEvents="none" style={styles.spatialHubArrow}>
+              <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
+            </View>
           </Pressable>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("flow.startSceneLabel", { scene: selectedCopy.title })}
-          onPress={openMode}
-          style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}
-        >
-          <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
-            {t("flow.continue")}
+          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
+            {t("flow.hubButtonDescription")}
           </AppText>
-        </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -883,11 +879,11 @@ const styles = StyleSheet.create({
   spatialFooter: { gap: 16 },
   spatialIntro: { paddingHorizontal: 8, gap: 8 },
   spatialSubtitle: { color: "rgba(235,231,247,0.73)" },
-  spatialHub: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48 },
-  spatialDivider: { width: 1, height: 16, backgroundColor: "rgba(231,224,248,0.23)" },
-  spatialHubSubtitle: { flex: 1, color: "rgba(235,231,247,0.63)" },
+  spatialHubAction: { gap: 8 },
+  spatialHubSubtitle: { color: "rgba(235,231,247,0.63)" },
+  spatialHubArrow: { position: "absolute", right: 24, top: 0, bottom: 0, justifyContent: "center" },
   spatialContinue: {
-    minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 16,
+    minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 48,
     backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
   spatialContinueText: { color: "#0B0B10" },
