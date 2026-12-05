@@ -172,8 +172,8 @@ function SpatialCard({
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
     // Reduce inter-card spacing first when height is constrained, preserving width.
-    const adjacentGap = Math.min(stageHeight * 0.30, cardHeight * 0.86 + 8);
-    const outerGap = Math.min(stageHeight * 0.18, cardHeight * 0.60 + 4);
+    const adjacentGap = Math.min(stageHeight * 0.28, cardHeight * 0.86 + 8);
+    const outerGap = Math.min(stageHeight * 0.16, cardHeight * 0.60 + 4);
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
       [-adjacentGap - outerGap * 0.65, -adjacentGap, 0, adjacentGap, adjacentGap + outerGap, adjacentGap + outerGap * 1.7]);
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
@@ -212,7 +212,7 @@ function SpatialCard({
         {
           width: cardWidth, height: cardHeight,
           left: (stageWidth - cardWidth) / 2,
-          top: stageHeight * 0.40 - cardHeight / 2,
+          top: stageHeight * 0.43 - cardHeight / 2,
         },
         animatedStyle,
       ]}
