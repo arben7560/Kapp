@@ -1,18 +1,19 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import {
   type ImageSourcePropType,
+  StatusBar,
   StyleSheet,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { GuidedMissionsHeader } from "../../components/immersion/GuidedMissionsHeader";
+import { GuidedMissionsHeader, type ImmersionSection } from "../../components/immersion/GuidedMissionsHeader";
+import { AirportExpressionsPanel } from "./airport";
 import { GuidedMissionsScaffold } from "../../components/immersion/GuidedMissionsScaffold";
 import {
   MissionCollectionCard,
@@ -53,7 +54,7 @@ const AIRPORT_MISSION_BACKGROUNDS: Record<string, ImageSourcePropType> = {
   },
 };
 
-const BG_DEEP = "#050508";
+const BG_DEEP = "#090617";
 const CYAN = "#22D3EE";
 const AEROPORT_VOCAL_MISSION_ID = "arrival-assistance";
 
@@ -70,6 +71,7 @@ function AeroportMissionsContent() {
   const [selectedMission, setSelectedMission] =
     React.useState<AeroportMission | null>(null);
   const responsive = useResponsiveLayout({ maxWidth: 860 });
+  const [section, setSection] = React.useState<ImmersionSection>("missions");
 
   const handleBack = React.useCallback(() => {
     if (router.canGoBack()) {
@@ -135,20 +137,14 @@ function AeroportMissionsContent() {
   const isVocalMission = selectedMission?.id === AEROPORT_VOCAL_MISSION_ID;
 
   return (
-    <ResponsiveImmersiveBackground source={airportBackground} style={styles.background}>
-      <BlurView
-        intensity={22}
-        tint="dark"
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
+    <ResponsiveImmersiveBackground source={airportBackground} style={styles.background} blurRadius={12}>
+      <StatusBar hidden />
       <LinearGradient
-        colors={["rgba(2,3,6,0.42)", "rgba(2,3,6,0.64)", "rgba(2,3,6,0.92)"]}
+        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
-      <View style={[styles.ambientGlow, { backgroundColor: `${CYAN}0E` }]} />
 
       <SafeAreaView style={styles.safe}>
         <GuidedMissionsScaffold
@@ -160,10 +156,14 @@ function AeroportMissionsContent() {
               intro="Apprends à rejoindre Séoul depuis l’aéroport en immersion"
               landscape={isLandscape}
               onBack={handleBack}
+              section={section}
+              onSectionChange={setSection}
               title="Aéroport"
             />
           )}
-          renderMissions={({ columns, gap, isLandscape, itemStyle }) => (
+          renderMissions={({ columns, gap, isLandscape, itemStyle }) => section === "expressions" ? (
+            <AirportExpressionsPanel />
+          ) : (
             <>
             <MissionCollectionSectionHeader
               first
