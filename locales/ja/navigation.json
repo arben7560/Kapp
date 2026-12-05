@@ -106,6 +106,24 @@
       "Journ%C3%A9e%20%C3%A0%20compl%C3%A9ter%2E": "今日の学習はまだ完了していません。",
       "Rythme%20du%20jour%2E%20%7B%7Bstatus%7D%7D%20S%C3%A9rie%20de%20%7B%7Bstreak%7D%7D%20%7B%7Bdays%7D%7D%2E%20%7B%7Bfreezes%7D%7D%20%7B%7Bprotections%7D%7D%2E": "今日の学習状況。{{status}} {{streak}}{{days}}、{{freezes}}個の{{protections}}。",
       "Ouvre%20le%20d%C3%A9tail%20de%20la%20s%C3%A9rie%20quotidienne": "連続学習記録の詳細を開きます"
+    },
+    "hubDashboard": {
+      "Continue%20ton%20apprentissage%20en%20immersion%2E": "実践を通して韓国語の学習を続けよう。",
+      "Ta%20progression": "学習の進捗",
+      "Hangul%20%C2%B7%20Grammaire%20%C2%B7%20%C3%89coute%20%C2%B7%20Immersions": "ハングル・文法・リスニング・実践会話",
+      "CONTINUER": "続きから",
+      "EXPLORER": "学習メニュー",
+      "IMMERSIONS": "実践会話",
+      "Expression%20orale": "スピーキング",
+      "Immersions%20guid%C3%A9es": "ガイド付き実践会話",
+      "Activit%C3%A9s%20suivies": "進捗を記録する学習",
+      "D%C3%A9tail%20des%20immersions": "実践会話の内訳",
+      "Les%20activit%C3%A9s%20sans%20compteur%20de%20r%C3%A9ussite%20ne%20sont%20pas%20incluses%20dans%20ce%20pourcentage%2E": "達成数を記録しない学習は、この進捗率には含まれません。",
+      "S%C3%A9rie%20quotidienne": "連続学習",
+      "Voir%20les%20situations": "場面一覧を見る",
+      "Retour": "戻る",
+      "Immersion": "実践会話",
+      "Activit%C3%A9s%20termin%C3%A9es": "完了した学習"
     }
   }
 }
