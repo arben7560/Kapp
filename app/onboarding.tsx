@@ -597,7 +597,7 @@ export default function OnboardingScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("flow.returnWelcome")}
-          onPress={() => router.replace("/")}
+          onPress={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })}
           style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
         >
           <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
