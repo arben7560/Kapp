@@ -30,7 +30,6 @@ import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle,
 import { AppText } from "../components/app-text";
 import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
 
-const SCENE_BACKGROUND = require("../assets/images/onboarding-scene-v2.webp");
 const CAFE_IMAGE = require("../assets/images/cafeIA.jpg");
 const METRO_IMAGE = require("../assets/images/metroIA.jpg");
 const RESTAURANT_IMAGE = require("../assets/images/restaurantIA.jpg");
@@ -44,7 +43,6 @@ const WHITE = "#FFFFFF";
 
 type SceneKey = "cafe" | "metro" | "restaurant" | "airport";
 type ModeKey = "text" | "guided";
-type OnboardingStep = "scene" | "mode";
 
 type SceneOption = {
   key: SceneKey;
@@ -98,57 +96,10 @@ async function lightTap() {
   }
 }
 
-function ModeBackground() {
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <SpatialBackground />
-      <ResponsiveImmersiveImage
-        source={SCENE_BACKGROUND}
-        style={[StyleSheet.absoluteFill, styles.modeBackdropPhoto]}
-        contentFit="cover"
-        contentPosition="center"
-        blurRadius={6}
-      />
-      <LinearGradient
-        colors={["rgba(8,6,20,0.84)", "rgba(18,9,37,0.26)", "rgba(14,8,30,0.36)", "rgba(8,6,20,0.91)"]}
-        locations={[0, 0.32, 0.62, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-    </View>
-  );
-}
-
 // The carousel is cyclic: Metro above Café at entry, Restaurant and Airport below.
 const SPATIAL_ORDER = [SCENES[1], SCENES[0], SCENES[2], SCENES[3]];
 const SCENE_ICONS = { cafe: Coffee, metro: TrainFront, restaurant: Utensils, airport: Plane };
 const wrapIndex = (index: number) => ((index % 4) + 4) % 4;
-
-function SpatialBackground() {
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={["#080614", "#100922", "#090617"]}
-        locations={[0, 0.48, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-      <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
-        <Defs>
-          <RadialGradient id="spatialViolet" cx="47%" cy="34%" rx="56%" ry="37%">
-            <Stop offset="0" stopColor="#46238B" stopOpacity={0.45} />
-            <Stop offset="0.48" stopColor="#341766" stopOpacity={0.26} />
-            <Stop offset="1" stopColor="#150B31" stopOpacity={0} />
-          </RadialGradient>
-          <RadialGradient id="spatialLower" cx="53%" cy="68%" rx="51%" ry="35%">
-            <Stop offset="0" stopColor="#32265D" stopOpacity={0.6} />
-            <Stop offset="1" stopColor="#18102E" stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100" height="100" fill="url(#spatialViolet)" />
-        <Rect width="100" height="100" fill="url(#spatialLower)" />
-      </Svg>
-    </View>
-  );
-}
 
 // Decorative orbit uses logical dimensions, not a fixed device resolution.
 function SpatialOrbit({ width, height }: { width: number; height: number }) {
@@ -520,12 +471,9 @@ export default function OnboardingScreen() {
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const [step, setStep] = useState<OnboardingStep>("scene");
   const [selectedScene, setSelectedScene] = useState<SceneKey>("cafe");
   const spatialPosition = useSharedValue(1);
   const selectedSceneRef = useRef<SceneKey>("cafe");
-  const modeOpen = useRef(false);
-  const [selectedMode, setSelectedMode] = useState<ModeKey>("guided");
   const [reduceMotion, setReduceMotion] = useState(false);
   const [carouselTouchActive, setCarouselTouchActive] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
@@ -557,13 +505,8 @@ export default function OnboardingScreen() {
   const stageHeight = Math.max(260, Math.min(560, availableStage));
   const needsScroll = availableStage < 260 || largeText;
 
-  const selectedSceneData = useMemo(
-    () => SCENES.find((scene) => scene.key === selectedScene) ?? SCENES[0],
-    [selectedScene],
-  );
-  const selectedCopy = t(`scenes.${selectedSceneData.key}`, { returnObjects: true });
   const selectScene = useCallback((scene: SceneKey) => {
-    if (!modeOpen.current && scene !== selectedSceneRef.current) {
+    if (scene !== selectedSceneRef.current) {
       selectedSceneRef.current = scene;
       setSelectedScene(scene);
       void lightTap();
@@ -580,163 +523,22 @@ export default function OnboardingScreen() {
     } finally { leaving.current = false; }
   };
 
-  const openMode = () => {
+  const openImmersion = async () => {
+    if (leaving.current) return;
+    leaving.current = true;
     cancelAnimation(spatialPosition);
     const target = Math.round(spatialPosition.value);
     spatialPosition.value = target;
     const scene = SPATIAL_ORDER[wrapIndex(target)].key;
-    modeOpen.current = true;
     selectedSceneRef.current = scene;
     setSelectedScene(scene);
-    setStep("mode");
-    void lightTap();
-  };
-
-  const finish = async () => {
-    if (leaving.current) return;
-    leaving.current = true;
     try {
       await lightTap();
       await AsyncStorage.setItem(ONBOARDING_KEY, "true");
-      const route = ROUTES[selectedScene][selectedMode];
-      const target = selectedMode === "text" ? route : { pathname: route, params: { mode: selectedMode } };
-      router.replace(target as any);
+      // Keep onboarding in the stack so Back returns to the selected card.
+      router.push({ pathname: ROUTES[scene].guided, params: { mode: "guided" } } as any);
     } finally { leaving.current = false; }
   };
-
-  if (step === "mode") {
-    const heroHeight = Math.max(112, Math.min(256, contentWidth * 0.52, viewportHeight * (compact ? 0.23 : 0.25)));
-    const heroRadius = Math.max(16, Math.min(28, contentWidth * 0.092));
-    const glowPaddingX = contentWidth * 0.1625;
-    const glowPaddingY = heroHeight * 0.33;
-    // Let the bloom extend beyond the content column without clipping at the scroll viewport.
-    const modeScrollWidth = Math.min(availableWidth, contentWidth + glowPaddingX * 2);
-    const modeScrollPadding = Math.max(0, (modeScrollWidth - contentWidth) / 2);
-    return (
-      <View style={styles.spatialScreen}>
-        <StatusBar hidden />
-        <ModeBackground />
-        <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
-          <View style={[styles.modePage, { width: contentWidth, paddingVertical: verticalPadding }]}>
-            <View style={styles.spatialHeader}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("flow.back")}
-                onPress={() => {
-                  modeOpen.current = false;
-                  setStep("scene");
-                  void lightTap();
-                }}
-                style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
-              >
-                <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
-              </Pressable>
-              <View style={styles.spatialBrand}>
-                <View style={styles.spatialBrandIcon}>
-                  <LinearGradient
-                    colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
-                    style={StyleSheet.absoluteFill}
-                  />
-                  <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
-                </View>
-                <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
-              </View>
-              <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-            </View>
-            <ScrollView
-              style={[styles.modeScroll, { width: modeScrollWidth }]}
-              contentContainerStyle={[styles.modeContent, compact && styles.modeContentCompact, { paddingHorizontal: modeScrollPadding }]}
-              showsVerticalScrollIndicator={false}
-              bounces={false}
-            >
-              <View style={styles.modeIntro}>
-                <AppText script={uiScript} variant="sectionLabel" style={styles.modeEyebrow}>
-                  {t("flow.chosen")}
-                </AppText>
-                <AppText script={uiScript} accessibilityRole="header"
-                  variant={compact ? "spatialSelectionTitleCompact" : "screenTitle"} style={styles.modeTitle}>
-                  {selectedCopy.title}
-                </AppText>
-                <AppText script={uiScript} variant="body" style={styles.spatialSubtitle}>
-                  {t("flow.approach")}
-                </AppText>
-              </View>
-              <View style={[styles.modeHero, { height: heroHeight }]}>
-                <View pointerEvents="none" style={[
-                  styles.spatialCardGlow,
-                  { left: -glowPaddingX, top: -glowPaddingY, width: contentWidth + glowPaddingX * 2, height: heroHeight + glowPaddingY * 2 },
-                ]}>
-                  <Image source={SPATIAL_GLOW_SOURCE} style={StyleSheet.absoluteFill}
-                    contentFit="fill" cachePolicy="memory" transition={0} accessible={false} />
-                </View>
-                <View style={[styles.modeHeroSurface, { borderRadius: heroRadius }]}>
-                  <Image source={selectedSceneData.image} style={StyleSheet.absoluteFill}
-                    contentFit="cover" contentPosition="center" cachePolicy="memory-disk" />
-                  <LinearGradient colors={["transparent", "rgba(11,7,24,0.12)", "rgba(11,7,24,0.85)"]}
-                    locations={[0, 0.48, 1]} style={StyleSheet.absoluteFill} />
-                  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-                    <Svg width="100%" height="100%" viewBox={`0 0 ${contentWidth} ${heroHeight}`}>
-                      <Defs>
-                        <SvgLinearGradient id="modeHeroRim" x1="0%" y1="0%" x2="100%" y2="72%">
-                          <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
-                          <Stop offset="0.22" stopColor="#BA96F5" stopOpacity={0.95} />
-                          <Stop offset="0.52" stopColor="#8D78AE" stopOpacity={0.65} />
-                          <Stop offset="0.82" stopColor="#C28EBB" stopOpacity={0.7} />
-                          <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
-                        </SvgLinearGradient>
-                      </Defs>
-                      <Rect x={0.55} y={0.55} width={contentWidth - 1.1} height={heroHeight - 1.1}
-                        rx={heroRadius - 0.55} fill="none" stroke="url(#modeHeroRim)" strokeWidth={1.1} />
-                    </Svg>
-                  </View>
-                  <View style={[styles.modeHeroCopy, compact && styles.modeHeroCopyCompact]}>
-                    <AppText script={uiScript} variant="sectionLabel" style={{ color: selectedSceneData.accent }}>
-                      {selectedCopy.eyebrow}
-                    </AppText>
-                    <AppText script={uiScript} variant="bodySecondary" lineContract="twoLines" style={styles.modeHeroDescription}>
-                      {selectedCopy.modeDescription}
-                    </AppText>
-                  </View>
-                </View>
-              </View>
-              <View style={styles.modeChoices} accessibilityRole="radiogroup">
-                {(["guided", "text"] as const).map((mode) => {
-                  const active = selectedMode === mode;
-                  return (
-                    <Pressable key={mode} accessibilityRole="radio" accessibilityState={{ checked: active }}
-                      onPress={() => { setSelectedMode(mode); void lightTap(); }}
-                      style={({ pressed }) => [styles.modeChoice, compact && styles.modeChoiceCompact,
-                        active && styles.modeChoiceActive, pressed && styles.pressed]}>
-                      <View style={styles.modeChoiceCopy}>
-                        <AppText script={uiScript} variant={compact ? "bodyStrong" : "cardTitle"} style={styles.modeChoiceTitle}>
-                          {mode === "guided" ? t("flow.guidedTitle") : t("flow.textTitle")}
-                        </AppText>
-                        <AppText script={uiScript} variant="bodySecondary" style={styles.modeChoiceText}>
-                          {mode === "guided" ? t("flow.guidedDescription") : t("flow.textDescription")}
-                        </AppText>
-                      </View>
-                      <View style={[styles.radio, active && styles.radioActive]} />
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </ScrollView>
-            <View style={[styles.modeAction, { paddingBottom: 8 + Math.ceil(16 * Math.max(1, fontScale)) }]}>
-              <Pressable accessibilityRole="button" onPress={finish}
-                style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}>
-                <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
-                  {t("flow.start")}
-                </AppText>
-                <View pointerEvents="none" style={styles.spatialHubArrow}>
-                  <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
-                </View>
-              </Pressable>
-            </View>
-          </View>
-        </SafeAreaView>
-      </View>
-    );
-  }
 
   const sceneContent = (
     <View
@@ -783,7 +585,7 @@ export default function OnboardingScreen() {
           <SpatialCarousel
           selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
           width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
-            onTouchActiveChange={setCarouselTouchActive} onStart={openMode}
+            onTouchActiveChange={setCarouselTouchActive} onStart={openImmersion}
           />
         </View>
       </View>
@@ -817,7 +619,6 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.spatialScreen}>
       <StatusBar hidden />
-      {/* Previous violet background remains available through SpatialBackground. */}
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <ResponsiveImmersiveImage
           source={require("../assets/images/hero.jpg")}
@@ -898,35 +699,4 @@ const styles = StyleSheet.create({
   },
   spatialContinueText: { color: "#0B0B10" },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
-  modeBackdropPhoto: { opacity: 0.48 },
-  modePage: { flex: 1, alignSelf: "center" },
-  modeScroll: { flex: 1, alignSelf: "center" },
-  modeContent: { flexGrow: 1, justifyContent: "center", gap: 24, paddingVertical: 24 },
-  modeContentCompact: { gap: 16, paddingVertical: 16 },
-  modeIntro: { paddingHorizontal: 8, gap: 8 },
-  modeEyebrow: { color: CYAN },
-  modeTitle: { color: WHITE },
-  modeHero: { position: "relative", width: "100%" },
-  modeHeroSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222", justifyContent: "flex-end" },
-  modeHeroCopy: { padding: 24, gap: 4 },
-  modeHeroCopyCompact: { padding: 16 },
-  modeHeroDescription: { color: "rgba(255,255,255,0.88)" },
-  modeChoices: { gap: 16 },
-  modeChoice: {
-    minHeight: 76, borderRadius: 24, borderWidth: 1,
-    borderColor: "rgba(209,195,244,0.17)", backgroundColor: "rgba(14,10,30,0.32)",
-    paddingHorizontal: 16, paddingVertical: 16,
-    flexDirection: "row", alignItems: "center", gap: 16,
-  },
-  modeChoiceCompact: { minHeight: 64, paddingVertical: 8, gap: 8 },
-  modeChoiceActive: { borderColor: "rgba(113,200,215,0.48)", backgroundColor: "rgba(73,154,174,0.13)" },
-  modeChoiceCopy: { flex: 1 },
-  modeChoiceTitle: { color: WHITE },
-  modeChoiceText: { color: "rgba(235,231,247,0.73)", marginTop: 4 },
-  radio: {
-    width: 18, height: 18, borderRadius: 999, borderWidth: 1.4,
-    borderColor: "rgba(211,199,244,0.36)", flexShrink: 0,
-  },
-  radioActive: { borderWidth: 5, borderColor: "#73C8D7", backgroundColor: "rgba(255,255,255,0.90)" },
-  modeAction: { paddingTop: 8 },
 });
