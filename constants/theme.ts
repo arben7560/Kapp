@@ -163,6 +163,27 @@ export type AppTypographyToken = Readonly<{
 
 /** The reduced, semantic type scale used by AppText. */
 export const AppTypography = {
+  // Welcome screen: mobile-first typography, isolated from other screens.
+  welcomeTitleCompact: {
+    fontRole: 'bold', script: 'latin', fontSize: 30, lineHeight: 34,
+    letterSpacing: -0.8, textTransform: 'none',
+  },
+  welcomeTitle: {
+    fontRole: 'bold', script: 'latin', fontSize: 36, lineHeight: 40,
+    letterSpacing: -0.9, textTransform: 'none',
+  },
+  welcomeTitleWide: {
+    fontRole: 'bold', script: 'latin', fontSize: 42, lineHeight: 47,
+    letterSpacing: -1, textTransform: 'none',
+  },
+  welcomeBrand: {
+    fontRole: 'medium', script: 'latin', fontSize: 17, lineHeight: 22,
+    letterSpacing: 0, textTransform: 'none',
+  },
+  welcomeButton: {
+    fontRole: 'semibold', script: 'latin', fontSize: 17, lineHeight: 22,
+    letterSpacing: 0, textTransform: 'none',
+  },
   koreanHero: {
     fontRole: 'bold',
     script: 'korean',
