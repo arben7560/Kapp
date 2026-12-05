@@ -171,23 +171,24 @@ function SpatialCard({
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
-    // Reduce inter-card spacing first when height is constrained, preserving width.
-    const adjacentGap = Math.min(stageHeight * 0.28, cardHeight * 0.86 + 8);
-    const outerGap = Math.min(stageHeight * 0.16, cardHeight * 0.60 + 4);
+    // Nonlinear spacing and progressively flattened cards describe a vertical arc.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-adjacentGap - outerGap * 0.65, -adjacentGap, 0, adjacentGap, adjacentGap + outerGap, adjacentGap + outerGap * 1.7]);
+      [-0.46, -0.31, 0, 0.32, 0.50, 0.65]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.065, 0.025, 0, 0.015, 0.045, 0.065]) * stageWidth;
-    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.80, 0.65, 0.52]);
+      [0.09, 0.045, 0, 0.015, 0.065, 0.105]) * stageWidth;
+    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.78, 0.66, 0.52]);
+    // Counter the apparent leftward shift of the focal card under perspective.
+    // Fade this correction towards the peripheral cards to retain the original arc.
+    const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
     const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.67, 1, 0.65, 0.46, 0]);
-    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-24, -14, -4, 15, 23, 30]);
-    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [19, 16, 15, 15, 17, 20]);
+    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-38, -26, -5, 28, 38, 48]);
+    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [26, 22, 23, 18, 19, 25]);
     const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [8, 6, 3, -4, -5, -7]);
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
       transform: [
-        { translateX: reduceMotion ? 0 : x },
+        { translateX: reduceMotion ? 0 : x + opticalCenterOffset },
         { translateY: y },
         { perspective: Math.max(240, cardWidth * 1.28) },
         { rotateY: `${reduceMotion ? 0 : yaw}deg` },
@@ -321,10 +322,10 @@ function SpatialCarousel({
   width: number; height: number; reduceMotion: boolean; onTouchActiveChange: (active: boolean) => void;
 }) {
   const step = Math.max(44, height * 0.28);
-  // Target ~80–84% apparent viewport width once perspective is applied.
-  // Height is a secondary constraint on compact/landscape viewports.
-  const cardWidth = Math.min(width * 0.86, height * 1.10, 500);
-  const cardHeight = Math.min(cardWidth * 0.49, height * 0.35);
+  // Modest enlargement of the original carousel, using the centered content frame.
+  // Keep the original aspect ratio and a height limit for compact screens.
+  const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
+  const cardHeight = Math.min(cardWidth * 0.52, height * 0.35);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -480,8 +481,8 @@ export default function OnboardingScreen() {
   const availableWidth = Math.max(0, width - insets.left - insets.right);
   const horizontalPadding = availableWidth < 360 ? 24 : 32;
   const contentWidth = Math.min(560, Math.max(1, availableWidth - horizontalPadding * 2));
-  // The carousel uses the whole safe viewport, not the narrower text column.
-  const stageWidth = Math.min(620, Math.max(1, availableWidth));
+  // Restore the original common, centered content frame for the carousel.
+  const stageWidth = contentWidth;
   const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
   const isHdPlusNarrow = availableWidth <= 370;
   const largeText = fontScale > 1.25;
@@ -728,9 +729,9 @@ export default function OnboardingScreen() {
 
   const sceneContent = (
     <View
-      style={[styles.spatialPage, { width: stageWidth, paddingVertical: verticalPadding }]}
+      style={[styles.spatialPage, { width: contentWidth, paddingVertical: verticalPadding }]}
     >
-      <View style={[styles.spatialHeader, { width: contentWidth, alignSelf: "center" }]} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+      <View style={styles.spatialHeader} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("flow.returnWelcome")}
@@ -758,7 +759,7 @@ export default function OnboardingScreen() {
           onTouchActiveChange={setCarouselTouchActive}
         />
       </View>
-      <View style={[styles.spatialFooter, { width: contentWidth, alignSelf: "center" }]} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
+      <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
