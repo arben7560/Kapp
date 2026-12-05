@@ -3,6 +3,7 @@ import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
+import { Volume2 } from "lucide-react-native";
 import { router } from "expo-router";
 import { AppBackButton } from "../../../components/ui/app-back-button";
 import * as Speech from "@/lib/speechPlayback";
@@ -25,12 +26,12 @@ import { useSpeechLifecycle } from "../../../hooks/useSpeechLifecycle";
 const BACKGROUND_SOURCE = require("../../../assets/images/seoul-hub-bg.jpg");
 
 // --- DESIGN SYSTEM PREMIUM ---
-const PINK = "#F472B6";
-const CYAN = "#22D3EE";
-const AMBER = "#FFB347";
+const PINK = "#E69CCF";
+const CYAN = "#74DDEE";
+const AMBER = "#F1BE89";
 const TXT_PRIMARY = "rgba(255,255,255,1)";
 const TXT_SECONDARY = "rgba(255,255,255,0.80)";
-const MUTED = "rgba(255,255,255,0.45)";
+const MUTED = "rgba(232,232,246,0.82)";
 const GLASS_BORDER = "rgba(255,255,255,0.15)";
 
 // --- DATA ---
@@ -155,13 +156,13 @@ export default function MeteoCyberScreen() {
 
             {/* Hero Title */}
             <View style={styles.heroSection}>
-              <AppText variant="screenTitle" style={styles.heroTitle}>Météo</AppText>
+              <AppText variant="welcomeTitle" style={styles.heroTitle}>Météo</AppText>
               <View style={styles.neonBar} />
             </View>
 
             {/* Interactive Flashcard */}
             <View style={styles.mainCardContainer}>
-              <BlurView intensity={65} tint="dark" style={styles.glassCard}>
+              <BlurView intensity={20} tint="dark" style={styles.glassCard}>
                 <LinearGradient
                   colors={["rgba(255,255,255,0.12)", "transparent"]}
                   style={ABSOLUTE_FILL}
@@ -251,7 +252,7 @@ export default function MeteoCyberScreen() {
                   speakKo(item.kr);
                 }}
               >
-                <BlurView intensity={30} tint="dark" style={styles.phraseBlur}>
+                <BlurView intensity={14} tint="dark" style={styles.phraseBlur}>
                   <View
                     style={[
                       styles.phraseAccent,
@@ -265,7 +266,7 @@ export default function MeteoCyberScreen() {
                   <View
                     style={[styles.miniPlayIcon, { borderColor: item.accent }]}
                   >
-                    <AppText variant="label" style={{ color: item.accent}}>▶</AppText>
+                    <Volume2 size={20} color={item.accent} strokeWidth={1.8} />
                   </View>
                 </BlurView>
               </Pressable>
@@ -280,12 +281,12 @@ export default function MeteoCyberScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#050508" },
+  container: { flex: 1, backgroundColor: "#0E1125" },
   overlay: {
     ...ABSOLUTE_FILL,
-    backgroundColor: "rgba(2,3,6,0.56)",
+    backgroundColor: "rgba(14,17,37,0.62)",
   },
-  scrollContent: { paddingHorizontal: 24, paddingTop: 12 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 12 },
 
   // Header Style
   topNav: {
@@ -302,8 +303,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.08)",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   backArrow: { color: "#fff", marginTop: -2 },
   navEyebrow: {
@@ -318,7 +319,7 @@ const styles = StyleSheet.create({
   navTitle: { color: "#fff", opacity: 0.8 },
 
   // Hero Section
-  heroSection: { marginBottom: 32 },
+  heroSection: { marginBottom: 24 },
   heroTitle: {
     color: "#fff",
   },
@@ -335,10 +336,11 @@ const styles = StyleSheet.create({
   // Main Interactive Card
   mainCardContainer: { marginBottom: 38 },
   glassCard: {
-    borderRadius: 32,
-    padding: 24,
-    borderWidth: 1,
+    borderRadius: 24,
+    padding: 16,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GLASS_BORDER,
+    backgroundColor: "rgba(21,24,44,0.75)",
     overflow: "hidden",
   },
   cardHeader: {
@@ -361,11 +363,9 @@ const styles = StyleSheet.create({
   counterText: { color: MUTED},
 
   cardBody: { alignItems: "center", justifyContent: "center", minHeight: 180 },
-  wordContent: { alignItems: "center" },
+  wordContent: { maxWidth: "100%", alignItems: "center" },
   krBig: {
     color: "#fff",
-    textShadowColor: "rgba(34, 211, 238, 0.35)",
-    textShadowRadius: 15,
   },
   romanBig: {
     color: CYAN,
@@ -394,8 +394,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.06)",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   navBtnIcon: { color: "#fff"},
   mainPlayBtn: {
@@ -426,29 +426,31 @@ const styles = StyleSheet.create({
   },
   phraseItem: {
     marginBottom: 14,
-    borderRadius: 22,
+    borderRadius: 20,
+    backgroundColor: "rgba(22,25,46,0.84)",
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
-  phraseBlur: { flexDirection: "row", alignItems: "center", padding: 18 },
+  phraseBlur: { flexDirection: "row", alignItems: "center", padding: 14, gap: 8 },
   phraseAccent: {
-    width: 4,
+    width: StyleSheet.hairlineWidth,
     height: "60%",
     borderRadius: 2,
     position: "absolute",
     left: 0,
   },
-  phraseTextContainer: { flex: 1, marginLeft: 12 },
+  phraseTextContainer: { flex: 1, minWidth: 0 },
   phraseKr: { color: "#fff"},
   phraseFr: { color: TXT_SECONDARY, marginTop: 4 },
   miniPlayIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1.5,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    flexShrink: 0,
+    borderWidth: StyleSheet.hairlineWidth,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: "rgba(185,160,235,0.12)",
   },
 });

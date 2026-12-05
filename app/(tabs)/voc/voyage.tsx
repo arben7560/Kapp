@@ -3,6 +3,7 @@ import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
+import { Volume2 } from "lucide-react-native";
 import { AppBackButton } from "../../../components/ui/app-back-button";
 import * as Speech from "@/lib/speechPlayback";
 import React, { useMemo, useRef, useState } from "react";
@@ -25,9 +26,9 @@ import { shuffleIndexedChoices } from "../../../lib/choiceOrder";
 const BACKGROUND_SOURCE = require("../../../assets/images/seoul-hub-bg.jpg");
 
 // --- DESIGN SYSTEM ---
-const PINK = "#F472B6";
-const CYAN = "#22D3EE";
-const MUTED = "rgba(255,255,255,0.60)";
+const PINK = "#E69CCF";
+const CYAN = "#74DDEE";
+const MUTED = "rgba(232,232,246,0.82)";
 
 // --- DATA ---
 const ESSENTIALS = [
@@ -171,13 +172,13 @@ export default function TravelCyber() {
             </View>
 
             <View style={styles.heroSection}>
-              <AppText variant="screenTitle" style={styles.heroTitle}>Voyage</AppText>
+              <AppText variant="welcomeTitle" style={styles.heroTitle}>Voyage</AppText>
               <View style={styles.neonBar} />
             </View>
 
             {/* --- MAIN INTERACTIVE TRAVEL CARD --- */}
             <View style={styles.mainCardContainer}>
-              <BlurView intensity={40} tint="dark" style={styles.glassCard}>
+              <BlurView intensity={20} tint="dark" style={styles.glassCard}>
                 <LinearGradient
                   colors={["rgba(34,211,238,0.1)", "transparent"]}
                   style={ABSOLUTE_FILL}
@@ -260,7 +261,7 @@ export default function TravelCyber() {
                   speakKo(item.kr);
                 }}
               >
-                <BlurView intensity={20} tint="dark" style={styles.phraseBlur}>
+                <BlurView intensity={14} tint="dark" style={styles.phraseBlur}>
                   <View
                     style={[
                       styles.phraseAccentLine,
@@ -274,7 +275,7 @@ export default function TravelCyber() {
                   <View
                     style={[styles.miniPlayIcon, { borderColor: item.accent }]}
                   >
-                    <AppText variant="bodyStrong" style={{ color: item.accent}}>▶</AppText>
+                    <Volume2 size={20} color={item.accent} strokeWidth={1.8} />
                   </View>
                 </BlurView>
               </Pressable>
@@ -361,12 +362,12 @@ export default function TravelCyber() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#05050C" },
+  container: { flex: 1, backgroundColor: "#0E1125" },
   overlay: {
     ...ABSOLUTE_FILL,
-    backgroundColor: "rgba(2,3,6,0.56)",
+    backgroundColor: "rgba(14,17,37,0.62)",
   },
-  scrollContent: { paddingHorizontal: 25, paddingTop: 10 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 12 },
 
   // Header
   topNav: {
@@ -383,8 +384,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.08)",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   backArrow: { color: "#fff", marginTop: -2 },
   navEyebrow: {
@@ -399,7 +400,7 @@ const styles = StyleSheet.create({
   navTitle: { color: "#fff", opacity: 0.8 },
 
   // Hero
-  heroSection: { marginBottom: 35 },
+  heroSection: { marginBottom: 24 },
   heroTitle: {
     color: "#fff",
   },
@@ -416,10 +417,11 @@ const styles = StyleSheet.create({
   // Main Card
   mainCardContainer: { marginBottom: 30 },
   glassCard: {
-    borderRadius: 35,
-    padding: 25,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
+    borderRadius: 24,
+    padding: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
+    backgroundColor: "rgba(21,24,44,0.75)",
     overflow: "hidden",
   },
   cardHeader: {
@@ -452,17 +454,15 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   navBtnBlur: { flex: 1, alignItems: "center", justifyContent: "center" },
   navBtnText: { color: "#fff"},
 
-  wordContent: { flex: 1, alignItems: "center" },
+  wordContent: { flex: 1, minWidth: 0, alignItems: "center" },
   krBig: {
     color: "#fff",
-    textShadowColor: CYAN,
-    textShadowRadius: 15,
   },
   romanBig: {
     color: CYAN,
@@ -488,37 +488,40 @@ const styles = StyleSheet.create({
   },
   phraseItem: {
     marginBottom: 12,
-    borderRadius: 22,
+    borderRadius: 20,
+    backgroundColor: "rgba(22,25,46,0.84)",
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
-  phraseBlur: { flexDirection: "row", alignItems: "center", padding: 18 },
+  phraseBlur: { flexDirection: "row", alignItems: "center", padding: 14, gap: 8 },
   phraseAccentLine: {
-    width: 3,
+    width: StyleSheet.hairlineWidth,
     height: "100%",
     borderRadius: 2,
     position: "absolute",
     left: 0,
   },
-  phraseTextContainer: { flex: 1, marginLeft: 10 },
+  phraseTextContainer: { flex: 1, minWidth: 0 },
   phraseKr: { color: "#fff"},
   phraseFr: { color: MUTED, marginTop: 3 },
   miniPlayIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    borderWidth: 1,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    flexShrink: 0,
+    borderWidth: StyleSheet.hairlineWidth,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.03)",
+    backgroundColor: "rgba(185,160,235,0.12)",
   },
 
   // Quiz Card
   quizCard: {
-    padding: 22,
-    borderRadius: 25,
-    borderWidth: 1,
+    padding: 16,
+    backgroundColor: "rgba(22,25,46,0.84)",
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(34,211,238,0.2)",
     overflow: "hidden",
   },
@@ -532,8 +535,8 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   quizListenText: { color: "#fff"},
   choiceColumn: { gap: 10, marginBottom: 20 },
@@ -542,8 +545,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     borderRadius: 15,
     backgroundColor: "rgba(255,255,255,0.05)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(185,183,227,0.32)",
   },
   choiceBtnSelected: {
     borderColor: "rgba(255,255,255,0.4)",
