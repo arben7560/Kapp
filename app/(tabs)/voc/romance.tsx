@@ -691,7 +691,7 @@ export default function RomanceDating() {
                 )}
 
                 <Pressable accessibilityRole="button" accessibilityState={{ disabled: isTyping }} onPress={advanceDialogue} disabled={isTyping}
-                  style={[styles.advanceButton, { borderColor: `${activeScene.accent}55`, backgroundColor: `${activeScene.accent}12` }]}>
+                  style={styles.advanceButton}>
                   <AnimatedAppText
                     variant="caption"
                     align="center"
@@ -702,7 +702,7 @@ export default function RomanceDating() {
                         color: activeScene.accent,
                         opacity: tapHintPulse.interpolate({
                           inputRange: [0, 1],
-                          outputRange: [0.45, 1],
+                          outputRange: [0.78, 1],
                         }),
                         transform: [
                           {
@@ -717,7 +717,7 @@ export default function RomanceDating() {
                   >
                     {hintText}
                   </AnimatedAppText>
-                  {!isTyping && <ChevronRight size={18} color={activeScene.accent} strokeWidth={1.8} />}
+                  {!isTyping && <ChevronRight size={13} color={activeScene.accent} strokeWidth={1.6} />}
                 </Pressable>
               </View>
             </BlurView>
@@ -864,7 +864,7 @@ const styles = StyleSheet.create({
   typingBubble: { minWidth: 92, paddingVertical: 12 },
   typingDots: { flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 4 },
   dot: { width: 6, height: 6, borderRadius: 3, opacity: 0.85 },
-  advanceButton: { minHeight: 44, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth, flexDirection: "row", alignItems: "center", justifyContent: "center", paddingHorizontal: 10, paddingVertical: 8, gap: 8, marginTop: 2 },
+  advanceButton: { alignSelf: "center", maxWidth: "100%", minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", paddingHorizontal: 8, paddingVertical: 5, gap: 5 },
   tapHint: { flexShrink: 1, color: COLORS.muted },
   toolbox: { marginTop: 28 },
   toolboxTitleRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },
