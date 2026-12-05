@@ -1,11 +1,11 @@
 {
   "hero": {
     "welcome": "Bienvenue à Séoul",
-    "subtitle": "Tu n’apprends pas le coréen. Tu entres dans des scènes réelles.",
+    "subtitle": "Tu n’apprends pas seulement le coréen. Tu vis des situations réelles.",
     "eyebrow": "IMMERSION",
     "title": "La ville s’ouvre devant toi",
     "description": "Choisis une scène recommandée pour commencer, ou prépare-toi d’abord avec les bases essentielles.",
-    "choose": "Choisir une scène",
+    "choose": "Commencer",
     "chooseHint": "Ouvre le choix de la scène de départ",
     "badge": "SÉOUL IMMERSION"
   },
