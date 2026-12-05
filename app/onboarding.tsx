@@ -204,6 +204,15 @@ function SpatialCard({
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     return { opacity: Math.max(0, 1 - Math.abs(d)) };
   });
+  const shortCard = cardHeight < 130;
+  const detailStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    return { opacity: interpolate(Math.abs(d), [0, 0.18, 0.65, 2.5], [1, 1, 0, 0]) };
+  });
+  const simpleTitleStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    return { opacity: interpolate(Math.abs(d), [0, 0.18, 0.65, 2.5], [0, 0, 1, 1]) };
+  });
   const peripheralStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     return { opacity: Math.min(1, Math.abs(d)) * 0.8 };
@@ -236,7 +245,8 @@ function SpatialCard({
       </Animated.View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t("flow.chooseSceneLabel", { scene: copy.title })}
+        accessibilityLabel={selected ? `${t("flow.startSceneLabel", { scene: copy.title })}. ${copy.subtitle}` : t("flow.chooseSceneLabel", { scene: copy.title })}
+        accessibilityHint={selected ? t("flow.tapToStart") : undefined}
         accessibilityState={{ selected }}
         onPress={onPress}
         style={[styles.spatialCardSurface, { borderRadius: radius }]}
@@ -279,7 +289,7 @@ function SpatialCard({
               rx={radius - 0.55} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.1} />
           </Svg>
         </Animated.View>
-        <View style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }]}>
+        <Animated.View pointerEvents="none" style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }, simpleTitleStyle]}>
           <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
             <Icon size={compact ? 20 : 24} color={WHITE} strokeWidth={1.7} />
           </View>
@@ -291,23 +301,43 @@ function SpatialCard({
           >
             {copy.title}
           </AppText>
-        </View>
+        </Animated.View>
+        <Animated.View pointerEvents="none" style={[styles.spatialCardDetails, shortCard && styles.spatialCardDetailsCompact, { paddingHorizontal: compact || shortCard ? 16 : 24 }, detailStyle]}>
+          <View style={styles.spatialCardCopy}>
+            <View style={[styles.spatialIcon, shortCard && styles.spatialDetailIconCompact]}>
+              <Icon size={shortCard ? 17 : 24} color={WHITE} strokeWidth={1.7} />
+            </View>
+            <AppText script={uiScript} variant={compact || shortCard ? "spatialCardTitleCompact" : "spatialCardTitle"}
+              maxFontSizeMultiplier={1.15} style={styles.spatialCardTitle}>
+              {copy.title}
+            </AppText>
+          </View>
+          <AppText script={uiScript} variant={shortCard ? "caption" : "bodySecondary"}
+            lineContract="twoLines" maxFontSizeMultiplier={1.15} style={styles.spatialCardDescription}>
+            {copy.subtitle}
+          </AppText>
+          <AppText script={uiScript} variant="caption" lineContract="singleLine"
+            maxFontSizeMultiplier={1.15} style={styles.spatialCardHint}>
+            {t("flow.tapToStart")}
+          </AppText>
+        </Animated.View>
       </Pressable>
     </Animated.View>
   );
 }
 
 function SpatialCarousel({
-  selectedScene, onSelect, position, width, height, reduceMotion, onTouchActiveChange,
+  selectedScene, onSelect, position, width, height, reduceMotion, onTouchActiveChange, onStart,
 }: {
   selectedScene: SceneKey; onSelect: (scene: SceneKey) => void; position: SharedValue<number>;
-  width: number; height: number; reduceMotion: boolean; onTouchActiveChange: (active: boolean) => void;
+  width: number; height: number; reduceMotion: boolean; onTouchActiveChange: (active: boolean) => void; onStart: () => void;
 }) {
   const step = Math.max(44, height * 0.28);
   // Modest enlargement of the original carousel, using the centered content frame.
   // Keep the original aspect ratio and a height limit for compact screens.
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
-  const cardHeight = Math.min(cardWidth * 0.52, height * 0.35);
+  // A taller card for the immersion summary, still capped by the available stage.
+  const cardHeight = Math.min(cardWidth * 0.66, height * 0.43);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -339,6 +369,12 @@ function SpatialCarousel({
     if (drag.current !== null) return;
     const current = position.value;
     const target = index + 4 * Math.round((current - index) / 4);
+    // Tapping the centered card opens its existing mode-selection flow.
+    // Tapping another card still only selects it.
+    if (Math.abs(current - target) < 0.08 && SPATIAL_ORDER[index].key === selectedScene) {
+      onStart();
+      return;
+    }
     settle(target);
   };
 
@@ -738,7 +774,7 @@ export default function OnboardingScreen() {
         <SpatialCarousel
           selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
           width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
-          onTouchActiveChange={setCarouselTouchActive}
+          onTouchActiveChange={setCarouselTouchActive} onStart={openMode}
         />
       </View>
       <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
@@ -831,6 +867,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
+  spatialCardDetails: { ...StyleSheet.absoluteFillObject, justifyContent: "center", gap: 8, paddingVertical: 8 },
+  spatialCardDetailsCompact: { gap: 4, paddingVertical: 4 },
+  spatialDetailIconCompact: { width: 24, height: 24, borderRadius: 8 },
+  spatialCardDescription: { color: "rgba(255,255,255,0.87)" },
+  spatialCardHint: { color: "rgba(224,195,251,0.94)" },
   spatialIcon: {
     width: 40, height: 40, borderRadius: 12, borderWidth: 1,
     borderColor: "rgba(235,220,255,0.25)", backgroundColor: "rgba(105,86,147,0.30)",
