@@ -37,7 +37,8 @@
     "tapToStart": "Appuie pour commencer",
     "hubButton": "Accéder au Hub",
     "hubAlternative": "ou explore librement",
-    "hubButtonDescription": "Hangul, vocabulaire et progression"
+    "hubButtonDescription": "Hangul, vocabulaire et progression",
+    "immersionTab": "Immersion"
   },
   "scenes": {
     "cafe": {
