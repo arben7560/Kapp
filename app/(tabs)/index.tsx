@@ -1152,13 +1152,18 @@ function SequenceCard({ item, width, onPress }: { item: any; width: number; onPr
   const translate = useVocabularyText();
   const colors: Record<string, string> = { hangul: "#E38CB7", vocab: "#67CBD4", grammar: "#8BA5E1", numbers: "#90A9D2" };
   const accent = colors[item.trackKey] ?? CYAN;
+  const { fontScale } = useWindowDimensions();
   const iconSize = Math.min(28, Math.max(20, width * 0.32));
+  const iconSlotHeight = Math.max(34, 34 * fontScale);
+  const minHeight = iconSlotHeight + Math.max(16, 16 * fontScale) + 18;
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.tile, { width, borderColor: `${accent}66` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.tile, { width, minHeight, borderColor: `${accent}66` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}38`, `${accent}0D`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-      <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
+      <View style={[styles.tileIconSlot, { height: iconSlotHeight }]}>
+        <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
+      </View>
       <AppText variant="caption" align="center" lineContract="singleLine" adjustsFontSizeToFit minimumFontScale={0.8} style={styles.tileLabel}>{item.title}</AppText>
     </Pressable>
   );
@@ -1175,7 +1180,9 @@ function PracticeCard({ item, width, onPress }: { item: any; width: number; onPr
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
       style={({ pressed }) => [styles.practiceTile, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}30`, `${accent}06`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-      <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
+      <View style={styles.practiceIconSlot}>
+        <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
+      </View>
       <AppText variant="cardTitle" style={styles.practiceTitle}>{label}</AppText>
       <AppText variant="bodySecondary" style={styles.practiceDescription}>{description}</AppText>
     </Pressable>
@@ -1221,8 +1228,10 @@ const styles = StyleSheet.create({
   progressFill: { height: "100%", borderRadius: 4, overflow: "hidden" },
   tileGrid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
   tile: { aspectRatio: 1, borderRadius: 16, borderWidth: 1, paddingHorizontal: 3, paddingVertical: 5, alignItems: "center", justifyContent: "center", gap: 6, overflow: "hidden", backgroundColor: "#151D2C" },
+  tileIconSlot: { width: "100%", alignItems: "center", justifyContent: "center" },
   tileLabel: { color: "#EDEBF5", width: "100%", textAlign: "center" },
-  practiceTile: { minHeight: 112, borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 14, justifyContent: "center", gap: 5, overflow: "hidden", backgroundColor: "#151D2C" },
+  practiceTile: { minHeight: 112, borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 14, justifyContent: "flex-start", gap: 5, overflow: "hidden", backgroundColor: "#151D2C" },
+  practiceIconSlot: { height: 34, alignItems: "flex-start", justifyContent: "center" },
   practiceTitle: { color: "#F7F6FD" },
   practiceDescription: { color: "rgba(232,232,246,0.78)" },
   pressablePressed: { opacity: 0.82, transform: [{ scale: 0.985 }] },
