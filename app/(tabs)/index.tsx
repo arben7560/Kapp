@@ -64,7 +64,6 @@ import {
   markAccountProtectionMilestoneShown,
   readAccountProtectionPromptState,
 } from "../../lib/accountProtectionPromptStorage";
-import type { DailyStreakState } from "../../lib/dailyStreak";
 import {
   getGrammarStageState,
 } from "../../lib/grammar";
@@ -618,7 +617,6 @@ function SeoulHero({ compact }: { compact: boolean }) {
 
 function HomeContent() {
   const { i18n } = useTranslation("listening");
-  const translateHubScene = useVocabularyText();
   const listenText = (key: ListeningKey, values?: Record<string, string | number>) =>
     resolveDisplayMessage({ namespace: "listening", key, values }, i18n);
   const { progress, setTrack, isHydrated } = useStore();
@@ -633,10 +631,13 @@ function HomeContent() {
     maxWidth: isLandscape ? 1120 : 900,
   });
 
-  const effectiveGap = isLandscape ? 14 : responsive.gridGap;
   const { fontScale } = useWindowDimensions();
-  const tileColumns = fontScale > 1.2 || responsive.safeContentWidth < 300 ? 2 : 4;
+  const effectiveGap = responsive.safeContentWidth < 340 ? 8 : 10;
+  // Match the four square tiles on normal phones; reflow at accessibility sizes.
+  const tileColumns = fontScale > 1.2 || responsive.safeContentWidth < 252 ? 2 : 4;
   const tileWidth = Math.max(1, (responsive.safeContentWidth - effectiveGap * (tileColumns - 1)) / tileColumns);
+  const practiceColumns = fontScale > 1.5 || responsive.safeContentWidth < 250 ? 1 : 2;
+  const practiceWidth = Math.max(1, (responsive.safeContentWidth - effectiveGap * (practiceColumns - 1)) / practiceColumns);
   const hubProgress = getHubProgress(progress);
 
   const [resumeContext, setResumeContext] = useState<HomeResumeContext | null>(
@@ -719,8 +720,9 @@ function HomeContent() {
   const activeSeqNarrative = activeSeq.trackKey === "hangul" && (activeSeqProgress ?? 0) > 0
     ? "Reprends ta session Hangul."
     : activeSeq.narrative;
-  // The reference's first four tiles are followed by the two other published courses.
-  const explorerSequences = ["hangul", "vocab", "listen", "dialogs", "grammar", "numbers"]
+  const discoverySequences = ["hangul", "vocab", "grammar", "numbers"]
+    .map(track => SEQUENCES.find(sequence => sequence.trackKey === track)!);
+  const practiceSequences = ["dialogs", "listen"]
     .map(track => SEQUENCES.find(sequence => sequence.trackKey === track)!);
 
   // Seoul time
@@ -881,8 +883,8 @@ function HomeContent() {
     <View style={styles.safe}>
       <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.bgImage} resizeMode="cover">
         <LinearGradient
-          colors={["rgba(9,8,26,0.12)", "rgba(12,13,28,0.55)", "#0D1420"]}
-          locations={[0, 0.39, 0.84]} style={StyleSheet.absoluteFill} pointerEvents="none"
+          colors={["rgba(9,8,26,0.34)", "rgba(12,13,28,0.76)", "#0D1420"]}
+          locations={[0, 0.38, 0.76]} style={StyleSheet.absoluteFill} pointerEvents="none"
         />
         <SafeAreaView style={styles.safeContent}>
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[
@@ -893,35 +895,28 @@ function HomeContent() {
               <GlassHeader cityTime={seoulTime} isProtected={auth.isPermanentAccount}
                 onOpenProfile={() => router.push("/account")} />
               <SeoulHero compact={responsive.isCompact || fontScale > 1.2} />
-              <HubProgressCard ratio={isHydrated ? hubProgress.ratio : null} onPress={() => router.push("/progression" as any)} />
+              <HubProgressCard compact={responsive.isCompact} ratio={isHydrated ? hubProgress.ratio : null} onPress={() => router.push("/progression" as any)} />
 
               <HubSection title="CONTINUER" accent={PINK} />
               <MainActionCard sequence={activeSeq} narrative={activeSeqNarrative}
                 progress={activeSeqProgress} count={resumeCount} scene={activeScene?.label}
                 onPress={() => openSequence(activeSeq)} />
 
-              <HubSection title="EXPLORER" accent={CYAN} />
+              <HubSection title="DÉCOUVRE LA LANGUE" accent={CYAN} />
               <View style={[styles.tileGrid, { gap: effectiveGap }]}>
-                {explorerSequences.map(item => (
+                {discoverySequences.map(item => (
                   <SequenceCard key={item.trackKey} item={item}
                     width={tileWidth} onPress={() => openSequence(item)} />
                 ))}
               </View>
 
-              <HubSection title="IMMERSIONS" accent={PINK} />
+              <HubSection title="PRATIQUE LA LANGUE" accent={PINK} />
               <View style={[styles.tileGrid, { gap: effectiveGap }]}>
-                {HUB_SCENES.map(scene => (
-                  <Pressable key={scene.scene} accessibilityRole="link"
-                    accessibilityLabel={translateHubScene(scene.label)}
-                    onPress={() => router.push({ pathname: scene.route, params: { mode: "guided" } } as any)}
-                    style={({ pressed }) => [styles.tile, { width: tileWidth, backgroundColor: `${scene.accent}16`, borderColor: `${scene.accent}44` }, pressed && styles.pressablePressed]}>
-                    <HubIcon track={scene.track} color="#E5E8F4" size={27} />
-                    <AppText variant="bodySecondary" align="center" style={styles.tileLabel}>{scene.label}</AppText>
-                  </Pressable>
+                {practiceSequences.map(item => (
+                  <PracticeCard key={item.trackKey} item={item}
+                    width={practiceWidth} onPress={() => openSequence(item)} />
                 ))}
               </View>
-
-              <DailyMomentumCard streak={streak} onPress={() => router.push("/streak")} />
             </View>
           </ScrollView>
         </SafeAreaView>
@@ -1078,15 +1073,17 @@ function HubSection({ title, accent }: { title: string; accent: string }) {
   );
 }
 
-function HubProgressCard({ ratio, onPress }: { ratio: number | null; onPress: () => void }) {
+function HubProgressCard({ ratio, compact, onPress }: { ratio: number | null; compact: boolean; onPress: () => void }) {
   const translate = useVocabularyText();
   const percent = ratio === null ? "—" : `${Math.round(ratio * 100)} %`;
   const length = 2 * Math.PI * 28;
+  const ringSize = compact ? 58 : 66;
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate("Ta progression")}, ${percent}`}
       onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.progressCard, pressed && styles.pressablePressed]}>
-      <View style={styles.progressRing}>
-        <Svg width="100%" height="100%" viewBox="0 0 64 64">
+      <View style={[styles.progressRing, { width: ringSize, height: ringSize }]}>
+        <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+        <Svg width={ringSize} height={ringSize} viewBox="0 0 64 64">
           <Defs><SvgLinearGradient id="hubRing" x1="0%" y1="0%" x2="100%" y2="100%">
             <Stop offset="0" stopColor={CYAN} /><Stop offset="1" stopColor={PINK} />
           </SvgLinearGradient></Defs>
@@ -1094,12 +1091,13 @@ function HubProgressCard({ ratio, onPress }: { ratio: number | null; onPress: ()
           {ratio !== null && ratio > 0 && <Circle cx={32} cy={32} r={28} fill="none" stroke="url(#hubRing)" strokeWidth={3.5}
             strokeLinecap="round" strokeDasharray={[length, length]} strokeDashoffset={length * (1 - ratio)} rotation={-90} originX={32} originY={32} />}
         </Svg>
-        <View style={styles.ringLabel} pointerEvents="none"><AppText variant="bodyStrong" style={styles.white}>{percent}</AppText></View>
+        </View>
+        <View style={styles.ringLabel} pointerEvents="none"><AppText variant="bodyStrong" lineContract="singleLine" adjustsFontSizeToFit minimumFontScale={0.75} style={styles.ringText}>{percent}</AppText></View>
       </View>
       <View style={styles.verticalRule} />
       <View style={styles.flexCopy}>
         <AppText variant="cardTitle" style={styles.white}>Ta progression</AppText>
-        <AppText variant="bodySecondary" style={styles.muted}>Hangul · Grammaire · Écoute · Immersions</AppText>
+        <AppText variant="caption" style={styles.muted}>Hangul · Grammaire · Écoute · Immersions</AppText>
       </View>
       <ChevronRight size={22} strokeWidth={1.8} color="#CBD2E1" />
     </Pressable>
@@ -1128,7 +1126,7 @@ function MainActionCard({ sequence, narrative, progress, count, scene, onPress }
       accessibilityHint={isListening ? listenText("home.resumeHint") : translate("Ouvre le parcours actif")}
       style={({ pressed }) => [styles.glassCard, styles.resumeCard, pressed && styles.pressablePressed]}>
       <View style={[styles.resumeIcon, { backgroundColor: `${accent}28`, borderColor: `${accent}45` }]}>
-        <HubIcon track={sequence.trackKey} color="#F1EAF8" size={34} />
+        <HubIcon track={sequence.trackKey} color="#F1EAF8" size={29} />
       </View>
       <View style={styles.flexCopy}>
         <AppText variant="sectionLabel" style={{ color: accent }}>{scene ? "IMMERSION" : "À CONTINUER"}</AppText>
@@ -1152,39 +1150,34 @@ function MainActionCard({ sequence, narrative, progress, count, scene, onPress }
 
 function SequenceCard({ item, width, onPress }: { item: any; width: number; onPress: () => void }) {
   const translate = useVocabularyText();
-  const label = item.trackKey === "dialogs" ? "Expression orale" : item.title;
-  const colors: Record<string, string> = { hangul: "#E38CB7", vocab: "#9E9CCF", listen: "#72BDCF", dialogs: "#72BDCF", grammar: "#B7A1E8", numbers: "#90A9D2" };
+  const colors: Record<string, string> = { hangul: "#E38CB7", vocab: "#67CBD4", grammar: "#8BA5E1", numbers: "#90A9D2" };
   const accent = colors[item.trackKey] ?? CYAN;
+  const iconSize = Math.min(28, Math.max(20, width * 0.32));
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.tile, { width, backgroundColor: `${accent}18`, borderColor: `${accent}3D` }, pressed && styles.pressablePressed]}>
-      <HubIcon track={item.trackKey} color="#E1E9F7" />
-      <AppText variant="bodySecondary" align="center" style={styles.tileLabel}>{label}</AppText>
+      style={({ pressed }) => [styles.tile, { width, borderColor: `${accent}66` }, pressed && styles.pressablePressed]}>
+      <LinearGradient colors={[`${accent}38`, `${accent}0D`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+      <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
+      <AppText variant="caption" align="center" lineContract="singleLine" adjustsFontSizeToFit minimumFontScale={0.8} style={styles.tileLabel}>{item.title}</AppText>
     </Pressable>
   );
 }
 
-function DailyMomentumCard({ streak, onPress }: { streak: DailyStreakState | null; onPress: () => void }) {
+function PracticeCard({ item, width, onPress }: { item: any; width: number; onPress: () => void }) {
   const translate = useVocabularyText();
-  const currentStreak = streak?.currentStreak ?? 0;
-  const dayLabel = currentStreak > 1 ? "jours" : "jour";
-  const freezes = streak?.freezesAvailable ?? 0;
-  const dailySummary = translate("Rythme du jour. {{status}} Série de {{streak}} {{days}}. {{freezes}} {{protections}}.")
-    .replace("{{status}}", translate(streak?.isTodayCompleted ? "Journée validée." : "Journée à compléter."))
-    .replace("{{streak}}", String(currentStreak)).replace("{{days}}", translate(dayLabel))
-    .replace("{{freezes}}", String(freezes)).replace("{{protections}}", translate(freezes > 1 ? "protections" : "protection"));
+  const immersion = item.trackKey === "dialogs";
+  const label = immersion ? "Immersion" : "Écoute";
+  const description = immersion ? "Vis des situations réelles" : "Améliore ta compréhension";
+  const accent = immersion ? "#E38CB7" : "#67CBD4";
   return (
-    <Pressable accessibilityRole="link" accessibilityLabel={dailySummary}
-      accessibilityHint={translate("Ouvre le détail de la série quotidienne")}
-      onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.streakCard, pressed && styles.pressablePressed]}>
-      <Flame size={24} strokeWidth={1.8} color="#F6A96A" />
-      <View style={styles.flexCopy}>
-        <AppText variant="bodyStrong" style={styles.white}>Série quotidienne</AppText>
-        <AppText variant="bodySecondary" style={styles.muted}>{streak?.isTodayCompleted ? "Journée validée" : "Continue ta journée"}</AppText>
-      </View>
-      <AppText variant="bodyStrong" style={styles.white}>{currentStreak} {translate(dayLabel)}</AppText>
-      <ChevronRight size={19} color="#CBD2E1" />
+    <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
+      accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
+      style={({ pressed }) => [styles.practiceTile, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
+      <LinearGradient colors={[`${accent}30`, `${accent}06`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+      <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
+      <AppText variant="cardTitle" style={styles.practiceTitle}>{label}</AppText>
+      <AppText variant="bodySecondary" style={styles.practiceDescription}>{description}</AppText>
     </Pressable>
   );
 }
@@ -1212,23 +1205,26 @@ const styles = StyleSheet.create({
   muted: { color: "rgba(222,224,238,0.73)" },
   glassCard: { borderWidth: 1, borderColor: "rgba(218,221,242,0.15)", borderRadius: 20, backgroundColor: "rgba(19,23,37,0.76)", overflow: "hidden" },
   progressCard: { flexDirection: "row", alignItems: "center", padding: 14, gap: 11, minHeight: 90 },
-  progressRing: { width: 64, height: 64, position: "relative", flexShrink: 0 },
-  ringLabel: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center" },
+  progressRing: { position: "relative", flexShrink: 0, alignItems: "center", justifyContent: "center" },
+  ringLabel: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center", paddingHorizontal: 9 },
+  ringText: { color: "#F7F6FD", textAlign: "center", width: "100%" },
   verticalRule: { width: 1, alignSelf: "stretch", marginVertical: 5, backgroundColor: "rgba(226,232,248,0.11)" },
   flexCopy: { flex: 1, minWidth: 0, gap: 3 },
-  sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 28, marginBottom: 12 },
+  sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 26, marginBottom: 12 },
   sectionMarker: { width: 3, height: 18, borderRadius: 2 },
   sectionTitle: { color: "rgba(237,235,247,0.85)" },
   resumeCard: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, minHeight: 110 },
-  resumeIcon: { width: 62, height: 62, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  resumeIcon: { width: 56, height: 56, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center", flexShrink: 0 },
   playButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.05)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   resumeProgress: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 5 },
   progressTrack: { flex: 1, height: 4, borderRadius: 4, backgroundColor: "rgba(234,238,250,0.16)", overflow: "hidden" },
   progressFill: { height: "100%", borderRadius: 4, overflow: "hidden" },
   tileGrid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
-  tile: { minHeight: 91, borderRadius: 16, borderWidth: 1, paddingHorizontal: 4, paddingVertical: 13, alignItems: "center", justifyContent: "center", gap: 8 },
-  tileLabel: { color: "rgba(234,237,248,0.89)" },
-  streakCard: { marginTop: 24, flexDirection: "row", alignItems: "center", padding: 14, gap: 9, minHeight: 68 },
+  tile: { aspectRatio: 1, borderRadius: 16, borderWidth: 1, paddingHorizontal: 3, paddingVertical: 5, alignItems: "center", justifyContent: "center", gap: 6, overflow: "hidden", backgroundColor: "#151D2C" },
+  tileLabel: { color: "#EDEBF5", width: "100%", textAlign: "center" },
+  practiceTile: { minHeight: 112, borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 14, justifyContent: "center", gap: 5, overflow: "hidden", backgroundColor: "#151D2C" },
+  practiceTitle: { color: "#F7F6FD" },
+  practiceDescription: { color: "rgba(232,232,246,0.78)" },
   pressablePressed: { opacity: 0.82, transform: [{ scale: 0.985 }] },
   protectionBackdrop: {
     flex: 1,
