@@ -1,6 +1,8 @@
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
+import { Volume2, AudioLines, ChevronRight } from "lucide-react-native";
+import { useVocabularyText } from "../../../lib/i18n/VocabularyTextContext";
 import { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -9,6 +11,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   Vibration,
   View,
 } from "react-native";
@@ -16,10 +19,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { usePedagogicalLayout } from "../../../hooks/usePedagogicalLayout";
 import { AnimatedAppText, AppText } from "../../../components/app-text";
 import { AppBackButton } from "../../../components/ui/app-back-button";
-import {
-  ABSOLUTE_FILL,
-  RESPONSIVE_AUDIO_COPY_MIN_WIDTH,
-} from "../../../constants/layout";
+import { ABSOLUTE_FILL } from "../../../constants/layout";
 import { useVocAudio } from "../../../hooks/useVocAudio";
 import { VOC_DIALOGUE_COPY } from "../../../hooks/useVocDialogue";
 
@@ -27,13 +27,13 @@ import { VOC_DIALOGUE_COPY } from "../../../hooks/useVocDialogue";
 // DESIGN SYSTEM — ROMANCE EDITION
 // ──────────────────────────────────────────────
 const COLORS = {
-  bg: "#020306",
-  romance: "#F472B6",
-  lavender: "#A78BFA",
-  heart: "#FB7185",
+  bg: "#0E1125",
+  romance: "#EAA5CB",
+  lavender: "#BDAAF4",
+  heart: "#F2A5B5",
   gold: "#FDE047",
-  txt: "rgba(255,255,255,0.96)",
-  muted: "rgba(255,255,255,0.60)",
+  txt: "#F7F6FD",
+  muted: "rgba(232,232,246,0.82)",
 };
 
 const SOGETING_AUDIO = {
@@ -326,6 +326,11 @@ const SCENES = [
 
 export default function RomanceDating() {
   const pedagogicalFrame = usePedagogicalLayout();
+  const { width, height, fontScale } = useWindowDimensions();
+  const translate = useVocabularyText();
+  const compact = width < 360;
+  const stackedTabs = fontScale > 1.4 || width < 300;
+  const twoColumns = Math.min(width, height) >= 600 && width >= 720 && fontScale <= 1.2;
   const [activeScene, setActiveScene] = useState(SCENES[0]);
   const [previousBackground, setPreviousBackground] =
     useState<ImageSourcePropType | null>(null);
@@ -462,6 +467,10 @@ export default function RomanceDating() {
   const shouldHighlightHint =
     !isTyping && visibleMessages < activeScene.dialogue.length;
 
+  const hintText = visibleMessages >= activeScene.dialogue.length
+    ? VOC_DIALOGUE_COPY.restart
+    : isTyping ? VOC_DIALOGUE_COPY.typing : VOC_DIALOGUE_COPY.continue;
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.bg}>
@@ -471,6 +480,7 @@ export default function RomanceDating() {
           fadeDuration={0}
           resizeMode="cover"
         />
+
         {previousBackground ? (
           <Animated.View
             pointerEvents="none"
@@ -484,8 +494,13 @@ export default function RomanceDating() {
             />
           </Animated.View>
         ) : null}
+
         <LinearGradient
-          colors={["rgba(2,3,6,0.34)", "rgba(2,3,6,0.64)", "rgba(2,3,6,0.93)"]}
+          colors={[
+            "rgba(13,15,34,0.34)",
+            "rgba(14,17,37,0.53)",
+            "rgba(14,17,37,0.88)",
+          ]}
           locations={[0, 0.48, 1]}
           style={styles.overlay}
           pointerEvents="none"
@@ -495,36 +510,47 @@ export default function RomanceDating() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[styles.scroll, pedagogicalFrame]}
         >
-          {/* HEADER */}
           <View style={styles.topNav}>
-            <AppBackButton />
-            <View style={styles.navTitleWrap}>
-              <AppText variant="cardTitle" style={styles.navTitle}>
-                Rencontres
-              </AppText>
+            <AppBackButton label="" />
+            <View style={styles.brandGroup}>
+              <View style={styles.brandIcon}>
+                <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={ABSOLUTE_FILL} pointerEvents="none" />
+                <AppText variant="symbol" style={styles.navTitle}>{"K"}</AppText>
+              </View>
+              <AppText variant="welcomeBrand" style={styles.navTitle}>{"K-App"}</AppText>
             </View>
           </View>
+          <View style={styles.collectionHeading}>
+            <View style={[styles.sectionMarker, { backgroundColor: activeScene.accent }]} />
+            <AppText variant="sectionLabel" style={styles.collectionHeadingText}>
+              Rencontres
+            </AppText>
+          </View>
 
-          {/* SCENE NAVIGATOR */}
-          <View style={styles.sceneTabs}>
+          <View style={[styles.tabContainer, stackedTabs && styles.tabsStacked]}>
             {SCENES.map((scene) => (
               <Pressable
                 key={scene.id}
                 onPress={() => handleSceneChange(scene)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: activeScene.id === scene.id }}
                 style={[
                   styles.tab,
+                  stackedTabs && styles.tabStacked,
                   activeScene.id === scene.id && {
-                    borderColor: scene.accent,
-                    backgroundColor: `${scene.accent}18`,
+                    backgroundColor: `${activeScene.accent}24`,
+                    borderColor: `${activeScene.accent}B0`,
                   },
                 ]}
               >
                 <AppText
-                  variant="label"
-                  lineContract="localizedLabel"
+                  variant="caption"
+                  lineContract="fluid"
                   style={[
                     styles.tabText,
-                    activeScene.id === scene.id && { color: scene.accent },
+                    activeScene.id === scene.id && {
+                      color: activeScene.accent,
+                    },
                   ]}
                 >
                   {scene.koreanTitle}
@@ -533,7 +559,6 @@ export default function RomanceDating() {
             ))}
           </View>
 
-          {/* MAIN HERO CARD */}
           <Animated.View
             style={{
               opacity: fadeAnim,
@@ -547,75 +572,79 @@ export default function RomanceDating() {
               ],
             }}
           >
-            <BlurView intensity={50} tint="dark" style={styles.mainCard}>
+            <BlurView intensity={20} tint="dark" style={[styles.glassCard, compact && styles.glassCompact, { borderColor: `${activeScene.accent}60` }]}>
               <LinearGradient
-                colors={[
-                  `${activeScene.accent}28`,
-                  "rgba(4,8,18,0.18)",
-                  "transparent",
-                ]}
-                style={ABSOLUTE_FILL}
+                colors={[`${activeScene.accent}23`, "rgba(25,27,51,0.24)", "transparent"]}
+                start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                style={ABSOLUTE_FILL} pointerEvents="none"
               />
-              <AppText
-                variant="koreanSecondary"
-                script="korean"
-                lineContract="singleLine"
-                style={[styles.sceneCategory, { color: activeScene.accent }]}
-              >
-                {activeScene.koreanTitle}
-              </AppText>
-              <AppText
-                accessibilityRole="header"
-                variant="sceneTitle"
-                style={styles.sceneTitle}
-              >
-                {activeScene.title}
-              </AppText>
+
+              <View style={styles.cardHeader}>
+                <AppText
+                  variant="koreanSecondary"
+                  script="korean"
+                  lineContract="fluid"
+                  style={[styles.krLabel, { color: activeScene.accent }]}
+                >
+                  {activeScene.koreanTitle}
+                </AppText>
+                <AppText
+                  accessibilityRole="header"
+                  variant={compact ? "featureTitle" : "welcomeTitle"}
+                  style={styles.sceneMainTitle}
+                >
+                  {activeScene.title}
+                </AppText>
+              </View>
+
               <AppText variant="body" style={styles.sceneDesc}>
                 {activeScene.description}
               </AppText>
 
-              <Pressable onPress={advanceDialogue} style={styles.chatContainer}>
+              <View style={styles.dialogueList}>
                 {activeScene.dialogue
                   .slice(0, visibleMessages)
                   .map((chat, idx) => {
-                    const dialogueId = `${activeScene.id}-dialogue-${idx}`;
                     const isMe = chat.side === "me";
-                    const isActive = selectedWord === dialogueId;
+                    const isActive =
+                      selectedWord === `${activeScene.id}-dialogue-${idx}`;
 
                     return (
                       <Pressable
-                        key={dialogueId}
+                        key={`${activeScene.id}-dialogue-${idx}`}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${translate("ÉCOUTER")} · ${chat.kr}`}
                         onPress={(event) => {
                           event.stopPropagation();
-                          playAudio(chat.audio, dialogueId);
+                          playAudio(
+                            chat.audio,
+                            `${activeScene.id}-dialogue-${idx}`,
+                          );
                         }}
                         style={[
                           styles.bubble,
                           isMe ? styles.bubbleRight : styles.bubbleLeft,
-                          isActive && { borderColor: activeScene.accent },
+                          isMe && { backgroundColor: `${activeScene.accent}17`, borderColor: `${activeScene.accent}39` },
+                          isActive && {
+                            borderColor: activeScene.accent,
+                          },
                         ]}
                       >
-                        <AppText
-                          variant="label"
-                          style={[
-                            styles.charLabel,
-                            { color: activeScene.accent },
-                          ]}
-                        >
-                          {chat.char}
-                        </AppText>
+                        <View style={styles.bubbleHeader}>
+                          <AppText variant="label" style={[styles.bubbleChar, { color: activeScene.accent }]}>{chat.char}</AppText>
+                          {isActive ? <AudioLines size={17} color={activeScene.accent} strokeWidth={2} /> : <Volume2 size={17} color={activeScene.accent} strokeWidth={1.7} />}
+                        </View>
                         <AppText
                           variant="koreanSecondary"
                           script="korean"
-                          style={styles.krText}
+                          style={styles.bubbleKr}
                         >
                           {chat.kr}
                         </AppText>
                         <AppText
                           variant="bodySecondary"
                           tone="muted"
-                          style={styles.frText}
+                          style={styles.bubbleFr}
                         >
                           {chat.fr}
                         </AppText>
@@ -633,7 +662,7 @@ export default function RomanceDating() {
                   >
                     <AppText
                       variant="label"
-                      style={[styles.charLabel, { color: activeScene.accent }]}
+                      style={[styles.bubbleChar, { color: activeScene.accent }]}
                     >
                       {activeScene.dialogue[visibleMessages]?.char}
                     </AppText>
@@ -661,42 +690,42 @@ export default function RomanceDating() {
                   </View>
                 )}
 
-                <AnimatedAppText
-                  variant="caption"
-                  align="center"
-                  lineContract="fluid"
-                  style={[
-                    styles.tapHint,
-                    shouldHighlightHint && {
-                      color: activeScene.accent,
-                      opacity: tapHintPulse.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0.45, 1],
-                      }),
-                      transform: [
-                        {
-                          scale: tapHintPulse.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [1, 1.03],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  {visibleMessages >= activeScene.dialogue.length
-                    ? VOC_DIALOGUE_COPY.restart
-                    : isTyping
-                      ? VOC_DIALOGUE_COPY.typing
-                      : VOC_DIALOGUE_COPY.continue}
-                </AnimatedAppText>
-              </Pressable>
+                <Pressable accessibilityRole="button" accessibilityState={{ disabled: isTyping }} onPress={advanceDialogue} disabled={isTyping}
+                  style={[styles.advanceButton, { borderColor: `${activeScene.accent}55`, backgroundColor: `${activeScene.accent}12` }]}>
+                  <AnimatedAppText
+                    variant="caption"
+                    align="center"
+                    lineContract="fluid"
+                    style={[
+                      styles.tapHint,
+                      shouldHighlightHint && {
+                        color: activeScene.accent,
+                        opacity: tapHintPulse.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0.45, 1],
+                        }),
+                        transform: [
+                          {
+                            scale: tapHintPulse.interpolate({
+                              inputRange: [0, 1],
+                              outputRange: [1, 1.03],
+                            }),
+                          },
+                        ],
+                      },
+                    ]}
+                  >
+                    {hintText}
+                  </AnimatedAppText>
+                  {!isTyping && <ChevronRight size={18} color={activeScene.accent} strokeWidth={1.8} />}
+                </Pressable>
+              </View>
             </BlurView>
           </Animated.View>
 
-          {/* ROMANCE TOOLBOX */}
           <View style={styles.toolbox}>
             <View style={styles.toolboxTitleRow}>
+              <View style={[styles.sectionMarker, { backgroundColor: activeScene.accent }]} />
               <AppText variant="sectionTitle" style={styles.toolboxTitle}>
                 Expressions clés
               </AppText>
@@ -708,7 +737,7 @@ export default function RomanceDating() {
               />
             </View>
 
-            <View style={styles.vocabGrid}>
+            <View style={[styles.vocabGrid, twoColumns && styles.vocabGridWide]}>
               {activeScene.expressions.map((exp, i) => {
                 const cardId = `${activeScene.id}-${i}`;
                 const isActive = selectedWord === cardId;
@@ -716,14 +745,17 @@ export default function RomanceDating() {
                 return (
                   <Pressable
                     key={cardId}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${translate("ÉCOUTER")} · ${exp.word} · ${translate(exp.mean)}`}
                     onPress={() => playAudio(exp.audio, cardId)}
                     style={({ pressed }) => [
                       styles.vocabPressable,
+                      twoColumns && styles.vocabPressableWide,
                       pressed && { transform: [{ scale: 0.985 }] },
                     ]}
                   >
                     <BlurView
-                      intensity={25}
+                      intensity={14}
                       tint="dark"
                       style={[
                         styles.vocabCard,
@@ -732,22 +764,16 @@ export default function RomanceDating() {
                         },
                       ]}
                     >
-                      <View
-                        style={[
-                          styles.vocabAccent,
-                          {
-                            backgroundColor: activeScene.accent,
-                            opacity: isActive ? 1 : 0.75,
-                          },
-                        ]}
+                      <LinearGradient
+                        colors={[isActive ? `${activeScene.accent}29` : `${activeScene.accent}13`, "transparent"]}
+                        start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                        style={ABSOLUTE_FILL} pointerEvents="none"
                       />
-                      <View style={styles.vocabContent}>
+
+                      <View style={[styles.vocabContent, compact && styles.vocabContentCompact]}>
                         <View style={styles.vocabTopRow}>
                           <View
-                            style={{
-                              flex: 1,
-                              minWidth: RESPONSIVE_AUDIO_COPY_MIN_WIDTH,
-                            }}
+                            style={styles.vocabAudioCopy}
                           >
                             <AppText
                               variant="koreanPrimary"
@@ -771,28 +797,12 @@ export default function RomanceDating() {
                             style={[
                               styles.listenPill,
                               {
-                                backgroundColor: `${activeScene.accent}20`,
-                                borderColor: `${activeScene.accent}55`,
+                                backgroundColor: `${activeScene.accent}${isActive ? "36" : "1C"}`,
+                                borderColor: `${activeScene.accent}${isActive ? "C0" : "60"}`,
                               },
                             ]}
                           >
-                            <AppText
-                              variant="caption"
-                              lineContract="singleLine"
-                              style={[
-                                styles.listenIcon,
-                                { color: activeScene.accent },
-                              ]}
-                            >
-                              {isActive ? "●" : "▶"}
-                            </AppText>
-                            <AppText
-                              variant="label"
-                              lineContract="singleLine"
-                              style={styles.listenText}
-                            >
-                              ÉCOUTER
-                            </AppText>
+                            {isActive ? <AudioLines size={22} strokeWidth={2} color={activeScene.accent} /> : <Volume2 size={22} strokeWidth={1.8} color={activeScene.accent} />}
                           </View>
                         </View>
 
@@ -821,215 +831,57 @@ export default function RomanceDating() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
-  bg: { flex: 1, position: "relative" },
-  bgLayer: {
-    ...ABSOLUTE_FILL,
-  },
-  overlay: {
-    ...ABSOLUTE_FILL,
-  },
-  scroll: {
-    paddingHorizontal: 20,
-    paddingBottom: 110,
-  },
-
-  topNav: {
-    paddingTop: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
-    marginBottom: 24,
-  },
-  backCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "rgba(255,255,255,0.08)",
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
-  },
-  backArrow: { color: "#fff", marginTop: -2 },
-  navEyebrow: {},
-  navTitleWrap: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  navTitle: {
-    color: "#F5F7FA",
-    opacity: 0.94,
-  },
-
-  sceneTabs: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 24,
-  },
-  tab: {
-    minHeight: 46,
-    minWidth: 94,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(4,8,18,0.58)",
-  },
-  tabText: {
-    color: COLORS.muted,
-    textAlign: "center",
-  },
-
-  mainCard: {
-    borderRadius: 28,
-    padding: 22,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.16)",
-    backgroundColor: "rgba(4,8,18,0.62)",
-    boxShadow: "0px 18px 38px rgba(0,0,0,0.30)",
-  },
-  sceneCategory: {
-    marginBottom: 2,
-  },
-  sceneTitle: {
-    color: COLORS.txt,
-    marginBottom: 10,
-  },
-  sceneDesc: {
-    color: COLORS.muted,
-    fontStyle: "italic",
-    marginTop: 8,
-    marginBottom: 26,
-  },
-
-  chatContainer: { gap: 16 },
-  bubble: {
-    maxWidth: "90%",
-    padding: 17,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.10)",
-  },
-  bubbleLeft: {
-    alignSelf: "flex-start",
-    backgroundColor: "rgba(6,11,20,0.74)",
-    borderBottomLeftRadius: 6,
-  },
-  bubbleRight: {
-    alignSelf: "flex-end",
-    backgroundColor: "rgba(255,255,255,0.10)",
-    borderBottomRightRadius: 6,
-  },
-  charLabel: {
-    marginBottom: 6,
-  },
-  krText: {
-    color: COLORS.txt,
-    marginBottom: 4,
-  },
-  frText: { color: COLORS.muted },
-
-  typingBubble: {
-    minWidth: 92,
-    paddingVertical: 15,
-  },
-  typingDots: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    paddingTop: 2,
-  },
-  dot: {
-    width: 7,
-    height: 7,
-    borderRadius: 999,
-    opacity: 0.85,
-  },
-  tapHint: {
-    alignSelf: "stretch",
-    flexShrink: 1,
-    paddingHorizontal: 8,
-    color: "rgba(255,255,255,0.48)",
-    marginTop: 8,
-  },
-
-  toolbox: {
-    marginTop: 36,
-  },
-  toolboxTitleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    marginBottom: 18,
-  },
-  toolboxTitle: {
-    color: COLORS.txt,
-  },
-  toolboxLine: {
-    flex: 1,
-    height: 1,
-    opacity: 0.38,
-  },
-
-  vocabGrid: {
-    gap: 12,
-  },
+  bg: { flex: 1, position: "relative", overflow: "hidden" },
+  bgLayer: { ...ABSOLUTE_FILL },
+  overlay: { ...ABSOLUTE_FILL },
+  scroll: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 48 },
+  topNav: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 22 },
+  brandGroup: { flexDirection: "row", alignItems: "center", gap: 9, flex: 1, minWidth: 0 },
+  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  navTitle: { color: COLORS.txt },
+  collectionHeading: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },
+  collectionHeadingText: { color: COLORS.txt, flexShrink: 1 },
+  sectionMarker: { width: 3, height: 18, borderRadius: 2, flexShrink: 0 },
+  tabContainer: { flexDirection: "row", gap: 8, marginBottom: 20, alignItems: "stretch" },
+  tabsStacked: { flexDirection: "column" },
+  tab: { flex: 1, minWidth: 0, minHeight: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, paddingVertical: 10, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.35)", backgroundColor: "rgba(25,27,51,0.78)" },
+  tabStacked: { flex: 0, width: "100%" },
+  tabText: { color: COLORS.muted, textAlign: "center" },
+  glassCard: { borderRadius: 24, padding: 18, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, backgroundColor: "rgba(21,24,44,0.75)" },
+  glassCompact: { padding: 14 },
+  cardHeader: { gap: 3, marginBottom: 10 },
+  krLabel: { marginBottom: 1 },
+  sceneMainTitle: { color: COLORS.txt },
+  sceneDesc: { color: COLORS.muted, marginBottom: 20 },
+  dialogueList: { gap: 12 },
+  bubble: { maxWidth: "94%", minWidth: 0, padding: 13, borderRadius: 17, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.30)" },
+  bubbleLeft: { alignSelf: "flex-start", backgroundColor: "rgba(30,34,56,0.84)", borderBottomLeftRadius: 6 },
+  bubbleRight: { alignSelf: "flex-end", backgroundColor: "rgba(255,255,255,0.10)", borderBottomRightRadius: 6 },
+  bubbleHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 5 },
+  bubbleChar: { flexShrink: 1 },
+  bubbleKr: { color: COLORS.txt, marginBottom: 5 },
+  bubbleFr: { color: COLORS.muted },
+  typingBubble: { minWidth: 92, paddingVertical: 12 },
+  typingDots: { flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 4 },
+  dot: { width: 6, height: 6, borderRadius: 3, opacity: 0.85 },
+  advanceButton: { minHeight: 44, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth, flexDirection: "row", alignItems: "center", justifyContent: "center", paddingHorizontal: 10, paddingVertical: 8, gap: 8, marginTop: 2 },
+  tapHint: { flexShrink: 1, color: COLORS.muted },
+  toolbox: { marginTop: 28 },
+  toolboxTitleRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },
+  toolboxTitle: { color: COLORS.txt, flexShrink: 1 },
+  toolboxLine: { flex: 1, minWidth: 8, height: StyleSheet.hairlineWidth, opacity: 0.48 },
+  vocabGrid: { gap: 12 },
+  vocabGridWide: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "stretch" },
   vocabPressable: { width: "100%" },
-  vocabCard: {
-    borderRadius: 22,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(4,8,18,0.70)",
-    boxShadow: "0px 10px 26px rgba(0,0,0,0.22)",
-  },
-  vocabAccent: {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: 3,
-  },
-  vocabContent: {
-    padding: 20,
-  },
-  vocabTopRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "flex-start",
-    gap: 12,
-    marginBottom: 12,
-  },
-  vocabKr: {
-    color: COLORS.txt,
-    marginBottom: 2,
-  },
+  vocabPressableWide: { width: "48.5%" },
+  vocabCard: { flex: 1, borderRadius: 20, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.32)", backgroundColor: "rgba(22,25,46,0.84)" },
+  vocabContent: { padding: 16 },
+  vocabContentCompact: { padding: 13 },
+  vocabTopRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  vocabAudioCopy: { flex: 1, minWidth: 0, gap: 2 },
+  vocabKr: { color: COLORS.txt },
   vocabRom: {},
-  vocabMean: {
-    color: COLORS.txt,
-    marginBottom: 4,
-  },
+  vocabMean: { color: COLORS.txt, marginBottom: 4 },
   vocabCtx: { color: COLORS.muted },
-  listenPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-  },
-  listenIcon: {},
-  listenText: {
-    color: "rgba(255,255,255,0.84)",
-  },
+  listenPill: { width: 44, height: 44, flexShrink: 0, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth, borderRadius: 22 },
 });
