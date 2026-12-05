@@ -169,18 +169,19 @@ function SpatialCard({
     const distance = Math.abs(d);
     // Space the four projected cards along the orbit, without hiding peripheral labels.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.48, -0.30, 0, 0.315, 0.50, 0.66]) * stageHeight;
+      [-0.46, -0.31, 0, 0.31, 0.52, 0.68]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.055, 0.01, 0, 0.015, 0.045, 0.075]) * stageWidth;
-    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.73, 0.60, 0.48]);
-    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.64, 0.62, 0.58]);
+      [0.085, 0.030, 0, 0.030, 0.085, 0.12]) * stageWidth;
+    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.88, 0.78, 0.60]);
+    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
     // Counter the apparent leftward shift of the focal card under perspective.
     // Fade this correction towards the peripheral cards to retain the original arc.
     const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.88, 1, 0.88, 0.72, 0]);
-    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-15, -6, -5, 5, 9, 17]);
-    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [15, 9, 23, 7, 9, 15]);
-    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [7, 4, 3, -4, -4, -7]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.58, 1, 0.58, 0.32, 0]);
+    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-20, -8, -5, 8, 15, 22]);
+    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [16, 11, 23, 10, 14, 18]);
+    const skew = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [3, 1.5, 0, -1.5, -3, -3]);
+    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [13, 7, 3, -7, -13, -16]);
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
@@ -191,6 +192,7 @@ function SpatialCard({
         { rotateY: `${reduceMotion ? 0 : yaw}deg` },
         { rotateX: `${reduceMotion ? 0 : pitch}deg` },
         { rotateZ: `${reduceMotion ? 0 : roll}deg` },
+        { skewY: `${reduceMotion ? 0 : skew}deg` },
         { scale },
         { scaleY: verticalScale },
       ],
@@ -207,7 +209,12 @@ function SpatialCard({
   });
   const simpleTitleStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
-    return { opacity: interpolate(Math.abs(d), [0, 0.18, 0.65, 2.5], [0, 0, 1, 1]) };
+    const distance = Math.abs(d);
+    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
+    return {
+      opacity: interpolate(distance, [0, 0.18, 0.65, 2.5], [0, 0, 1, 1]),
+      transform: [{ scaleY: 1 / verticalScale }],
+    };
   });
   const peripheralStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
