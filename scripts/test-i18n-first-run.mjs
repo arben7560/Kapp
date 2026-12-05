@@ -452,9 +452,7 @@ test('all literal onboarding translation keys resolve in both languages', () => 
     'hero.welcome', 'hero.subtitle', 'hero.badge', 'hero.choose', 'hero.chooseHint',
     'flow.title', 'flow.subtitle', 'flow.returnWelcome',
     'flow.chooseSceneLabel', 'flow.startSceneLabel', 'flow.tapToStart', 'flow.hubHint',
-    'flow.hubButton', 'flow.hubAlternative', 'flow.hubButtonDescription', 'flow.start', 'flow.back',
-    'flow.chosen', 'flow.approach', 'flow.guidedTitle', 'flow.guidedDescription',
-    'flow.textTitle', 'flow.textDescription',
+    'flow.hubButton', 'flow.hubAlternative', 'flow.hubButtonDescription',
   ]) assert.ok(keys.has(key), key);
 });
 
@@ -470,7 +468,7 @@ test('return from scene selection opens welcome directly without replaying logo 
   entry.unmount();
 });
 
-test('canonical scenes preserve all four Korean phrases and both navigation modes', () => {
+test('canonical scenes preserve all four Korean phrases and both lesson routes', () => {
   const file = source('app/onboarding.tsx');
   const values = {};
   walk(file, (node) => {
@@ -523,4 +521,28 @@ test('account language settings are outside guest/connected conditions', () => {
     }
   });
   assert.equal(found, true);
+});
+
+test('onboarding launches guided missions directly and offers expressions inside each scene', () => {
+  const onboarding = source('app/onboarding.tsx').getText();
+  assert.match(onboarding, /router\.push\(\{ pathname: ROUTES\[scene\]\.guided, params: \{ mode: "guided" \}/u);
+  assert.match(onboarding, /onStart=\{openImmersion\}/u);
+  assert.ok(!onboarding.includes('setStep("mode")'));
+  const header = source('components/immersion/GuidedMissionsHeader.tsx').getText();
+  assert.ok(header.includes('t("flow.immersionTab")'));
+  assert.ok(header.includes('t("flow.textTitle")'));
+  for (const locale of ['fr', 'ja']) {
+    assert.ok(resources[locale].onboarding.flow.immersionTab.trim());
+    assert.ok(resources[locale].onboarding.flow.textTitle.trim());
+  }
+  for (const [file, panel] of [
+    ['cafeMissions', 'CafeExpressionsPanel'], ['metroMissions', 'MetroExpressionsPanel'],
+    ['restaurantMissions', 'RestaurantExpressionsPanel'], ['aeroportMissions', 'AirportExpressionsPanel'],
+  ]) {
+    const missions = source(`app/lesson/${file}.tsx`).getText();
+    assert.ok(missions.includes('section === "expressions"'));
+    assert.ok(missions.includes(`<${panel} />`));
+    assert.ok(missions.includes('onSectionChange={setSection}'));
+    assert.ok(missions.includes('canOpenImmersionMission'));
+  }
 });
