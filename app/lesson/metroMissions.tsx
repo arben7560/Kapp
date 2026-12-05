@@ -1,14 +1,14 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { GuidedMissionsHeader } from "../../components/immersion/GuidedMissionsHeader";
+import { GuidedMissionsHeader, type ImmersionSection } from "../../components/immersion/GuidedMissionsHeader";
+import { MetroExpressionsPanel } from "./metro";
 import {
   GuidedMissionsScaffold,
   type GuidedMissionsGridLayout,
@@ -53,7 +53,7 @@ const METRO_CARD_BACKGROUNDS: Record<string, { uri: string }> = {
   },
 };
 
-const BG_DEEP = "#050508";
+const BG_DEEP = "#090617";
 const CYAN = "#22D3EE";
 const METRO_VOCAL_MISSION_ID = "ask-direction";
 const COMING_SOON_MISSION_IDS = new Set(["myeongdong-itaewon"]);
@@ -71,6 +71,7 @@ function MetroMissionsContent() {
   const [selectedMission, setSelectedMission] =
     React.useState<MetroMission | null>(null);
   const responsive = useResponsiveLayout({ maxWidth: 900 });
+  const [section, setSection] = React.useState<ImmersionSection>("missions");
   const completeMissions = metroMissions.filter(
     (mission) => mission.missionKind === "complete",
   );
@@ -168,20 +169,14 @@ function MetroMissionsContent() {
   const isVocalMission = selectedMission?.id === METRO_VOCAL_MISSION_ID;
 
   return (
-    <ResponsiveImmersiveBackground source={metroBackground} style={styles.background}>
-      <BlurView
-        intensity={22}
-        tint="dark"
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
+    <ResponsiveImmersiveBackground source={metroBackground} style={styles.background} blurRadius={12}>
+      <StatusBar hidden />
       <LinearGradient
-        colors={["rgba(2,3,6,0.42)", "rgba(2,3,6,0.64)", "rgba(2,3,6,0.92)"]}
+        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
-      <View style={[styles.ambientGlow, { backgroundColor: `${CYAN}0E` }]} />
 
       <SafeAreaView style={styles.safe}>
         <GuidedMissionsScaffold
@@ -193,10 +188,14 @@ function MetroMissionsContent() {
               intro="Apprends à te déplacer en métro en immersion"
               landscape={isLandscape}
               onBack={handleBack}
+              section={section}
+              onSectionChange={setSection}
               title="Métro"
             />
           )}
-          renderMissions={({ columns, gap, isLandscape, itemStyle }) => (
+          renderMissions={({ columns, gap, isLandscape, itemStyle }) => section === "expressions" ? (
+            <MetroExpressionsPanel />
+          ) : (
             <>
             <MissionCollectionSectionHeader
               first
