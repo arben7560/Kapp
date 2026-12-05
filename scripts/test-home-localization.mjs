@@ -136,6 +136,8 @@ test("Home TSX and provider transpile without syntax diagnostics", () => {
     "../app/(tabs)/index.tsx",
     "../lib/i18n/HomeLocalizationProvider.tsx",
     "../lib/i18n/homeText.ts",
+    "../lib/hubProgress.ts",
+    "../app/progression.tsx",
   ]) {
     const code = read(source);
     const result = ts.transpileModule(code, {
@@ -149,5 +151,37 @@ test("Home TSX and provider transpile without syntax diagnostics", () => {
     });
     const errors = (result.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error);
     assert.deepEqual(errors, [], "Syntax errors in " + source);
+  }
+});
+
+test("redesigned Home preserves every published destination and uses measured progress", () => {
+  const home = read("../app/(tabs)/index.tsx");
+  const progress = read("../lib/hubProgress.ts");
+  const detail = read("../app/progression.tsx");
+  const stack = read("../app/(tabs)/_layout.tsx");
+  assert.doesNotMatch(stack, /<Tabs\b/u);
+  for (const [route, file] of [
+    ["/hangul", "app/(tabs)/hangul/index.tsx"],
+    ["/grammar", "app/(tabs)/grammar/index.tsx"],
+    ["/voc", "app/(tabs)/voc/index.tsx"],
+    ["/comptage", "app/(tabs)/comptage/index.tsx"],
+    ["/listen", "app/(tabs)/listen.tsx"],
+    ["/speak", "app/(tabs)/speak.tsx"],
+    ["/account", "app/account/index.tsx"],
+    ["/streak", "app/streak.tsx"],
+    ["/progression", "app/progression.tsx"],
+    ...["cafeMissions", "metroMissions", "restaurantMissions", "aeroportMissions"].map(name => ["/lesson/" + name, "app/lesson/" + name + ".tsx"]),
+  ]) {
+    assert.ok(read("../" + file).length, route);
+    assert.ok((home + progress + detail).includes(JSON.stringify(route)), route);
+  }
+  assert.doesNotMatch(home, /"\/classificateur"/u);
+  assert.match(home, /getHubProgress\(progress\)/u);
+  assert.match(detail, /getHubProgress\(progress\)/u);
+  assert.match(progress, /getMissionMasteryProgress\(/u);
+  assert.match(progress, /getGrammarJourneyCompletion\(/u);
+  assert.match(home, /router\.push\(\{ pathname: scene\.route, params: \{ mode: "guided" \}/u);
+  for (const source of ["Ta progression", "CONTINUER", "EXPLORER", "IMMERSIONS", "Expression orale", "Activités suivies"]) {
+    assert.notEqual(translate(source), source);
   }
 });
