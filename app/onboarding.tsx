@@ -640,9 +640,12 @@ export default function OnboardingScreen() {
                         rx={heroRadius - 0.55} fill="none" stroke="url(#modeHeroRim)" strokeWidth={1.1} />
                     </Svg>
                   </View>
-                  <View style={styles.modeHeroCopy}>
+                  <View style={[styles.modeHeroCopy, compact && styles.modeHeroCopyCompact]}>
                     <AppText script={uiScript} variant="sectionLabel" style={{ color: selectedSceneData.accent }}>
                       {selectedCopy.eyebrow}
+                    </AppText>
+                    <AppText script={uiScript} variant="bodySecondary" lineContract="twoLines" style={styles.modeHeroDescription}>
+                      {selectedCopy.modeDescription}
                     </AppText>
                   </View>
                 </View>
@@ -839,16 +842,18 @@ const styles = StyleSheet.create({
   modeTitle: { color: WHITE },
   modeHero: { position: "relative", width: "100%" },
   modeHeroSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222", justifyContent: "flex-end" },
-  modeHeroCopy: { padding: 24 },
+  modeHeroCopy: { padding: 24, gap: 4 },
+  modeHeroCopyCompact: { padding: 16 },
+  modeHeroDescription: { color: "rgba(255,255,255,0.88)" },
   modeChoices: { gap: 16 },
   modeChoice: {
     minHeight: 76, borderRadius: 24, borderWidth: 1,
-    borderColor: "rgba(209,195,244,0.17)", backgroundColor: "rgba(14,10,30,0.72)",
+    borderColor: "rgba(209,195,244,0.17)", backgroundColor: "rgba(14,10,30,0.32)",
     paddingHorizontal: 16, paddingVertical: 16,
     flexDirection: "row", alignItems: "center", gap: 16,
   },
   modeChoiceCompact: { minHeight: 64, paddingVertical: 8, gap: 8 },
-  modeChoiceActive: { borderColor: "rgba(113,200,215,0.48)", backgroundColor: "rgba(30,57,72,0.57)" },
+  modeChoiceActive: { borderColor: "rgba(113,200,215,0.48)", backgroundColor: "rgba(73,154,174,0.13)" },
   modeChoiceCopy: { flex: 1 },
   modeChoiceTitle: { color: WHITE },
   modeChoiceText: { color: "rgba(235,231,247,0.73)", marginTop: 4 },
