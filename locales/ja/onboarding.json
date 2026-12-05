@@ -37,7 +37,8 @@
     "tapToStart": "タップして始める",
     "hubButton": "学習ハブを開く",
     "hubAlternative": "自由に学ぶこともできます",
-    "hubButtonDescription": "ハングル・単語・学習の進捗"
+    "hubButtonDescription": "ハングル・単語・学習の進捗",
+    "immersionTab": "イマージョン"
   },
   "scenes": {
     "cafe": {
