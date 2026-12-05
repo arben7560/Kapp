@@ -763,7 +763,15 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.spatialScreen}>
       <StatusBar hidden />
-      <SpatialBackground />
+      {/* Previous violet background remains available through SpatialBackground. */}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <ResponsiveImmersiveImage
+          source={require("../assets/images/hero.jpg")}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          contentPosition="center"
+        />
+      </View>
       <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
         <ScrollView
           style={styles.spatialScroll}
