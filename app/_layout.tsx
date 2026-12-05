@@ -261,6 +261,7 @@ export default function RootLayout() {
                           <Stack.Screen name="account" />
                           <Stack.Screen name="premium" />
                           <Stack.Screen name="streak" />
+                          <Stack.Screen name="progression" />
                           <Stack.Screen name="(tabs)" />
                           <Stack.Screen
                             name="listen/teacherIA"
