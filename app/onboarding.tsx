@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { BookOpen, ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
@@ -23,10 +23,10 @@ import {
 } from "react-native-safe-area-context";
 
 import Animated, {
-  cancelAnimation, Easing, interpolate, useAnimatedStyle, useSharedValue, withTiming,
+  cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 
 const SCENE_BACKGROUND = require("../assets/images/onboarding-scene-v2.webp");
@@ -164,26 +164,33 @@ function SpatialCard({
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const copy = t(`scenes.${scene.key}`, { returnObjects: true });
   const Icon = SCENE_ICONS[scene.key];
+  const radius = Math.max(16, Math.min(28, cardWidth * 0.092));
+  const glowPadding = 36;
+  const glowWidth = cardWidth + glowPadding * 2;
+  const glowHeight = cardHeight + glowPadding * 2;
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
+    // Nonlinear spacing and progressively flattened cards describe a vertical arc.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.40, -0.275, 0, 0.285, 0.475, 0.62]) * stageHeight;
+      [-0.46, -0.31, 0, 0.32, 0.50, 0.65]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.065, 0.028, 0, 0.01, 0.05, 0.09]) * stageWidth;
-    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.77, 0.62, 0.53]);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.66, 1, 0.65, 0.48, 0]);
-    const tilt = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [9, 6, 3, -4, -5, -7]);
+      [0.09, 0.045, 0, 0.015, 0.065, 0.105]) * stageWidth;
+    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.78, 0.66, 0.52]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.67, 1, 0.65, 0.46, 0]);
+    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-38, -26, -5, 28, 38, 48]);
+    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [26, 22, 23, 18, 19, 25]);
+    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [8, 6, 3, -4, -5, -7]);
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
       transform: [
         { translateX: reduceMotion ? 0 : x },
         { translateY: y },
-        { perspective: 900 },
-        { rotateX: `${reduceMotion ? 0 : -d * 4}deg` },
-        { rotateY: `${reduceMotion ? 0 : -7 + distance * 2}deg` },
-        { rotateZ: `${reduceMotion ? 0 : tilt}deg` },
+        { perspective: Math.max(240, cardWidth * 1.28) },
+        { rotateY: `${reduceMotion ? 0 : yaw}deg` },
+        { rotateX: `${reduceMotion ? 0 : pitch}deg` },
+        { rotateZ: `${reduceMotion ? 0 : roll}deg` },
         { scale },
       ],
     };
@@ -208,16 +215,31 @@ function SpatialCard({
         animatedStyle,
       ]}
     >
-      <Animated.View pointerEvents="none" style={[styles.spatialCardGlow, activeStyle]}>
-        <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <Animated.View pointerEvents="none" style={[
+        styles.spatialCardGlow,
+        { left: -glowPadding, top: -glowPadding, width: glowWidth, height: glowHeight },
+        activeStyle,
+      ]}>
+        <Svg width={glowWidth} height={glowHeight} viewBox={`0 0 ${glowWidth} ${glowHeight}`}>
           <Defs>
-            <RadialGradient id={`cardGlow${index}`} cx="31%" cy="52%" rx="64%" ry="54%">
-              <Stop offset="0" stopColor="#A478FF" stopOpacity={0.62} />
-              <Stop offset="0.53" stopColor="#8954DA" stopOpacity={0.34} />
-              <Stop offset="1" stopColor="#8954DA" stopOpacity={0} />
-            </RadialGradient>
+            <SvgLinearGradient id={`outerNeon${index}`} x1="0%" y1="0%" x2="100%" y2="60%">
+              <Stop offset="0" stopColor="#F4B5ED" stopOpacity={0.95} />
+              <Stop offset="0.22" stopColor="#A477FF" stopOpacity={0.9} />
+              <Stop offset="0.58" stopColor="#8960D6" stopOpacity={0.18} />
+              <Stop offset="1" stopColor="#D593C8" stopOpacity={0.42} />
+            </SvgLinearGradient>
           </Defs>
-          <Rect width="100" height="100" fill={`url(#cardGlow${index})`} />
+          {/* Only rounded strokes: no filled rectangle, shadow layer or clipped gradient. */}
+          {[64, 56, 48, 40, 34, 28, 22, 16, 12, 8, 5, 3].map((strokeWidth, layer) => (
+            <Rect key={strokeWidth}
+              x={glowPadding + 1} y={glowPadding + 1}
+              width={cardWidth - 2} height={cardHeight - 2}
+              rx={radius} ry={radius} fill="none"
+              stroke={`url(#outerNeon${index})`}
+              strokeWidth={strokeWidth}
+              strokeOpacity={[0.008, 0.012, 0.017, 0.025, 0.034, 0.045, 0.055, 0.07, 0.08, 0.10, 0.13, 0.18][layer]}
+            />
+          ))}
         </Svg>
       </Animated.View>
       <Pressable
@@ -225,7 +247,7 @@ function SpatialCard({
         accessibilityLabel={t("flow.chooseSceneLabel", { scene: copy.title })}
         accessibilityState={{ selected }}
         onPress={onPress}
-        style={styles.spatialCardSurface}
+        style={[styles.spatialCardSurface, { borderRadius: radius }]}
       >
         <Image
           source={scene.image}
@@ -239,25 +261,38 @@ function SpatialCard({
             contentPosition="right center" cachePolicy="memory-disk" blurRadius={3} />
         </Animated.View>
         <LinearGradient
-          colors={["#171226", "rgba(17,13,31,0.93)", "rgba(16,12,25,0.52)", "rgba(13,10,23,0.10)"]}
-          locations={[0, 0.31, 0.59, 1]}
+          colors={["#151222", "rgba(17,13,28,0.94)", "rgba(16,12,25,0.40)", "rgba(13,10,23,0.05)"]}
+          locations={[0, 0.27, 0.60, 1]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
           style={StyleSheet.absoluteFill}
         />
         <LinearGradient
-          colors={["rgba(17,11,30,0.12)", "transparent", "rgba(20,13,39,0.46)"]}
+          colors={["rgba(17,11,30,0.08)", "transparent", "rgba(20,13,39,0.28)"]}
           locations={[0, 0.45, 1]}
           style={StyleSheet.absoluteFill}
         />
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.spatialActiveBorder, activeStyle]}>
-          <LinearGradient
-            colors={["rgba(218,160,240,0.40)", "transparent", "rgba(133,83,238,0.28)"]}
-            locations={[0, 0.31, 1]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0.9, y: 1 }}
-            style={StyleSheet.absoluteFill}
-          />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, activeStyle]}>
+          <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
+            <Defs>
+              <SvgLinearGradient id={`rim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
+                <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
+                <Stop offset="0.22" stopColor="#BA96F5" stopOpacity={0.95} />
+                <Stop offset="0.52" stopColor="#8D78AE" stopOpacity={0.65} />
+                <Stop offset="0.82" stopColor="#C28EBB" stopOpacity={0.7} />
+                <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
+              </SvgLinearGradient>
+              <RadialGradient id={`innerLight${index}`} cx="0%" cy="0%" rx="62%" ry="85%">
+                <Stop offset="0" stopColor="#E5A4E8" stopOpacity={0.30} />
+                <Stop offset="0.36" stopColor="#AC83F2" stopOpacity={0.12} />
+                <Stop offset="1" stopColor="#A078DC" stopOpacity={0} />
+              </RadialGradient>
+            </Defs>
+            <Rect width={cardWidth} height={cardHeight} rx={radius}
+              fill={`url(#innerLight${index})`} />
+            <Rect x={0.75} y={0.75} width={cardWidth - 1.5} height={cardHeight - 1.5}
+              rx={radius - 0.75} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.5} />
+          </Svg>
         </Animated.View>
         <View style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }]}>
           <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
@@ -278,46 +313,73 @@ function SpatialCard({
 }
 
 function SpatialCarousel({
-  selectedScene, onSelect, width, height, reduceMotion,
+  selectedScene, onSelect, position, width, height, reduceMotion,
 }: {
-  selectedScene: SceneKey; onSelect: (scene: SceneKey) => void;
+  selectedScene: SceneKey; onSelect: (scene: SceneKey) => void; position: SharedValue<number>;
   width: number; height: number; reduceMotion: boolean;
 }) {
-  const position = useSharedValue(SPATIAL_ORDER.findIndex((scene) => scene.key === selectedScene));
-  const settled = useRef(SPATIAL_ORDER.findIndex((scene) => scene.key === selectedScene));
-  const dragStart = useRef(settled.current);
-  const step = Math.max(48, height * 0.26);
-  const cardWidth = Math.min(width * 0.76, height * 0.76, 420);
-  const cardHeight = Math.min(cardWidth * 0.50, height * 0.34);
-  const selectAt = (index: number) => {
-    settled.current = index;
-    position.value = reduceMotion ? index : withTiming(index, {
-      duration: 330, easing: Easing.out(Easing.cubic),
-    });
+  const dragStart = useRef(0);
+  const step = Math.max(44, height * 0.28);
+  const cardWidth = Math.min(width * 0.83, height * 0.82, 440);
+  const cardHeight = Math.min(cardWidth * 0.52, height * 0.34);
+  const notifyIndex = useCallback((index: number) => {
     onSelect(SPATIAL_ORDER[wrapIndex(index)].key);
+  }, [onSelect]);
+
+  // The selected scene follows the nearest card during both drag and momentum.
+  useAnimatedReaction(
+    () => Math.round(position.value),
+    (current, previous) => {
+      if (current !== previous) runOnJS(notifyIndex)(current);
+    },
+    [notifyIndex],
+  );
+
+  const settle = (target: number) => {
+    cancelAnimation(position);
+    position.value = reduceMotion ? target : withTiming(target, {
+      duration: 230, easing: Easing.out(Easing.cubic),
+    });
   };
   const selectCard = (index: number) => {
-    const delta = wrapIndex(index - wrapIndex(settled.current) + 1) - 1;
-    selectAt(settled.current + delta);
+    const current = position.value;
+    const target = index + 4 * Math.round((current - index) / 4);
+    settle(target);
   };
   const pan = PanResponder.create({
     onMoveShouldSetPanResponderCapture: (_, gesture) =>
-      Math.abs(gesture.dy) > 7 && Math.abs(gesture.dy) > Math.abs(gesture.dx) * 1.2,
-    onPanResponderGrant: () => {
+      Math.abs(gesture.dy) > 5 && Math.abs(gesture.dy) > Math.abs(gesture.dx) * 1.15,
+    onPanResponderGrant: (_, gesture) => {
       cancelAnimation(position);
-      dragStart.current = position.value;
+      dragStart.current = position.value + gesture.dy / step;
     },
     onPanResponderMove: (_, gesture) => {
-      position.value = dragStart.current - Math.min(1.25, Math.max(-1.25, gesture.dy / step));
+      // Unbounded travel: a single drag can pass any number of cards.
+      position.value = dragStart.current - gesture.dy / step;
     },
     onPanResponderRelease: (_, gesture) => {
-      const travel = -gesture.dy / step;
-      const velocity = Math.max(-0.45, Math.min(0.45, -gesture.vy * 0.23));
-      const projected = Math.round(dragStart.current + travel + velocity);
-      const origin = Math.round(dragStart.current);
-      selectAt(Math.max(origin - 1, Math.min(origin + 1, projected)));
+      const current = dragStart.current - gesture.dy / step;
+      position.value = current;
+      if (reduceMotion) {
+        settle(Math.round(current));
+        return;
+      }
+      // PanResponder velocity is logical units/ms; withDecay uses units/sec.
+      const velocity = Math.max(-18, Math.min(18, -gesture.vy * 1000 / step));
+      if (Math.abs(velocity) < 0.35) {
+        settle(Math.round(current));
+        return;
+      }
+      position.value = withDecay({ velocity, deceleration: 0.995 }, (finished) => {
+        if (finished) {
+          // A gentle final alignment only, never a one-card constraint.
+          position.value = withTiming(Math.round(position.value), {
+            duration: 220, easing: Easing.out(Easing.cubic),
+          });
+        }
+      });
     },
-    onPanResponderTerminate: () => selectAt(Math.round(position.value)),
+    onPanResponderTerminate: () => settle(Math.round(position.value)),
     onPanResponderTerminationRequest: () => false,
   });
   return (
@@ -342,6 +404,9 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const [step, setStep] = useState<OnboardingStep>("scene");
   const [selectedScene, setSelectedScene] = useState<SceneKey>("cafe");
+  const spatialPosition = useSharedValue(1);
+  const selectedSceneRef = useRef<SceneKey>("cafe");
+  const modeOpen = useRef(false);
   const [selectedMode, setSelectedMode] = useState<ModeKey>("guided");
   const [reduceMotion, setReduceMotion] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
@@ -378,12 +443,13 @@ export default function OnboardingScreen() {
     [selectedScene],
   );
   const selectedCopy = t(`scenes.${selectedSceneData.key}`, { returnObjects: true });
-  const selectScene = (scene: SceneKey) => {
-    if (scene !== selectedScene) {
+  const selectScene = useCallback((scene: SceneKey) => {
+    if (!modeOpen.current && scene !== selectedSceneRef.current) {
+      selectedSceneRef.current = scene;
       setSelectedScene(scene);
       void lightTap();
     }
-  };
+  }, []);
 
   const openHub = async () => {
     if (leaving.current) return;
@@ -396,6 +462,13 @@ export default function OnboardingScreen() {
   };
 
   const openMode = () => {
+    cancelAnimation(spatialPosition);
+    const target = Math.round(spatialPosition.value);
+    spatialPosition.value = target;
+    const scene = SPATIAL_ORDER[wrapIndex(target)].key;
+    modeOpen.current = true;
+    selectedSceneRef.current = scene;
+    setSelectedScene(scene);
     setStep("mode");
     void lightTap();
   };
@@ -582,6 +655,7 @@ export default function OnboardingScreen() {
                 accessibilityRole="button"
                 onPress={async () => {
                   await lightTap();
+                  modeOpen.current = false;
                   setStep("scene");
                 }}
                 style={styles.modeBack}
@@ -625,7 +699,7 @@ export default function OnboardingScreen() {
       </View>
       <View style={styles.spatialCarouselSlot}>
         <SpatialCarousel
-          selectedScene={selectedScene} onSelect={selectScene}
+          selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
           width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
         />
       </View>
@@ -713,13 +787,12 @@ const styles = StyleSheet.create({
   spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 8 },
   spatialStage: { position: "relative", alignSelf: "center" },
   spatialCard: { position: "absolute" },
-  spatialCardGlow: { position: "absolute", left: -32, right: -32, top: -32, bottom: -32 },
+  spatialCardGlow: { position: "absolute" },
   spatialCardSurface: {
     flex: 1, overflow: "hidden", borderRadius: 24, borderWidth: 1,
     borderColor: "rgba(193,175,224,0.15)", backgroundColor: "#1B152A",
     justifyContent: "center",
   },
-  spatialActiveBorder: { borderWidth: 1, borderRadius: 23, borderColor: "rgba(219,180,255,0.76)", overflow: "hidden" },
   spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
   spatialIcon: {
     width: 40, height: 40, borderRadius: 12, borderWidth: 1,
