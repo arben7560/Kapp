@@ -283,7 +283,7 @@ const buildScenes = (): Scene[] => {
   ];
 };
 
-function RestaurantLessonContent() {
+function RestaurantLessonContent({ embedded = false }: { embedded?: boolean }) {
   const scenes = useMemo(() => buildScenes(), []);
   const pedagogicalFrame = usePedagogicalLayout();
   const { i18n } = useTranslation();
@@ -314,32 +314,8 @@ function RestaurantLessonContent() {
     setActiveScene(scene);
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <ResponsiveImmersiveBackground
-        source={RESTAURANT_IMAGE}
-        style={styles.background}
-        imageStyle={styles.backgroundImage}
-        resizeMode="cover"
-      >
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={[styles.scroll, pedagogicalFrame]}
-        >
-          <View style={styles.header}>
-            <View style={styles.backBtn}>
-              <AppBackButton onPress={handleBack} />
-            </View>
-
-            <AppText
-              variant="sectionLabel"
-              lineContract="singleLine"
-              style={styles.headerTitle}
-            >
-              RESTAURANT
-            </AppText>
-          </View>
-
+  const expressionContent = (
+    <>
           <View style={[styles.selectorRow, isJapanese && styles.selectorRowJapanese]}>
             {scenes.map((scene) => (
               <Pressable
@@ -485,9 +461,50 @@ function RestaurantLessonContent() {
               })}
             </View>
           </View>
+    </>
+  );
+
+  // Embedded mode shares the missions screen's outer scroll and background.
+  if (embedded) return <View style={styles.embeddedExpressions}>{expressionContent}</View>;
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ResponsiveImmersiveBackground
+        source={RESTAURANT_IMAGE}
+        style={styles.background}
+        imageStyle={styles.backgroundImage}
+        resizeMode="cover"
+      >
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scroll, pedagogicalFrame]}
+        >
+          <View style={styles.header}>
+            <View style={styles.backBtn}>
+              <AppBackButton onPress={handleBack} />
+            </View>
+
+            <AppText
+              variant="sectionLabel"
+              lineContract="singleLine"
+              style={styles.headerTitle}
+            >
+              RESTAURANT
+            </AppText>
+          </View>
+
+          {expressionContent}
         </ScrollView>
       </ResponsiveImmersiveBackground>
     </SafeAreaView>
+  );
+}
+
+export function RestaurantExpressionsPanel() {
+  return (
+    <ContentLocalizationProvider pathname="/lesson/restaurant">
+      <RestaurantLessonContent embedded />
+    </ContentLocalizationProvider>
   );
 }
 
@@ -500,6 +517,7 @@ export default function RestaurantLesson() {
 }
 
 const styles = StyleSheet.create({
+  embeddedExpressions: { width: "100%", paddingTop: 8, paddingBottom: 16 },
   container: { flex: 1, backgroundColor: COLORS.bg },
   background: {
     flex: 1,
