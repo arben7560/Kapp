@@ -771,6 +771,7 @@ export default function OnboardingScreen() {
           contentFit="cover"
           contentPosition="center"
         />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(8,6,20,0.48)" }]} />
       </View>
       <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
         <ScrollView
