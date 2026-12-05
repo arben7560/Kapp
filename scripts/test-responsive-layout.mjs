@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { getCardImageFrame } from "../components/ui/responsive-card-image-layout.ts";
 import { getImmersiveLandscapeLayout, getImmersivePhoneLandscapeLayout, IMMERSIVE_PORTRAIT_MEDIA_ASPECT_RATIO } from "../constants/immersive-layout.ts";
@@ -294,4 +295,93 @@ test("only the requested hub card images use the dedicated Web framing", () => {
   assert.match(web, /imageFill: \{ width: "100%", height: "100%" \}/u);
   assert.match(web, /maskImage: edgeMask/u);
   assert.doesNotMatch(web, /useWindowDimensions/u);
+});
+
+test("onboarding spatial drag stays continuous across rerenders until finger release", () => {
+  const source = readFileSync(new URL("../app/onboarding.tsx", import.meta.url), "utf8");
+  const ast = ts.createSourceFile("onboarding.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declaration = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "SpatialCarousel");
+  assert.ok(declaration);
+  const { outputText } = ts.transpileModule(declaration.getText(ast), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  });
+  const slots = [];
+  let cursor = 0;
+  let created = 0;
+  let animationCount = 0;
+  let prepareReaction;
+  let reactToPosition;
+  const selections = [];
+  const touchStates = [];
+  const position = { value: 1 };
+  const order = ["metro", "cafe", "restaurant", "airport"].map(key => ({ key }));
+  const useMemo = (factory, deps) => {
+    const index = cursor++;
+    const previous = slots[index];
+    if (!previous || deps.some((value, i) => !Object.is(value, previous.deps[i]))) {
+      slots[index] = { value: factory(), deps };
+    }
+    return slots[index].value;
+  };
+  const hooks = {
+    useRef: value => useMemo(() => ({ current: value }), []),
+    useSharedValue: value => useMemo(() => ({ value }), []),
+    useMemo,
+    useCallback: (callback, deps) => useMemo(() => callback, deps),
+    useEffect: () => {},
+    useAnimatedReaction: (prepare, react) => { prepareReaction = prepare; reactToPosition = react; },
+  };
+  const bindings = {
+    ...hooks,
+    PanResponder: { create: config => { created++; return { panHandlers: config }; } },
+    cancelAnimation: () => {},
+    Easing: { out: value => value },
+    withTiming: target => { animationCount++; return target; },
+    withDecay: () => { animationCount++; return position.value; },
+    runOnJS: callback => callback,
+    SPATIAL_ORDER: order,
+    wrapIndex: index => ((index % 4) + 4) % 4,
+    View: "View",
+    SpatialCard: "SpatialCard",
+    styles: {},
+  };
+  const jsx = (type, props) => ({ type, props });
+  const component = new Function("require", "exports", ...Object.keys(bindings),
+    outputText + "\nreturn SpatialCarousel;")(
+    () => ({ jsx, jsxs: jsx }), {}, ...Object.values(bindings),
+  );
+  const props = {
+    selectedScene: "cafe", onSelect: scene => selections.push(scene), position,
+    width: 320, height: 400, reduceMotion: false,
+    onTouchActiveChange: active => touchStates.push(active),
+  };
+  const render = overrides => {
+    cursor = 0;
+    return component({ ...props, ...overrides }).props;
+  };
+  const initial = render();
+  initial.onTouchStart();
+  initial.onPanResponderGrant(null, { dy: 0 });
+  initial.onPanResponderMove(null, { dy: -70 });
+  assert.equal(position.value, 1 + 70 / 112);
+  assert.equal(prepareReaction(), null, "selection must not change during finger contact");
+  reactToPosition(prepareReaction(), 1);
+  assert.deepEqual(selections, []);
+  // Parent or layout rerenders must not replace the active responder or its baseline.
+  const next = render({ selectedScene: "restaurant", height: 420 });
+  assert.equal(created, 1);
+  assert.equal(next.onPanResponderMove, initial.onPanResponderMove);
+  next.onPanResponderMove(null, { dy: -300 });
+  assert.equal(position.value, 1 + 300 / 112);
+  assert.equal(animationCount, 0, "no snap or decay during the drag");
+  next.onPanResponderMove(null, { dy: -420 });
+  assert.equal(position.value, 4.75);
+  next.onPanResponderRelease(null, { dy: 0, vy: 0 });
+  assert.equal(position.value, 5, "release uses the last move, not reset release dy");
+  assert.equal(animationCount, 1);
+  assert.equal(prepareReaction(), 5);
+  reactToPosition(prepareReaction(), null);
+  assert.deepEqual(selections, ["cafe"]);
+  assert.equal(touchStates.at(-1), false);
+  assert.match(source, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
 });
