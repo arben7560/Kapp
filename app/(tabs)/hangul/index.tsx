@@ -1,65 +1,26 @@
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import {
-  Check,
-  ChevronRight,
-  LockKeyhole
-} from "lucide-react-native";
-import React, { useEffect, useMemo, useRef } from "react";
+import { BookOpen, Check, ChevronLeft, ChevronRight, LockKeyhole, Play } from "lucide-react-native";
+import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { i18n } from "i18next";
-import {
-  Animated,
-  Easing,
-    Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
-import {
-  SafeAreaView,
-} from "react-native-safe-area-context";
-
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from "react-native-svg";
 import { useStore } from "../../../_store";
 import { AppText } from "../../../components/app-text";
-import { AppBackButton } from "../../../components/ui/app-back-button";
-import { ABSOLUTE_FILL } from "../../../constants/layout";
-import { HubModuleAccents, SeoulMidnightGlass } from "../../../constants/theme";
 import { HANGUL_MODULES as HANGUL_CURRICULUM_MODULES } from "../../../data/hangul/curriculum";
 import { useResponsiveLayout } from "../../../hooks/useResponsiveLayout";
 import { hangulUiText, hangulContentText, type HangulUiKey } from "../../../lib/i18n/hangulDisplay";
 
-const BACKGROUND_SOURCE = require("../../../assets/images/vowelbasic.jpg");
-
-// ──────────────────────────────────────────────
-// DESIGN SYSTEM — SEOUL MIDNIGHT GLASS / HANGUL
-// ──────────────────────────────────────────────
-
-const BG_DEEP = SeoulMidnightGlass.colors.bgDeep;
-const TXT = SeoulMidnightGlass.colors.text;
-
-const MUTED = "rgba(241,245,249,0.70)";
-const SOFT = "rgba(241,245,249,0.48)";
-const VERY_SOFT = "rgba(241,245,249,0.34)";
-const HAIRLINE = "rgba(255,255,255,0.085)";
-
-const HANGUL_ACCENT = HubModuleAccents.hangul.base;
-
-const HANGUL_SECONDARY = "#5EEAD4";
-const SUCCESS_ACCENT = "#2DD4BF";
-const ASSESSMENT_ACCENT = "#FDE047";
-
-const FUTURE_ACCENT = "rgba(148,163,184,0.42)";
-const FUTURE_TEXT = "rgba(241,245,249,0.46)";
-
-// ──────────────────────────────────────────────
-// TYPES
-// ──────────────────────────────────────────────
+const BACKGROUND_SOURCE = require("../../../assets/images/hero.jpg");
+const CYAN = "#74DDEE";
+const PINK = "#E69CCF";
+const LAVENDER = "#B8A0F4";
+const SUCCESS = "#4BE5AE";
+const WHITE = "#F7F6FD";
+const MUTED = "rgba(232,232,246,0.78)";
 
 type HangulHubModule = {
   id: string;
@@ -192,29 +153,25 @@ function getCurrentSceneTitle(module: HangulHubModule, progress: any, instance: 
   return nextScene ? hangulContentText(instance, "scene", [module.id, nextScene.id], "title", nextScene.title) : null;
 }
 
-// ──────────────────────────────────────────────
-// SCREEN
-// ──────────────────────────────────────────────
-
 export default function HangulHub() {
   const { i18n } = useTranslation("hangul");
   const l = (key: HangulUiKey, values?: Record<string, string | number>) => hangulUiText(i18n, key, values);
   const moduleTitle = (id: string, original: string, field: string = "title") =>
     hangulContentText(i18n, "module", [id], field, original);
   const { progress } = useStore();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const isLandscape = width > height;
 
   const responsive = useResponsiveLayout({
     maxWidth: isLandscape ? 1120 : 920,
   });
-  const effectiveGap = isLandscape
-    ? 14
-    : Math.max(16, responsive.gridGap);
-  const { columns: gridColumns, itemWidth: gridItemWidth } =
-    responsive.getHubGrid(effectiveGap);
-
-  const displayLevel = Math.max(1, progress?.hangulLevel ?? 1);
+  const gap = responsive.safeContentWidth < 340 ? 8 : 10;
+  const columns = fontScale > 1.6 ? 1 : fontScale > 1.2 || responsive.safeContentWidth < 300 ? 2 : 4;
+  const tileWidth = responsive.getGridItemWidth(columns, gap);
+  const tileHeight = Math.max(108, Math.min(154, tileWidth * 1.08), 52 + 52 * fontScale);
+  const stacked = fontScale > 1.3 || responsive.safeContentWidth < 285;
+  const scrollRef = useRef<ScrollView>(null);
+  const journeyOffset = useRef(0);
 
   const assessmentPassed = !!progress.hangulProgress?.assessment?.passed;
 
@@ -309,1715 +266,214 @@ export default function HangulHub() {
     router.push((requirement?.route ?? module.href) as never);
   };
 
+  const percentage = Math.round(overallProgress * 100);
+  const continueValue = Math.round(continueProgress * 100);
+  const ringSize = responsive.isCompact ? 72 : 80;
+  const ringLength = 2 * Math.PI * 28;
+  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
+  const back = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace("/(tabs)");
+  };
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <ResponsiveImmersiveBackground
-        source={BACKGROUND_SOURCE}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
-        {/* BACKGROUND */}
-
-        <BlurView intensity={18} tint="dark" style={styles.bgBlur} />
-
-        <View style={styles.vignetteOverlay} />
-
+    <View style={styles.safe}>
+      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
         <LinearGradient
-          colors={["rgba(2,3,6,0.10)", "rgba(2,3,6,0.22)", "rgba(2,3,6,0.72)"]}
-          locations={[0, 0.44, 1]}
+          colors={["rgba(13,15,37,0.08)", "rgba(16,18,42,0.18)", "rgba(15,17,37,0.92)", "#0E1125"]}
+          locations={[0, 0.24, 0.49, 0.85]}
           style={StyleSheet.absoluteFill}
           pointerEvents="none"
         />
-
-        <View style={styles.ambientGlowTop} pointerEvents="none" />
-
-        <View style={styles.ambientGlowBottom} pointerEvents="none" />
-
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[
-            styles.scrollContent,
-            isLandscape && styles.scrollContentLandscape,
-            {
-              paddingHorizontal: responsive.horizontalPadding,
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.contentFrame,
-
-              {
-                maxWidth: responsive.maxWidth,
-              },
-            ]}
+        <SafeAreaView style={styles.safeArea}>
+          <ScrollView
+            ref={scrollRef}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[styles.scroll, { paddingHorizontal: responsive.horizontalPadding }]}
           >
-            {/* NAVIGATION */}
+            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
+              <View style={styles.header}>
+                <Pressable accessibilityRole="button" accessibilityLabel={l("common.backA11y")} accessibilityHint={l("common.backHint")}
+                  onPress={back} hitSlop={6} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+                  <ChevronLeft size={24} strokeWidth={2} color={WHITE} />
+                </Pressable>
+                <View style={styles.brandGroup}>
+                  <View style={styles.brandIcon}>
+                    <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
+                    <AppText variant="symbol" style={styles.white}>K</AppText>
+                  </View>
+                  <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
+                </View>
+              </View>
 
-            <UnifiedNavHeader landscape={isLandscape} />
+              <View style={styles.hero}>
+                <View style={styles.eyebrowRow}>
+                  <View style={styles.dot} />
+                  <AppText script={uiScript} variant="sectionLabel" style={styles.sectionText}>{l("hub.heroEyebrow")}</AppText>
+                </View>
+                <AppText script={uiScript} variant={responsive.isCompact ? "welcomeTitleCompact" : "welcomeTitle"} style={styles.white}>{l("hub.brand")}</AppText>
+                <AppText script={uiScript} variant="bodySecondary" style={styles.muted}>{l("hub.heroSubtitle")}</AppText>
+              </View>
 
-            {/* HERO */}
+              <Pressable accessibilityRole="button" accessibilityLabel={l("hub.progress") + ", " + percentage + "%"}
+                accessibilityHint={l("hub.journeyTitle")}
+                onPress={() => scrollRef.current?.scrollTo({ y: journeyOffset.current, animated: true })}
+                style={({ pressed }) => [styles.glass, styles.progressCard, stacked && styles.stacked, pressed && styles.pressed]}>
+                <View style={[styles.ring, { width: ringSize, height: ringSize }]}>
+                  <Svg width={ringSize} height={ringSize} viewBox="0 0 64 64" style={StyleSheet.absoluteFill}>
+                    <Defs>
+                      <SvgLinearGradient id="hangulRing" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <Stop offset="0" stopColor={CYAN} /><Stop offset="1" stopColor={PINK} />
+                      </SvgLinearGradient>
+                    </Defs>
+                    <Circle cx={32} cy={32} r={28} fill="none" stroke="rgba(226,232,248,0.20)" strokeWidth={4} />
+                    {overallProgress > 0 && <Circle cx={32} cy={32} r={28} fill="none" stroke="url(#hangulRing)" strokeWidth={4.5}
+                      strokeLinecap="round" strokeDasharray={[ringLength, ringLength]} strokeDashoffset={ringLength * (1 - overallProgress)} rotation={-90} originX={32} originY={32} />}
+                  </Svg>
+                  <AppText variant="bodyStrong" align="center" lineContract="singleLine" adjustsFontSizeToFit minimumFontScale={0.65} style={styles.ringText}>{percentage} %</AppText>
+                </View>
+                {!stacked && <View style={styles.rule} />}
+                <View style={[styles.copy, stacked && styles.stackedCopy]}>
+                  <AppText script={uiScript} variant="cardTitle" style={styles.white}>{l("hub.progress")}</AppText>
+                  <AppText script={uiScript} variant="bodySecondary" style={styles.muted}>{l("hub.journeyCount", { completed: completedCount, total: HANGUL_MODULES.length })}</AppText>
+                  <GradientBar progress={overallProgress} />
+                </View>
+                <ChevronRight size={20} color={WHITE} strokeWidth={1.8} />
+              </Pressable>
 
-            <HangulHero
-              compact={responsive.isCompact}
-              landscape={isLandscape}
-              level={displayLevel}
-              progress={overallProgress}
-              completedCount={completedCount}
-              totalCount={HANGUL_MODULES.length}
-            />
+              <View style={styles.sectionHeader}>
+                <View style={[styles.marker, { backgroundColor: PINK }]} />
+                <AppText script={uiScript} variant="sectionLabel" style={styles.sectionText}>{l(journeyCompleted ? "hub.journeyCompleted" : "hub.continue")}</AppText>
+              </View>
+              <LinearGradient colors={["#EDACCF", "#A88BE9", "#F1A194"]} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={styles.featureBorder}>
+                <Pressable accessibilityRole="button" accessibilityLabel={l("hub.continueA11y", { title: continueTitle, subtitle: continueSubtitle })}
+                  accessibilityHint={l("hub.continueHint")} onPress={() => openModule(continueModule, continueState.requirement)}
+                  style={({ pressed }) => [styles.featureCard, stacked && styles.stacked, pressed && styles.pressed]}>
+                  <LinearGradient colors={["rgba(177,111,214,0.26)", "rgba(33,31,66,0.12)", "rgba(244,154,139,0.20)"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+                  <View style={styles.featureIcon}>
+                    <ModuleIcon module={continueModule} />
+                  </View>
+                  <View style={[styles.copy, stacked && styles.stackedCopy]}>
+                    <AppText script={uiScript} variant="sectionLabel" style={styles.featureKicker}>{l("hub.stepLabel", { number: continueIndex + 1 })}</AppText>
+                    <AppText script={uiScript} variant="cardTitle" style={styles.white}>{continueTitle}</AppText>
+                    <AppText script={uiScript} variant="bodySecondary" style={styles.muted}>{continueSubtitle}</AppText>
+                    <View style={styles.featureProgress}>
+                      <View style={styles.barFlex}><GradientBar progress={continueProgress} /></View>
+                      <AppText variant="caption" style={styles.muted}>{continueValue} %</AppText>
+                    </View>
+                  </View>
+                  <View style={styles.playButton}><Play size={22} strokeWidth={1.5} color="#FFCCBF" fill="#FFCCBF" /></View>
+                </Pressable>
+              </LinearGradient>
 
-            {/* CONTINUE */}
-
-            <AnimatedFragment index={0}>
-              <ContinueCard
-                title={continueTitle}
-                subtitle={continueSubtitle}
-                progress={continueProgress}
-                completed={journeyCompleted}
-                compact={responsive.isCompact}
-                landscape={isLandscape}
-                onPress={() =>
-                  openModule(continueModule, continueState.requirement)
-                }
-              />
-            </AnimatedFragment>
-
-            {/* JOURNEY */}
-
-            <JourneySectionHeader
-              completedCount={completedCount}
-              totalCount={HANGUL_MODULES.length}
-              landscape={isLandscape}
-            />
-
-            <View
-              style={[
-                styles.grid,
-
-                gridColumns > 1 && styles.gridWide,
-
-                {
-                  gap: effectiveGap,
-                },
-              ]}
-            >
-              {moduleStates.map(
-                (
-                  { module, requirement, completed, progress: moduleProgress },
-                  index,
-                ) => {
-                  const active = !journeyCompleted && index === continueIndex;
-
-                  return (
-                    <AnimatedFragment
-                      key={module.href}
-                      index={index + 1}
-                      style={
-                        gridColumns > 1
-                          ? {
-                              width: gridItemWidth,
-                            }
-                          : undefined
-                      }
-                    >
-                      <HangulPathCard
-                        module={module}
-                        index={index}
-                        active={active}
-                        completed={completed}
-                        requirement={requirement}
-                        progress={moduleProgress}
-                        landscape={isLandscape}
-                        onPress={() => openModule(module, requirement)}
-                      />
-                    </AnimatedFragment>
-                  );
-                },
-              )}
+              <View onLayout={(event) => { journeyOffset.current = event.nativeEvent.layout.y; }} style={styles.journey}>
+                <View style={styles.sectionHeader}>
+                  <View style={[styles.marker, { backgroundColor: CYAN }]} />
+                  <AppText script={uiScript} variant="sectionLabel" style={[styles.sectionText, styles.sectionGrow]}>{l("hub.journeyTitle")}</AppText>
+                  <AppText variant="bodySecondary" style={styles.muted}>{completedCount} / {HANGUL_MODULES.length}</AppText>
+                </View>
+                <View style={[styles.grid, { gap }]}>
+                  {moduleStates.map(({ module, requirement, completed, progress: moduleProgress }, index) => {
+                    const active = !journeyCompleted && index === continueIndex;
+                    const locked = !completed && !!requirement;
+                    const status = l(completed ? "hub.stepDone" : locked ? "hub.stepUpcoming" : moduleProgress > 0 ? "hub.stepActive" : "hub.stepNew");
+                    return (
+                      <Pressable key={module.id}
+                        accessibilityRole="button"
+                        accessibilityLabel={index + 1 + ". " + module.title + ". " + status}
+                        accessibilityHint={locked ? l("hub.openPrerequisiteHint", { title: requirement?.title ?? "" }) : l("hub.openHint")}
+                        onPress={() => openModule(module, completed ? undefined : requirement)}
+                        style={({ pressed }) => [
+                          styles.tile, { width: tileWidth, minHeight: tileHeight },
+                          active && styles.tileActive, pressed && styles.pressed,
+                        ]}>
+                        <LinearGradient
+                          colors={active ? ["rgba(201,119,197,0.42)", "rgba(122,98,208,0.32)", "rgba(244,153,140,0.30)"] : ["rgba(157,157,212,0.19)", "rgba(108,120,165,0.08)"]}
+                          start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+                        {completed ? (
+                          <View style={[styles.badge, styles.badgeDone]}><Check size={12} color="#07372C" strokeWidth={3} /></View>
+                        ) : active ? (
+                          <View style={[styles.badge, styles.badgeActive]}><Play size={10} color="#42263F" fill="#42263F" /></View>
+                        ) : locked ? (
+                          <View style={[styles.badge, styles.badgeLocked]}><LockKeyhole size={10} color="#C6C5DA" /></View>
+                        ) : null}
+                        <View style={[styles.tileIcon, { minHeight: Math.max(38, 34 * fontScale) }]}><ModuleIcon module={module} /></View>
+                        <AppText script={uiScript} variant="caption" align="center" style={styles.tileLabel}>{index + 1}. {module.title}</AppText>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
             </View>
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </SafeAreaView>
       </ResponsiveImmersiveBackground>
-    </SafeAreaView>
-  );
-}
-
-// ──────────────────────────────────────────────
-// NAV HEADER
-// ──────────────────────────────────────────────
-
-function UnifiedNavHeader({ landscape }: { landscape: boolean }) {
-  const { i18n } = useTranslation("hangul");
-  const l = (key: HangulUiKey) => hangulUiText(i18n, key);
-  const script = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  return (
-    <View style={[styles.navHeader, landscape && styles.navHeaderLandscape]}>
-      <AppBackButton label={l("common.back")} labelScript={script} accessibilityLabel={l("common.backA11y")} accessibilityHint={l("common.backHint")} />
     </View>
   );
 }
 
-// ──────────────────────────────────────────────
-// HERO
-// ──────────────────────────────────────────────
+function ModuleIcon({ module }: { module: HangulHubModule }) {
+  return module.kind === "bridge"
+    ? <BookOpen size={29} strokeWidth={1.7} color={WHITE} />
+    : <AppText script="korean" variant="koreanPrimary" align="center" style={styles.white}>{module.icon}</AppText>;
+}
 
-function HangulHero({
-  compact,
-  landscape,
-  level,
-  progress,
-  completedCount,
-  totalCount,
-}: {
-  compact: boolean;
-  landscape: boolean;
-  level: number;
-  progress: number;
-  completedCount: number;
-  totalCount: number;
-}) {
-  const { i18n } = useTranslation("hangul");
-  const l = (key: HangulUiKey, values?: Record<string, string | number>) => hangulUiText(i18n, key, values);
-  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const percentage = Math.round(progress * 100);
-
+function GradientBar({ progress }: { progress: number }) {
+  const ratio = Math.max(0, Math.min(1, progress));
   return (
-    <View style={[styles.hero, landscape && styles.heroLandscape]}>
-      <View
-        style={[
-          styles.heroEyebrowRow,
-          landscape && styles.heroEyebrowRowLandscape,
-        ]}
-      >
-        <View style={styles.heroDot} />
-
-        <AppText script={uiScript} variant="sectionLabel" style={styles.heroEyebrow}>
-          {l("hub.heroEyebrow")}
-        </AppText>
-      </View>
-
-      <AppText
-        variant="koreanPrimary"
-        script="korean"
-        lineContract="singleLine"
-        style={[
-          styles.heroKorean,
-          compact && styles.heroKoreanCompact,
-          landscape && styles.heroKoreanLandscape,
-        ]}
-      >
-        한글
-      </AppText>
-
-      <AppText script={uiScript} variant="featureTitle" style={styles.heroTitle}>
-        {l("hub.brand")}
-      </AppText>
-
-      <AppText script={uiScript} variant="bodySecondary" style={styles.heroSubtitle}>
-        {l("hub.heroSubtitle")}
-      </AppText>
-
-      <View
-        style={[
-          styles.heroMetaRow,
-          landscape && styles.heroMetaRowLandscape,
-        ]}
-      >
-        <View style={styles.levelPill}>
-          <View style={styles.levelDot} />
-
-          <AppText script={uiScript}
-            variant="sectionLabel"
-            lineContract="singleLine"
-            style={styles.levelText}
-          >
-            {l("hub.level", { level })}
-          </AppText>
-        </View>
-
-        <AppText script={uiScript} variant="caption" style={styles.heroCompletion}>
-          {l("hub.levelCount", { completed: completedCount, total: totalCount })}
-        </AppText>
-      </View>
-
-      <View
-        style={[
-          styles.heroProgress,
-          landscape && styles.heroProgressLandscape,
-        ]}
-      >
-        <View style={styles.heroProgressMeta}>
-          <AppText script={uiScript} variant="caption" style={styles.heroProgressLabel}>
-            {l("hub.progress")}
-          </AppText>
-
-          <AppText script={uiScript}
-            variant="bodyStrong"
-            style={[
-              styles.heroProgressValue,
-
-              percentage === 0 && styles.heroProgressStart,
-            ]}
-          >
-            {percentage === 0 ? l("hub.start") : `${percentage}%`}
-          </AppText>
-        </View>
-
-        <AnimatedProgressBar progress={progress} accentColor={HANGUL_ACCENT} />
-      </View>
+    <View style={styles.track}>
+      {ratio > 0 && <View style={[styles.fill, { width: (ratio * 100) + "%" as `${number}%` }]}>
+        <LinearGradient colors={[CYAN, LAVENDER, PINK]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+      </View>}
     </View>
   );
 }
-
-// ──────────────────────────────────────────────
-// CONTINUE CARD
-// ──────────────────────────────────────────────
-
-function ContinueCard({
-  title,
-  subtitle,
-  progress,
-  completed,
-  compact,
-  landscape,
-  onPress,
-}: {
-  title: string;
-  subtitle: string;
-  progress: number;
-  completed: boolean;
-  compact: boolean;
-  landscape: boolean;
-  onPress: () => void;
-}) {
-  const { i18n } = useTranslation("hangul");
-  const l = (key: HangulUiKey, values?: Record<string, string | number>) => hangulUiText(i18n, key, values);
-  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const percentage = Math.round(progress * 100);
-
-  const valueLabel = completed
-    ? l("hub.review")
-    : percentage === 0
-      ? l("hub.start")
-      : `${percentage}%`;
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={l("hub.continueA11y", { title, subtitle })}
-      accessibilityHint={l("hub.continueHint")}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.continueWrap,
-        landscape && styles.continueWrapLandscape,
-        pressed && styles.pressablePressed,
-      ]}
-    >
-      <BlurView
-        intensity={68}
-        tint="dark"
-        style={[
-          styles.continueCard,
-          compact && styles.continueCardCompact,
-          landscape && styles.continueCardLandscape,
-        ]}
-      >
-        <LinearGradient
-          colors={[
-            "rgba(52,166,203,0.20)",
-            "rgba(7,13,21,0.72)",
-            "rgba(2,3,6,0.88)",
-          ]}
-          locations={[0, 0.44, 1]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        <View style={styles.continueGlow} />
-
-        <View style={styles.glassTopHairline} />
-
-        <View
-          style={[
-            styles.continueTopRow,
-            landscape && styles.continueTopRowLandscape,
-          ]}
-        >
-          <View style={styles.continueKicker}>
-            <View style={styles.continueKickerDot} />
-
-            <AppText script={uiScript} variant="sectionLabel" style={styles.continueKickerText}>
-              {l(completed ? "hub.journeyCompleted" : "hub.continue")}
-            </AppText>
-          </View>
-
-          <View style={styles.continueArrow}>
-            <ChevronRight size={19} strokeWidth={2.25} color={HANGUL_ACCENT} />
-          </View>
-        </View>
-
-        <View style={styles.continueContent}>
-          <AppText script={uiScript} variant={compact ? "sectionTitle" : "featureTitle"} style={styles.continueTitle}>
-            {title}
-          </AppText>
-
-          <AppText script={uiScript}
-            variant="bodySecondary"
-            tone="muted"
-            style={styles.continueSubtitle}
-          >
-            {subtitle}
-          </AppText>
-        </View>
-
-        <View
-          style={[
-            styles.continueProgressBlock,
-            landscape && styles.continueProgressBlockLandscape,
-          ]}
-        >
-          <View style={styles.continueProgressMeta}>
-            <AppText script={uiScript} variant="caption" style={styles.continueProgressLabel}>
-              {l("hub.stepProgress")}
-            </AppText>
-
-            <AppText script={uiScript}
-              variant="bodyStrong"
-              style={[
-                styles.continueProgressValue,
-
-                percentage === 0 && !completed && styles.continueProgressStart,
-              ]}
-            >
-              {valueLabel}
-            </AppText>
-          </View>
-
-          <AnimatedProgressBar
-            progress={progress}
-            accentColor={HANGUL_ACCENT}
-          />
-        </View>
-      </BlurView>
-    </Pressable>
-  );
-}
-
-// ──────────────────────────────────────────────
-// JOURNEY HEADER
-// ──────────────────────────────────────────────
-
-function JourneySectionHeader({
-  completedCount,
-  totalCount,
-  landscape,
-}: {
-  completedCount: number;
-  totalCount: number;
-  landscape: boolean;
-}) {
-  const { i18n } = useTranslation("hangul");
-  const l = (key: HangulUiKey, values?: Record<string, string | number>) => hangulUiText(i18n, key, values);
-  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  return (
-    <View
-      style={[
-        styles.sectionHeader,
-        landscape && styles.sectionHeaderLandscape,
-      ]}
-    >
-      <View>
-        <AppText script={uiScript} variant="sectionLabel" style={styles.sectionTitle}>
-          {l("hub.journeyTitle")}
-        </AppText>
-
-        <AppText script={uiScript} variant="caption" style={styles.sectionSubtitle}>
-          {l("hub.journeyCount", { completed: completedCount, total: totalCount })}
-        </AppText>
-      </View>
-
-      <View style={styles.sectionLineWrap}>
-        <View style={styles.sectionLineBase} />
-
-        <LinearGradient
-          colors={["transparent", HANGUL_ACCENT, HANGUL_SECONDARY]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 0,
-          }}
-          style={styles.sectionLineGlow}
-        />
-      </View>
-    </View>
-  );
-}
-
-// ──────────────────────────────────────────────
-// PATH CARD
-// ──────────────────────────────────────────────
-
-function HangulPathCard({
-  module,
-  index,
-  active,
-  completed,
-  requirement,
-  progress,
-  landscape,
-  onPress,
-}: {
-  module: HangulHubModule;
-  index: number;
-  active: boolean;
-  completed: boolean;
-  requirement?: Requirement;
-  progress: number;
-  landscape: boolean;
-  onPress: () => void;
-}) {
-  const { i18n } = useTranslation("hangul");
-  const l = (key: HangulUiKey, values?: Record<string, string | number>) => hangulUiText(i18n, key, values);
-  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const isFuture = !!requirement;
-
-  const percentage = Math.round(progress * 100);
-
-  const accent = completed
-    ? SUCCESS_ACCENT
-    : active && module.kind === "assessment"
-      ? ASSESSMENT_ACCENT
-      : active
-        ? HANGUL_ACCENT
-        : FUTURE_ACCENT;
-
-  const subtitle = requirement
-    ? l("hub.after", { title: requirement.title })
-    : completed
-      ? l("hub.completedSubtitle", { subtitle: module.sub })
-      : module.sub;
-
-  const statusLabel = l(completed
-    ? "hub.stepDone"
-    : isFuture
-      ? "hub.stepUpcoming"
-      : percentage > 0
-        ? "hub.stepActive"
-        : "hub.stepNew");
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${module.title}. ${subtitle}. ${statusLabel}.`}
-      accessibilityHint={
-        isFuture
-          ? l("hub.openPrerequisiteHint", { title: requirement?.title ?? "" })
-          : l("hub.openHint")
-      }
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.pathCardWrap,
-        landscape && styles.pathCardWrapLandscape,
-        active && styles.pathCardWrapActive,
-        completed && styles.pathCardWrapCompleted,
-        isFuture && styles.pathCardWrapFuture,
-        {
-          borderColor: active
-            ? "rgba(103,232,249,0.26)"
-            : completed
-              ? "rgba(45,212,191,0.16)"
-              : HAIRLINE,
-        },
-        pressed && styles.pressablePressed,
-      ]}
-    >
-      <BlurView
-        intensity={active ? 60 : isFuture ? 34 : 46}
-        tint="dark"
-        style={[
-          styles.pathCard,
-          landscape && styles.pathCardLandscape,
-        ]}
-      >
-        <LinearGradient
-          colors={
-            active
-              ? [
-                  "rgba(34,126,164,0.16)",
-                  "rgba(5,8,14,0.72)",
-                  "rgba(2,3,6,0.80)",
-                ]
-              : completed
-                ? [
-                    "rgba(28,126,117,0.09)",
-                    "rgba(5,8,14,0.72)",
-                    "rgba(2,3,6,0.82)",
-                  ]
-                : [
-                    "rgba(255,255,255,0.025)",
-                    "rgba(5,8,14,0.68)",
-                    "rgba(2,3,6,0.82)",
-                  ]
-          }
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 1,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-
-        {!isFuture ? (
-          <View
-            style={[
-              styles.pathAmbientGlow,
-
-              {
-                backgroundColor: accent,
-              },
-            ]}
-          />
-        ) : null}
-
-        <View style={styles.glassTopHairline} />
-
-        <View
-          style={[
-            styles.pathAccentLine,
-
-            {
-              backgroundColor: accent,
-            },
-          ]}
-        />
-
-        <View style={styles.pathTopRow}>
-          <View
-            style={[
-              styles.pathIconBox,
-
-              {
-                borderColor: active
-                  ? "rgba(103,232,249,0.25)"
-                  : completed
-                    ? "rgba(45,212,191,0.18)"
-                    : "rgba(148,163,184,0.10)",
-
-                backgroundColor: active
-                  ? "rgba(103,232,249,0.08)"
-                  : completed
-                    ? "rgba(45,212,191,0.055)"
-                    : "rgba(148,163,184,0.035)",
-              },
-            ]}
-          >
-            <AppText
-              variant="symbol"
-              script="korean"
-              style={[
-                styles.pathIconText,
-
-                {
-                  color: accent,
-                },
-              ]}
-            >
-              {module.icon}
-            </AppText>
-          </View>
-
-          <View style={styles.pathTopMeta}>
-            <AppText script={uiScript}
-              variant="sectionLabel"
-              lineContract="singleLine"
-              style={[
-                styles.pathStepLabel,
-
-                isFuture && styles.pathStepLabelFuture,
-              ]}
-            >
-              {l("hub.stepLabel", { number: index + 1 })}
-            </AppText>
-
-            <View style={styles.pathStatusRow}>
-              {completed ? (
-                <Check size={12} strokeWidth={2.5} color={SUCCESS_ACCENT} />
-              ) : isFuture ? (
-                <LockKeyhole size={11} strokeWidth={2} color={FUTURE_ACCENT} />
-              ) : (
-                <View
-                  style={[
-                    styles.pathStatusDot,
-
-                    {
-                      backgroundColor: accent,
-                    },
-                  ]}
-                />
-              )}
-
-              <AppText script={uiScript}
-                variant="caption"
-                lineContract="singleLine"
-                style={[
-                  styles.pathStatusText,
-
-                  completed && styles.pathStatusCompleted,
-
-                  isFuture && styles.pathStatusFuture,
-                ]}
-              >
-                {statusLabel}
-              </AppText>
-            </View>
-          </View>
-        </View>
-
-        <View
-          style={[
-            styles.pathTextBlock,
-            landscape && styles.pathTextBlockLandscape,
-          ]}
-        >
-          <AppText script={uiScript}
-            variant="cardTitle"
-            style={[styles.pathTitle, isFuture && styles.pathTitleFuture]}
-          >
-            {module.title}
-          </AppText>
-
-          <AppText script={uiScript}
-            variant="bodySecondary"
-            tone="muted"
-            style={[styles.pathSubtitle, isFuture && styles.pathSubtitleFuture]}
-          >
-            {subtitle}
-          </AppText>
-        </View>
-
-        <View
-          style={[
-            styles.pathFooter,
-            landscape && styles.pathFooterLandscape,
-          ]}
-        >
-          <View style={styles.pathFooterLine}>
-            {!isFuture ? (
-              <View
-                style={[
-                  styles.pathFooterAccent,
-
-                  {
-                    backgroundColor: accent,
-                  },
-                ]}
-              />
-            ) : null}
-          </View>
-
-          <View style={[styles.pathArrow, active && styles.pathArrowActive]}>
-            {isFuture ? (
-              <LockKeyhole
-                size={15}
-                strokeWidth={2}
-                color="rgba(148,163,184,0.34)"
-              />
-            ) : (
-              <ChevronRight
-                size={17}
-                strokeWidth={2.2}
-                color={
-                  completed
-                    ? SUCCESS_ACCENT
-                    : active
-                      ? HANGUL_ACCENT
-                      : "rgba(241,245,249,0.46)"
-                }
-              />
-            )}
-          </View>
-        </View>
-      </BlurView>
-    </Pressable>
-  );
-}
-
-// ──────────────────────────────────────────────
-// ANIMATED PROGRESS BAR
-// ──────────────────────────────────────────────
-
-function AnimatedProgressBar({
-  progress,
-  accentColor,
-}: {
-  progress: number;
-  accentColor: string;
-}) {
-  const progressAnim = useRef(new Animated.Value(0)).current;
-
-  const safeProgress = Math.max(0, Math.min(1, progress));
-
-  useEffect(() => {
-    progressAnim.setValue(0);
-
-    const animation = Animated.timing(progressAnim, {
-      toValue: safeProgress,
-      duration: 780,
-      delay: 160,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    });
-
-    animation.start();
-
-    return () => {
-      animation.stop();
-    };
-  }, [progressAnim, safeProgress]);
-
-  const width = progressAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0%", "100%"],
-  });
-
-  return (
-    <View style={styles.progressTrack}>
-      <Animated.View
-        style={[
-          styles.progressFill,
-          {
-            width,
-          },
-        ]}
-      >
-        <LinearGradient
-          colors={[accentColor, HANGUL_SECONDARY]}
-          start={{
-            x: 0,
-            y: 0,
-          }}
-          end={{
-            x: 1,
-            y: 0,
-          }}
-          style={StyleSheet.absoluteFill}
-        />
-      </Animated.View>
-    </View>
-  );
-}
-
-// ──────────────────────────────────────────────
-// ANIMATED FRAGMENT
-// ──────────────────────────────────────────────
-
-function AnimatedFragment({
-  children,
-  index,
-  style,
-}: {
-  children: React.ReactNode;
-  index: number;
-  style?: StyleProp<ViewStyle>;
-}) {
-  const fadeAnim = useMemo(() => new Animated.Value(0), []);
-
-  const slideAnim = useMemo(() => new Animated.Value(18), []);
-
-  useEffect(() => {
-    const animation = Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 620,
-        delay: index * 85,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 720,
-        delay: index * 85,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-    ]);
-
-    animation.start();
-
-    return () => {
-      fadeAnim.stopAnimation();
-      slideAnim.stopAnimation();
-    };
-  }, [fadeAnim, slideAnim, index]);
-
-  return (
-    <Animated.View
-      style={[
-        style,
-
-        {
-          opacity: fadeAnim,
-
-          transform: [
-            {
-              translateY: slideAnim,
-            },
-          ],
-        },
-      ]}
-    >
-      {children}
-    </Animated.View>
-  );
-}
-
-// ──────────────────────────────────────────────
-// STYLES
-// ──────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  // ─────────────────────────────
-  // ROOT
-  // ─────────────────────────────
-
-  safe: {
-    flex: 1,
-
-    backgroundColor: BG_DEEP,
-  },
-
-  bgImage: {
-    flex: 1,
-
-    overflow: "hidden",
-
-    backgroundColor: BG_DEEP,
-  },
-
-  bgBlur: {
-    ...ABSOLUTE_FILL,
-  },
-
-  vignetteOverlay: {
-    ...ABSOLUTE_FILL,
-
-    backgroundColor: "rgba(2,3,6,0.52)",
-  },
-
-  ambientGlowTop: {
-    position: "absolute",
-
-    top: 100,
-    right: -110,
-
-    width: 250,
-    height: 250,
-
-    borderRadius: 125,
-
-    backgroundColor: "rgba(103,232,249,0.05)",
-
-    boxShadow: "0px 0px 90px rgba(103,232,249,0.10)",
-  },
-
-  ambientGlowBottom: {
-    position: "absolute",
-
-    top: 510,
-    left: -130,
-
-    width: 260,
-    height: 260,
-
-    borderRadius: 130,
-
-    backgroundColor: "rgba(94,234,212,0.035)",
-
-    boxShadow: "0px 0px 100px rgba(94,234,212,0.07)",
-  },
-
-  scrollContent: {
-    paddingTop: 8,
-
-    paddingBottom: 120,
-  },
-
-  scrollContentLandscape: {
-    paddingTop: 2,
-
-    paddingBottom: 72,
-  },
-
-  contentFrame: {
-    width: "100%",
-
-    alignSelf: "center",
-  },
-
-  pressablePressed: {
-    opacity: 0.84,
-
-    transform: [
-      {
-        scale: 0.992,
-      },
-    ],
-  },
-
-  glassTopHairline: {
-    position: "absolute",
-
-    top: 0,
-    left: 18,
-    right: 18,
-
-    height: 1,
-
-    backgroundColor: "rgba(255,255,255,0.16)",
-
-    opacity: 0.68,
-  },
-
-  // ─────────────────────────────
-  // NAV
-  // ─────────────────────────────
-
-  navHeader: {
-    minHeight: 60,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    marginBottom: 12,
-  },
-
-  navHeaderLandscape: {
-    minHeight: 48,
-
-    marginBottom: 4,
-  },
-
-  // ─────────────────────────────
-  // HERO
-  // ─────────────────────────────
-
-  hero: {
-    paddingHorizontal: 2,
-
-    marginTop: 12,
-
-    marginBottom: 30,
-  },
-
-  heroLandscape: {
-    marginTop: 4,
-
-    marginBottom: 18,
-  },
-
-  heroEyebrowRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    marginBottom: 12,
-  },
-
-  heroEyebrowRowLandscape: {
-    marginBottom: 8,
-  },
-
-  heroDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    marginRight: 8,
-
-    backgroundColor: HANGUL_ACCENT,
-
-    boxShadow: "0px 0px 8px rgba(103,232,249,0.72)",
-  },
-
-  heroEyebrow: {
-    color: "rgba(226,242,254,0.58)",
-
-    letterSpacing: 1.35,
-  },
-
-  heroKorean: {
-    color: "rgba(255,250,243,0.98)",
-
-    fontSize: 74,
-
-    lineHeight: 80,
-
-    textShadowColor: "rgba(103,232,249,0.15)",
-
-    textShadowOffset: {
-      width: 0,
-      height: 0,
-    },
-
-    textShadowRadius: 18,
-  },
-
-  heroKoreanCompact: {
-    fontSize: 62,
-
-    lineHeight: 68,
-  },
-
-  heroKoreanLandscape: {
-    fontSize: 60,
-
-    lineHeight: 66,
-  },
-
-  heroTitle: {
-    color: TXT,
-
-    marginTop: -4,
-  },
-
-  heroSubtitle: {
-    maxWidth: 520,
-
-    marginTop: 8,
-
-    color: MUTED,
-  },
-
-  heroMetaRow: {
-    marginTop: 20,
-
-    flexDirection: "row",
-
-    flexWrap: "wrap",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    gap: 14,
-  },
-
-  heroMetaRowLandscape: {
-    marginTop: 14,
-  },
-
-  levelPill: {
-    minHeight: 32,
-
-    paddingHorizontal: 12,
-
-    borderRadius: 999,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(103,232,249,0.15)",
-
-    backgroundColor: "rgba(103,232,249,0.045)",
-  },
-
-  levelDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    marginRight: 7,
-
-    backgroundColor: HANGUL_ACCENT,
-  },
-
-  levelText: {
-    color: "rgba(150,226,255,0.76)",
-  },
-
-  heroCompletion: {
-    color: SOFT,
-
-    flexShrink: 1,
-  },
-
-  heroProgress: {
-    marginTop: 19,
-  },
-
-  heroProgressLandscape: {
-    marginTop: 13,
-  },
-
-  heroProgressMeta: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    marginBottom: 9,
-  },
-
-  heroProgressLabel: {
-    color: SOFT,
-
-    letterSpacing: 0.6,
-  },
-
-  heroProgressValue: {
-    color: TXT,
-  },
-
-  heroProgressStart: {
-    color: "rgba(103,232,249,0.82)",
-
-    fontSize: 14,
-  },
-
-  // ─────────────────────────────
-  // CONTINUE
-  // ─────────────────────────────
-
-  continueWrap: {
-    marginBottom: 8,
-
-    borderRadius: 30,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(103,232,249,0.24)",
-
-    backgroundColor: "rgba(2,3,6,0.32)",
-
-    boxShadow: "0px 12px 30px rgba(41,151,203,0.14)",
-  },
-
-  continueWrapLandscape: {
-    marginBottom: 4,
-  },
-
-  continueCard: {
-    minHeight: 214,
-
-    padding: 20,
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  continueCardCompact: { paddingHorizontal: 12 },
-
-  continueCardLandscape: {
-    minHeight: 180,
-
-    padding: 16,
-  },
-
-  continueGlow: {
-    position: "absolute",
-
-    top: -86,
-    right: -66,
-
-    width: 190,
-    height: 190,
-
-    borderRadius: 95,
-
-    opacity: 0.08,
-
-    backgroundColor: HANGUL_ACCENT,
-
-    boxShadow: "0px 0px 64px rgba(103,232,249,0.28)",
-  },
-
-  continueTopRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    marginBottom: 24,
-  },
-
-  continueTopRowLandscape: {
-    marginBottom: 16,
-  },
-
-  continueKicker: {
-    minHeight: 30,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    paddingHorizontal: 11,
-
-    borderRadius: 999,
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.09)",
-
-    backgroundColor: "rgba(255,255,255,0.035)",
-  },
-
-  continueKickerDot: {
-    width: 5,
-    height: 5,
-
-    borderRadius: 3,
-
-    marginRight: 7,
-
-    backgroundColor: HANGUL_ACCENT,
-  },
-
-  continueKickerText: {
-    color: "rgba(241,245,249,0.56)",
-  },
-
-  continueArrow: {
-    width: 40,
-    height: 40,
-
-    borderRadius: 20,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(103,232,249,0.18)",
-
-    backgroundColor: "rgba(103,232,249,0.045)",
-  },
-
-  continueContent: {
-    maxWidth: 600,
-  },
-
-  continueTitle: {
-    color: TXT,
-
-    marginBottom: 6,
-  },
-
-  continueSubtitle: {
-    color: MUTED,
-
-    maxWidth: 560,
-  },
-
-  continueProgressBlock: {
-    marginTop: 25,
-  },
-
-  continueProgressBlockLandscape: {
-    marginTop: 18,
-  },
-
-  continueProgressMeta: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    marginBottom: 9,
-  },
-
-  continueProgressLabel: {
-    color: SOFT,
-
-    letterSpacing: 0.55,
-  },
-
-  continueProgressValue: {
-    color: TXT,
-  },
-
-  continueProgressStart: {
-    color: "rgba(103,232,249,0.82)",
-
-    fontSize: 14,
-  },
-
-  // ─────────────────────────────
-  // PROGRESS
-  // ─────────────────────────────
-
-  progressTrack: {
-    width: "100%",
-
-    height: 4,
-
-    borderRadius: 2,
-
-    overflow: "hidden",
-
-    backgroundColor: "rgba(255,255,255,0.075)",
-  },
-
-  progressFill: {
-    height: "100%",
-
-    borderRadius: 2,
-
-    overflow: "hidden",
-  },
-
-  // ─────────────────────────────
-  // SECTION HEADER
-  // ─────────────────────────────
-
-  sectionHeader: {
-    marginTop: 32,
-
-    marginBottom: 16,
-
-    flexDirection: "row",
-
-    alignItems: "flex-end",
-
-    gap: 14,
-  },
-
-  sectionHeaderLandscape: {
-    marginTop: 22,
-
-    marginBottom: 12,
-  },
-
-  sectionTitle: {
-    color: "rgba(241,245,249,0.60)",
-
-    letterSpacing: 1.2,
-  },
-
-  sectionSubtitle: {
-    marginTop: 3,
-
-    color: "rgba(241,245,249,0.38)",
-  },
-
-  sectionLineWrap: {
-    flex: 1,
-
-    height: 10,
-
-    position: "relative",
-
-    justifyContent: "center",
-
-    marginBottom: 2,
-  },
-
-  sectionLineBase: {
-    height: 1,
-
-    backgroundColor: "rgba(255,255,255,0.055)",
-  },
-
-  sectionLineGlow: {
-    position: "absolute",
-
-    right: 0,
-
-    width: 96,
-
-    height: 1,
-
-    opacity: 0.82,
-  },
-
-  // ─────────────────────────────
-  // GRID
-  // ─────────────────────────────
-
-  grid: {
-    gap: 16,
-  },
-
-  gridWide: {
-    flexDirection: "row",
-
-    flexWrap: "wrap",
-
-    alignItems: "stretch",
-  },
-
-  // ─────────────────────────────
-  // PATH CARD
-  // ─────────────────────────────
-
-  pathCardWrap: {
-    minHeight: 172,
-
-    borderRadius: 25,
-
-    overflow: "hidden",
-
-    borderWidth: 1,
-
-    backgroundColor: "rgba(2,3,6,0.31)",
-
-    boxShadow: "0px 10px 24px rgba(0,0,0,0.22)",
-  },
-
-  pathCardWrapLandscape: {
-    minHeight: 154,
-  },
-
-  pathCardWrapActive: {
-    boxShadow: "0px 12px 28px rgba(48,167,215,0.12)",
-  },
-
-  pathCardWrapCompleted: {
-    opacity: 0.96,
-  },
-
-  pathCardWrapFuture: {
-    opacity: 0.76,
-  },
-
-  pathCard: {
-    flex: 1,
-
-    minHeight: 172,
-
-    padding: 16,
-
-    position: "relative",
-
-    overflow: "hidden",
-  },
-
-  pathCardLandscape: {
-    minHeight: 154,
-
-    padding: 14,
-  },
-
-  pathAmbientGlow: {
-    position: "absolute",
-
-    top: -64,
-    right: -48,
-
-    width: 135,
-    height: 135,
-
-    borderRadius: 68,
-
-    opacity: 0.055,
-  },
-
-  pathAccentLine: {
-    position: "absolute",
-
-    left: 0,
-
-    top: 22,
-
-    bottom: 22,
-
-    width: 2,
-
-    borderRadius: 2,
-
-    opacity: 0.9,
-  },
-
-  pathTopRow: {
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 13,
-  },
-
-  pathIconBox: {
-    width: 48,
-    height: 48,
-
-    borderRadius: 17,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    flexShrink: 0,
-
-    borderWidth: 1,
-
-    overflow: "hidden",
-  },
-
-  pathIconText: {
-    fontSize: 25,
-
-    lineHeight: 30,
-  },
-
-  pathTopMeta: {
-    flex: 1,
-
-    minWidth: 0,
-  },
-
-  pathStepLabel: {
-    color: "rgba(241,245,249,0.48)",
-
-    letterSpacing: 1.05,
-  },
-
-  pathStepLabelFuture: {
-    color: "rgba(241,245,249,0.32)",
-  },
-
-  pathStatusRow: {
-    marginTop: 5,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 5,
-  },
-
-  pathStatusDot: {
-    width: 4,
-    height: 4,
-
-    borderRadius: 2,
-  },
-
-  pathStatusText: {
-    color: "rgba(103,232,249,0.58)",
-
-    letterSpacing: 0.4,
-  },
-
-  pathStatusCompleted: {
-    color: "rgba(45,212,191,0.66)",
-  },
-
-  pathStatusFuture: {
-    color: "rgba(148,163,184,0.42)",
-  },
-
-  pathTextBlock: {
-    marginTop: 18,
-
-    paddingRight: 8,
-  },
-
-  pathTextBlockLandscape: {
-    marginTop: 13,
-  },
-
-  pathTitle: {
-    color: TXT,
-  },
-
-  pathTitleFuture: {
-    color: "rgba(241,245,249,0.72)",
-  },
-
-  pathSubtitle: {
-    marginTop: 5,
-
-    color: MUTED,
-
-    maxWidth: 560,
-  },
-
-  pathSubtitleFuture: {
-    color: FUTURE_TEXT,
-  },
-
-  pathFooter: {
-    marginTop: "auto",
-
-    paddingTop: 16,
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    gap: 10,
-  },
-
-  pathFooterLandscape: {
-    paddingTop: 12,
-  },
-
-  pathFooterLine: {
-    flex: 1,
-
-    height: 1,
-
-    overflow: "hidden",
-
-    backgroundColor: "rgba(255,255,255,0.055)",
-  },
-
-  pathFooterAccent: {
-    width: 38,
-
-    height: 1,
-
-    opacity: 0.82,
-  },
-
-  pathArrow: {
-    width: 31,
-    height: 31,
-
-    borderRadius: 16,
-
-    alignItems: "center",
-
-    justifyContent: "center",
-
-    borderWidth: 1,
-
-    borderColor: "rgba(255,255,255,0.065)",
-
-    backgroundColor: "rgba(255,255,255,0.025)",
-  },
-
-  pathArrowActive: {
-    borderColor: "rgba(103,232,249,0.18)",
-
-    backgroundColor: "rgba(103,232,249,0.045)",
-  },
+  safe: { flex: 1, backgroundColor: "#0E1125" },
+  background: { flex: 1 },
+  safeArea: { flex: 1 },
+  scroll: { paddingTop: 12, paddingBottom: 36 },
+  contentFrame: { width: "100%", alignSelf: "center", gap: 20 },
+  header: { flexDirection: "row", alignItems: "center", gap: 12 },
+  backButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
+  brandGroup: { flexDirection: "row", alignItems: "center", gap: 9, flex: 1 },
+  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  white: { color: WHITE },
+  muted: { color: MUTED },
+  hero: { gap: 8, paddingTop: 6, paddingBottom: 12 },
+  eyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: CYAN },
+  sectionText: { color: "#E5E3F3", flexShrink: 1 },
+  sectionGrow: { flex: 1 },
+  glass: { borderWidth: 1, borderColor: "rgba(185,183,227,0.28)", borderRadius: 22, backgroundColor: "rgba(26,27,51,0.91)", overflow: "hidden" },
+  progressCard: { flexDirection: "row", alignItems: "center", padding: 14, gap: 12, minHeight: 104 },
+  ring: { flexShrink: 0, alignItems: "center", justifyContent: "center" },
+  ringText: { color: WHITE, width: "78%" },
+  rule: { width: 1, alignSelf: "stretch", backgroundColor: "rgba(226,232,248,0.15)", marginVertical: 3 },
+  copy: { flex: 1, minWidth: 0, gap: 5 },
+  stacked: { flexDirection: "column", alignItems: "stretch" },
+  stackedCopy: { flex: 0, width: "100%" },
+  track: { height: 5, borderRadius: 4, backgroundColor: "rgba(216,218,246,0.19)", overflow: "hidden" },
+  fill: { height: "100%", borderRadius: 4, overflow: "hidden" },
+  sectionHeader: { flexDirection: "row", alignItems: "center", gap: 9, minHeight: 18 },
+  marker: { width: 3, height: 18, borderRadius: 2, flexShrink: 0 },
+  featureBorder: { borderRadius: 24, padding: 1.2 },
+  featureCard: { flexDirection: "row", alignItems: "center", gap: 11, padding: 14, minHeight: 118, borderRadius: 23, backgroundColor: "#24213F", overflow: "hidden" },
+  featureIcon: { width: 54, minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: "rgba(215,160,241,0.38)", backgroundColor: "rgba(181,116,218,0.25)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  featureKicker: { color: "#E9B1DB" },
+  playButton: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#E8A6A9", backgroundColor: "rgba(241,161,160,0.13)", flexShrink: 0 },
+  featureProgress: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 4 },
+  barFlex: { flex: 1, minWidth: 0 },
+  journey: { gap: 12 },
+  grid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
+  tile: { paddingHorizontal: 5, paddingTop: 16, paddingBottom: 12, borderRadius: 17, borderWidth: 1, borderColor: "rgba(170,177,223,0.30)", backgroundColor: "#1C213C", alignItems: "center", justifyContent: "flex-start", gap: 5, overflow: "hidden" },
+  tileActive: { borderColor: "#F1A6C0", backgroundColor: "#352748" },
+  tileIcon: { width: "100%", alignItems: "center", justifyContent: "center" },
+  tileLabel: { color: WHITE, width: "100%", textAlign: "center" },
+  badge: { position: "absolute", right: 5, top: 5, width: 17, height: 17, borderRadius: 9, alignItems: "center", justifyContent: "center", zIndex: 1 },
+  badgeDone: { backgroundColor: SUCCESS, borderWidth: 1, borderColor: "#183A42" },
+  badgeActive: { backgroundColor: "#FFC0B4" },
+  badgeLocked: { backgroundColor: "rgba(14,17,37,0.75)" },
+  pressed: { opacity: 0.78 },
 });
