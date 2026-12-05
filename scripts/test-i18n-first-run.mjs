@@ -450,9 +450,9 @@ test('all literal onboarding translation keys resolve in both languages', () => 
   }
   for (const key of [
     'hero.welcome', 'hero.subtitle', 'hero.badge', 'hero.choose', 'hero.chooseHint',
-    'flow.title', 'flow.subtitle', 'flow.continue', 'flow.returnWelcome',
-    'flow.chooseSceneLabel', 'flow.startSceneLabel', 'flow.hubLabel', 'flow.hubHint',
-    'flow.hubTitle', 'flow.hubSubtitle', 'flow.start', 'flow.back',
+    'flow.title', 'flow.subtitle', 'flow.returnWelcome',
+    'flow.chooseSceneLabel', 'flow.startSceneLabel', 'flow.tapToStart', 'flow.hubHint',
+    'flow.hubButton', 'flow.hubAlternative', 'flow.hubButtonDescription', 'flow.start', 'flow.back',
     'flow.chosen', 'flow.approach', 'flow.guidedTitle', 'flow.guidedDescription',
     'flow.textTitle', 'flow.textDescription',
   ]) assert.ok(keys.has(key), key);
