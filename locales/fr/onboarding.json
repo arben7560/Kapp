@@ -23,15 +23,17 @@
     "start": "Commencer",
     "back": "Retour aux immersions",
     "eyebrow": "TON POINT DE DÉPART",
-    "title": "Choisis ta première expérience",
-    "subtitle": "Lance une scène guidée ou explore librement le Hub.",
+    "title": "Choisis ta première immersion",
+    "subtitle": "Découvre des situations réelles du quotidien en coréen.",
     "alternatives": "AUTRES IMMERSIONS",
     "availableScenes": "Scènes disponibles",
     "hubLabel": "Entrer dans le Hub",
     "hubHint": "Ouvre le Hub pour le Hangul, le vocabulaire et la progression",
     "hubEyebrow": "AUTRE PORTE D’ENTRÉE",
     "hubTitle": "Le Hub",
-    "hubSubtitle": "Hangul, vocabulaire et ta progression — à ton rythme."
+    "hubSubtitle": "Vocabulaire, suivi et progression",
+    "continue": "Continuer",
+    "returnWelcome": "Retour à l’accueil"
   },
   "scenes": {
     "cafe": {
