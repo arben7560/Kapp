@@ -204,7 +204,7 @@ function SpatialCard({
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     return { opacity: Math.max(0, 1 - Math.abs(d)) };
   });
-  const shortCard = cardHeight < 130;
+  const shortCard = cardHeight < 150;
   const detailStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     return { opacity: interpolate(Math.abs(d), [0, 0.18, 0.65, 2.5], [1, 1, 0, 0]) };
@@ -289,7 +289,7 @@ function SpatialCard({
               rx={radius - 0.55} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.1} />
           </Svg>
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }, simpleTitleStyle]}>
+        <Animated.View pointerEvents="none" style={[styles.spatialCardCopy, styles.spatialSimpleTitle, { paddingHorizontal: compact ? 16 : 24 }, simpleTitleStyle]}>
           <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
             <Icon size={compact ? 20 : 24} color={WHITE} strokeWidth={1.7} />
           </View>
@@ -308,16 +308,16 @@ function SpatialCard({
               <Icon size={shortCard ? 17 : 24} color={WHITE} strokeWidth={1.7} />
             </View>
             <AppText script={uiScript} variant={compact || shortCard ? "spatialCardTitleCompact" : "spatialCardTitle"}
-              maxFontSizeMultiplier={1.15} style={styles.spatialCardTitle}>
+              lineContract="singleLine" maxFontSizeMultiplier={1.15} style={styles.spatialCardTitle}>
               {copy.title}
             </AppText>
           </View>
           <AppText script={uiScript} variant={shortCard ? "caption" : "bodySecondary"}
-            lineContract="twoLines" maxFontSizeMultiplier={1.15} style={styles.spatialCardDescription}>
+            lineContract="twoLines" maxFontSizeMultiplier={1.1} style={styles.spatialCardDescription}>
             {copy.subtitle}
           </AppText>
-          <AppText script={uiScript} variant="caption" lineContract="singleLine"
-            maxFontSizeMultiplier={1.15} style={styles.spatialCardHint}>
+          <AppText script={uiScript} variant="label" lineContract="singleLine"
+            maxFontSizeMultiplier={1.1} style={styles.spatialCardHint}>
             {t("flow.tapToStart")}
           </AppText>
         </Animated.View>
@@ -337,7 +337,7 @@ function SpatialCarousel({
   // Keep the original aspect ratio and a height limit for compact screens.
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
   // A taller card for the immersion summary, still capped by the available stage.
-  const cardHeight = Math.min(cardWidth * 0.66, height * 0.43);
+  const cardHeight = Math.min(cardWidth * 0.72, height * 0.47);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -867,11 +867,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
-  spatialCardDetails: { ...StyleSheet.absoluteFillObject, justifyContent: "center", gap: 8, paddingVertical: 8 },
-  spatialCardDetailsCompact: { gap: 4, paddingVertical: 4 },
+  spatialSimpleTitle: { ...StyleSheet.absoluteFillObject, justifyContent: "flex-start", alignItems: "center" },
+  spatialCardDetails: { position: "absolute", left: 0, right: 0, top: 0, bottom: 0, justifyContent: "center", gap: 6, paddingVertical: 12 },
+  spatialCardDetailsCompact: { gap: 3, paddingVertical: 6 },
   spatialDetailIconCompact: { width: 24, height: 24, borderRadius: 8 },
-  spatialCardDescription: { color: "rgba(255,255,255,0.87)" },
-  spatialCardHint: { color: "rgba(224,195,251,0.94)" },
+  spatialCardDescription: { color: "rgba(255,255,255,0.87)", flexShrink: 1 },
+  spatialCardHint: { color: "rgba(224,195,251,0.65)" },
   spatialIcon: {
     width: 40, height: 40, borderRadius: 12, borderWidth: 1,
     borderColor: "rgba(235,220,255,0.25)", backgroundColor: "rgba(105,86,147,0.30)",
