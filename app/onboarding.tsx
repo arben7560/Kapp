@@ -192,6 +192,10 @@ function SpatialCard({
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     return { opacity: Math.max(0, 1 - Math.abs(d)) };
   });
+  const peripheralStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    return { opacity: Math.min(1, Math.abs(d)) * 0.8 };
+  });
   return (
     <Animated.View
       style={[
@@ -230,6 +234,10 @@ function SpatialCard({
           contentPosition="right center"
           cachePolicy="memory-disk"
         />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
+          <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
+            contentPosition="right center" cachePolicy="memory-disk" blurRadius={3} />
+        </Animated.View>
         <LinearGradient
           colors={["#171226", "rgba(17,13,31,0.93)", "rgba(16,12,25,0.52)", "rgba(13,10,23,0.10)"]}
           locations={[0, 0.31, 0.59, 1]}
@@ -258,6 +266,7 @@ function SpatialCard({
           <AppText
             script={uiScript}
             variant={compact ? "spatialCardTitleCompact" : "spatialCardTitle"}
+            maxFontSizeMultiplier={1.4}
             style={styles.spatialCardTitle}
           >
             {copy.title}
