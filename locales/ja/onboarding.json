@@ -34,7 +34,10 @@
     "hubSubtitle": "単語・学習記録・進捗",
     "continue": "続ける",
     "returnWelcome": "ウェルカム画面に戻る",
-    "tapToStart": "タップして始める"
+    "tapToStart": "タップして始める",
+    "hubButton": "学習ハブを開く",
+    "hubAlternative": "自由に学ぶこともできます",
+    "hubButtonDescription": "ハングル・単語・学習の進捗"
   },
   "scenes": {
     "cafe": {
