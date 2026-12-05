@@ -560,6 +560,9 @@ export default function OnboardingScreen() {
     const heroRadius = Math.max(16, Math.min(28, contentWidth * 0.092));
     const glowPaddingX = contentWidth * 0.1625;
     const glowPaddingY = heroHeight * 0.33;
+    // Let the bloom extend beyond the content column without clipping at the scroll viewport.
+    const modeScrollWidth = Math.min(availableWidth, contentWidth + glowPaddingX * 2);
+    const modeScrollPadding = Math.max(0, (modeScrollWidth - contentWidth) / 2);
     return (
       <View style={styles.spatialScreen}>
         <StatusBar hidden />
@@ -592,8 +595,8 @@ export default function OnboardingScreen() {
               <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
             </View>
             <ScrollView
-              style={styles.modeScroll}
-              contentContainerStyle={[styles.modeContent, compact && styles.modeContentCompact]}
+              style={[styles.modeScroll, { width: modeScrollWidth }]}
+              contentContainerStyle={[styles.modeContent, compact && styles.modeContentCompact, { paddingHorizontal: modeScrollPadding }]}
               showsVerticalScrollIndicator={false}
               bounces={false}
             >
@@ -828,7 +831,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
   modeBackdropPhoto: { opacity: 0.48 },
   modePage: { flex: 1, alignSelf: "center" },
-  modeScroll: { flex: 1, overflow: "visible" },
+  modeScroll: { flex: 1, alignSelf: "center" },
   modeContent: { flexGrow: 1, justifyContent: "center", gap: 24, paddingVertical: 24 },
   modeContentCompact: { gap: 16, paddingVertical: 16 },
   modeIntro: { paddingHorizontal: 8, gap: 8 },
