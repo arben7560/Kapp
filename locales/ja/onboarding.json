@@ -33,7 +33,8 @@
     "hubTitle": "学習ハブ",
     "hubSubtitle": "単語・学習記録・進捗",
     "continue": "続ける",
-    "returnWelcome": "ウェルカム画面に戻る"
+    "returnWelcome": "ウェルカム画面に戻る",
+    "tapToStart": "タップして始める"
   },
   "scenes": {
     "cafe": {
