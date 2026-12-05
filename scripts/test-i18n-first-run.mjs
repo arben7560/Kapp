@@ -171,13 +171,14 @@ function mountComponent(path, name, dependencies) {
   };
 }
 
-function mountEntry(subject, reducedMotion = false, dev = false) {
+function mountEntry(subject, reducedMotion = false, dev = false, params = {}) {
   let complete;
   const animation = () => ({ start(callback) { complete = callback; }, stop() {} });
   const entry = mountComponent('app/index.tsx', 'SplashScreenPage', {
     __DEV__: dev,
     AsyncStorage: subject.storage,
     useAppLanguage: subject.controller.getSnapshot,
+    useLocalSearchParams: () => params,
     useWindowDimensions: () => ({ width: 360, height: 800 }),
     clamp: (value, min, max) => Math.min(Math.max(value, min), max),
     AccessibilityInfo: { isReduceMotionEnabled: async () => reducedMotion },
@@ -434,7 +435,7 @@ test('migrated entry screens contain no uncatalogued UI text except brand and pr
 });
 
 test('all literal onboarding translation keys resolve in both languages', () => {
-  let count = 0;
+  const keys = new Set();
   for (const path of ['app/index.tsx', 'app/onboarding.tsx']) {
     walk(source(path), (node) => {
       if (!ts.isCallExpression(node) || node.expression.getText() !== 't' || !ts.isStringLiteral(node.arguments[0])) return;
@@ -444,10 +445,29 @@ test('all literal onboarding translation keys resolve in both languages', () => 
         assert.equal(typeof text, 'string', `${locale}: ${key}`);
         assert.ok(text.trim().length);
       }
-      count++;
+      keys.add(key);
     });
   }
-  assert.ok(count >= 25);
+  for (const key of [
+    'hero.welcome', 'hero.subtitle', 'hero.badge', 'hero.choose', 'hero.chooseHint',
+    'flow.title', 'flow.subtitle', 'flow.continue', 'flow.returnWelcome',
+    'flow.chooseSceneLabel', 'flow.startSceneLabel', 'flow.hubLabel', 'flow.hubHint',
+    'flow.hubTitle', 'flow.hubSubtitle', 'flow.start', 'flow.back',
+    'flow.chosen', 'flow.approach', 'flow.guidedTitle', 'flow.guidedDescription',
+    'flow.textTitle', 'flow.textDescription',
+  ]) assert.ok(keys.has(key), key);
+});
+
+test('return from scene selection opens welcome directly without replaying logo or dev language preview', async () => {
+  const subject = fixture(['fr-FR'], 'fr', 'true');
+  await subject.controller.initialize();
+  const entry = mountEntry(subject, false, true, { returnToWelcome: '1' });
+  await entry.render();
+  const tree = await entry.render();
+  assert.equal(tree.type, 'welcome');
+  assert.equal(tree.props.onboardingCompleted, true);
+  assert.deepEqual(subject.writes, []);
+  entry.unmount();
 });
 
 test('canonical scenes preserve all four Korean phrases and both navigation modes', () => {
