@@ -45,28 +45,32 @@
       "title": "Café",
       "subtitle": "Commande comme si tu étais à Hongdae.",
       "badge": "IDÉAL POUR DÉBUTER",
-      "guidance": "Aucun prérequis"
+      "guidance": "Aucun prérequis",
+      "modeDescription": "Commande ton café en immersion"
     },
     "metro": {
       "eyebrow": "LIGNE 2",
       "title": "Métro",
       "subtitle": "Trouve ton chemin dans Séoul.",
       "badge": "DÉBUTANT +",
-      "guidance": "Scène guidée"
+      "guidance": "Scène guidée",
+      "modeDescription": "Déplace-toi dans Séoul en immersion"
     },
     "restaurant": {
       "eyebrow": "ITAEWON",
       "title": "Restaurant",
       "subtitle": "Commande naturellement à table.",
       "badge": "DÉBUTANT +",
-      "guidance": "Scène guidée"
+      "guidance": "Scène guidée",
+      "modeDescription": "Commande ton menu en immersion"
     },
     "airport": {
       "eyebrow": "INCHEON",
       "title": "Aéroport",
       "subtitle": "Repère-toi dès ton arrivée en Corée.",
       "badge": "INTERMEDIAIRE",
-      "guidance": "Vocabulaire + grammaire guidés"
+      "guidance": "Vocabulaire + grammaire guidés",
+      "modeDescription": "Vis ton arrivée en Corée en immersion"
     }
   }
 }
