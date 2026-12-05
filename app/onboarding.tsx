@@ -167,20 +167,20 @@ function SpatialCard({
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
-    // A compact, gently curved stack, with the peripheral cards facing the viewer.
+    // Space the four projected cards along the orbit, without hiding peripheral labels.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.44, -0.30, 0, 0.32, 0.49, 0.63]) * stageHeight;
+      [-0.49, -0.31, 0, 0.32, 0.52, 0.68]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.075, 0.025, 0, 0.025, 0.065, 0.10]) * stageWidth;
-    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.78, 0.66, 0.52]);
-    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.76, 0.70, 0.64]);
+      [0.055, 0.01, 0, 0.015, 0.045, 0.075]) * stageWidth;
+    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.73, 0.60, 0.48]);
+    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.74, 0.73, 0.68]);
     // Counter the apparent leftward shift of the focal card under perspective.
     // Fade this correction towards the peripheral cards to retain the original arc.
     const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.76, 1, 0.74, 0.58, 0]);
-    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-21, -12, -5, 12, 17, 24]);
-    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [16, 11, 23, 9, 12, 16]);
-    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [8, 6, 3, -4, -5, -7]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.88, 1, 0.88, 0.72, 0]);
+    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-15, -6, -5, 5, 9, 17]);
+    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [15, 9, 23, 7, 9, 15]);
+    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [7, 5, 3, -5, -5, -7]);
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
@@ -220,7 +220,7 @@ function SpatialCard({
         {
           width: cardWidth, height: cardHeight,
           left: (stageWidth - cardWidth) / 2,
-          top: stageHeight * 0.43 - cardHeight / 2,
+          top: stageHeight * 0.40 - cardHeight / 2,
         },
         animatedStyle,
       ]}
@@ -332,8 +332,9 @@ function SpatialCarousel({
   // Modest enlargement of the original carousel, using the centered content frame.
   // Keep the original aspect ratio and a height limit for compact screens.
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
-  // A taller card for the immersion summary, still capped by the available stage.
-  const cardHeight = Math.min(cardWidth * 0.72, height * 0.47);
+  // Reserve enough room for both neighbouring cards and the final orbital card.
+  // The added stage space keeps the foreground card generous on tall phones.
+  const cardHeight = Math.min(cardWidth * 0.72, height * 0.40);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -497,11 +498,12 @@ export default function OnboardingScreen() {
   const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
   const largeText = fontScale > 1.25;
   const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
-  const verticalPadding = compact ? 16 : 24;
+  const topPadding = compact ? 4 : 8;
+  const bottomPadding = compact ? 12 : 16;
   // Header measurement includes the introductory copy; footer measures only the Hub action.
-  const headerEstimate = headerHeight || (compact ? 152 : 176);
+  const headerEstimate = headerHeight || (compact ? 144 : 168);
   const footerEstimate = footerHeight || 100;
-  const availableStage = viewportHeight - headerEstimate - footerEstimate - verticalPadding * 2 - 16;
+  const availableStage = viewportHeight - headerEstimate - footerEstimate - topPadding - bottomPadding - 8;
   const stageHeight = Math.max(260, Math.min(560, availableStage));
   const needsScroll = availableStage < 260 || largeText;
 
@@ -542,7 +544,7 @@ export default function OnboardingScreen() {
 
   const sceneContent = (
     <View
-      style={[styles.spatialPage, { width: contentWidth, paddingVertical: verticalPadding }]}
+      style={[styles.spatialPage, { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding }]}
     >
       <View style={[styles.spatialTop, compact && styles.spatialTopCompact]} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
         <View style={styles.spatialHeader}>
@@ -650,8 +652,8 @@ const styles = StyleSheet.create({
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
   spatialPage: { flexGrow: 1, alignSelf: "center" },
   spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
-  spatialTop: { gap: 24 },
-  spatialTopCompact: { gap: 16 },
+  spatialTop: { gap: 16 },
+  spatialTopCompact: { gap: 12 },
   spatialOrbitFrame: { position: "relative", alignSelf: "center" },
   spatialBack: {
     width: 48, height: 48, borderRadius: 16, borderWidth: 1,
@@ -665,7 +667,7 @@ const styles = StyleSheet.create({
   },
   spatialSeoul: { color: WHITE, flexShrink: 0 },
   spatialWhite: { color: WHITE },
-  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 8 },
+  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 4 },
   spatialStage: { position: "relative", alignSelf: "center" },
   spatialCard: { position: "absolute" },
   spatialCardGlow: { position: "absolute" },
