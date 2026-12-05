@@ -203,8 +203,8 @@ function SpatialCard({
   const copy = t(`scenes.${scene.key}`, { returnObjects: true });
   const Icon = SCENE_ICONS[scene.key];
   const radius = Math.max(16, Math.min(28, cardWidth * 0.092));
-  const glowPaddingX = cardWidth * 0.1625;
-  const glowPaddingY = cardHeight * 0.33;
+  const glowPaddingX = cardWidth * 0.13;
+  const glowPaddingY = cardHeight * 0.27;
   const glowWidth = cardWidth + glowPaddingX * 2;
   const glowHeight = cardHeight + glowPaddingY * 2;
   const orbit = getSpatialOrbitGeometry(stageWidth, stageHeight);
