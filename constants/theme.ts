@@ -163,6 +163,26 @@ export type AppTypographyToken = Readonly<{
 
 /** The reduced, semantic type scale used by AppText. */
 export const AppTypography = {
+  spatialCardTitle: {
+    fontRole: 'semibold', script: 'latin', fontSize: 22, lineHeight: 27,
+    letterSpacing: -0.3, textTransform: 'none',
+  },
+  spatialCardTitleCompact: {
+    fontRole: 'semibold', script: 'latin', fontSize: 18, lineHeight: 23,
+    letterSpacing: -0.2, textTransform: 'none',
+  },
+  spatialSelectionTitle: {
+    fontRole: 'medium', script: 'latin', fontSize: 28, lineHeight: 31,
+    letterSpacing: -0.6, textTransform: 'none',
+  },
+  spatialSelectionTitleCompact: {
+    fontRole: 'medium', script: 'latin', fontSize: 24, lineHeight: 27,
+    letterSpacing: -0.4, textTransform: 'none',
+  },
+  spatialSelectionTitleWide: {
+    fontRole: 'medium', script: 'latin', fontSize: 34, lineHeight: 38,
+    letterSpacing: -0.7, textTransform: 'none',
+  },
   // Welcome screen: mobile-first typography, isolated from other screens.
   welcomeTitleCompact: {
     fontRole: 'bold', script: 'latin', fontSize: 30, lineHeight: 34,
