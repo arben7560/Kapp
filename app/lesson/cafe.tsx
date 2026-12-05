@@ -268,7 +268,7 @@ const SCENES = [
   },
 ];
 
-function CafeLessonContent() {
+function CafeLessonContent({ embedded = false }: { embedded?: boolean }) {
   const pedagogicalFrame = usePedagogicalLayout();
   const { i18n } = useTranslation();
   const isJapanese = (i18n.resolvedLanguage ?? i18n.language) === "ja";
@@ -291,31 +291,8 @@ function CafeLessonContent() {
     setActiveScene(scene);
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <ResponsiveImmersiveBackground
-        source={CAFE_IMAGE}
-        style={styles.background}
-        imageStyle={styles.backgroundImage}
-        resizeMode="cover"
-      >
-        <View style={styles.backgroundDarkOverlay} pointerEvents="none" />
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={[styles.scroll, pedagogicalFrame]}
-        >
-          <View style={styles.header}>
-            <View style={styles.backBtn}>
-              <AppBackButton onPress={handleBack} />
-            </View>
-            <AppText
-              variant="sectionLabel"
-              lineContract="singleLine"
-              style={styles.headerTitle}
-            >
-              CAFÉ
-            </AppText>
-          </View>
+  const expressionContent = (
+    <>
           <View style={[styles.selectorRow, isJapanese && styles.selectorRowJapanese]}>
             {SCENES.map((scene) => (
               <Pressable
@@ -456,9 +433,49 @@ function CafeLessonContent() {
               })}
             </View>
           </View>
+    </>
+  );
+
+  // Embedded mode shares the missions screen's outer scroll and background.
+  if (embedded) return <View style={styles.embeddedExpressions}>{expressionContent}</View>;
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ResponsiveImmersiveBackground
+        source={CAFE_IMAGE}
+        style={styles.background}
+        imageStyle={styles.backgroundImage}
+        resizeMode="cover"
+      >
+        <View style={styles.backgroundDarkOverlay} pointerEvents="none" />
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scroll, pedagogicalFrame]}
+        >
+          <View style={styles.header}>
+            <View style={styles.backBtn}>
+              <AppBackButton onPress={handleBack} />
+            </View>
+            <AppText
+              variant="sectionLabel"
+              lineContract="singleLine"
+              style={styles.headerTitle}
+            >
+              CAFÉ
+            </AppText>
+          </View>
+          {expressionContent}
         </ScrollView>
       </ResponsiveImmersiveBackground>
     </SafeAreaView>
+  );
+}
+
+export function CafeExpressionsPanel() {
+  return (
+    <ContentLocalizationProvider pathname="/lesson/cafe">
+      <CafeLessonContent embedded />
+    </ContentLocalizationProvider>
   );
 }
 
@@ -471,6 +488,7 @@ export default function CafeLesson() {
 }
 
 const styles = StyleSheet.create({
+  embeddedExpressions: { width: "100%", paddingTop: 8, paddingBottom: 16 },
   container: { flex: 1, backgroundColor: "transparent" },
   background: {
     flex: 1,
