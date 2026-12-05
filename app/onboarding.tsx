@@ -98,23 +98,20 @@ async function lightTap() {
   }
 }
 
-function SceneBackground({ dimmed = false }: { dimmed?: boolean }) {
+function ModeBackground() {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <SpatialBackground />
       <ResponsiveImmersiveImage
         source={SCENE_BACKGROUND}
-        style={StyleSheet.absoluteFill}
+        style={[StyleSheet.absoluteFill, styles.modeBackdropPhoto]}
         contentFit="cover"
         contentPosition="center"
+        blurRadius={6}
       />
       <LinearGradient
-        colors={[
-          dimmed ? "rgba(2,3,10,0.42)" : "rgba(2,3,10,0.04)",
-          dimmed ? "rgba(2,3,10,0.62)" : "rgba(2,3,10,0.06)",
-          "rgba(2,3,10,0.28)",
-          "rgba(2,3,10,0.64)",
-        ]}
-        locations={[0, 0.34, 0.68, 1]}
+        colors={["rgba(8,6,20,0.84)", "rgba(18,9,37,0.26)", "rgba(14,8,30,0.36)", "rgba(8,6,20,0.91)"]}
+        locations={[0, 0.32, 0.62, 1]}
         style={StyleSheet.absoluteFill}
       />
     </View>
@@ -502,7 +499,6 @@ export default function OnboardingScreen() {
   // Restore the original common, centered content frame for the carousel.
   const stageWidth = contentWidth;
   const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
-  const isHdPlusNarrow = availableWidth <= 370;
   const largeText = fontScale > 1.25;
   const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
   const verticalPadding = compact ? 16 : 24;
@@ -560,185 +556,127 @@ export default function OnboardingScreen() {
   };
 
   if (step === "mode") {
+    const heroHeight = Math.max(112, Math.min(256, contentWidth * 0.52, viewportHeight * (compact ? 0.23 : 0.25)));
+    const heroRadius = Math.max(16, Math.min(28, contentWidth * 0.092));
+    const glowPaddingX = contentWidth * 0.1625;
+    const glowPaddingY = heroHeight * 0.33;
     return (
-      <View style={styles.screen}>
-        <StatusBar
-          barStyle="light-content"
-        />
-        <SceneBackground dimmed />
-        <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
-          <View
-            style={[styles.modePage, { paddingHorizontal: horizontalPadding }]}
-          >
-            <ScrollView
-              style={styles.modeScroll}
-              contentContainerStyle={[
-                styles.modeContent,
-                isHdPlusNarrow && styles.modeContentCompact,
-              ]}
-              showsVerticalScrollIndicator={false}
-            >
-              <AppText script={uiScript} variant="sectionLabel" style={styles.modeEyebrow}>
-                {t("flow.chosen")}
-              </AppText>
-              <AppText
-                script={uiScript}
-                variant={
-                  isHdPlusNarrow ? "onboardingTitleCompact" : "screenTitle"
-                }
-                style={styles.modeTitle}
-              >
-                {selectedCopy.title}
-              </AppText>
-              <AppText script={uiScript} variant="body" style={styles.modeSubtitle}>
-                {t("flow.approach")}
-              </AppText>
-
-              <View
-                style={[
-                  styles.modeHero,
-                  isHdPlusNarrow && styles.modeHeroCompact,
-                ]}
-              >
-                <Image
-                  source={selectedSceneData.image}
-                  style={StyleSheet.absoluteFill}
-                  contentFit="cover"
-                />
-                <LinearGradient
-                  colors={["transparent", "rgba(2,3,7,0.94)"]}
-                  style={StyleSheet.absoluteFill}
-                />
-                <View style={styles.modeHeroCopy}>
-                  <AppText
-                    script={uiScript}
-                    variant="sectionLabel"
-                    style={{ color: selectedSceneData.accent }}
-                  >
-                    {selectedCopy.eyebrow}
-                  </AppText>
-                  <AppText script={uiScript} variant="cardTitle" style={styles.modeHeroTitle}>
-                    {selectedCopy.title}
-                  </AppText>
-                </View>
-              </View>
-
-              <View
-                style={[
-                  styles.modeChoices,
-                  isHdPlusNarrow && styles.modeChoicesCompact,
-                ]}
-              >
-                <Pressable
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: selectedMode === "guided" }}
-                  onPress={async () => {
-                    await lightTap();
-                    setSelectedMode("guided");
-                  }}
-                  style={[
-                    styles.modeChoice,
-                    isHdPlusNarrow && styles.modeChoiceCompact,
-                    selectedMode === "guided" && styles.modeChoiceActive,
-                  ]}
-                >
-                  <View style={styles.modeChoiceCopy}>
-                    <AppText
-                      script={uiScript}
-                      variant={isHdPlusNarrow ? "bodyStrong" : "cardTitle"}
-                      style={styles.modeChoiceTitle}
-                    >
-                      {t("flow.guidedTitle")}
-                    </AppText>
-                    <AppText
-                      script={uiScript}
-                      variant="bodySecondary"
-                      style={styles.modeChoiceText}
-                    >
-                      {t("flow.guidedDescription")}
-                    </AppText>
-                  </View>
-                  <View
-                    style={[
-                      styles.radio,
-                      selectedMode === "guided" && styles.radioActive,
-                    ]}
-                  />
-                </Pressable>
-
-                <Pressable
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: selectedMode === "text" }}
-                  onPress={async () => {
-                    await lightTap();
-                    setSelectedMode("text");
-                  }}
-                  style={[
-                    styles.modeChoice,
-                    isHdPlusNarrow && styles.modeChoiceCompact,
-                    selectedMode === "text" && styles.modeChoiceActive,
-                  ]}
-                >
-                  <View style={styles.modeChoiceCopy}>
-                    <AppText
-                      script={uiScript}
-                      variant={isHdPlusNarrow ? "bodyStrong" : "cardTitle"}
-                      style={styles.modeChoiceTitle}
-                    >
-                      {t("flow.textTitle")}
-                    </AppText>
-                    <AppText
-                      script={uiScript}
-                      variant="bodySecondary"
-                      style={styles.modeChoiceText}
-                    >
-                      {t("flow.textDescription")}
-                    </AppText>
-                  </View>
-                  <View
-                    style={[
-                      styles.radio,
-                      selectedMode === "text" && styles.radioActive,
-                    ]}
-                  />
-                </Pressable>
-              </View>
-
+      <View style={styles.spatialScreen}>
+        <StatusBar hidden />
+        <ModeBackground />
+        <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
+          <View style={[styles.modePage, { width: contentWidth, paddingVertical: verticalPadding }]}>
+            <View style={styles.spatialHeader}>
               <Pressable
                 accessibilityRole="button"
-                onPress={finish}
-                style={({ pressed }) => [
-                  styles.modePrimary,
-                  isHdPlusNarrow && styles.modePrimaryCompact,
-                  pressed && styles.pressed,
-                ]}
-              >
-                <LinearGradient
-                  colors={["#E65D9D", "#8C426C", "#3F263A"]}
-                  start={{ x: 0, y: 0.5 }}
-                  end={{ x: 1, y: 0.5 }}
-                  style={StyleSheet.absoluteFill}
-                />
-                <AppText script={uiScript} variant="button" style={styles.buttonText}>
-                  {t("flow.start")}
-                </AppText>
-                <MoveRight size={19} color={WHITE} strokeWidth={2.2} />
-              </Pressable>
-
-              <Pressable
-                accessibilityRole="button"
-                onPress={async () => {
-                  await lightTap();
+                accessibilityLabel={t("flow.back")}
+                onPress={() => {
                   modeOpen.current = false;
                   setStep("scene");
+                  void lightTap();
                 }}
-                style={styles.modeBack}
+                style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
               >
-                <AppText script={uiScript} variant="button" style={styles.modeBackText}>
-                  {t("flow.back")}
-                </AppText>
+                <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
               </Pressable>
+              <View style={styles.spatialBrand}>
+                <View style={styles.spatialBrandIcon}>
+                  <LinearGradient
+                    colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
+                    style={StyleSheet.absoluteFill}
+                  />
+                  <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
+                </View>
+                <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
+              </View>
+              <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
+            </View>
+            <ScrollView
+              style={styles.modeScroll}
+              contentContainerStyle={[styles.modeContent, compact && styles.modeContentCompact]}
+              showsVerticalScrollIndicator={false}
+              bounces={false}
+            >
+              <View style={styles.modeIntro}>
+                <AppText script={uiScript} variant="sectionLabel" style={styles.modeEyebrow}>
+                  {t("flow.chosen")}
+                </AppText>
+                <AppText script={uiScript} accessibilityRole="header"
+                  variant={compact ? "spatialSelectionTitleCompact" : "screenTitle"} style={styles.modeTitle}>
+                  {selectedCopy.title}
+                </AppText>
+                <AppText script={uiScript} variant="body" style={styles.spatialSubtitle}>
+                  {t("flow.approach")}
+                </AppText>
+              </View>
+              <View style={[styles.modeHero, { height: heroHeight }]}>
+                <View pointerEvents="none" style={[
+                  styles.spatialCardGlow,
+                  { left: -glowPaddingX, top: -glowPaddingY, width: contentWidth + glowPaddingX * 2, height: heroHeight + glowPaddingY * 2 },
+                ]}>
+                  <Image source={SPATIAL_GLOW_SOURCE} style={StyleSheet.absoluteFill}
+                    contentFit="fill" cachePolicy="memory" transition={0} accessible={false} />
+                </View>
+                <View style={[styles.modeHeroSurface, { borderRadius: heroRadius }]}>
+                  <Image source={selectedSceneData.image} style={StyleSheet.absoluteFill}
+                    contentFit="cover" contentPosition="center" cachePolicy="memory-disk" />
+                  <LinearGradient colors={["transparent", "rgba(11,7,24,0.12)", "rgba(11,7,24,0.85)"]}
+                    locations={[0, 0.48, 1]} style={StyleSheet.absoluteFill} />
+                  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+                    <Svg width="100%" height="100%" viewBox={`0 0 ${contentWidth} ${heroHeight}`}>
+                      <Defs>
+                        <SvgLinearGradient id="modeHeroRim" x1="0%" y1="0%" x2="100%" y2="72%">
+                          <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
+                          <Stop offset="0.22" stopColor="#BA96F5" stopOpacity={0.95} />
+                          <Stop offset="0.52" stopColor="#8D78AE" stopOpacity={0.65} />
+                          <Stop offset="0.82" stopColor="#C28EBB" stopOpacity={0.7} />
+                          <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
+                        </SvgLinearGradient>
+                      </Defs>
+                      <Rect x={0.55} y={0.55} width={contentWidth - 1.1} height={heroHeight - 1.1}
+                        rx={heroRadius - 0.55} fill="none" stroke="url(#modeHeroRim)" strokeWidth={1.1} />
+                    </Svg>
+                  </View>
+                  <View style={styles.modeHeroCopy}>
+                    <AppText script={uiScript} variant="sectionLabel" style={{ color: selectedSceneData.accent }}>
+                      {selectedCopy.eyebrow}
+                    </AppText>
+                  </View>
+                </View>
+              </View>
+              <View style={styles.modeChoices} accessibilityRole="radiogroup">
+                {(["guided", "text"] as const).map((mode) => {
+                  const active = selectedMode === mode;
+                  return (
+                    <Pressable key={mode} accessibilityRole="radio" accessibilityState={{ checked: active }}
+                      onPress={() => { setSelectedMode(mode); void lightTap(); }}
+                      style={({ pressed }) => [styles.modeChoice, compact && styles.modeChoiceCompact,
+                        active && styles.modeChoiceActive, pressed && styles.pressed]}>
+                      <View style={styles.modeChoiceCopy}>
+                        <AppText script={uiScript} variant={compact ? "bodyStrong" : "cardTitle"} style={styles.modeChoiceTitle}>
+                          {mode === "guided" ? t("flow.guidedTitle") : t("flow.textTitle")}
+                        </AppText>
+                        <AppText script={uiScript} variant="bodySecondary" style={styles.modeChoiceText}>
+                          {mode === "guided" ? t("flow.guidedDescription") : t("flow.textDescription")}
+                        </AppText>
+                      </View>
+                      <View style={[styles.radio, active && styles.radioActive]} />
+                    </Pressable>
+                  );
+                })}
+              </View>
             </ScrollView>
+            <View style={[styles.modeAction, { paddingBottom: 8 + Math.ceil(16 * Math.max(1, fontScale)) }]}>
+              <Pressable accessibilityRole="button" onPress={finish}
+                style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}>
+                <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+                  {t("flow.start")}
+                </AppText>
+                <View pointerEvents="none" style={styles.spatialHubArrow}>
+                  <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
+                </View>
+              </Pressable>
+            </View>
           </View>
         </SafeAreaView>
       </View>
@@ -887,81 +825,34 @@ const styles = StyleSheet.create({
     backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
   spatialContinueText: { color: "#0B0B10" },
-  screen: { flex: 1, backgroundColor: "#02030A" },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
-  modeContentCompact: { paddingTop: 12, paddingBottom: 12 },
-  modeHeroCompact: { height: 140, marginTop: 14 },
-  modeChoicesCompact: { gap: 8, marginTop: 12 },
-  modeChoiceCompact: { minHeight: 76, paddingHorizontal: 14, paddingVertical: 10, gap: 10 },
-  modePrimaryCompact: { minHeight: 52, marginTop: 14 },
-  buttonText: { color: WHITE, textAlign: "center" },
-  modePage: { flex: 1, width: "100%", maxWidth: 620, alignSelf: "center" },
-  modeScroll: { flex: 1 },
-  modeContent: { paddingTop: 24, paddingBottom: 18 },
-  modeEyebrow: { color: CYAN, marginBottom: 10 },
+  modeBackdropPhoto: { opacity: 0.48 },
+  modePage: { flex: 1, alignSelf: "center" },
+  modeScroll: { flex: 1, overflow: "visible" },
+  modeContent: { flexGrow: 1, justifyContent: "center", gap: 24, paddingVertical: 24 },
+  modeContentCompact: { gap: 16, paddingVertical: 16 },
+  modeIntro: { paddingHorizontal: 8, gap: 8 },
+  modeEyebrow: { color: CYAN },
   modeTitle: { color: WHITE },
-  modeSubtitle: { color: "rgba(255,255,255,0.66)", marginTop: 7 },
-  modeHero: {
-    height: 170,
-    borderRadius: 24,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)",
-    marginTop: 24,
-    justifyContent: "flex-end",
-  },
-  modeHeroCopy: { padding: 18 },
-  modeHeroTitle: { color: WHITE, marginTop: 3 },
-  modeChoices: { gap: 12, marginTop: 18 },
+  modeHero: { position: "relative", width: "100%" },
+  modeHeroSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222", justifyContent: "flex-end" },
+  modeHeroCopy: { padding: 24 },
+  modeChoices: { gap: 16 },
   modeChoice: {
-    minHeight: 88,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.11)",
-    backgroundColor: "rgba(4,6,12,0.72)",
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
+    minHeight: 76, borderRadius: 24, borderWidth: 1,
+    borderColor: "rgba(209,195,244,0.17)", backgroundColor: "rgba(14,10,30,0.72)",
+    paddingHorizontal: 16, paddingVertical: 16,
+    flexDirection: "row", alignItems: "center", gap: 16,
   },
-  modeChoiceActive: {
-    borderColor: "rgba(112,174,184,0.62)",
-    backgroundColor: "rgba(19,38,46,0.76)",
-  },
+  modeChoiceCompact: { minHeight: 64, paddingVertical: 8, gap: 8 },
+  modeChoiceActive: { borderColor: "rgba(113,200,215,0.48)", backgroundColor: "rgba(30,57,72,0.57)" },
   modeChoiceCopy: { flex: 1 },
   modeChoiceTitle: { color: WHITE },
-  modeChoiceText: { color: "rgba(255,255,255,0.58)", marginTop: 3 },
+  modeChoiceText: { color: "rgba(235,231,247,0.73)", marginTop: 4 },
   radio: {
-    width: 18,
-    height: 18,
-    borderRadius: 999,
-    borderWidth: 1.4,
-    borderColor: "rgba(255,255,255,0.36)",
+    width: 18, height: 18, borderRadius: 999, borderWidth: 1.4,
+    borderColor: "rgba(211,199,244,0.36)", flexShrink: 0,
   },
-  radioActive: {
-    borderWidth: 5,
-    borderColor: CYAN,
-    backgroundColor: "rgba(255,255,255,0.90)",
-  },
-  modePrimary: {
-    minHeight: 58,
-    borderRadius: 22,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
-    marginTop: 20,
-    paddingHorizontal: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
-  modeBack: {
-    minHeight: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 5,
-  },
-  modeBackText: { color: "rgba(255,255,255,0.58)" },
+  radioActive: { borderWidth: 5, borderColor: "#73C8D7", backgroundColor: "rgba(255,255,255,0.90)" },
+  modeAction: { paddingTop: 8 },
 });
