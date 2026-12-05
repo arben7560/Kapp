@@ -23,15 +23,17 @@
     "start": "始める",
     "back": "シーン選択に戻る",
     "eyebrow": "最初の一歩",
-    "title": "最初の体験を選ぼう",
-    "subtitle": "ガイド付きのシーンを体験するか、学習ハブを自由に探索しよう。",
+    "title": "最初のシーンを選ぼう",
+    "subtitle": "韓国語で日常のリアルな場面を体験しよう。",
     "alternatives": "ほかのシーン",
     "availableScenes": "体験できるシーン",
     "hubLabel": "学習ハブを開く",
     "hubHint": "ハングルや単語の学習、学習の進み具合を確認できます",
     "hubEyebrow": "基礎から始めたいなら",
     "hubTitle": "学習ハブ",
-    "hubSubtitle": "ハングルも単語も、自分のペースで。学習の進み具合もここで確認。"
+    "hubSubtitle": "単語・学習記録・進捗",
+    "continue": "続ける",
+    "returnWelcome": "ウェルカム画面に戻る"
   },
   "scenes": {
     "cafe": {
