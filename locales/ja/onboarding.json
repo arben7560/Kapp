@@ -45,28 +45,32 @@
       "title": "カフェ",
       "subtitle": "弘大のカフェで注文してみよう。",
       "badge": "初めての方におすすめ",
-      "guidance": "予備知識なしでOK"
+      "guidance": "予備知識なしでOK",
+      "modeDescription": "カフェで注文する体験をしよう"
     },
     "metro": {
       "eyebrow": "2号線",
       "title": "地下鉄",
       "subtitle": "ソウルの地下鉄で、目的地へ。",
       "badge": "初級＋",
-      "guidance": "ガイド付きシーン"
+      "guidance": "ガイド付きシーン",
+      "modeDescription": "ソウルの地下鉄を体験しよう"
     },
     "restaurant": {
       "eyebrow": "梨泰院",
       "title": "レストラン",
       "subtitle": "お店で自然に注文してみよう。",
       "badge": "初級＋",
-      "guidance": "ガイド付きシーン"
+      "guidance": "ガイド付きシーン",
+      "modeDescription": "レストランで注文する体験をしよう"
     },
     "airport": {
       "eyebrow": "仁川",
       "title": "空港",
       "subtitle": "韓国に着いたら、迷わず次の一歩へ。",
       "badge": "中級",
-      "guidance": "単語と文法のガイド付き"
+      "guidance": "単語と文法のガイド付き",
+      "modeDescription": "韓国到着のシーンを体験しよう"
     }
   }
 }
