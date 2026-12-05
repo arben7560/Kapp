@@ -1,6 +1,5 @@
 import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-image";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { BlurView } from "expo-blur";
 import { LinearGradient as ExpoLinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -42,8 +41,6 @@ const BLUE = "#3994F6";
 const VIOLET = "#745BFF";
 const HERO_BG = "#050508";
 const HERO_TEXT = "rgba(255,255,255,0.98)";
-const HERO_TEXT_SOFT = "rgba(255,255,255,0.76)";
-const HERO_CYAN = "#22D3EE";
 
 const AnimatedView = Animated.View;
 
@@ -233,32 +230,25 @@ function HeroBackground() {
         source={HERO_IMAGE}
         style={StyleSheet.absoluteFill}
         contentFit="cover"
+        contentPosition="center"
       />
-
-      <ExpoLinearGradient
-        colors={["rgba(5,5,8,0.25)", "rgba(5,5,8,0.65)", HERO_BG]}
-        locations={[0, 0.45, 0.95]}
-        style={StyleSheet.absoluteFill}
-      />
-
       <ExpoLinearGradient
         colors={[
-          "rgba(244,114,182,0.12)",
-          "rgba(34,211,238,0.08)",
-          "transparent",
+          "rgba(8,10,20,0.28)",
+          "rgba(8,10,20,0.20)",
+          "rgba(8,10,20,0.08)",
+          "rgba(8,10,20,0.26)",
+          "rgba(8,10,20,0.78)",
         ]}
-        start={{ x: 0.05, y: 0 }}
-        end={{ x: 0.95, y: 0.8 }}
+        locations={[0, 0.28, 0.63, 0.82, 1]}
         style={StyleSheet.absoluteFill}
       />
-
-      <BlurView intensity={18} tint="dark" style={StyleSheet.absoluteFill} />
     </View>
   );
 }
 
 function HeroEntryScreen({
-  onboardingCompleted,
+  onboardingCompleted: _onboardingCompleted,
 }: {
   onboardingCompleted: boolean;
 }) {
@@ -266,40 +256,21 @@ function HeroEntryScreen({
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const continueLabel = t("hero.choose");
   const continueHint = t("hero.chooseHint");
-  const { fontScale, height, width } = useWindowDimensions();
-  // Measured: S23 Ultra Expo Go = 384 x 742 (nav 48 + status 33).
-  // Realme HD+ ≈ 360 x 800. Width 384 must NOT inherit Realme compact.
-  const isHdPlusNarrow = width <= 370;
-  const isTallPhone = width >= 375 && height >= 720;
-  const isCompactScreen = isHdPlusNarrow || height <= 700;
-  const isLargeText = fontScale > 1.15;
-  const titleVariant = isHdPlusNarrow
-    ? "onboardingTitleCompact"
-    : isLargeText
-      ? "featureTitle"
-      : "display";
-  const cardTitleVariant = isHdPlusNarrow
-    ? "onboardingCardTitleCompact"
-    : isLargeText
-      ? "sectionTitle"
-      : "sceneTitle";
+  const { width, height, fontScale } = useWindowDimensions();
 
-  useEffect(() => {
-    if (__DEV__) {
-      console.log("[hd+] window", {
-        width,
-        height,
-        fontScale,
-        isHdPlusNarrow,
-        isCompactScreen,
-        isTallPhone,
-      });
-    }
-  }, [fontScale, height, isCompactScreen, isHdPlusNarrow, isTallPhone, width]);
-
+  // Layout in logical units; no device-specific reference or pixel density.
+  const horizontalPadding = Math.round(Math.min(32, Math.max(20, width * 0.065)));
+  const contentWidth = Math.min(520, Math.max(0, width - horizontalPadding * 2));
+  const compact = contentWidth < 310 || height < 620;
+  const titleVariant = compact
+    ? "welcomeTitleCompact"
+    : contentWidth >= 400
+      ? "welcomeTitleWide"
+      : "welcomeTitle";
+  const titleWidth = compact ? 218 : contentWidth >= 400 ? 310 : 254;
+  const compactHeight = height < 620 || fontScale > 1.3;
   const fade = useMemo(() => new Animated.Value(0), []);
-  const translateY = useMemo(() => new Animated.Value(20), []);
-  const pulse = useMemo(() => new Animated.Value(0), []);
+  const translateY = useMemo(() => new Animated.Value(12), []);
   const isLeaving = useRef(false);
 
   useEffect(() => {
@@ -317,42 +288,13 @@ function HeroEntryScreen({
         useNativeDriver: Platform.OS !== "web",
       }),
     ]);
-
-    const floatLoop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, {
-          toValue: 1,
-          duration: 2600,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: Platform.OS !== "web",
-        }),
-        Animated.timing(pulse, {
-          toValue: 0,
-          duration: 2600,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: Platform.OS !== "web",
-        }),
-      ]),
-    );
-
     entrance.start();
-    floatLoop.start();
-
-    return () => {
-      entrance.stop();
-      floatLoop.stop();
-    };
-  }, [fade, pulse, translateY]);
-
-  const cardFloat = pulse.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, -4],
-  });
+    return () => entrance.stop();
+  }, [fade, translateY]);
 
   const openOnboarding = () => {
     if (isLeaving.current) return;
     isLeaving.current = true;
-
     Animated.sequence([
       Animated.timing(fade, {
         toValue: 0,
@@ -360,12 +302,9 @@ function HeroEntryScreen({
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: Platform.OS !== "web",
       }),
-      // Match the intro handoff: keep the dark canvas visible for a few frames
-      // before the next screen mounts so there is no abrupt visual cut.
       Animated.delay(80),
     ]).start(({ finished }) => {
       if (finished) {
-        // Always show scene selection after the welcome screen.
         router.replace("/onboarding");
       } else {
         isLeaving.current = false;
@@ -375,198 +314,100 @@ function HeroEntryScreen({
 
   return (
     <View style={styles.heroScreen}>
-      <StatusBar hidden={false} barStyle="light-content" />
+      <StatusBar hidden />
       <HeroBackground />
-
       <SafeAreaView
-        style={[styles.heroSafe, isCompactScreen && styles.heroSafeCompact]}
-        edges={["top", "bottom"]}
+        style={[styles.heroSafe, { paddingHorizontal: horizontalPadding }]}
+        edges={["top", "bottom", "left", "right"]}
       >
         <AnimatedView
           style={[
             styles.heroPage,
-            {
-              opacity: fade,
-              transform: [{ translateY }],
-            },
+            { opacity: fade, transform: [{ translateY }] },
           ]}
         >
           <ScrollView
             style={styles.heroScroll}
             contentContainerStyle={[
               styles.heroScrollContent,
-              (isCompactScreen || isLargeText) &&
-                styles.heroScrollContentCompact,
+              {
+                paddingTop: compactHeight ? 20 : Math.round(Math.min(54, height * 0.065)),
+                paddingBottom: compactHeight ? 18 : Math.round(Math.min(34, height * 0.04)),
+              },
             ]}
             showsVerticalScrollIndicator={false}
+            bounces={false}
           >
             <View style={styles.heroTopRow}>
-              <View style={styles.heroBadge}>
-                <View style={styles.heroBadgeDot} />
+              <View style={styles.heroBrandIcon}>
+                <ExpoLinearGradient
+                  colors={["rgba(244,114,182,0.28)", "rgba(12,15,28,0.68)"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.heroBrandGradient}
+                />
+                <AppText variant="symbol" style={styles.heroBrandLetter}>
+                  {"K"}
+                </AppText>
+              </View>
+              <AppText variant="welcomeBrand" style={styles.heroBrandName}>
+                {"K-App"}
+              </AppText>
+            </View>
+
+            <View style={[styles.heroUpperSpace, compactHeight && styles.heroSpaceCompact]} />
+
+            <View style={styles.heroCopy}>
+              <View style={styles.heroEyebrowRow}>
+                <View style={styles.heroAccent} />
                 <AppText
                   script={uiScript}
-                  variant="label"
-                  lineContract="singleLine"
-                  style={styles.heroBadgeText}
+                  variant="sectionLabel"
+                  style={styles.heroEyebrow}
                 >
                   {t("hero.badge")}
                 </AppText>
               </View>
-            </View>
-
-            <View
-              style={[
-                styles.heroCenter,
-                isHdPlusNarrow && styles.heroCenterCompact,
-                isTallPhone && styles.heroCenterTall,
-              ]}
-            >
-              <AppText
-                variant={isHdPlusNarrow ? "koreanSecondary" : "koreanPrimary"}
-                script="korean"
-                style={[
-                  styles.heroKoreanLine,
-                  isHdPlusNarrow && { marginBottom: 7 },
-                ]}
-              >
-                어서 오세요
-              </AppText>
               <AppText
                 script={uiScript}
                 accessibilityRole="header"
                 variant={titleVariant}
-                align="center"
                 lineContract="fluid"
-                style={styles.heroBigTitle}
+                style={[styles.heroBigTitle, uiScript === "latin" && fontScale <= 1.15 && { maxWidth: titleWidth }]}
               >
                 {t("hero.welcome")}
               </AppText>
               <AppText
                 script={uiScript}
-                variant={isHdPlusNarrow ? "bodySecondary" : "subtitle"}
-                align="center"
-                style={[
-                  styles.heroSubtitle,
-                  (isHdPlusNarrow || isTallPhone) && styles.heroSubtitleWide,
-                  isTallPhone && styles.heroSubtitleTall,
-                ]}
+                variant="body"
+                style={styles.heroSubtitle}
               >
                 {t("hero.subtitle")}
               </AppText>
-
-              <AnimatedView
-                style={[
-                  styles.heroCardWrap,
-                  isHdPlusNarrow && styles.heroCardWrapCompact,
-                  isTallPhone && styles.heroCardWrapTall,
-                  { transform: [{ translateY: cardFloat }] },
-                ]}
-              >
-                <BlurView
-                  intensity={35}
-                  tint="dark"
-                  style={[
-                    styles.heroCard,
-                    isHdPlusNarrow && styles.heroCardCompact,
-                    isTallPhone && styles.heroCardTall,
-                  ]}
-                >
-                  <ExpoLinearGradient
-                    colors={[
-                      "rgba(255,255,255,0.08)",
-                      "rgba(255,255,255,0.03)",
-                      "rgba(255,255,255,0.01)",
-                    ]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-
-                  <ExpoLinearGradient
-                    colors={[
-                      "rgba(244,114,182,0.08)",
-                      "rgba(34,211,238,0.04)",
-                      "transparent",
-                    ]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-
-                  <AppText
-                    script={uiScript}
-                    variant="sectionLabel"
-                    style={[
-                      styles.heroEyebrow,
-                      isHdPlusNarrow && { marginBottom: 6 },
-                    ]}
-                  >
-                    {t("hero.eyebrow")}
-                  </AppText>
-                  <AppText
-                    script={uiScript}
-                    variant={cardTitleVariant}
-                    lineContract="fluid"
-                    style={styles.heroTitle}
-                  >
-                    {t("hero.title")}
-                  </AppText>
-                  <AppText
-                    script={uiScript}
-                    variant={isHdPlusNarrow ? "bodySecondary" : "body"}
-                    style={[
-                      styles.heroText,
-                      isHdPlusNarrow && { marginTop: 8 },
-                    ]}
-                  >
-                    {t("hero.description")}
-                  </AppText>
-                </BlurView>
-              </AnimatedView>
             </View>
 
-            <View
-              style={[
-                styles.heroBottomCtaArea,
-                isHdPlusNarrow && { paddingBottom: 12 },
-                isTallPhone && styles.heroBottomCtaAreaTall,
+            <View style={[styles.heroLowerSpace, compactHeight && styles.heroSpaceCompact]} />
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={continueLabel}
+              accessibilityHint={continueHint}
+              hitSlop={6}
+              onPress={openOnboarding}
+              style={({ pressed }) => [
+                styles.heroPrimaryButton,
+                pressed && styles.heroPressed,
               ]}
             >
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={continueLabel}
-                accessibilityHint={continueHint}
-                hitSlop={6}
-                style={({ pressed }) => [
-                  styles.heroPrimaryWrap,
-                  pressed && styles.heroPressed,
-                ]}
-                onPress={openOnboarding}
+              <AppText
+                script={uiScript}
+                variant="welcomeButton"
+                align="center"
+                style={styles.heroPrimaryText}
               >
-                <BlurView
-                  intensity={20}
-                  tint="dark"
-                  style={[
-                    styles.heroPrimaryButton,
-                    isHdPlusNarrow && styles.heroPrimaryButtonCompact,
-                  ]}
-                >
-                  <ExpoLinearGradient
-                    colors={["rgba(244,114,182,0.45)", "rgba(34,211,238,0.30)"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-                  <AppText
-                    script={uiScript}
-                    variant="button"
-                    style={styles.heroPrimaryText}
-                  >
-                    {continueLabel}
-                  </AppText>
-                </BlurView>
-              </Pressable>
-            </View>
+                {continueLabel}
+              </AppText>
+            </Pressable>
           </ScrollView>
         </AnimatedView>
       </SafeAreaView>
@@ -984,15 +825,11 @@ const styles = StyleSheet.create({
   },
   heroSafe: {
     flex: 1,
-    paddingHorizontal: 24,
-  },
-  heroSafeCompact: {
-    paddingHorizontal: 16,
   },
   heroPage: {
     flex: 1,
     width: "100%",
-    maxWidth: 560,
+    maxWidth: 520,
     alignSelf: "center",
   },
   heroScroll: {
@@ -1001,157 +838,89 @@ const styles = StyleSheet.create({
   heroScrollContent: {
     flexGrow: 1,
     width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
-    paddingBottom: 14,
-  },
-  heroScrollContentCompact: {
-    paddingBottom: 10,
   },
   heroTopRow: {
-    paddingTop: 16,
-    alignItems: "flex-start",
-  },
-  heroBadge: {
-    minHeight: 32,
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(255,255,255,0.05)",
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 10,
   },
-  heroBadgeDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 999,
-    backgroundColor: HERO_CYAN,
-  },
-  heroBadgeText: {
-    color: HERO_TEXT_SOFT,
-  },
-  heroCenter: {
-    flex: 1,
+  heroBrandIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 9,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: "rgba(244,174,205,0.54)",
+    alignItems: "center",
     justifyContent: "center",
-    paddingTop: 24,
-    paddingBottom: 20,
-    width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
   },
-  heroCenterCompact: {
-    paddingTop: 12,
-    paddingBottom: 12,
+  heroBrandGradient: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
-  heroCenterTall: {
-    justifyContent: "space-evenly",
-    paddingTop: 36,
-    paddingBottom: 28,
+  heroBrandLetter: {
+    color: HERO_TEXT,
   },
-  heroKoreanLine: {
-    color: "rgba(255,255,255,0.85)",
-    textAlign: "center",
-    marginBottom: 12,
+  heroBrandName: {
+    color: HERO_TEXT,
+  },
+  heroUpperSpace: {
+    flex: 0.30,
+    minHeight: 32,
+  },
+  heroCopy: {
+    paddingHorizontal: 8,
+    alignItems: "flex-start",
+  },
+  heroEyebrowRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 18,
+  },
+  heroAccent: {
+    width: 2,
+    height: 14,
+    borderRadius: 1,
+    backgroundColor: "#F472B6",
+  },
+  heroEyebrow: {
+    color: "rgba(255,255,255,0.76)",
+    flexShrink: 1,
   },
   heroBigTitle: {
     color: HERO_TEXT,
-    textAlign: "center",
   },
   heroSubtitle: {
-    color: "rgba(255,255,255,0.68)",
-    textAlign: "center",
-    marginTop: 14,
-    maxWidth: 290,
-    alignSelf: "center",
-  },
-  heroSubtitleWide: {
-    maxWidth: 340,
-    marginTop: 10,
-  },
-  heroSubtitleTall: {
-    maxWidth: 380,
-    marginTop: 16,
-  },
-  heroCardWrap: {
-    marginTop: 38,
-    width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
-  },
-  heroCardWrapCompact: {
-    marginTop: 16,
-  },
-  heroCardWrapTall: {
-    marginTop: 44,
-  },
-  heroCard: {
-    borderRadius: 24,
-    overflow: "hidden",
-    padding: 24,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)",
-    backgroundColor: "rgba(255,255,255,0.02)",
-  },
-  heroCardCompact: {
-    padding: 14,
-    borderRadius: 20,
-  },
-  heroCardTall: {
-    paddingVertical: 28,
-    paddingHorizontal: 26,
-    borderRadius: 26,
-  },
-  heroEyebrow: {
-    color: HERO_TEXT_SOFT,
-    marginBottom: 10,
-  },
-  heroTitle: {
-    color: HERO_TEXT,
-  },
-  heroText: {
-    color: "rgba(255,255,255,0.60)",
+    color: "rgba(255,255,255,0.78)",
     marginTop: 12,
+    maxWidth: 390,
   },
-  heroBottomCtaArea: {
-    paddingBottom: 24,
-    width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
+  heroLowerSpace: {
+    flex: 0.70,
+    minHeight: 32,
   },
-  heroBottomCtaAreaTall: {
-    paddingBottom: 36,
-    paddingTop: 8,
-  },
-  heroPrimaryWrap: {
-    borderRadius: 999,
-    overflow: "hidden",
-  },
-  heroPressed: {
-    opacity: 0.9,
-    transform: [{ scale: 0.994 }],
+  heroSpaceCompact: {
+    minHeight: 16,
   },
   heroPrimaryButton: {
-    minHeight: 56,
+    width: "100%",
+    minHeight: 52,
     paddingHorizontal: 18,
-    paddingVertical: 14,
+    paddingVertical: 13,
     borderRadius: 999,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderTopWidth: 1.2,
-    borderColor: "rgba(255,255,255,0.18)",
-    borderTopColor: "rgba(255,255,255,0.35)",
+    backgroundColor: "#FAFAFA",
     alignItems: "center",
     justifyContent: "center",
   },
-  heroPrimaryButtonCompact: {
-    minHeight: 50,
-    paddingVertical: 10,
-  },
   heroPrimaryText: {
-    color: "#FFFFFF",
-    textAlign: "center",
+    color: "#0B0B10",
+  },
+  heroPressed: {
+    opacity: 0.86,
+    transform: [{ scale: 0.99 }],
   },
 });
