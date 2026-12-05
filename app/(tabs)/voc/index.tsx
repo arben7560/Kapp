@@ -136,11 +136,11 @@ export default function VocabHub() {
   const textExpansion = Math.max(0, fontScale - 1);
   const compact = numericCardWidth < 310;
   const cardHeight = Math.round(
-    Math.max(120, Math.min(148, numericCardWidth * 0.39)) +
+    Math.max(132, Math.min(160, numericCardWidth * 0.42)) +
     (compact ? 12 : 0) + textExpansion * 150
   );
   const featureHeight = Math.round(
-    Math.max(190, Math.min(278, responsive.safeContentWidth * 0.49)) +
+    Math.max(198, Math.min(286, responsive.safeContentWidth * 0.51)) +
     (compact ? 18 : 0) + textExpansion * 155
   );
 
@@ -305,8 +305,8 @@ function FeaturedCollectionCard({ theme, height, isResume, hasPremiumAccess, onP
           onPress={onPress}
           style={({ pressed }) => [styles.featureCard, { minHeight: height }, pressed && styles.pressed]}>
           <ResponsiveCardBackground source={theme.background} resizeMode="cover" style={StyleSheet.absoluteFill} pointerEvents="none" />
-          <LinearGradient colors={["rgba(19,17,36,0.90)", "rgba(19,17,36,0.48)", "rgba(19,17,36,0.10)"]}
-            locations={[0, 0.57, 1]} start={{ x: 0, y: 0.4 }} end={{ x: 1, y: 0.4 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+          <LinearGradient colors={["rgba(19,17,36,0.76)", "rgba(19,17,36,0.28)", "rgba(19,17,36,0.04)"]}
+            locations={[0, 0.36, 1]} start={{ x: 0, y: 0.4 }} end={{ x: 1, y: 0.4 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
           <LinearGradient colors={["rgba(16,18,37,0.15)", "transparent", "rgba(16,18,37,0.68)"]}
             locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
           <View style={styles.featureTop}>
@@ -366,15 +366,15 @@ function VocabularyCollectionCard({ theme, height, hasPremiumAccess, isCurrent, 
         isCurrent && styles.currentCard, pressed && styles.pressed,
       ]}>
       <ResponsiveCardBackground source={theme.background} resizeMode="cover" style={StyleSheet.absoluteFill} pointerEvents="none" />
-      <LinearGradient colors={["rgba(18,22,39,0.93)", "rgba(18,22,39,0.58)", "rgba(18,22,39,0.12)"]}
-        locations={[0, 0.53, 1]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+      <LinearGradient colors={["rgba(18,22,39,0.78)", "rgba(18,22,39,0.30)", "rgba(18,22,39,0.04)"]}
+        locations={[0, 0.34, 1]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <LinearGradient colors={["rgba(12,15,32,0.43)", "transparent", "rgba(12,15,32,0.48)"]} locations={[0, 0.48, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={styles.collectionTop}>
         <AccessBadge theme={theme} hasPremiumAccess={hasPremiumAccess} isCurrent={isCurrent} />
       </View>
       <View style={styles.collectionBottom}>
         <View style={styles.collectionCopy}>
-          <AppText variant="cardTitle" style={styles.white}>{theme.title}</AppText>
+          <AppText variant="sectionTitle" style={styles.white}>{theme.title}</AppText>
           <AppText variant="bodySecondary" style={styles.muted}>{theme.sub}</AppText>
         </View>
         <CardArrow locked={locked} />
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   metaCount: { flexShrink: 1 },
   levelPill: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 13, borderRadius: 22, borderWidth: 1, borderColor: "rgba(242,210,140,0.55)", backgroundColor: "rgba(74,54,30,0.28)" },
   featureGlow: { borderRadius: 24, shadowColor: "#CF8BEF", shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 3 } },
-  featureBorder: { borderRadius: 24, padding: 1 },
+  featureBorder: { borderRadius: 24, padding: StyleSheet.hairlineWidth },
   featureCard: { borderRadius: 23, overflow: "hidden", backgroundColor: "#20213B", padding: 16, justifyContent: "space-between", gap: 14 },
   featureTop: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   kicker: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 20, borderWidth: 1, borderColor: "rgba(219,180,238,0.35)", backgroundColor: "rgba(16,16,34,0.76)", maxWidth: "100%" },
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
   sectionSub: { flexShrink: 1 },
   sectionLine: { flex: 1, minWidth: 12, height: 1, overflow: "hidden" },
   grid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
-  collectionCard: { width: "100%", padding: 13, borderWidth: 1, borderRadius: 20, overflow: "hidden", backgroundColor: "#1C213C", justifyContent: "space-between", gap: 6 },
+  collectionCard: { width: "100%", padding: 13, borderWidth: StyleSheet.hairlineWidth, borderRadius: 20, overflow: "hidden", backgroundColor: "#1C213C", justifyContent: "space-between", gap: 6 },
   includedCard: { borderColor: "rgba(116,221,238,0.45)" },
   premiumCard: { borderColor: "rgba(230,156,207,0.62)" },
   currentCard: { borderColor: "#D8B3F5" },
