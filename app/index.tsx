@@ -1,7 +1,7 @@
 import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-image";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient as ExpoLinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -417,7 +417,9 @@ function HeroEntryScreen({
 
 export default function SplashScreenPage() {
   const { preference } = useAppLanguage();
-  const [devLanguageConfirmed, setDevLanguageConfirmed] = useState(false);
+  const { returnToWelcome } = useLocalSearchParams<{ returnToWelcome?: string }>();
+  const isWelcomeReturn = returnToWelcome === "1";
+  const [devLanguageConfirmed, setDevLanguageConfirmed] = useState(isWelcomeReturn);
   const [onboardingCompleted, setOnboardingCompleted] = useState<
     boolean | null
   >(null);
@@ -439,7 +441,7 @@ export default function SplashScreenPage() {
   }, []);
   const { width, height } = useWindowDimensions();
   const hasShownHero = useRef(false);
-  const [showHero, setShowHero] = useState(false);
+  const [showHero, setShowHero] = useState(isWelcomeReturn);
 
   const contentOpacity = useMemo(() => new Animated.Value(1), []);
   const glowOpacity = useMemo(() => new Animated.Value(0), []);
@@ -467,6 +469,11 @@ export default function SplashScreenPage() {
   const isShortScreen = height < 650;
 
   useEffect(() => {
+    if (isWelcomeReturn) {
+      setShowHero(true);
+      setDevLanguageConfirmed(true);
+      return;
+    }
     let mounted = true;
     let animation: Animated.CompositeAnimation | null = null;
     let reducedMotionTimer: ReturnType<typeof setTimeout> | null = null;
@@ -633,6 +640,7 @@ export default function SplashScreenPage() {
       if (reducedMotionTimer) clearTimeout(reducedMotionTimer);
     };
   }, [
+    isWelcomeReturn,
     barOpacity,
     barTranslate,
     dotOpacity,
