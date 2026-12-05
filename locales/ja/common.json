@@ -11,5 +11,10 @@
     "saving": "保存中…",
     "saveError": "言語設定を保存できませんでした。もう一度お試しください。",
     "choiceHint": "アプリの表示言語を選んでください"
+  },
+  "accessBadge": {
+    "free": "無料アクセス",
+    "unlimited": "無制限アクセス",
+    "premium": "プレミアム"
   }
 }

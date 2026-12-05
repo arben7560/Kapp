@@ -11,5 +11,10 @@
     "saving": "Enregistrement…",
     "saveError": "La langue n’a pas pu être enregistrée. Réessaie.",
     "choiceHint": "Sélectionne la langue de l’application"
+  },
+  "accessBadge": {
+    "free": "ACCÈS LIBRE",
+    "unlimited": "ACCÈS ILLIMITÉ",
+    "premium": "PREMIUM"
   }
 }

@@ -1,7 +1,7 @@
 import React from "react";
 
 import { StatusBadge } from "../ui/status-badge";
-import { SeoulMidnightGlass } from "../../constants/theme";
+import { EntitlementBadge } from "../ui/entitlement-badge";
 import type { MissionAccess } from "../../lib/immersion/missions";
 
 type MissionAccessBadgeProps = {
@@ -14,30 +14,16 @@ type MissionAccessBadgeProps = {
 export function MissionAccessBadge({
   access,
   accent,
-  featured = false,
   variant = "access",
 }: MissionAccessBadgeProps) {
-  const isPremium = access === "premium";
-  const isVocal = variant === "vocal";
-  const borderColor = isVocal
-    ? `${accent}66`
-    : isPremium
-    ? SeoulMidnightGlass.colors.premiumBorder
-    : featured
-      ? `${accent}66`
-      : `${accent}55`;
-  const backgroundColor = isVocal
-    ? `${accent}1A`
-    : isPremium
-    ? SeoulMidnightGlass.colors.premiumSurface
-    : featured
-      ? `${accent}1A`
-      : "rgba(255,255,255,0.07)";
+  if (variant !== "vocal") return <EntitlementBadge requiresPremium={access === "premium"} />;
+  const borderColor = `${accent}66`;
+  const backgroundColor = `${accent}1A`;
 
   return (
     <StatusBadge
-      label={isVocal ? "VOCAL" : isPremium ? "PREMIUM" : "GRATUIT"}
-      tone={isVocal ? "accent" : isPremium ? "premium" : "accent"}
+      label="VOCAL"
+      tone="accent"
       appearance="soft"
       size="compact"
       accentColor={accent}

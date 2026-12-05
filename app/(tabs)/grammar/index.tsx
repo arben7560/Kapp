@@ -1,3 +1,4 @@
+import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
@@ -468,24 +469,7 @@ function FeaturedGrammarCard({
           </View>
 
           <View style={styles.actions}>
-            <View style={styles.accessPill}>
-              {blocked ? (
-                <LockKeyhole
-                  size={11}
-                  strokeWidth={2}
-                  color={premiumLocked ? PREMIUM_GOLD : SOFT}
-                />
-              ) : (
-                <Check size={11} strokeWidth={2.5} color={GRAMMAR_LIGHT} />
-              )}
-              <AppText variant="caption" style={styles.accessText}>
-                {premiumLocked
-                  ? "PREMIUM"
-                  : prerequisiteLocked
-                    ? "PRÉREQUIS"
-                    : "ACCÈS ACTIF"}
-              </AppText>
-            </View>
+            <EntitlementBadge requiresPremium={stage.access === "premium"} />
             <View style={styles.arrowButton}>
               {blocked ? (
                 <LockKeyhole
@@ -677,19 +661,17 @@ function GrammarStageCard({
             <AppText variant="sectionLabel" style={styles.stageIndex}>
               {`ÉTAPE ${String(stage.number).padStart(2, "0")} · ${level}`}
             </AppText>
-            {isPremiumStage ? (
-              <AppText variant="caption" style={styles.premiumMicro}>
-                PREMIUM
-              </AppText>
-            ) : null}
+            <EntitlementBadge requiresPremium={isPremiumStage} />
           </View>
-          <StatusPill
-            status={status}
-            premiumLocked={premiumLocked}
-            prerequisiteLocked={prerequisiteLocked}
-            completed={completed}
-            isCurrent={isCurrent}
-          />
+          {!premiumLocked && (prerequisiteLocked || completed || isCurrent || status === "EN COURS") && (
+            <StatusPill
+              status={status}
+              premiumLocked={premiumLocked}
+              prerequisiteLocked={prerequisiteLocked}
+              completed={completed}
+              isCurrent={isCurrent}
+            />
+          )}
         </View>
 
         <AppText

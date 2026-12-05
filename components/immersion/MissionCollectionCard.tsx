@@ -19,6 +19,7 @@ import { SeoulMidnightGlass } from "../../constants/theme";
 import type { ImmersionMission } from "../../lib/immersion/missions";
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
 import { AppText } from "../app-text";
+import { EntitlementBadge } from "../ui/entitlement-badge";
 
 const TXT = "rgba(255,255,255,0.98)";
 const MUTED = "rgba(241,245,249,0.82)";
@@ -109,14 +110,13 @@ export function MissionCollectionCard({
             MISSION {String(order).padStart(2, "0")}
           </AppText>
           <View style={styles.missionBadgesRow}>
-            {isComingSoon || premiumLocked ? (
-              <View style={[styles.accessBadge, premiumLocked && styles.accessBadgePremiumLocked]}>
-                {premiumLocked && <LockKeyhole size={12} color={PREMIUM_GOLD} strokeWidth={1.8} />}
-                <AppText variant="caption" style={[styles.accessBadgeText, premiumLocked && styles.accessBadgeTextPremiumLocked]}>
-                  {isComingSoon ? "PROCHAINEMENT" : "PREMIUM"}
-                </AppText>
+            {isComingSoon ? (
+              <View style={styles.accessBadge}>
+                <AppText variant="caption" style={styles.accessBadgeText}>PROCHAINEMENT</AppText>
               </View>
-            ) : null}
+            ) : (
+              <EntitlementBadge requiresPremium={isPremium} hasPremiumAccess={hasPremiumAccess} />
+            )}
             {isVocal ? (
               <View style={styles.vocalLabel}>
                 <Mic2 size={12} color={VOCAL_VIOLET} strokeWidth={1.8} />

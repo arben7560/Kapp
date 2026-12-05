@@ -1,3 +1,4 @@
+import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { ResponsiveCardBackground } from "../../../components/ui/responsive-card-background";
 import { BlurView } from "expo-blur";
@@ -520,27 +521,7 @@ function FeaturedPathCard({
           </View>
 
           <View style={styles.featuredTopActions}>
-            {premiumLocked ? (
-              <View style={styles.featuredPremiumBadgeLocked}>
-                <Sparkles size={12} strokeWidth={2} color={PREMIUM_GOLD} />
-                <AppText
-                  variant="caption"
-                  style={styles.featuredPremiumTextLocked}
-                >
-                  PREMIUM
-                </AppText>
-              </View>
-            ) : premiumActive ? (
-              <View style={styles.featuredAccessBadgeActive}>
-                <Check size={11} strokeWidth={2.5} color={ACTIVE_PEARL} />
-                <AppText
-                  variant="caption"
-                  style={styles.featuredAccessTextActive}
-                >
-                  ACCÈS ACTIF
-                </AppText>
-              </View>
-            ) : null}
+            <EntitlementBadge requiresPremium={module.isLocked} hasPremiumAccess={hasPremiumAccess} />
 
             <View
               style={[
@@ -835,64 +816,7 @@ function CountingPathCard({
               ) : null}
             </View>
 
-            {isPremium ? (
-              premiumLocked ? (
-                <View style={styles.premiumBadgeLocked}>
-                  <LockKeyhole size={10} strokeWidth={2} color={PREMIUM_GOLD} />
-                  <AppText
-                    variant="caption"
-                    lineContract="singleLine"
-                    style={styles.premiumBadgeTextLocked}
-                  >
-                    À DÉBLOQUER
-                  </AppText>
-                </View>
-              ) : (
-                <View
-                  style={[
-                    styles.accessBadgeActive,
-                    isCurrent && styles.accessBadgeCurrent,
-                  ]}
-                >
-                  {isCurrent ? (
-                    <View style={styles.currentDot} />
-                  ) : (
-                    <Check size={10} strokeWidth={2.5} color={ACTIVE_PEARL} />
-                  )}
-                  <AppText
-                    variant="caption"
-                    lineContract="singleLine"
-                    style={[
-                      styles.accessBadgeActiveText,
-                      isCurrent && styles.accessBadgeCurrentText,
-                    ]}
-                  >
-                    {isCurrent ? "EN COURS" : "ACCÈS ACTIF"}
-                  </AppText>
-                </View>
-              )
-            ) : (
-              <View
-                style={[
-                  styles.includedBadge,
-                  isCurrent && styles.includedBadgeCurrent,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.statusDot,
-                    isCurrent && styles.currentDotIncluded,
-                  ]}
-                />
-                <AppText
-                  variant="caption"
-                  lineContract="singleLine"
-                  style={styles.includedBadgeText}
-                >
-                  {isCurrent ? "EN COURS" : "INCLUS"}
-                </AppText>
-              </View>
-            )}
+            <EntitlementBadge requiresPremium={module.isLocked} hasPremiumAccess={hasPremiumAccess} />
           </View>
         </View>
 

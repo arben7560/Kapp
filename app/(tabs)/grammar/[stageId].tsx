@@ -1,3 +1,4 @@
+import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import type { ScrollViewInstance } from "react-native";
 import { BlurView } from "expo-blur";
@@ -721,13 +722,7 @@ export default function GrammarLessonScreen() {
                 >
                   {`NIVEAU ${stage.status === "pre-a1" ? "A0" : "A1"} · ÉTAPE ${stage.number}`}
                 </AppText>
-                <StatusBadge
-                  label={stage.access === "premium" ? "PREMIUM" : "GRATUIT"}
-                  tone={stage.access === "premium" ? "premium" : "accent"}
-                  appearance="soft"
-                  size="compact"
-                  accentColor={GRAMMAR_ACCENT.base}
-                />
+                <EntitlementBadge requiresPremium={stage.access === "premium"} hasPremiumAccess={isPremium} />
               </View>
               <AppText
                 accessibilityRole="header"
@@ -1604,12 +1599,7 @@ function PremiumLockedLesson({ stageId }: { stageId: GrammarStageId }) {
       tint="dark"
       style={[styles.lockedCard, styles.premiumLockedCard]}
     >
-      <StatusBadge
-        label="PREMIUM"
-        tone="premium"
-        appearance="soft"
-        size="compact"
-      />
+      <EntitlementBadge requiresPremium hasPremiumAccess={false} />
       <AppText variant="sectionTitle">{stage.title}</AppText>
       <AppText variant="bodySecondary" tone="muted">
         {`Cette leçon ${stage.status === "a1" ? "A1" : "avancée"} et ses exercices approfondis sont inclus dans K-App Premium.`}

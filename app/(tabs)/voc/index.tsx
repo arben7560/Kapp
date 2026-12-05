@@ -1,3 +1,4 @@
+import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -314,7 +315,7 @@ function FeaturedCollectionCard({ theme, height, isResume, hasPremiumAccess, onP
               <View style={[styles.dot, { backgroundColor: PINK }]} />
               <AppText variant="sectionLabel" style={styles.sectionText}>{isResume ? "À CONTINUER" : "POUR COMMENCER"}</AppText>
             </View>
-            {theme.isLocked && <AccessBadge theme={theme} hasPremiumAccess={hasPremiumAccess} isCurrent={false} />}
+            <EntitlementBadge requiresPremium={theme.isLocked} hasPremiumAccess={hasPremiumAccess} />
           </View>
           <View style={styles.featureCopy}>
             <AppText variant="featureTitle" style={styles.white}>{theme.title}</AppText>
@@ -370,7 +371,7 @@ function VocabularyCollectionCard({ theme, height, hasPremiumAccess, isCurrent, 
         locations={[0, 0.34, 1]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <LinearGradient colors={["rgba(12,15,32,0.43)", "transparent", "rgba(12,15,32,0.48)"]} locations={[0, 0.48, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={styles.collectionTop}>
-        <AccessBadge theme={theme} hasPremiumAccess={hasPremiumAccess} isCurrent={isCurrent} />
+        <EntitlementBadge requiresPremium={theme.isLocked} hasPremiumAccess={hasPremiumAccess} />
       </View>
       <View style={styles.collectionBottom}>
         <View style={styles.collectionCopy}>
@@ -380,22 +381,6 @@ function VocabularyCollectionCard({ theme, height, hasPremiumAccess, isCurrent, 
         <CardArrow locked={locked} />
       </View>
     </Pressable>
-  );
-}
-
-function AccessBadge({ theme, hasPremiumAccess, isCurrent }: { theme: VocabularyTheme; hasPremiumAccess: boolean; isCurrent: boolean }) {
-  const locked = theme.isLocked && !hasPremiumAccess;
-  const active = theme.isLocked && hasPremiumAccess;
-  const color = isCurrent && !locked ? CYAN : active ? PINK : GOLD;
-  return (
-    <View style={[styles.accessBadge, { borderColor: color + "80" }]}>
-      {locked ? <LockKeyhole size={11} color={color} strokeWidth={2} /> :
-        active && !isCurrent ? <Check size={12} color={color} strokeWidth={2.2} /> :
-        <View style={[styles.dot, { backgroundColor: color }]} />}
-      <AppText variant="caption" style={{ color, flexShrink: 1 }}>
-        {locked ? "À DÉBLOQUER" : isCurrent ? "EN COURS" : active ? "ACCÈS ACTIF" : "INCLUSE"}
-      </AppText>
-    </View>
   );
 }
 

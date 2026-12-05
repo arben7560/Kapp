@@ -10,7 +10,7 @@ import {
 } from "react-native";
 
 import { AppText } from "./app-text";
-import { StatusBadge } from "./ui/status-badge";
+import { EntitlementBadge } from "./ui/entitlement-badge";
 import { ABSOLUTE_FILL } from "../constants/layout";
 import { SeoulMidnightGlass } from "../constants/theme";
 import { usePaywall } from "../lib/paywall/PaywallProvider";
@@ -224,18 +224,7 @@ export function ModuleCard({
                 {translate(requiresPremium ? `${metaLabel} · PREMIUM` : metaLabel)}
               </AppText>
 
-              {requiresPremium ? (
-                <StatusBadge
-                  label={translate(isLocked ? "PREMIUM 🔒" : "PREMIUM")}
-                  tone="premium"
-                  appearance="solid"
-                  size="compact"
-                  style={[
-                    styles.premiumTag,
-                    isLegacyGlass && styles.legacyPremiumTag,
-                  ]}
-                />
-              ) : null}
+              <EntitlementBadge requiresPremium={requiresPremium} hasPremiumAccess={hasPremiumAccess} />
             </View>
 
             <AppText variant="cardTitle" lineContract="twoLines">
