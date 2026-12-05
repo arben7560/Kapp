@@ -120,10 +120,10 @@ test("Screen and nested cards keep navigation untouched and localize all accessi
   assert.match(home, /translate\("Heure à Séoul : \{\{time\}\}"\)/u);
   assert.match(home, /accessibilityLabel=\{translate\("Ouvrir mon profil"\)\}/u);
   assert.match(home, /accessibilityHint=\{translate\("Ouvre la page Mon profil"\)\}/u);
-  assert.match(home, /accessibilityLabel=\{dailySummary\}/u);
+  assert.match(read("../app/progression.tsx"), /router\.push\("\/streak"\)/u);
   assert.ok(home.includes('accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}'));
   assert.match(home, /accessibilityHint=\{isListening \? listenText\("home\.resumeHint"\) : translate\("Ouvre le parcours actif"\)\}/u);
-  assert.match(home, /listenText\("home\.title"\)/u);
+  assert.ok(home.includes('listenText(hasResume ? "home.reviewTitle" : "home.title")'));
   assert.match(home, /resolveAccountText\(source, locale, i18n\)/u);
   assert.match(home, /router\.push\(sequence\.route\)/u);
   assert.match(home, /setTrack\(sequence\.trackKey\)/u);
@@ -180,8 +180,13 @@ test("redesigned Home preserves every published destination and uses measured pr
   assert.match(detail, /getHubProgress\(progress\)/u);
   assert.match(progress, /getMissionMasteryProgress\(/u);
   assert.match(progress, /getGrammarJourneyCompletion\(/u);
-  assert.match(home, /router\.push\(\{ pathname: scene\.route, params: \{ mode: "guided" \}/u);
-  for (const source of ["Ta progression", "CONTINUER", "EXPLORER", "IMMERSIONS", "Expression orale", "Activités suivies"]) {
+  assert.match(detail, /router\.push\(\{ pathname: scene\.route, params: \{ mode: "guided" \}/u);
+  assert.match(home, /const discoverySequences = \["hangul", "vocab", "grammar", "numbers"\]/u);
+  assert.match(home, /const practiceSequences = \["dialogs", "listen"\]/u);
+  assert.match(home, /aspectRatio: 1/u);
+  assert.match(home, /<Svg width=\{ringSize\} height=\{ringSize\}/u);
+  assert.doesNotMatch(home, /<DailyMomentumCard/u);
+  for (const source of ["Ta progression", "CONTINUER", "DÉCOUVRE LA LANGUE", "PRATIQUE LA LANGUE", "Vis des situations réelles", "Améliore ta compréhension", "Activités suivies"]) {
     assert.notEqual(translate(source), source);
   }
 });
