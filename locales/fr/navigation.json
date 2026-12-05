@@ -106,6 +106,24 @@
       "Journ%C3%A9e%20%C3%A0%20compl%C3%A9ter%2E": "Journée à compléter.",
       "Rythme%20du%20jour%2E%20%7B%7Bstatus%7D%7D%20S%C3%A9rie%20de%20%7B%7Bstreak%7D%7D%20%7B%7Bdays%7D%7D%2E%20%7B%7Bfreezes%7D%7D%20%7B%7Bprotections%7D%7D%2E": "Rythme du jour. {{status}} Série de {{streak}} {{days}}. {{freezes}} {{protections}}.",
       "Ouvre%20le%20d%C3%A9tail%20de%20la%20s%C3%A9rie%20quotidienne": "Ouvre le détail de la série quotidienne"
+    },
+    "hubDashboard": {
+      "Continue%20ton%20apprentissage%20en%20immersion%2E": "Continue ton apprentissage en immersion.",
+      "Ta%20progression": "Ta progression",
+      "Hangul%20%C2%B7%20Grammaire%20%C2%B7%20%C3%89coute%20%C2%B7%20Immersions": "Hangul · Grammaire · Écoute · Immersions",
+      "CONTINUER": "CONTINUER",
+      "EXPLORER": "EXPLORER",
+      "IMMERSIONS": "IMMERSIONS",
+      "Expression%20orale": "Expression orale",
+      "Immersions%20guid%C3%A9es": "Immersions guidées",
+      "Activit%C3%A9s%20suivies": "Activités suivies",
+      "D%C3%A9tail%20des%20immersions": "Détail des immersions",
+      "Les%20activit%C3%A9s%20sans%20compteur%20de%20r%C3%A9ussite%20ne%20sont%20pas%20incluses%20dans%20ce%20pourcentage%2E": "Les activités sans compteur de réussite ne sont pas incluses dans ce pourcentage.",
+      "S%C3%A9rie%20quotidienne": "Série quotidienne",
+      "Voir%20les%20situations": "Voir les situations",
+      "Retour": "Retour",
+      "Immersion": "Immersion",
+      "Activit%C3%A9s%20termin%C3%A9es": "Activités terminées"
     }
   }
 }
