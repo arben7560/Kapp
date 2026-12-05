@@ -26,7 +26,7 @@ import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Path, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
 
@@ -150,6 +150,52 @@ function SpatialBackground() {
   );
 }
 
+// Decorative orbit uses logical dimensions, not a fixed device resolution.
+function SpatialOrbit({ width, height }: { width: number; height: number }) {
+  const x = (n: number) => width * n;
+  const y = (n: number) => height * n;
+  const startX = x(0.53), startY = y(0.035);
+  const endX = x(0.56), endY = y(0.975);
+  const orbitPath = `M ${startX} ${startY} C ${x(0.27)} ${y(0.15)}, ${x(0.18)} ${y(0.34)}, ${x(0.23)} ${y(0.52)} S ${x(0.34)} ${y(0.89)}, ${endX} ${endY}`;
+  return (
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
+      <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+        <Defs>
+          <SvgLinearGradient id="spatialOrbitThread" x1={0} y1={0} x2={0} y2={height} gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor="#F4EBFF" stopOpacity={0.77} />
+            <Stop offset="0.13" stopColor="#C5C6FF" stopOpacity={0.24} />
+            <Stop offset="0.30" stopColor="#E9DCFF" stopOpacity={0.47} />
+            <Stop offset="0.50" stopColor="#D0B8F4" stopOpacity={0.12} />
+            <Stop offset="0.72" stopColor="#E5DFFF" stopOpacity={0.38} />
+            <Stop offset="0.88" stopColor="#C9C6FF" stopOpacity={0.15} />
+            <Stop offset="1" stopColor="#FAF5FF" stopOpacity={0.79} />
+          </SvgLinearGradient>
+          <RadialGradient id="spatialOrbitSpark">
+            <Stop offset="0" stopColor="#F5E9FF" stopOpacity={0.85} />
+            <Stop offset="0.22" stopColor="#D7C6FF" stopOpacity={0.36} />
+            <Stop offset="0.58" stopColor="#B6A1FF" stopOpacity={0.10} />
+            <Stop offset="1" stopColor="#B6A1FF" stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Path d={orbitPath} fill="none" stroke="url(#spatialOrbitThread)" strokeWidth={3} strokeOpacity={0.12} strokeLinecap="round" />
+        <Path d={orbitPath} fill="none" stroke="url(#spatialOrbitThread)" strokeWidth={0.75} strokeLinecap="round" />
+        {[{ cx: startX, cy: startY }, { cx: endX, cy: endY }].map(({ cx, cy }, index) => (
+          <ViewOrbitSpark key={index} cx={cx} cy={cy} />
+        ))}
+      </Svg>
+    </View>
+  );
+}
+
+function ViewOrbitSpark({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <>
+      <Circle cx={cx} cy={cy} r={8} fill="url(#spatialOrbitSpark)" />
+      <Circle cx={cx} cy={cy} r={1.2} fill="#F6F0FF" opacity={0.85} />
+    </>
+  );
+}
+
 function SpatialCard({
   scene, index, position, selected, cardWidth, cardHeight, stageWidth, stageHeight,
   compact, reduceMotion, onPress,
@@ -170,18 +216,19 @@ function SpatialCard({
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
-    // Nonlinear spacing and progressively flattened cards describe a vertical arc.
+    // A compact, gently curved stack, with the peripheral cards facing the viewer.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.46, -0.31, 0, 0.32, 0.50, 0.65]) * stageHeight;
+      [-0.44, -0.30, 0, 0.32, 0.49, 0.63]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.09, 0.045, 0, 0.015, 0.065, 0.105]) * stageWidth;
+      [0.075, 0.025, 0, 0.025, 0.065, 0.10]) * stageWidth;
     const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.78, 0.66, 0.52]);
+    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.76, 0.70, 0.64]);
     // Counter the apparent leftward shift of the focal card under perspective.
     // Fade this correction towards the peripheral cards to retain the original arc.
     const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.67, 1, 0.65, 0.46, 0]);
-    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-38, -26, -5, 28, 38, 48]);
-    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [26, 22, 23, 18, 19, 25]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.76, 1, 0.74, 0.58, 0]);
+    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-21, -12, -5, 12, 17, 24]);
+    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [16, 11, 23, 9, 12, 16]);
     const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [8, 6, 3, -4, -5, -7]);
     return {
       opacity,
@@ -194,6 +241,7 @@ function SpatialCard({
         { rotateX: `${reduceMotion ? 0 : pitch}deg` },
         { rotateZ: `${reduceMotion ? 0 : roll}deg` },
         { scale },
+        { scaleY: verticalScale },
       ],
     };
   });
@@ -502,11 +550,12 @@ export default function OnboardingScreen() {
   const largeText = fontScale > 1.25;
   const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
   const verticalPadding = compact ? 16 : 24;
-  const headerEstimate = headerHeight || 48;
-  const footerEstimate = footerHeight || (compact ? 192 : 224);
+  // Header measurement includes the introductory copy; footer measures only the Hub action.
+  const headerEstimate = headerHeight || (compact ? 152 : 176);
+  const footerEstimate = footerHeight || 100;
   const availableStage = viewportHeight - headerEstimate - footerEstimate - verticalPadding * 2 - 16;
-  const stageHeight = Math.max(220, Math.min(560, availableStage));
-  const needsScroll = availableStage < 220 || largeText;
+  const stageHeight = Math.max(260, Math.min(560, availableStage));
+  const needsScroll = availableStage < 260 || largeText;
 
   const selectedSceneData = useMemo(
     () => SCENES.find((scene) => scene.key === selectedScene) ?? SCENES[0],
@@ -693,7 +742,8 @@ export default function OnboardingScreen() {
     <View
       style={[styles.spatialPage, { width: contentWidth, paddingVertical: verticalPadding }]}
     >
-      <View style={styles.spatialHeader} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+      <View style={[styles.spatialTop, compact && styles.spatialTopCompact]} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+        <View style={styles.spatialHeader}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("flow.returnWelcome")}
@@ -713,15 +763,7 @@ export default function OnboardingScreen() {
           <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
         </View>
         <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-      </View>
-      <View style={styles.spatialCarouselSlot}>
-        <SpatialCarousel
-          selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
-          width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
-          onTouchActiveChange={setCarouselTouchActive} onStart={openMode}
-        />
-      </View>
-      <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
+        </View>
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
@@ -734,6 +776,18 @@ export default function OnboardingScreen() {
             {t("flow.subtitle")}
           </AppText>
         </View>
+      </View>
+      <View style={styles.spatialCarouselSlot}>
+        <View style={[styles.spatialOrbitFrame, { width: stageWidth, height: stageHeight }]}>
+          <SpatialOrbit width={stageWidth} height={stageHeight} />
+          <SpatialCarousel
+          selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
+          width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
+            onTouchActiveChange={setCarouselTouchActive} onStart={openMode}
+          />
+        </View>
+      </View>
+      <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
         <View style={styles.spatialHubAction}>
           <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
             {t("flow.hubAlternative")}
@@ -795,6 +849,9 @@ const styles = StyleSheet.create({
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
   spatialPage: { flexGrow: 1, alignSelf: "center" },
   spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
+  spatialTop: { gap: 24 },
+  spatialTopCompact: { gap: 16 },
+  spatialOrbitFrame: { position: "relative", alignSelf: "center" },
   spatialBack: {
     width: 48, height: 48, borderRadius: 16, borderWidth: 1,
     borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)",
