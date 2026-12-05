@@ -1,14 +1,14 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { GuidedMissionsHeader } from "../../components/immersion/GuidedMissionsHeader";
+import { GuidedMissionsHeader, type ImmersionSection } from "../../components/immersion/GuidedMissionsHeader";
+import { CafeExpressionsPanel } from "./cafe";
 import { GuidedMissionsScaffold } from "../../components/immersion/GuidedMissionsScaffold";
 import {
   MissionCollectionCard,
@@ -40,7 +40,7 @@ const cafeMissionBackgrounds = [
   },
 ] as const;
 
-const BG_DEEP = "#050508";
+const BG_DEEP = "#090617";
 const PINK = "#F472B6";
 const CAFE_VOCAL_MISSION_ID = "order-takeout";
 
@@ -57,6 +57,7 @@ function CafeMissionsScreenContent() {
   const [selectedMission, setSelectedMission] =
     React.useState<CafeMission | null>(null);
   const responsive = useResponsiveLayout({ maxWidth: 860 });
+  const [section, setSection] = React.useState<ImmersionSection>("missions");
 
   const handleBack = React.useCallback(() => {
     if (router.canGoBack()) {
@@ -118,22 +119,16 @@ function CafeMissionsScreenContent() {
   return (
     <ResponsiveImmersiveBackground
       source={cafeBackground}
-      style={styles.background}
+      style={styles.background} blurRadius={12}
       resizeMode="cover"
     >
-      <BlurView
-        intensity={22}
-        tint="dark"
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
+      <StatusBar hidden />
       <LinearGradient
-        colors={["rgba(2,3,6,0.42)", "rgba(2,3,6,0.64)", "rgba(2,3,6,0.92)"]}
+        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
-      <View style={[styles.ambientGlow, { backgroundColor: `${PINK}10` }]} />
 
       <SafeAreaView style={styles.safe}>
         <GuidedMissionsScaffold
@@ -145,10 +140,14 @@ function CafeMissionsScreenContent() {
               intro="Apprends à commander un café en immersion"
               landscape={isLandscape}
               onBack={handleBack}
+              section={section}
+              onSectionChange={setSection}
               title="Café"
             />
           )}
-          renderMissions={({ columns, gap, isLandscape, itemStyle }) => (
+          renderMissions={({ columns, gap, isLandscape, itemStyle }) => section === "expressions" ? (
+            <CafeExpressionsPanel />
+          ) : (
             <>
             <MissionCollectionSectionHeader
               first
