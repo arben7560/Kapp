@@ -61,11 +61,11 @@ function generatedRecognitionQuestion(
   const isVisual = question.id.endsWith("-visual");
   const prompt = isVisual
     ? consonant
-      ? "子音は ㅏ と組み合わせて再生されます。音声を順に聞き、合う子音を選ぼう。"
-      : "音声を順に聞いて、この文字の音を選ぼう。"
+      ? "ㅏ が付いた音節を順に聞いて、この子音に合う音声を選ぼう。"
+      : "音声を順に聞いて、この文字に合う音声を選ぼう。"
     : consonant
-      ? "子音は ㅏ と組み合わせて再生されます。聞こえた子音を選ぼう。"
-      : "音声を聞いて、合う文字を選ぼう。";
+      ? "ㅏ が付いた音節を聞いて、聞こえた子音を選ぼう。"
+      : "音声を聞いて、聞こえた文字を選ぼう。";
   const audioExplanation = question.audio
     ? consonant
       ? `音声の「${question.audio}」は、子音 ${question.answer} で始まります。`
