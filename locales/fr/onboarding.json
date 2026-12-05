@@ -33,7 +33,8 @@
     "hubTitle": "Le Hub",
     "hubSubtitle": "Vocabulaire, suivi et progression",
     "continue": "Continuer",
-    "returnWelcome": "Retour à l’accueil"
+    "returnWelcome": "Retour à l’accueil",
+    "tapToStart": "Appuie pour commencer"
   },
   "scenes": {
     "cafe": {
