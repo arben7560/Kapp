@@ -168,7 +168,8 @@ export default function HangulHub() {
   const gap = responsive.safeContentWidth < 340 ? 8 : 10;
   const columns = fontScale > 1.6 ? 1 : fontScale > 1.2 || responsive.safeContentWidth < 300 ? 2 : 4;
   const tileWidth = responsive.getGridItemWidth(columns, gap);
-  const tileHeight = Math.max(108, Math.min(154, tileWidth * 1.08), 52 + 52 * fontScale);
+  // Near-square tiles on phones; grow only when accessibility text requires it.
+  const tileHeight = columns === 4 ? Math.max(tileWidth * 0.96, 76 * fontScale) : Math.max(100, Math.min(154, tileWidth * 0.96), 76 * fontScale);
   const stacked = fontScale > 1.3 || responsive.safeContentWidth < 285;
   const scrollRef = useRef<ScrollView>(null);
   const journeyOffset = useRef(0);
@@ -397,8 +398,8 @@ export default function HangulHub() {
                         ) : locked ? (
                           <View style={[styles.badge, styles.badgeLocked]}><LockKeyhole size={10} color="#C6C5DA" /></View>
                         ) : null}
-                        <View style={[styles.tileIcon, { minHeight: Math.max(38, 34 * fontScale) }]}><ModuleIcon module={module} /></View>
-                        <AppText script={uiScript} variant="caption" align="center" style={styles.tileLabel}>{index + 1}. {module.title}</AppText>
+                        <View style={[styles.tileIcon, { minHeight: Math.max(34, 34 * fontScale) }]}><ModuleIcon module={module} /></View>
+                        <AppText script={uiScript} variant="caption" align="center" lineContract={columns === 4 ? "twoLines" : "fluid"} adjustsFontSizeToFit={columns === 4} minimumFontScale={0.78} style={styles.tileLabel}>{index + 1}. {module.title}</AppText>
                       </Pressable>
                     );
                   })}
@@ -467,7 +468,7 @@ const styles = StyleSheet.create({
   barFlex: { flex: 1, minWidth: 0 },
   journey: { gap: 12 },
   grid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
-  tile: { paddingHorizontal: 5, paddingTop: 16, paddingBottom: 12, borderRadius: 17, borderWidth: 1, borderColor: "rgba(170,177,223,0.30)", backgroundColor: "#1C213C", alignItems: "center", justifyContent: "flex-start", gap: 5, overflow: "hidden" },
+  tile: { paddingHorizontal: 3, paddingTop: 9, paddingBottom: 7, borderRadius: 15, borderWidth: 1, borderColor: "rgba(170,177,223,0.30)", backgroundColor: "#1C213C", alignItems: "center", justifyContent: "center", gap: 2, overflow: "hidden" },
   tileActive: { borderColor: "#F1A6C0", backgroundColor: "#352748" },
   tileIcon: { width: "100%", alignItems: "center", justifyContent: "center" },
   tileLabel: { color: WHITE, width: "100%", textAlign: "center" },
