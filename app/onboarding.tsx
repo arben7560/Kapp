@@ -26,7 +26,7 @@ import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Ellipse, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 
 const SCENE_BACKGROUND = require("../assets/images/onboarding-scene-v2.webp");
@@ -225,24 +225,33 @@ function SpatialCard({
       ]}>
         <Svg width={glowWidth} height={glowHeight} viewBox={`0 0 ${glowWidth} ${glowHeight}`}>
           <Defs>
-            <SvgLinearGradient id={`outerNeon${index}`} x1="0%" y1="0%" x2="100%" y2="60%">
-              <Stop offset="0" stopColor="#F4B5ED" stopOpacity={0.95} />
-              <Stop offset="0.22" stopColor="#A477FF" stopOpacity={0.9} />
-              <Stop offset="0.58" stopColor="#8960D6" stopOpacity={0.18} />
-              <Stop offset="1" stopColor="#D593C8" stopOpacity={0.42} />
-            </SvgLinearGradient>
+            <RadialGradient id={`softViolet${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#A477FF" stopOpacity={0.48} />
+              <Stop offset="0.35" stopColor="#A477FF" stopOpacity={0.30} />
+              <Stop offset="0.65" stopColor="#A477FF" stopOpacity={0.12} />
+              <Stop offset="0.85" stopColor="#A477FF" stopOpacity={0.025} />
+              <Stop offset="1" stopColor="#A477FF" stopOpacity={0} />
+            </RadialGradient>
+            <RadialGradient id={`softPink${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#F4B5ED" stopOpacity={0.38} />
+              <Stop offset="0.4" stopColor="#E4A5E7" stopOpacity={0.21} />
+              <Stop offset="0.7" stopColor="#D593E0" stopOpacity={0.07} />
+              <Stop offset="1" stopColor="#D593E0" stopOpacity={0} />
+            </RadialGradient>
           </Defs>
-          {/* Only rounded strokes: no filled rectangle, shadow layer or clipped gradient. */}
-          {[64, 56, 48, 40, 34, 28, 22, 16, 12, 8, 5, 3].map((strokeWidth, layer) => (
-            <Rect key={strokeWidth}
-              x={glowPadding + 1} y={glowPadding + 1}
-              width={cardWidth - 2} height={cardHeight - 2}
-              rx={radius} ry={radius} fill="none"
-              stroke={`url(#outerNeon${index})`}
-              strokeWidth={strokeWidth}
-              strokeOpacity={[0.008, 0.012, 0.017, 0.025, 0.034, 0.045, 0.055, 0.07, 0.08, 0.10, 0.13, 0.18][layer]}
-            />
-          ))}
+          {/* Fully contained, transparent-edged light pools; no concentric strokes. */}
+          <Ellipse cx={glowPadding + 12} cy={glowHeight / 2}
+            rx={glowPadding + 10} ry={glowHeight / 2 - 2}
+            fill={`url(#softViolet${index})`} />
+          <Ellipse cx={glowPadding + 12} cy={glowPadding + 12}
+            rx={glowPadding + 10} ry={glowPadding + 10}
+            fill={`url(#softPink${index})`} />
+          <Ellipse cx={glowWidth / 2} cy={glowPadding + cardHeight - 8}
+            rx={glowWidth / 2 - 2} ry={glowPadding + 6}
+            fill={`url(#softViolet${index})`} />
+          <Ellipse cx={glowWidth - glowPadding - 12} cy={glowHeight / 2}
+            rx={glowPadding + 10} ry={glowHeight / 2 - 2}
+            fill={`url(#softPink${index})`} />
         </Svg>
       </Animated.View>
       <Pressable
