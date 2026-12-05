@@ -26,8 +26,9 @@ import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Ellipse, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
+import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
 
 const SCENE_BACKGROUND = require("../assets/images/onboarding-scene-v2.webp");
 const CAFE_IMAGE = require("../assets/images/cafeIA.jpg");
@@ -165,9 +166,10 @@ function SpatialCard({
   const copy = t(`scenes.${scene.key}`, { returnObjects: true });
   const Icon = SCENE_ICONS[scene.key];
   const radius = Math.max(16, Math.min(28, cardWidth * 0.092));
-  const glowPadding = 36;
-  const glowWidth = cardWidth + glowPadding * 2;
-  const glowHeight = cardHeight + glowPadding * 2;
+  const glowPaddingX = cardWidth * 0.1625;
+  const glowPaddingY = cardHeight * 0.33;
+  const glowWidth = cardWidth + glowPaddingX * 2;
+  const glowHeight = cardHeight + glowPaddingY * 2;
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
@@ -220,39 +222,17 @@ function SpatialCard({
     >
       <Animated.View pointerEvents="none" style={[
         styles.spatialCardGlow,
-        { left: -glowPadding, top: -glowPadding, width: glowWidth, height: glowHeight },
+        { left: -glowPaddingX, top: -glowPaddingY, width: glowWidth, height: glowHeight },
         activeStyle,
       ]}>
-        <Svg width={glowWidth} height={glowHeight} viewBox={`0 0 ${glowWidth} ${glowHeight}`}>
-          <Defs>
-            <RadialGradient id={`softViolet${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
-              <Stop offset="0" stopColor="#A477FF" stopOpacity={0.48} />
-              <Stop offset="0.35" stopColor="#A477FF" stopOpacity={0.30} />
-              <Stop offset="0.65" stopColor="#A477FF" stopOpacity={0.12} />
-              <Stop offset="0.85" stopColor="#A477FF" stopOpacity={0.025} />
-              <Stop offset="1" stopColor="#A477FF" stopOpacity={0} />
-            </RadialGradient>
-            <RadialGradient id={`softPink${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
-              <Stop offset="0" stopColor="#F4B5ED" stopOpacity={0.38} />
-              <Stop offset="0.4" stopColor="#E4A5E7" stopOpacity={0.21} />
-              <Stop offset="0.7" stopColor="#D593E0" stopOpacity={0.07} />
-              <Stop offset="1" stopColor="#D593E0" stopOpacity={0} />
-            </RadialGradient>
-          </Defs>
-          {/* Fully contained, transparent-edged light pools; no concentric strokes. */}
-          <Ellipse cx={glowPadding + 12} cy={glowHeight / 2}
-            rx={glowPadding + 10} ry={glowHeight / 2 - 2}
-            fill={`url(#softViolet${index})`} />
-          <Ellipse cx={glowPadding + 12} cy={glowPadding + 12}
-            rx={glowPadding + 10} ry={glowPadding + 10}
-            fill={`url(#softPink${index})`} />
-          <Ellipse cx={glowWidth / 2} cy={glowPadding + cardHeight - 8}
-            rx={glowWidth / 2 - 2} ry={glowPadding + 6}
-            fill={`url(#softViolet${index})`} />
-          <Ellipse cx={glowWidth - glowPadding - 12} cy={glowHeight / 2}
-            rx={glowPadding + 10} ry={glowHeight / 2 - 2}
-            fill={`url(#softPink${index})`} />
-        </Svg>
+        <Image
+          source={SPATIAL_GLOW_SOURCE}
+          style={StyleSheet.absoluteFill}
+          contentFit="fill"
+          cachePolicy="memory"
+          transition={0}
+          accessible={false}
+        />
       </Animated.View>
       <Pressable
         accessibilityRole="button"
@@ -294,16 +274,9 @@ function SpatialCard({
                 <Stop offset="0.82" stopColor="#C28EBB" stopOpacity={0.7} />
                 <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
               </SvgLinearGradient>
-              <RadialGradient id={`innerLight${index}`} cx="0%" cy="0%" rx="62%" ry="85%">
-                <Stop offset="0" stopColor="#E5A4E8" stopOpacity={0.30} />
-                <Stop offset="0.36" stopColor="#AC83F2" stopOpacity={0.12} />
-                <Stop offset="1" stopColor="#A078DC" stopOpacity={0} />
-              </RadialGradient>
             </Defs>
-            <Rect width={cardWidth} height={cardHeight} rx={radius}
-              fill={`url(#innerLight${index})`} />
-            <Rect x={0.75} y={0.75} width={cardWidth - 1.5} height={cardHeight - 1.5}
-              rx={radius - 0.75} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.5} />
+            <Rect x={0.55} y={0.55} width={cardWidth - 1.1} height={cardHeight - 1.1}
+              rx={radius - 0.55} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.1} />
           </Svg>
         </Animated.View>
         <View style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }]}>
@@ -854,8 +827,7 @@ const styles = StyleSheet.create({
   spatialCard: { position: "absolute" },
   spatialCardGlow: { position: "absolute" },
   spatialCardSurface: {
-    flex: 1, overflow: "hidden", borderRadius: 24, borderWidth: 1,
-    borderColor: "rgba(193,175,224,0.15)", backgroundColor: "#1B152A",
+    flex: 1, overflow: "hidden", borderRadius: 24, backgroundColor: "#1B152A",
     justifyContent: "center",
   },
   spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
