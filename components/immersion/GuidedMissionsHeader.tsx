@@ -2,7 +2,8 @@ import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { Check, Sparkles } from "lucide-react-native";
+import { Check, ChevronLeft, Sparkles } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import {
   ImageBackground,
@@ -27,7 +28,9 @@ import {
 } from "../../lib/immersion/missionMastery";
 import { AppText } from "../app-text";
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
-import { AppBackButton } from "../ui/app-back-button";
+
+
+export type ImmersionSection = "missions" | "expressions";
 
 type GuidedMissionsHeaderProps = {
   accent: string;
@@ -36,6 +39,8 @@ type GuidedMissionsHeaderProps = {
   landscape?: boolean;
   onBack?: () => void;
   title: string;
+  section?: ImmersionSection;
+  onSectionChange?: (section: ImmersionSection) => void;
 };
 
 const SCENE_BACKGROUNDS: Record<MissionMasteryScene, ImageSourcePropType> = {
@@ -52,7 +57,11 @@ export function GuidedMissionsHeader({
   landscape = false,
   onBack,
   title,
+  section = "missions",
+  onSectionChange,
 }: GuidedMissionsHeaderProps) {
+  const { t, i18n } = useTranslation("onboarding");
+  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const translate = useVocabularyText();
   const params = useLocalSearchParams();
   const { progress, isHydrated } = useStore();
@@ -89,15 +98,21 @@ export function GuidedMissionsHeader({
           landscape && styles.rootLandscape,
         ]}
       >
-        <AppBackButton
-          accessibilityLabel={translate(`Retour depuis les missions ${title}`)}
-          onPress={onBack}
-          style={[
-            styles.backButton,
-            compact && styles.backButtonCompact,
-            landscape && styles.backButtonLandscape,
-          ]}
-        />
+        <View style={styles.brandHeader}>
+          <Pressable accessibilityRole="button"
+            accessibilityLabel={translate(`Retour depuis les missions ${title}`)}
+            onPress={onBack} style={({ pressed }) => [styles.brandBack, pressed && { opacity: 0.75 }]}>
+            <ChevronLeft size={24} color="#FFFFFF" strokeWidth={2} />
+          </Pressable>
+          <View style={styles.brandIdentity}>
+            <View style={styles.brandIcon}>
+              <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} />
+              <AppText variant="symbol" style={styles.brandWhite}>{"K"}</AppText>
+            </View>
+            <AppText variant="welcomeBrand" style={styles.brandWhite}>{"K-App"}</AppText>
+          </View>
+          <AppText script="korean" variant="koreanSecondary" style={styles.brandWhite}>{"서울"}</AppText>
+        </View>
 
         <View style={styles.copy}>
           <View
@@ -112,13 +127,13 @@ export function GuidedMissionsHeader({
               lineContract="singleLine"
               style={{ color: accent }}
             >
-              SCÈNE GUIDÉE
+              {section === "missions" ? "SCÈNE GUIDÉE" : t("flow.textTitle")}
             </AppText>
           </View>
 
           <AppText
             accessibilityRole="header"
-            variant="screenTitle"
+            variant={compact ? "spatialSelectionTitleCompact" : "screenTitle"}
             tone="strong"
           >
             {title}
@@ -132,7 +147,24 @@ export function GuidedMissionsHeader({
             {intro}
           </AppText>
 
-          {masteryProgress && masteryProgress.total > 0 ? (
+          {onSectionChange ? (
+            <View style={styles.sectionSwitch} accessibilityRole="tablist">
+              {(["missions", "expressions"] as const).map((value) => {
+                const active = section === value;
+                const label = value === "missions" ? t("flow.immersionTab") : t("flow.textTitle");
+                return (
+                  <Pressable key={value} accessibilityRole="tab" accessibilityState={{ selected: active }}
+                    accessibilityLabel={label} onPress={() => onSectionChange(value)}
+                    style={[styles.sectionTab, active && styles.sectionTabActive]}>
+                    <AppText script={uiScript} variant="bodyStrong" align="center" style={{ color: active ? "#11101B" : "#D0C9DE" }}>
+                      {label}
+                    </AppText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
+          {section === "missions" && masteryProgress && masteryProgress.total > 0 ? (
             <View
               accessibilityLabel={translate(`${masteryProgress.completedCount} missions maîtrisées sur ${masteryProgress.total}`)}
               style={[
@@ -183,16 +215,6 @@ export function GuidedMissionsHeader({
           ) : null}
         </View>
 
-        <View
-          style={[
-            styles.divider,
-            compact && styles.dividerCompact,
-            landscape && styles.dividerLandscape,
-          ]}
-        >
-          <View style={[styles.dividerAccent, { backgroundColor: accent }]} />
-          <View style={styles.dividerLine} />
-        </View>
       </View>
 
       {scene ? (
@@ -461,13 +483,22 @@ function MissionMasteryCelebrationModal({
 }
 
 const styles = StyleSheet.create({
+  brandHeader: { flexDirection: "row", alignItems: "center", gap: 16, marginBottom: 24, minHeight: 48 },
+  brandBack: { width: 48, height: 48, borderRadius: 16, borderWidth: 1, borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)", alignItems: "center", justifyContent: "center" },
+  brandIdentity: { flex: 1, flexDirection: "row", alignItems: "center", gap: 8 },
+  brandIcon: { width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1, borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center" },
+  brandWhite: { color: "#FFFFFF" },
+  sectionSwitch: { marginTop: 24, borderRadius: 20, borderWidth: 1, borderColor: "rgba(211,199,244,0.20)", backgroundColor: "rgba(19,13,35,0.46)", flexDirection: "row", padding: 4, gap: 4 },
+  sectionTab: { flex: 1, minWidth: 0, minHeight: 44, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  sectionTabActive: { backgroundColor: "#FAFAFA" },
+
   root: {
-    paddingTop: 8,
-    marginBottom: 26,
+    paddingTop: 24,
+    marginBottom: 24,
   },
   rootCompact: {
-    paddingTop: 4,
-    marginBottom: 20,
+    paddingTop: 16,
+    marginBottom: 16,
   },
   rootLandscape: {
     paddingTop: 0,
@@ -510,9 +541,9 @@ const styles = StyleSheet.create({
   masteryPanel: {
     marginTop: 18,
     minHeight: 62,
-    borderRadius: 18,
+    borderRadius: 24,
     borderWidth: 1,
-    backgroundColor: "rgba(7,9,14,0.56)",
+    backgroundColor: "rgba(74,49,94,0.18)",
     paddingHorizontal: 14,
     paddingVertical: 11,
     flexDirection: "row",
