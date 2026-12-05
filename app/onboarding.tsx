@@ -101,13 +101,56 @@ const SPATIAL_ORDER = [SCENES[1], SCENES[0], SCENES[2], SCENES[3]];
 const SCENE_ICONS = { cafe: Coffee, metro: TrainFront, restaurant: Utensils, airport: Plane };
 const wrapIndex = (index: number) => ((index % 4) + 4) % 4;
 
-// Decorative orbit uses logical dimensions, not a fixed device resolution.
+// The light thread and the card centers use the same circular geometry in dp.
+type SpatialOrbitGeometry = {
+  radius: number;
+  centerY: number;
+  threadX: number;
+  angleUnit: number;
+  startAngle: number;
+  endAngle: number;
+};
+
+function getSpatialOrbitGeometry(width: number, height: number): SpatialOrbitGeometry {
+  const centerY = height * 0.415;
+  const maxDy = height * 0.57;
+  // Bound the sagitta (horizontal depth of the arc) on narrow phones.
+  // A larger radius on tall, narrow screens keeps the circle round, not elliptical.
+  const sagitta = Math.max(0.001, Math.min(width * 0.18, maxDy * 0.75));
+  const radius = (maxDy * maxDy + sagitta * sagitta) / (2 * sagitta);
+  return {
+    radius,
+    centerY,
+    threadX: width * 0.23,
+    angleUnit: Math.asin(height * 0.30 / radius),
+    startAngle: Math.asin((height * 0.015 - centerY) / radius),
+    endAngle: Math.asin((height * 0.985 - centerY) / radius),
+  };
+}
+
+function spatialOrbitPoint(radius: number, angle: number) {
+  "worklet";
+  // Stable circular coordinates, measured from the leftmost point.
+  return {
+    x: 2 * radius * Math.sin(angle / 2) ** 2,
+    y: radius * Math.sin(angle),
+  };
+}
+
+function spatialOrbitAngle(distance: number, unit: number) {
+  "worklet";
+  // Smooth angular progression; no separate X/Y keyframes or speed discontinuities.
+  return unit * Math.atan(0.65 * distance) / Math.atan(0.65);
+}
+
 function SpatialOrbit({ width, height }: { width: number; height: number }) {
-  const x = (n: number) => width * n;
-  const y = (n: number) => height * n;
-  const startX = x(0.53), startY = y(0.035);
-  const endX = x(0.56), endY = y(0.975);
-  const orbitPath = `M ${startX} ${startY} C ${x(0.27)} ${y(0.15)}, ${x(0.18)} ${y(0.34)}, ${x(0.23)} ${y(0.52)} S ${x(0.34)} ${y(0.89)}, ${endX} ${endY}`;
+  const orbit = getSpatialOrbitGeometry(width, height);
+  const start = spatialOrbitPoint(orbit.radius, orbit.startAngle);
+  const end = spatialOrbitPoint(orbit.radius, orbit.endAngle);
+  const startX = orbit.threadX + start.x, startY = orbit.centerY + start.y;
+  const endX = orbit.threadX + end.x, endY = orbit.centerY + end.y;
+  // Identical X/Y radii and a sweep along the left side of the circle.
+  const orbitPath = `M ${startX} ${startY} A ${orbit.radius} ${orbit.radius} 0 0 0 ${endX} ${endY}`;
   return (
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
       <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
@@ -164,35 +207,33 @@ function SpatialCard({
   const glowPaddingY = cardHeight * 0.33;
   const glowWidth = cardWidth + glowPaddingX * 2;
   const glowHeight = cardHeight + glowPaddingY * 2;
+  const orbit = getSpatialOrbitGeometry(stageWidth, stageHeight);
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
     const distance = Math.abs(d);
-    // Space the four projected cards along the orbit, without hiding peripheral labels.
-    const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.46, -0.31, 0, 0.31, 0.52, 0.68]) * stageHeight;
-    const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [0.085, 0.030, 0, 0.030, 0.085, 0.12]) * stageWidth;
+    const angle = spatialOrbitAngle(d, orbit.angleUnit);
+    const point = spatialOrbitPoint(orbit.radius, angle);
+    // The centers follow a translated copy of the exact luminous circle.
+    // The constant optical correction keeps the active card at its existing position.
+    const opticalCenterOffset = cardWidth * 0.07;
     const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.88, 0.78, 0.60]);
     const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
-    // Counter the apparent leftward shift of the focal card under perspective.
-    // Fade this correction towards the peripheral cards to retain the original arc.
-    const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
     const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.58, 1, 0.58, 0.32, 0]);
-    const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-20, -8, -5, 8, 15, 22]);
-    const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [16, 11, 23, 10, 14, 18]);
-    const skew = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [3, 1.5, 0, -1.5, -3, -3]);
-    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [13, 7, 3, -7, -13, -16]);
+    // Follow the circle tangent, but only partially rotate the face for readability.
+    const arcFraction = angle / orbit.endAngle;
+    const pitch = -5 + 21 * arcFraction;
+    const yaw = 23 - 13 * Math.min(1, Math.abs(arcFraction) * 1.7);
+    const roll = 3 - 19 * arcFraction;
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
       transform: [
-        { translateX: reduceMotion ? 0 : x + opticalCenterOffset },
-        { translateY: y },
+        { translateX: reduceMotion ? 0 : point.x + opticalCenterOffset },
+        { translateY: point.y },
         { perspective: Math.max(240, cardWidth * 1.28) },
         { rotateY: `${reduceMotion ? 0 : yaw}deg` },
         { rotateX: `${reduceMotion ? 0 : pitch}deg` },
         { rotateZ: `${reduceMotion ? 0 : roll}deg` },
-        { skewY: `${reduceMotion ? 0 : skew}deg` },
         { scale },
         { scaleY: verticalScale },
       ],
@@ -227,7 +268,7 @@ function SpatialCard({
         {
           width: cardWidth, height: cardHeight,
           left: (stageWidth - cardWidth) / 2,
-          top: stageHeight * 0.415 - cardHeight / 2,
+          top: orbit.centerY - cardHeight / 2,
         },
         animatedStyle,
       ]}
