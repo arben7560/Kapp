@@ -4,10 +4,12 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { Check, Compass, MoveRight, Play } from "lucide-react-native";
-import { useEffect, useMemo, useState } from "react";
+import { BookOpen, ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  AccessibilityInfo,
+  PanResponder,
   Pressable,
   ScrollView,
   StatusBar,
@@ -20,6 +22,11 @@ import {
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 
+import Animated, {
+  cancelAnimation, Easing, interpolate, useAnimatedStyle, useSharedValue, withTiming,
+  type SharedValue,
+} from "react-native-reanimated";
+import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 
 const SCENE_BACKGROUND = require("../assets/images/onboarding-scene-v2.webp");
@@ -82,12 +89,6 @@ const ROUTES: Record<SceneKey, Record<ModeKey, string>> = {
   airport: { text: "/lesson/airport", guided: "/lesson/aeroportMissions" },
 };
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
-const lerp = (min: number, max: number, amount: number) =>
-  min + (max - min) * amount;
-
 async function lightTap() {
   try {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -119,225 +120,209 @@ function SceneBackground({ dimmed = false }: { dimmed?: boolean }) {
   );
 }
 
-function FeaturedScene({
-  compact = false,
-  scene,
-  height,
-  onStart,
-}: {
-  compact?: boolean;
-  scene: SceneOption;
-  height: number;
-  onStart: () => void;
-}) {
-  const { t, i18n } = useTranslation("onboarding");
-  const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const copy = t(`scenes.${scene.key}`, { returnObjects: true });
+// The carousel is cyclic: Metro above Café at entry, Restaurant and Airport below.
+const SPATIAL_ORDER = [SCENES[1], SCENES[0], SCENES[2], SCENES[3]];
+const SCENE_ICONS = { cafe: Coffee, metro: TrainFront, restaurant: Utensils, airport: Plane };
+const wrapIndex = (index: number) => ((index % 4) + 4) % 4;
+
+function SpatialBackground() {
   return (
-    <View
-      accessible
-      accessibilityLabel={t("flow.sceneSummary", { title: copy.title, subtitle: copy.subtitle, guidance: copy.guidance })}
-      style={[
-        styles.featuredCard,
-        {
-          ...((compact || uiScript === "japanese") ? { minHeight: height } : { height }),
-          borderColor: `${scene.accent}72`,
-          shadowColor: scene.accent,
-        },
-      ]}
-    >
-      <Image
-        source={scene.image}
-        style={StyleSheet.absoluteFill}
-        contentFit="cover"
-      />
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <LinearGradient
-        colors={[
-          "rgba(2,3,7,0.00)",
-          "rgba(2,3,7,0.06)",
-          "rgba(2,3,7,0.48)",
-          "rgba(2,3,7,0.96)",
-        ]}
-        locations={[0, 0.38, 0.66, 1]}
+        colors={["#080614", "#100922", "#090617"]}
+        locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
       />
-      <LinearGradient
-        colors={["rgba(3,3,8,0.56)", "rgba(3,3,8,0.18)", "transparent"]}
-        locations={[0, 0.54, 1]}
-        start={{ x: 0, y: 0.6 }}
-        end={{ x: 1, y: 0.55 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <LinearGradient
-        colors={[`${scene.accent}1C`, "transparent", "transparent"]}
-        start={{ x: 0, y: 1 }}
-        end={{ x: 0.84, y: 0.15 }}
-        style={StyleSheet.absoluteFill}
-      />
-
-      <View
-        style={[styles.featuredTopRow, compact && styles.featuredTopRowCompact]}
-      >
-        <View
-          style={[
-            styles.recommendedPill,
-            compact && styles.recommendedPillCompact,
-            { borderColor: `${scene.accent}88` },
-          ]}
-        >
-          <View
-            style={[styles.recommendedDot, { backgroundColor: scene.accent }]}
-          />
-          <AppText script={uiScript} variant="label" style={styles.recommendedText}>
-            {copy.badge}
-          </AppText>
-        </View>
-        <AppText script={uiScript} variant="sectionLabel" style={styles.featuredLocation}>
-          {copy.eyebrow}
-        </AppText>
-      </View>
-
-      <View
-        style={[styles.featuredCopy, compact && styles.featuredCopyCompact]}
-      >
-        <AppText
-          accessibilityLanguage="ko-KR"
-          variant={compact ? "onboardingKoreanCompact" : "koreanSecondary"}
-          script="korean"
-          style={[styles.featuredPhrase, { color: scene.accent }]}
-        >
-          {scene.phrase}
-        </AppText>
-        <AppText
-          script={uiScript}
-          variant={compact ? "onboardingSceneTitleCompact" : "sceneTitle"}
-          style={styles.featuredTitle}
-        >
-          {copy.title}
-        </AppText>
-        <AppText
-          script={uiScript}
-          variant={compact ? "bodySecondary" : "bodyStrong"}
-          style={[
-            styles.featuredSubtitle,
-            compact && styles.featuredSubtitleCompact,
-          ]}
-        >
-          {copy.subtitle}
-        </AppText>
-        <View
-          style={[styles.beginnerRow, (compact || uiScript === "japanese") && styles.beginnerRowCompact]}
-        >
-          <View style={styles.beginnerMeta}>
-            <View
-              style={[
-                styles.beginnerIcon,
-                { borderColor: `${scene.accent}B8` },
-              ]}
-            >
-              <Check size={12} color={scene.accent} strokeWidth={2.3} />
-            </View>
-            <AppText script={uiScript} variant="caption" style={styles.beginnerText}>
-              {copy.guidance}
-            </AppText>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("flow.startSceneLabel", { scene: copy.title })}
-            onPress={onStart}
-            hitSlop={4}
-            style={({ pressed }) => [
-              styles.featuredCta,
-              compact && styles.featuredCtaCompact,
-              pressed && styles.pressed,
-            ]}
-          >
-            <AppText script={uiScript} variant="label" style={styles.featuredCtaText}>
-              {t("flow.startImmersion")}
-            </AppText>
-            <View style={styles.featuredCtaPlay}>
-              <Play size={11} color={WHITE} strokeWidth={2.4} fill={WHITE} />
-            </View>
-          </Pressable>
-        </View>
-      </View>
+      <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
+        <Defs>
+          <RadialGradient id="spatialViolet" cx="47%" cy="34%" rx="56%" ry="37%">
+            <Stop offset="0" stopColor="#46238B" stopOpacity={0.45} />
+            <Stop offset="0.48" stopColor="#341766" stopOpacity={0.26} />
+            <Stop offset="1" stopColor="#150B31" stopOpacity={0} />
+          </RadialGradient>
+          <RadialGradient id="spatialLower" cx="53%" cy="68%" rx="51%" ry="35%">
+            <Stop offset="0" stopColor="#32265D" stopOpacity={0.6} />
+            <Stop offset="1" stopColor="#18102E" stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100" height="100" fill="url(#spatialViolet)" />
+        <Rect width="100" height="100" fill="url(#spatialLower)" />
+      </Svg>
     </View>
   );
 }
 
-function AlternativeScene({
-  compact = false,
-  scene,
-  height,
-  width,
-  onPress,
+function SpatialCard({
+  scene, index, position, selected, cardWidth, cardHeight, stageWidth, stageHeight,
+  compact, reduceMotion, onPress,
 }: {
-  compact?: boolean;
-  scene: SceneOption;
-  height: number;
-  width: number;
-  onPress: () => void;
+  scene: SceneOption; index: number; position: SharedValue<number>; selected: boolean;
+  cardWidth: number; cardHeight: number; stageWidth: number; stageHeight: number;
+  compact: boolean; reduceMotion: boolean; onPress: () => void;
 }) {
   const { t, i18n } = useTranslation("onboarding");
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const copy = t(`scenes.${scene.key}`, { returnObjects: true });
+  const Icon = SCENE_ICONS[scene.key];
+  const animatedStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    const distance = Math.abs(d);
+    const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
+      [-0.40, -0.275, 0, 0.285, 0.475, 0.62]) * stageHeight;
+    const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
+      [0.065, 0.028, 0, 0.01, 0.05, 0.09]) * stageWidth;
+    const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.77, 0.62, 0.53]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.66, 1, 0.65, 0.48, 0]);
+    const tilt = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [9, 6, 3, -4, -5, -7]);
+    return {
+      opacity,
+      zIndex: Math.round(100 - distance * 30),
+      transform: [
+        { translateX: reduceMotion ? 0 : x },
+        { translateY: y },
+        { perspective: 900 },
+        { rotateX: `${reduceMotion ? 0 : -d * 4}deg` },
+        { rotateY: `${reduceMotion ? 0 : -7 + distance * 2}deg` },
+        { rotateZ: `${reduceMotion ? 0 : tilt}deg` },
+        { scale },
+      ],
+    };
+  });
+  const activeStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    return { opacity: Math.max(0, 1 - Math.abs(d)) };
+  });
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t("flow.chooseSceneLabel", { scene: copy.title })}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.alternativeCard,
-        { ...((compact || uiScript === "japanese") ? { minHeight: height } : { height }), width },
-        pressed && styles.pressed,
+    <Animated.View
+      style={[
+        styles.spatialCard,
+        {
+          width: cardWidth, height: cardHeight,
+          left: (stageWidth - cardWidth) / 2,
+          top: stageHeight * 0.43 - cardHeight / 2,
+        },
+        animatedStyle,
       ]}
     >
-      <Image
-        source={scene.image}
-        style={StyleSheet.absoluteFill}
-        contentFit="cover"
-      />
-      <LinearGradient
-        colors={["rgba(2,3,7,0.00)", "rgba(2,3,7,0.16)", "rgba(2,3,7,0.88)"]}
-        locations={[0, 0.42, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-      <LinearGradient
-        colors={[`${scene.accent}1F`, "transparent"]}
-        start={{ x: 0, y: 1 }}
-        end={{ x: 0.72, y: 0.12 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        style={[
-          styles.alternativeCopy,
-          compact && styles.alternativeCopyCompact,
-        ]}
+      <Animated.View pointerEvents="none" style={[styles.spatialCardGlow, activeStyle]}>
+        <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <Defs>
+            <RadialGradient id={`cardGlow${index}`} cx="31%" cy="52%" rx="64%" ry="54%">
+              <Stop offset="0" stopColor="#A478FF" stopOpacity={0.62} />
+              <Stop offset="0.53" stopColor="#8954DA" stopOpacity={0.34} />
+              <Stop offset="1" stopColor="#8954DA" stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Rect width="100" height="100" fill={`url(#cardGlow${index})`} />
+        </Svg>
+      </Animated.View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("flow.chooseSceneLabel", { scene: copy.title })}
+        accessibilityState={{ selected }}
+        onPress={onPress}
+        style={styles.spatialCardSurface}
       >
-        <AppText
-          script={uiScript}
-          variant="sectionLabel"
-          style={[styles.alternativeEyebrow, { color: scene.accent }]}
-        >
-          {copy.eyebrow}
-        </AppText>
-        <AppText
-          script={uiScript}
-          variant={compact ? "bodyStrong" : "cardTitle"}
-          style={styles.alternativeTitle}
-        >
-          {copy.title}
-        </AppText>
-      </View>
-      <View
-        style={[
-          styles.alternativeArrow,
-          compact && styles.alternativeArrowCompact,
-        ]}
-      >
-        <MoveRight size={compact ? 14 : 19} color={WHITE} strokeWidth={2} />
-      </View>
-    </Pressable>
+        <Image
+          source={scene.image}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          contentPosition="right center"
+          cachePolicy="memory-disk"
+        />
+        <LinearGradient
+          colors={["#171226", "rgba(17,13,31,0.93)", "rgba(16,12,25,0.52)", "rgba(13,10,23,0.10)"]}
+          locations={[0, 0.31, 0.59, 1]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+        <LinearGradient
+          colors={["rgba(17,11,30,0.12)", "transparent", "rgba(20,13,39,0.46)"]}
+          locations={[0, 0.45, 1]}
+          style={StyleSheet.absoluteFill}
+        />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.spatialActiveBorder, activeStyle]}>
+          <LinearGradient
+            colors={["rgba(218,160,240,0.40)", "transparent", "rgba(133,83,238,0.28)"]}
+            locations={[0, 0.31, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0.9, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </Animated.View>
+        <View style={[styles.spatialCardCopy, { paddingHorizontal: compact ? 16 : 24 }]}>
+          <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
+            <Icon size={compact ? 20 : 24} color={WHITE} strokeWidth={1.7} />
+          </View>
+          <AppText
+            script={uiScript}
+            variant={compact ? "spatialCardTitleCompact" : "spatialCardTitle"}
+            style={styles.spatialCardTitle}
+          >
+            {copy.title}
+          </AppText>
+        </View>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+function SpatialCarousel({
+  selectedScene, onSelect, width, height, reduceMotion,
+}: {
+  selectedScene: SceneKey; onSelect: (scene: SceneKey) => void;
+  width: number; height: number; reduceMotion: boolean;
+}) {
+  const position = useSharedValue(SPATIAL_ORDER.findIndex((scene) => scene.key === selectedScene));
+  const settled = useRef(SPATIAL_ORDER.findIndex((scene) => scene.key === selectedScene));
+  const dragStart = useRef(settled.current);
+  const step = Math.max(48, height * 0.26);
+  const cardWidth = Math.min(width * 0.76, height * 0.76, 420);
+  const cardHeight = Math.min(cardWidth * 0.50, height * 0.34);
+  const selectAt = (index: number) => {
+    settled.current = index;
+    position.value = reduceMotion ? index : withTiming(index, {
+      duration: 330, easing: Easing.out(Easing.cubic),
+    });
+    onSelect(SPATIAL_ORDER[wrapIndex(index)].key);
+  };
+  const selectCard = (index: number) => {
+    const delta = wrapIndex(index - wrapIndex(settled.current) + 1) - 1;
+    selectAt(settled.current + delta);
+  };
+  const pan = PanResponder.create({
+    onMoveShouldSetPanResponderCapture: (_, gesture) =>
+      Math.abs(gesture.dy) > 7 && Math.abs(gesture.dy) > Math.abs(gesture.dx) * 1.2,
+    onPanResponderGrant: () => {
+      cancelAnimation(position);
+      dragStart.current = position.value;
+    },
+    onPanResponderMove: (_, gesture) => {
+      position.value = dragStart.current - Math.min(1.25, Math.max(-1.25, gesture.dy / step));
+    },
+    onPanResponderRelease: (_, gesture) => {
+      const travel = -gesture.dy / step;
+      const velocity = Math.max(-0.45, Math.min(0.45, -gesture.vy * 0.23));
+      const projected = Math.round(dragStart.current + travel + velocity);
+      const origin = Math.round(dragStart.current);
+      selectAt(Math.max(origin - 1, Math.min(origin + 1, projected)));
+    },
+    onPanResponderTerminate: () => selectAt(Math.round(position.value)),
+    onPanResponderTerminationRequest: () => false,
+  });
+  return (
+    <View style={[styles.spatialStage, { width, height }]} {...pan.panHandlers}>
+      {SPATIAL_ORDER.map((scene, index) => (
+        <SpatialCard
+          key={scene.key} scene={scene} index={index} position={position}
+          selected={scene.key === selectedScene}
+          cardWidth={cardWidth} cardHeight={cardHeight} stageWidth={width} stageHeight={height}
+          compact={cardWidth < 235} reduceMotion={reduceMotion}
+          onPress={() => selectCard(index)}
+        />
+      ))}
+    </View>
   );
 }
 
@@ -346,139 +331,76 @@ export default function OnboardingScreen() {
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { bottom, left, right, top } = insets;
   const [step, setStep] = useState<OnboardingStep>("scene");
   const [selectedScene, setSelectedScene] = useState<SceneKey>("cafe");
   const [selectedMode, setSelectedMode] = useState<ModeKey>("guided");
-
-  const isTablet = width >= 768;
-  // S23 Ultra measured 384x742; Realme HD+ ≈ 360 wide.
-  const isHdPlusNarrow = width <= 370;
-  const isTallPhone = width >= 375 && height >= 720;
-  const largeText = fontScale > 1.15;
-  const horizontalPadding = isTablet ? 30 : isHdPlusNarrow ? 18 : 22;
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [footerHeight, setFooterHeight] = useState(0);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  const leaving = useRef(false);
 
   useEffect(() => {
-    if (__DEV__) {
-      console.log("[hd+] window", {
-        width,
-        height,
-        fontScale,
-        isHdPlusNarrow,
-        isTallPhone,
-        isTablet,
-        largeText,
-        insets: { top, bottom, left, right },
-      });
-    }
-  }, [
-    fontScale,
-    height,
-    bottom,
-    left,
-    isHdPlusNarrow,
-    isTallPhone,
-    isTablet,
-    largeText,
-    right,
-    top,
-    width,
-  ]);
+    let mounted = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
+      if (mounted) setReduceMotion(enabled);
+    }).catch(() => {});
+    const subscription = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduceMotion);
+    return () => { mounted = false; subscription.remove(); };
+  }, []);
 
-  // Use the real drawable vertical space instead of device-specific breakpoints.
-  // This continuously adapts the scene page to any phone height while preserving
-  // scrolling as a safety net for accessibility text sizes and exceptionally small screens.
+  const availableWidth = Math.max(0, width - insets.left - insets.right);
+  const horizontalPadding = availableWidth < 360 ? 24 : 32;
+  const contentWidth = Math.min(560, Math.max(1, availableWidth - horizontalPadding * 2));
+  const stageWidth = measuredWidth || contentWidth;
   const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
-  const verticalProgress = isTablet
-    ? 1
-    : clamp((viewportHeight - 590) / 260, 0, 1);
-  const compactness = largeText
-    ? Math.max(verticalProgress, 0.45)
-    : isHdPlusNarrow
-      ? Math.min(verticalProgress, 0.32)
-      : verticalProgress;
-
-  const sceneLayout = useMemo(
-    () => ({
-      contentTop: isTallPhone ? 8 : Math.round(lerp(8, 24, compactness)),
-      contentBottom: isTallPhone ? 8 : Math.round(lerp(8, 12, compactness)),
-      introBottom: isHdPlusNarrow
-        ? 10
-        : isTallPhone
-          ? 22
-          : Math.round(lerp(12, 24, compactness)),
-      eyebrowBottom: isHdPlusNarrow
-        ? 6
-        : isTallPhone
-          ? 10
-          : Math.round(lerp(7, 12, compactness)),
-      subtitleTop: isHdPlusNarrow
-        ? 6
-        : isTallPhone
-          ? 12
-          : Math.round(lerp(7, 12, compactness)),
-      alternativeTop: isTallPhone ? 14 : Math.round(lerp(10, 22, compactness)),
-      heroHeight: isHdPlusNarrow
-        ? Math.round(lerp(190, 208, compactness))
-        : isTablet
-          ? 378
-          : isTallPhone
-            ? Math.round(lerp(208, 228, compactness))
-            : Math.round(lerp(200, 280, compactness)),
-      alternativeHeaderBottom: Math.round(lerp(7, 12, compactness)),
-      alternativeHeight: isTablet
-        ? 142
-        : isTallPhone
-          ? Math.round(lerp(82, 92, compactness))
-          : Math.round(lerp(80, 108, compactness)),
-      actionsTop: Math.round(lerp(9, 18, compactness)),
-      actionsGap: isTallPhone ? 10 : Math.round(lerp(7, 10, compactness)),
-      primaryHeight: Math.round(lerp(52, 62, compactness)),
-      hubHeight: Math.round(lerp(52, 58, compactness)),
-    }),
-    [compactness, isTablet, isTallPhone, isHdPlusNarrow],
-  );
+  const isHdPlusNarrow = availableWidth <= 370;
+  const largeText = fontScale > 1.25;
+  const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
+  const verticalPadding = compact ? 16 : 24;
+  const headerEstimate = headerHeight || 48;
+  const footerEstimate = footerHeight || (compact ? 192 : 224);
+  const availableStage = viewportHeight - headerEstimate - footerEstimate - verticalPadding * 2 - 16;
+  const stageHeight = Math.max(220, Math.min(560, availableStage));
+  const needsScroll = availableStage < 220 || largeText;
 
   const selectedSceneData = useMemo(
     () => SCENES.find((scene) => scene.key === selectedScene) ?? SCENES[0],
     [selectedScene],
   );
-  const alternativeScenes = useMemo(
-    () => SCENES.filter((scene) => scene.key !== selectedScene),
-    [selectedScene],
-  );
   const selectedCopy = t(`scenes.${selectedSceneData.key}`, { returnObjects: true });
-  const alternativeWidth = isTablet
-    ? 244
-    : isHdPlusNarrow
-      ? clamp(width * 0.41, 132, 150)
-      : Math.min(190, Math.max(154, width * 0.43));
-
-  const selectScene = async (scene: SceneKey) => {
-    await lightTap();
-    setSelectedScene(scene);
+  const selectScene = (scene: SceneKey) => {
+    if (scene !== selectedScene) {
+      setSelectedScene(scene);
+      void lightTap();
+    }
   };
 
   const openHub = async () => {
-    await lightTap();
-    await AsyncStorage.setItem(ONBOARDING_KEY, "true");
-    router.replace("/(tabs)" as any);
+    if (leaving.current) return;
+    leaving.current = true;
+    try {
+      await lightTap();
+      await AsyncStorage.setItem(ONBOARDING_KEY, "true");
+      router.replace("/(tabs)" as any);
+    } finally { leaving.current = false; }
   };
 
-  const openMode = async () => {
-    await lightTap();
+  const openMode = () => {
     setStep("mode");
+    void lightTap();
   };
 
   const finish = async () => {
-    await lightTap();
-    await AsyncStorage.setItem(ONBOARDING_KEY, "true");
-    const route = ROUTES[selectedScene][selectedMode];
-    const target =
-      selectedMode === "text"
-        ? route
-        : { pathname: route, params: { mode: selectedMode } };
-    router.replace(target as any);
+    if (leaving.current) return;
+    leaving.current = true;
+    try {
+      await lightTap();
+      await AsyncStorage.setItem(ONBOARDING_KEY, "true");
+      const route = ROUTES[selectedScene][selectedMode];
+      const target = selectedMode === "text" ? route : { pathname: route, params: { mode: selectedMode } };
+      router.replace(target as any);
+    } finally { leaving.current = false; }
   };
 
   if (step === "mode") {
@@ -666,537 +588,156 @@ export default function OnboardingScreen() {
     );
   }
 
-  return (
-    <View style={styles.screen}>
-      <StatusBar
-        barStyle="light-content"
-      />
-      <SceneBackground />
-      <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
-        <View
-          style={[styles.scenePage, { paddingHorizontal: horizontalPadding }]}
+  const sceneContent = (
+    <View
+      style={[styles.spatialPage, { width: contentWidth, paddingVertical: verticalPadding }]}
+      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
+    >
+      <View style={styles.spatialHeader} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("flow.returnWelcome")}
+          onPress={() => router.replace("/")}
+          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
         >
-          <ScrollView
-            style={styles.sceneScroll}
-            contentContainerStyle={[
-              styles.sceneScrollContent,
-              {
-                flexGrow: 1,
-                paddingTop: sceneLayout.contentTop,
-                paddingBottom: sceneLayout.contentBottom,
-              },
-              isTallPhone && styles.sceneScrollContentTall,
-            ]}
-            showsVerticalScrollIndicator={false}
-          >
-            <View
-              style={[styles.intro, { marginBottom: sceneLayout.introBottom }]}
-            >
-              <AppText
-                script={uiScript}
-                variant="sectionLabel"
-                style={[
-                  styles.introEyebrow,
-                  { marginBottom: sceneLayout.eyebrowBottom },
-                ]}
-              >
-                {t("flow.eyebrow")}
-              </AppText>
-              <AppText
-                script={uiScript}
-                accessibilityRole="header"
-                variant={
-                  isHdPlusNarrow
-                    ? "onboardingTitleCompact"
-                    : largeText || viewportHeight < 680
-                      ? "featureTitle"
-                      : "screenTitle"
-                }
-                lineContract="fluid"
-                style={styles.introTitle}
-              >
-                {t("flow.title")}
-              </AppText>
-              <AppText
-                script={uiScript}
-                variant="body"
-                style={[
-                  styles.introSubtitle,
-                  { marginTop: sceneLayout.subtitleTop },
-                ]}
-              >
-                {t("flow.subtitle")}
-              </AppText>
-            </View>
-
-            <FeaturedScene
-              compact={isHdPlusNarrow}
-              scene={selectedSceneData}
-              height={sceneLayout.heroHeight}
-              onStart={openMode}
+          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
+        </Pressable>
+        <View style={styles.spatialBrand}>
+          <View style={styles.spatialBrandIcon}>
+            <LinearGradient
+              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
+              style={StyleSheet.absoluteFill}
             />
-
-            <View
-              style={[
-                styles.alternativeSection,
-                { marginTop: sceneLayout.alternativeTop },
-              ]}
-            >
-              <View
-                style={[
-                  styles.alternativeHeader,
-                  { marginBottom: sceneLayout.alternativeHeaderBottom },
-                ]}
-              >
-                <AppText script={uiScript} variant="sectionLabel" style={styles.alternativeLabel}>
-                  {t("flow.alternatives")}
-                </AppText>
-                <View
-                  style={styles.sceneDots}
-                  accessibilityLabel={t("flow.availableScenes")}
-                >
-                  {SCENES.map((scene) => (
-                    <View
-                      key={scene.key}
-                      style={[
-                        styles.sceneDot,
-                        selectedScene === scene.key && styles.sceneDotActive,
-                      ]}
-                    />
-                  ))}
-                </View>
-              </View>
-              <ScrollView
-                horizontal
-                nestedScrollEnabled
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.alternativeList}
-              >
-                {alternativeScenes.map((scene) => (
-                  <AlternativeScene
-                    compact={isHdPlusNarrow}
-                    key={scene.key}
-                    scene={scene}
-                    height={sceneLayout.alternativeHeight}
-                    width={alternativeWidth}
-                    onPress={() => void selectScene(scene.key)}
-                  />
-                ))}
-              </ScrollView>
-            </View>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("flow.hubLabel")}
-              accessibilityHint={t("flow.hubHint")}
-              onPress={openHub}
-              style={({ pressed }) => [
-                styles.hubCard,
-                isHdPlusNarrow && styles.hubCardCompact,
-                { marginTop: sceneLayout.actionsTop },
-                pressed && styles.pressed,
-              ]}
-            >
-              <LinearGradient
-                colors={[
-                  "rgba(34,211,238,0.16)",
-                  "rgba(116,91,255,0.10)",
-                  "rgba(5,6,14,0.55)",
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
-              <View style={styles.hubCardIcon}>
-                <Compass size={18} color={CYAN} strokeWidth={2} />
-              </View>
-              <View style={styles.hubCardCopy}>
-                <AppText script={uiScript} variant="sectionLabel" style={styles.hubCardEyebrow}>
-                  {t("flow.hubEyebrow")}
-                </AppText>
-                <AppText script={uiScript} variant="sectionTitle" style={styles.hubCardTitle}>
-                  {t("flow.hubTitle")}
-                </AppText>
-                <AppText script={uiScript} variant="caption" style={styles.hubCardSubtitle}>
-                  {t("flow.hubSubtitle")}
-                </AppText>
-              </View>
-              <View style={styles.hubCardArrow}>
-                <MoveRight size={16} color={WHITE} strokeWidth={2.2} />
-              </View>
-            </Pressable>
-
-            {largeText ? <View style={styles.largeTextSpacer} /> : null}
-          </ScrollView>
+            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
+          </View>
+          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
         </View>
+        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
+      </View>
+      <View style={styles.spatialCarouselSlot}>
+        <SpatialCarousel
+          selectedScene={selectedScene} onSelect={selectScene}
+          width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
+        />
+      </View>
+      <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
+        <View style={styles.spatialIntro}>
+          <AppText
+            script={uiScript} accessibilityRole="header"
+            variant={compact ? "spatialSelectionTitleCompact" : contentWidth > 420 ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
+            style={styles.spatialWhite}
+          >
+            {t("flow.title")}
+          </AppText>
+          <AppText script={uiScript} variant="body" style={styles.spatialSubtitle}>
+            {t("flow.subtitle")}
+          </AppText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("flow.hubLabel")}
+            accessibilityHint={t("flow.hubHint")}
+            onPress={openHub}
+            style={({ pressed }) => [styles.spatialHub, pressed && styles.pressed]}
+          >
+            <BookOpen size={20} color={WHITE} strokeWidth={1.7} />
+            <AppText script={uiScript} variant="bodyStrong" style={styles.spatialWhite}>
+              {t("flow.hubTitle")}
+            </AppText>
+            <View style={styles.spatialDivider} />
+            <AppText script={uiScript} variant="bodySecondary" style={styles.spatialHubSubtitle}>
+              {t("flow.hubSubtitle")}
+            </AppText>
+          </Pressable>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("flow.startSceneLabel", { scene: selectedCopy.title })}
+          onPress={openMode}
+          style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}
+        >
+          <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+            {t("flow.continue")}
+          </AppText>
+        </Pressable>
+      </View>
+    </View>
+  );
+
+  return (
+    <View style={styles.spatialScreen}>
+      <StatusBar hidden />
+      <SpatialBackground />
+      <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
+        <ScrollView
+          style={styles.spatialScroll}
+          contentContainerStyle={styles.spatialScrollContent}
+          scrollEnabled={needsScroll}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          {sceneContent}
+        </ScrollView>
       </SafeAreaView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  featuredTopRowCompact: {
-    paddingHorizontal: 14,
-    paddingTop: 12,
-    gap: 6,
-    flexWrap: "wrap",
+  spatialScreen: { flex: 1, backgroundColor: "#080614" },
+  safe: { flex: 1 },
+  spatialScroll: { flex: 1 },
+  spatialScrollContent: { flexGrow: 1, alignItems: "center" },
+  spatialPage: { flexGrow: 1, alignSelf: "center" },
+  spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
+  spatialBack: {
+    width: 48, height: 48, borderRadius: 16, borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)",
+    alignItems: "center", justifyContent: "center",
   },
-  recommendedPillCompact: {
-    minHeight: 26,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    gap: 6,
+  spatialBrand: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
+  spatialBrandIcon: {
+    width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1,
+    borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center",
   },
-  featuredCopyCompact: {
-    paddingHorizontal: 14,
-    paddingBottom: 12,
-    paddingTop: 10,
+  spatialSeoul: { color: WHITE, flexShrink: 0 },
+  spatialWhite: { color: WHITE },
+  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 8 },
+  spatialStage: { position: "relative", alignSelf: "center" },
+  spatialCard: { position: "absolute" },
+  spatialCardGlow: { position: "absolute", left: -32, right: -32, top: -32, bottom: -32 },
+  spatialCardSurface: {
+    flex: 1, overflow: "hidden", borderRadius: 24, borderWidth: 1,
+    borderColor: "rgba(193,175,224,0.15)", backgroundColor: "#1B152A",
+    justifyContent: "center",
   },
-  featuredSubtitleCompact: { marginTop: 4 },
-  beginnerRowCompact: { marginTop: 8, gap: 6, flexWrap: "wrap" },
-  featuredCtaCompact: {
-    minHeight: 48,
-    paddingLeft: 8,
-    paddingRight: 6,
-    gap: 5,
+  spatialActiveBorder: { borderWidth: 1, borderRadius: 23, borderColor: "rgba(219,180,255,0.76)", overflow: "hidden" },
+  spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
+  spatialIcon: {
+    width: 40, height: 40, borderRadius: 12, borderWidth: 1,
+    borderColor: "rgba(235,220,255,0.25)", backgroundColor: "rgba(105,86,147,0.30)",
+    alignItems: "center", justifyContent: "center", flexShrink: 0,
   },
-  alternativeCopyCompact: {
-    paddingLeft: 10,
-    paddingRight: 38,
-    paddingBottom: 10,
-    paddingTop: 12,
+  spatialIconCompact: { width: 32, height: 32, borderRadius: 8 },
+  spatialCardTitle: { color: WHITE, flexShrink: 1 },
+  spatialFooter: { gap: 16 },
+  spatialIntro: { paddingHorizontal: 8, gap: 8 },
+  spatialSubtitle: { color: "rgba(235,231,247,0.73)" },
+  spatialHub: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48 },
+  spatialDivider: { width: 1, height: 16, backgroundColor: "rgba(231,224,248,0.23)" },
+  spatialHubSubtitle: { flex: 1, color: "rgba(235,231,247,0.63)" },
+  spatialContinue: {
+    minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 16,
+    backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
-  // A smaller arrow leaves room for Restaurant without changing the layout.
-  alternativeArrowCompact: { width: 24, height: 24, right: 8, bottom: 10 },
-  hubCardCompact: {
-    minHeight: 80,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: 8,
-  },
+  spatialContinueText: { color: "#0B0B10" },
+  screen: { flex: 1, backgroundColor: "#02030A" },
+  pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
   modeContentCompact: { paddingTop: 12, paddingBottom: 12 },
   modeHeroCompact: { height: 140, marginTop: 14 },
   modeChoicesCompact: { gap: 8, marginTop: 12 },
-  modeChoiceCompact: {
-    minHeight: 76,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    gap: 10,
-  },
-  modePrimaryCompact: { minHeight: 50, marginTop: 14 },
-
-  screen: { flex: 1, backgroundColor: "#02030A" },
-  safe: { flex: 1 },
-  scenePage: { flex: 1, width: "100%", maxWidth: 920, alignSelf: "center" },
-  sceneScroll: { flex: 1 },
-  sceneScrollContent: { width: "100%", maxWidth: 860, alignSelf: "center" },
-  sceneScrollContentTall: {
-    flexGrow: 1,
-    justifyContent: "space-evenly",
-  },
-  intro: { maxWidth: 650 },
-  introEyebrow: {
-    color: PINK,
-    textShadowColor: "rgba(244,114,182,0.25)",
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 8,
-  },
-  introTitle: {
-    color: "#FFF9FC",
-    maxWidth: 560,
-    textShadowColor: "rgba(0,0,0,0.44)",
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 12,
-  },
-  introSubtitle: { color: "rgba(255,255,255,0.68)", maxWidth: 560 },
-  featuredCard: {
-    width: "100%",
-    borderRadius: 28,
-    overflow: "hidden",
-    borderWidth: 1,
-    backgroundColor: "rgba(2,3,7,0.62)",
-    justifyContent: "space-between",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.13,
-    shadowRadius: 22,
-    elevation: 7,
-  },
-  featuredTopRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    paddingHorizontal: 18,
-    paddingTop: 18,
-  },
-  recommendedPill: {
-    minHeight: 31,
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: "rgba(7,5,11,0.67)",
-  },
-  recommendedDot: { width: 7, height: 7, borderRadius: 999 },
-  recommendedText: { color: "rgba(255,255,255,0.97)" },
-  featuredLocation: {
-    color: "rgba(255,255,255,0.80)",
-    textAlign: "right",
-    textShadowColor: "rgba(0,0,0,0.88)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
-  },
-  featuredCopy: { paddingHorizontal: 22, paddingBottom: 20, maxWidth: 540 },
-  featuredPhrase: {
-    marginBottom: 5,
-    textShadowColor: "rgba(0,0,0,0.88)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 12,
-  },
-  featuredTitle: {
-    color: WHITE,
-    textShadowColor: "rgba(0,0,0,0.90)",
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 16,
-  },
-  featuredSubtitle: {
-    color: "rgba(255,255,255,0.88)",
-    marginTop: 8,
-    maxWidth: 410,
-    textShadowColor: "rgba(0,0,0,0.78)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
-  },
-  beginnerRow: {
-    marginTop: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 10,
-  },
-  beginnerMeta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 9,
-    flexShrink: 1,
-  },
-  featuredCta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    minHeight: 34,
-    paddingLeft: 12,
-    paddingRight: 6,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.28)",
-    backgroundColor: "rgba(8,8,14,0.62)",
-  },
-  featuredCtaText: {
-    color: WHITE,
-  },
-  featuredCtaPlay: {
-    width: 22,
-    height: 22,
-    borderRadius: 999,
-    backgroundColor: "rgba(255,255,255,0.16)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  beginnerIcon: {
-    width: 20,
-    height: 20,
-    borderRadius: 999,
-    borderWidth: 1.2,
-    backgroundColor: "rgba(255,255,255,0.04)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  beginnerText: { color: "rgba(255,255,255,0.78)" },
-  alternativeSection: {},
-  alternativeHeader: {
-    minHeight: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-  },
-  alternativeLabel: { color: "rgba(255,255,255,0.52)", marginLeft: 1 },
-  sceneDots: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  sceneDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 999,
-    backgroundColor: "rgba(255,255,255,0.22)",
-  },
-  sceneDotActive: {
-    width: 8,
-    height: 8,
-    backgroundColor: "rgba(255,255,255,0.88)",
-  },
-  hubCard: {
-    minHeight: 92,
-    borderRadius: 22,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(34,211,238,0.28)",
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
-  hubCardIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(34,211,238,0.38)",
-    backgroundColor: "rgba(2,10,16,0.45)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  hubCardCopy: {
-    flex: 1,
-  },
-  hubCardEyebrow: {
-    color: CYAN,
-    marginBottom: 3,
-  },
-  hubCardTitle: {
-    color: WHITE,
-  },
-  hubCardSubtitle: {
-    color: "rgba(226,232,240,0.72)",
-    marginTop: 3,
-  },
-  hubCardArrow: {
-    width: 32,
-    height: 32,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.16)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  swipeHint: { color: "rgba(255,255,255,0.38)", textAlign: "right" },
-  alternativeList: { gap: 12, paddingRight: 18 },
-  alternativeCard: {
-    flexShrink: 0,
-    borderRadius: 22,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.13)",
-    backgroundColor: "rgba(2,3,7,0.62)",
-    justifyContent: "flex-end",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.24,
-    shadowRadius: 14,
-    elevation: 4,
-  },
-  alternativeCopy: { paddingLeft: 15, paddingRight: 49, paddingBottom: 14 },
-  alternativeEyebrow: {
-    marginBottom: 4,
-    textShadowColor: "rgba(0,0,0,0.85)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
-  },
-  alternativeTitle: {
-    color: WHITE,
-    textShadowColor: "rgba(0,0,0,0.88)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 10,
-  },
-  alternativeArrow: {
-    position: "absolute",
-    right: 12,
-    bottom: 13,
-    width: 38,
-    height: 38,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
-    backgroundColor: "rgba(3,4,8,0.58)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  actions: {},
-  primaryButton: {
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.20)",
-    overflow: "hidden",
-    paddingHorizontal: 22,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 14,
-    shadowColor: PINK,
-    shadowOffset: { width: 0, height: 7 },
-    shadowOpacity: 0.22,
-    shadowRadius: 18,
-    elevation: 6,
-  },
+  modeChoiceCompact: { minHeight: 76, paddingHorizontal: 14, paddingVertical: 10, gap: 10 },
+  modePrimaryCompact: { minHeight: 52, marginTop: 14 },
   buttonText: { color: WHITE, textAlign: "center" },
-  hubLink: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  hubIcon: {
-    width: 27,
-    height: 27,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(143,141,159,0.62)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  hubLinkText: { color: "#d9d8e2", textAlign: "center" },
-  hubButton: {
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "rgba(34,211,238,0.42)",
-    backgroundColor: "rgba(34,211,238,0.08)",
-    paddingHorizontal: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
-  hubButtonIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: "rgba(34,211,238,0.35)",
-    backgroundColor: "rgba(2,8,14,0.35)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  hubButtonCopy: {
-    alignItems: "flex-start",
-    justifyContent: "center",
-  },
-  hubButtonTitle: {
-    color: WHITE,
-    textAlign: "left",
-  },
-  hubButtonSubtitle: {
-    color: "rgba(165,243,252,0.82)",
-    marginTop: 1,
-  },
-  pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
-  largeTextSpacer: { height: 16 },
   modePage: { flex: 1, width: "100%", maxWidth: 620, alignSelf: "center" },
   modeScroll: { flex: 1 },
   modeContent: { paddingTop: 24, paddingBottom: 18 },
