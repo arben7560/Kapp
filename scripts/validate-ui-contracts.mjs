@@ -25,6 +25,7 @@ const activeRoutes = [
   ["/account", "app/account/index.tsx"],
   ["/premium", "app/premium.tsx"],
   ["/streak", "app/streak.tsx"],
+  ["/progression", "app/progression.tsx"],
   ["/account", "app/account/index.tsx"],
   ["/account/callback", "app/account/callback.tsx"],
   ["/hangul", "app/(tabs)/hangul/index.tsx"],
