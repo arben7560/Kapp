@@ -169,18 +169,18 @@ function SpatialCard({
     const distance = Math.abs(d);
     // Space the four projected cards along the orbit, without hiding peripheral labels.
     const y = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
-      [-0.49, -0.31, 0, 0.32, 0.52, 0.68]) * stageHeight;
+      [-0.48, -0.30, 0, 0.315, 0.50, 0.66]) * stageHeight;
     const x = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5],
       [0.055, 0.01, 0, 0.015, 0.045, 0.075]) * stageWidth;
     const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.73, 0.60, 0.48]);
-    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.74, 0.73, 0.68]);
+    const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.64, 0.62, 0.58]);
     // Counter the apparent leftward shift of the focal card under perspective.
     // Fade this correction towards the peripheral cards to retain the original arc.
     const opticalCenterOffset = cardWidth * 0.07 * Math.max(0, 1 - distance);
     const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.88, 1, 0.88, 0.72, 0]);
     const pitch = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [-15, -6, -5, 5, 9, 17]);
     const yaw = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [15, 9, 23, 7, 9, 15]);
-    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [7, 5, 3, -5, -5, -7]);
+    const roll = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [7, 4, 3, -4, -4, -7]);
     return {
       opacity,
       zIndex: Math.round(100 - distance * 30),
@@ -220,7 +220,7 @@ function SpatialCard({
         {
           width: cardWidth, height: cardHeight,
           left: (stageWidth - cardWidth) / 2,
-          top: stageHeight * 0.40 - cardHeight / 2,
+          top: stageHeight * 0.415 - cardHeight / 2,
         },
         animatedStyle,
       ]}
@@ -334,7 +334,7 @@ function SpatialCarousel({
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
   // Reserve enough room for both neighbouring cards and the final orbital card.
   // The added stage space keeps the foreground card generous on tall phones.
-  const cardHeight = Math.min(cardWidth * 0.72, height * 0.40);
+  const cardHeight = Math.min(cardWidth * 0.72, height * 0.39);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
