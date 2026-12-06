@@ -4,7 +4,7 @@ import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { getCardImageFrame } from "../components/ui/responsive-card-image-layout.ts";
 import { getImmersiveLandscapeLayout, getImmersivePhoneLandscapeLayout, IMMERSIVE_PORTRAIT_MEDIA_ASPECT_RATIO } from "../constants/immersive-layout.ts";
-import { getViewportClass, getSafeContentWidth, getWebImmersiveSceneWidth, getWebImmersiveSceneFade, getCenteredCarouselMetrics, getHubGrid, getGridColumns, getGridItemWidth, getPedagogicalFrame, getTabletDialogFrame } from "../constants/responsive-layout.ts";
+import { getViewportClass, getSafeContentWidth, getWebImmersiveSceneWidth, getWebImmersiveSceneFade, getHubGrid, getGridColumns, getGridItemWidth, getPedagogicalFrame, getTabletDialogFrame } from "../constants/responsive-layout.ts";
 
 test("portrait scene fills phones and grows continuously with browser width", () => {
   for (const height of [360, 768, 900, 1024, 1440, 2160]) {
@@ -31,15 +31,49 @@ test("portrait scene fills phones and grows continuously with browser width", ()
   assert.ok(getWebImmersiveSceneFade(1440, 1040) > 0);
 });
 
-test("Speak cards and pagination stay centered across browser resizes", () => {
-  for (const viewportWidth of [280, 320, 342, 364, 712, 920]) {
-    const { cardWidth, itemSize, sidePadding } = getCenteredCarouselMetrics(viewportWidth);
-    assert.ok(cardWidth <= viewportWidth);
-    assert.ok(itemSize <= viewportWidth);
-    assert.equal(sidePadding + itemSize / 2, viewportWidth / 2);
-    assert.equal(2 * sidePadding + 4 * itemSize - viewportWidth, 3 * itemSize);
+test("Speak folding cards stay centered across mobile and tablet sizes", () => {
+  const source = readFileSync(new URL("../app/(tabs)/speak.tsx", import.meta.url), "utf8");
+  const ast = ts.createSourceFile("speak.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  assert.deepEqual(ast.parseDiagnostics, []);
+  const helpers = ["getSceneCarouselMetrics", "circularDistance"].map(name => {
+    const node = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+    assert.ok(node, name);
+    return node.getText(ast);
+  }).join("\n");
+  const { getSceneCarouselMetrics, circularDistance } = new Function(
+    ts.transpileModule(helpers, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText +
+      "\nreturn { getSceneCarouselMetrics, circularDistance };"
+  )();
+  for (const width of [280, 320, 360, 384, 430, 600, 768, 920]) {
+    for (const fontScale of [1, 1.3, 2]) {
+      const m = getSceneCarouselMetrics(width, fontScale);
+      assert.ok(m.cardWidth <= width * 0.60 && m.cardWidth <= 440);
+      assert.ok(m.sideWidth < m.cardWidth && m.sideHeight < m.cardHeight);
+      assert.ok(m.stageHeight >= m.cardHeight + 48);
+      assert.ok(m.cardHeight >= 310);
+      const left = (width - m.cardWidth) / 2;
+      assert.equal(left + m.cardWidth / 2, width / 2);
+      const sideCenter = width * (0.5 - 0.39);
+      assert.ok(sideCenter + m.sideWidth / 2 > 0);
+    }
   }
+  for (let position = -12; position < 12; position += 0.125) {
+    for (let index = 0; index < 4; index++) {
+      const d = circularDistance(index, position);
+      assert.ok(d >= -2 && d < 2);
+      assert.equal(d, circularDistance(index, position + 4));
+    }
+  }
+  assert.equal(circularDistance(3, 0), -1);
+  assert.equal(circularDistance(1, 0), 1);
+  assert.match(source, /SPATIAL_GLOW_SOURCE/u);
+  assert.match(source, /strokeWidth=\{1\.1\}/u);
+  assert.match(source, /rotateY:/u);
+  assert.match(source, /gesture\.dx/u);
+  assert.match(source, /withDecay\(/u);
+  assert.match(source, /scrollEnabled=\{!carouselTouchActive\}/u);
 });
+
 
 test("immersive routes share Web framing and retain the native ImageBackground", () => {
   const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -240,10 +274,12 @@ test("tablet modal adaptation leaves phone and portrait frames unchanged", () =>
 test("modal integration preserves mission actions and scrollable details", () => {
   const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
   const speak = source("app/(tabs)/speak.tsx");
-  assert.match(speak, /tabletFrame\?\.width/u);
-  assert.match(speak, /tabletFrame\?\.maxHeight/u);
-  assert.match(speak, /onPress=\{goToImmersive\}/u);
-  assert.match(speak, /onPress=\{goToText\}/u);
+  assert.doesNotMatch(speak, /ThemeModeSheet|<Modal\b/u);
+  assert.match(speak, /router\.push\(\{ pathname: config\.guidedRoute, params: config\.guidedParams \}\)/u);
+  for (const name of ["cafeMissions", "metroMissions", "restaurantMissions", "aeroportMissions"]) {
+    assert.ok(speak.includes('guidedRoute: "/lesson/' + name + '"'), name);
+    assert.match(source("app/lesson/" + name + ".tsx"), /onSectionChange=\{setSection\}/u);
+  }
   const mission = source("components/immersion/MissionLaunchModal.tsx");
   assert.match(mission, /const useFixedActions = isPhoneLandscape \|\| isTabletLandscape/u);
   assert.match(mission, /onPress=\{handleStart\}/u);
@@ -284,7 +320,7 @@ test("only the requested hub card images use the dedicated Web framing", () => {
   const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
   for (const path of ["app/(tabs)/voc/index.tsx", "app/(tabs)/comptage/index.tsx", "app/(tabs)/speak.tsx"]) {
     const screen = source(path);
-    assert.equal((screen.match(/<ResponsiveCardBackground\b/gu) ?? []).length, 2, path);
+    assert.equal((screen.match(/<ResponsiveCardBackground\b/gu) ?? []).length, path.endsWith("/speak.tsx") ? 1 : 2, path);
     assert.match(screen, /<ResponsiveImmersiveBackground\b/u, path);
     assert.doesNotMatch(screen, /<ImageBackground\b/u, path);
   }
