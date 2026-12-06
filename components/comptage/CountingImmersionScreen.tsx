@@ -1,6 +1,8 @@
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
+import { Volume2, AudioLines, ChevronRight } from "lucide-react-native";
+import { ABSOLUTE_FILL } from "../../constants/layout";
 import { useLocalSearchParams, usePathname } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -10,6 +12,7 @@ import {
   ScrollView,
   StyleSheet,
   Vibration,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -47,7 +50,6 @@ type Scene = {
   koreanTitle: string;
   description: string;
   accent: string;
-  image: string;
   dialogue: DialogueLine[];
   expressions: ExpressionItem[];
 };
@@ -64,7 +66,9 @@ type Props = {
 const BACKGROUND_SOURCE = require("../../assets/images/comptage.jpg");
 
 const COLORS = {
-  bg: "#020306",
+  bg: "#0E1125",
+  txt: "#F7F6FD",
+  muted: "rgba(232,232,246,0.82)",
 };
 
 function normalizeParam(value: string | string[] | undefined) {
@@ -102,6 +106,10 @@ export default function CountingImmersionScreen({
   );
 
   const pedagogicalFrame = usePedagogicalLayout();
+  const { width, height, fontScale } = useWindowDimensions();
+  const compact = width < 360;
+  const stackedTabs = fontScale > 1.4 || width < 300;
+  const twoColumns = Math.min(width, height) >= 600 && width >= 720 && fontScale <= 1.2;
   const [activeScene, setActiveScene] = useState(initialScene);
   const [visibleMessages, setVisibleMessages] = useState(initialVisibleMessages);
   const [isTyping, setIsTyping] = useState(false);
@@ -250,64 +258,74 @@ export default function CountingImmersionScreen({
     void playAudio(nextMessage.audio, nextMessageId);
   };
 
+  const changeScene = (scene: Scene) => {
+    if (scene.id === activeScene.id) return;
+    if (typingTimer.current) {
+      clearTimeout(typingTimer.current);
+      typingTimer.current = null;
+    }
+    stopAudio();
+    setActiveScene(scene);
+  };
+
   const shouldHighlightHint =
     !isTyping && visibleMessages < activeScene.dialogue.length;
 
   return (
     <SafeAreaView style={styles.container}>
-      <ResponsiveImmersiveBackground
-        source={BACKGROUND_SOURCE}
-        style={styles.bg}
-        resizeMode="cover"
-      >
-        <View style={styles.overlay} />
-
+      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.bg} resizeMode="cover">
+        <LinearGradient
+          colors={["rgba(13,15,34,0.34)", "rgba(14,17,37,0.53)", "rgba(14,17,37,0.88)"]}
+          locations={[0, 0.48, 1]}
+          style={styles.overlay}
+          pointerEvents="none"
+        />
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[styles.scroll, pedagogicalFrame]}
         >
-          <View style={styles.header}>
-            <View style={styles.backBtn}>
-              <AppBackButton accessibilityLabel={`${translate("Retour")} — ${translate(backLabel)}`} />
-            </View>
-
-            <View
-              style={[styles.badge, { borderColor: activeScene.accent }]}
-            >
-              <AppText
-                variant="label"
-                align="center"
-                lineContract="twoLines"
-                style={{ color: activeScene.accent }}
-              >
-                {badgeLabel}
-              </AppText>
+          <View style={styles.topNav}>
+            <AppBackButton label="" accessibilityLabel={`${translate("Retour")} — ${translate(backLabel)}`} />
+            <View style={styles.brandGroup}>
+              <View style={styles.brandIcon}>
+                <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={ABSOLUTE_FILL} pointerEvents="none" />
+                <AppText variant="symbol" style={styles.navTitle}>{"K"}</AppText>
+              </View>
+              <AppText variant="welcomeBrand" style={styles.navTitle}>{"K-App"}</AppText>
             </View>
           </View>
+          <View style={styles.collectionHeading}>
+            <View style={[styles.sectionMarker, { backgroundColor: activeScene.accent }]} />
+            <AppText variant="sectionLabel" style={styles.collectionHeadingText}>
+              {badgeLabel}
+            </AppText>
+          </View>
 
-          <View style={styles.tabContainer}>
+          <View style={[styles.tabContainer, stackedTabs && styles.tabsStacked]}>
             {scenes.map((scene) => (
               <Pressable
                 key={scene.id}
-                onPress={() => setActiveScene(scene)}
+                onPress={() => changeScene(scene)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: activeScene.id === scene.id }}
                 style={[
                   styles.tab,
+                  stackedTabs && styles.tabStacked,
                   activeScene.id === scene.id && {
-                    backgroundColor: "rgba(255,255,255,0.08)",
-                    borderColor: activeScene.accent,
+                    backgroundColor: `${activeScene.accent}24`,
+                    borderColor: `${activeScene.accent}B0`,
                   },
                 ]}
               >
                 <AppText
-                  variant="label"
-                  tone="muted"
-                  align="center"
-                  lineContract="twoLines"
-                  style={
-                    activeScene.id === scene.id
-                      ? { color: activeScene.accent }
-                      : undefined
-                  }
+                  variant="caption"
+                  lineContract="fluid"
+                  style={[
+                    styles.tabText,
+                    activeScene.id === scene.id && {
+                      color: activeScene.accent,
+                    },
+                  ]}
                 >
                   {scene.title}
                 </AppText>
@@ -320,156 +338,179 @@ export default function CountingImmersionScreen({
               opacity: fadeAnim,
               transform: [
                 {
-                  translateY: fadeAnim.interpolate({
+                  scale: fadeAnim.interpolate({
                     inputRange: [0, 1],
-                    outputRange: [15, 0],
+                    outputRange: [0.95, 1],
                   }),
                 },
               ],
             }}
           >
-            <BlurView intensity={45} tint="dark" style={styles.stageCard}>
+            <BlurView intensity={20} tint="dark" style={[styles.glassCard, compact && styles.glassCompact, { borderColor: `${activeScene.accent}60` }]}>
               <LinearGradient
-                colors={[`${activeScene.accent}15`, "transparent"]}
-                style={StyleSheet.absoluteFill}
+                colors={[`${activeScene.accent}23`, "rgba(25,27,51,0.24)", "transparent"]}
+                start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                style={ABSOLUTE_FILL} pointerEvents="none"
               />
 
-              <View style={styles.stageInfo}>
+              <View style={styles.cardHeader}>
                 <AppText
                   variant="koreanSecondary"
                   script="korean"
-                  lineContract="singleLine"
-                  style={[styles.krTitle, { color: activeScene.accent }]}
+                  lineContract="fluid"
+                  style={[styles.krLabel, { color: activeScene.accent }]}
                 >
                   {activeScene.koreanTitle}
                 </AppText>
-                <AppText variant="sceneTitle" lineContract="fluid">
-                  {activeScene.title}
-                </AppText>
                 <AppText
-                  variant="bodySecondary"
-                  tone="muted"
-                  lineContract="fluid"
-                  style={styles.mainSub}
+                  accessibilityRole="header"
+                  variant={compact ? "featureTitle" : "welcomeTitle"}
+                  style={styles.sceneMainTitle}
                 >
-                  {activeScene.description}
+                  {activeScene.title}
                 </AppText>
               </View>
 
-              <Pressable onPress={advanceDialogue} style={styles.scriptBox}>
-                {activeScene.dialogue.slice(0, visibleMessages).map((line, idx) => {
-                  const dialogueId = `${activeScene.id}-dialogue-${idx}`;
-                  const isActive = selectedWord === dialogueId;
+              <AppText variant="body" style={styles.sceneDesc}>
+                {activeScene.description}
+              </AppText>
 
-                  return (
-                    <Pressable
-                      key={dialogueId}
-                      onPress={() => playRecordedAudio(line.audio, dialogueId)}
-                      style={[
-                        styles.bubble,
-                        idx % 2 === 0 ? styles.bubbleL : styles.bubbleR,
-                        isActive && { borderColor: activeScene.accent },
-                      ]}
-                    >
-                      <AppText
-                        variant="sectionLabel"
-                        lineContract="singleLine"
-                        style={[styles.charTag, { color: activeScene.accent }]}
+              <View style={styles.dialogueList}>
+                {activeScene.dialogue
+                  .slice(0, visibleMessages)
+                  .map((chat, idx) => {
+                    const isMe = idx % 2 !== 0;
+                    const isActive =
+                      selectedWord === `${activeScene.id}-dialogue-${idx}`;
+
+                    return (
+                      <Pressable
+                        key={`${activeScene.id}-dialogue-${idx}`}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${translate("ÉCOUTER")} · ${chat.kr}`}
+                        onPress={(event) => {
+                          event.stopPropagation();
+                          playRecordedAudio(chat.audio, `${activeScene.id}-dialogue-${idx}`);
+                        }}
+                        style={[
+                          styles.bubble,
+                          isMe ? styles.bubbleRight : styles.bubbleLeft,
+                          isMe && { backgroundColor: `${activeScene.accent}17`, borderColor: `${activeScene.accent}39` },
+                          isActive && {
+                            borderColor: activeScene.accent,
+                          },
+                        ]}
                       >
-                        {line.char}
-                      </AppText>
-                      <AppText
-                        variant="koreanSecondary"
-                        script="korean"
-                        lineContract="fluid"
-                        style={styles.krScript}
-                      >
-                        {line.kr}
-                      </AppText>
-                      <AppText
-                        variant="caption"
-                        tone="muted"
-                        lineContract="fluid"
-                      >
-                        {line.fr}
-                      </AppText>
-                    </Pressable>
-                  );
-                })}
+                        <View style={styles.bubbleHeader}>
+                          <AppText variant="label" style={[styles.bubbleChar, { color: activeScene.accent }]}>{chat.char}</AppText>
+                          {isActive ? <AudioLines size={17} color={activeScene.accent} strokeWidth={2} /> : <Volume2 size={17} color={activeScene.accent} strokeWidth={1.7} />}
+                        </View>
+                        <AppText
+                          variant="koreanSecondary"
+                          script="korean"
+                          style={styles.bubbleKr}
+                        >
+                          {chat.kr}
+                        </AppText>
+                        <AppText
+                          variant="bodySecondary"
+                          tone="muted"
+                          style={styles.bubbleFr}
+                        >
+                          {chat.fr}
+                        </AppText>
+                      </Pressable>
+                    );
+                  })}
 
                 {isTyping && (
-                  <View style={[styles.bubble, styles.bubbleL, styles.typingBubble]}>
+                  <View
+                    style={[
+                      styles.bubble,
+                      styles.bubbleLeft,
+                      styles.typingBubble,
+                    ]}
+                  >
                     <AppText
-                      variant="sectionLabel"
-                      lineContract="singleLine"
-                      style={[styles.charTag, { color: activeScene.accent }]}
+                      variant="label"
+                      style={[styles.bubbleChar, { color: activeScene.accent }]}
                     >
                       {activeScene.dialogue[visibleMessages]?.char}
                     </AppText>
 
                     <View style={styles.typingDots}>
                       <View
-                        style={[styles.dot, { backgroundColor: activeScene.accent }]}
+                        style={[
+                          styles.dot,
+                          { backgroundColor: activeScene.accent },
+                        ]}
                       />
                       <View
-                        style={[styles.dot, { backgroundColor: activeScene.accent }]}
+                        style={[
+                          styles.dot,
+                          { backgroundColor: activeScene.accent },
+                        ]}
                       />
                       <View
-                        style={[styles.dot, { backgroundColor: activeScene.accent }]}
+                        style={[
+                          styles.dot,
+                          { backgroundColor: activeScene.accent },
+                        ]}
                       />
                     </View>
                   </View>
                 )}
 
-                <AnimatedAppText
-                  variant="sectionLabel"
-                  tone="soft"
-                  align="center"
-                  lineContract="fluid"
-                  style={[
-                    styles.tapHint,
-                    shouldHighlightHint && {
-                      color: activeScene.accent,
-                      opacity: tapHintPulse.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0.55, 1],
-                      }),
-                      transform: [
-                        {
-                          scale: tapHintPulse.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [1, 1.025],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  {visibleMessages >= activeScene.dialogue.length
-                    ? VOC_DIALOGUE_COPY.restart
-                    : isTyping
-                      ? VOC_DIALOGUE_COPY.typing
-                      : VOC_DIALOGUE_COPY.continue}
-                </AnimatedAppText>
-              </Pressable>
+                <Pressable accessibilityRole="button" accessibilityState={{ disabled: isTyping }} onPress={advanceDialogue} disabled={isTyping}
+                  style={styles.advanceButton}>
+                  <AnimatedAppText
+                    variant="caption"
+                    align="center"
+                    lineContract="fluid"
+                    style={[
+                      styles.tapHint,
+                      shouldHighlightHint && {
+                        color: activeScene.accent,
+                        opacity: tapHintPulse.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0.78, 1],
+                        }),
+                        transform: [
+                          {
+                            scale: tapHintPulse.interpolate({
+                              inputRange: [0, 1],
+                              outputRange: [1, 1.03],
+                            }),
+                          },
+                        ],
+                      },
+                    ]}
+                  >
+                    {visibleMessages >= activeScene.dialogue.length
+                      ? VOC_DIALOGUE_COPY.restart
+                      : isTyping ? VOC_DIALOGUE_COPY.typing : VOC_DIALOGUE_COPY.continue}
+                  </AnimatedAppText>
+                  {!isTyping && <ChevronRight size={13} color={activeScene.accent} strokeWidth={1.6} />}
+                </Pressable>
+              </View>
             </BlurView>
           </Animated.View>
 
           <View style={styles.toolbox}>
-            <View style={styles.toolboxHeader}>
-              <AppText
-                variant="sectionLabel"
-                tone="muted"
-                lineContract="fluid"
-              >
+            <View style={styles.toolboxTitleRow}>
+              <View style={[styles.sectionMarker, { backgroundColor: activeScene.accent }]} />
+              <AppText variant="sectionTitle" style={styles.toolboxTitle}>
                 {toolboxTitle}
               </AppText>
               <View
-                style={[styles.toolboxLine, { backgroundColor: activeScene.accent }]}
+                style={[
+                  styles.toolboxLine,
+                  { backgroundColor: activeScene.accent },
+                ]}
               />
             </View>
 
-            <View style={styles.grid}>
+            <View style={[styles.vocabGrid, twoColumns && styles.vocabGridWide]}>
               {activeScene.expressions.map((exp, i) => {
                 const cardId = `${activeScene.id}-exp-${i}`;
                 const isActive = selectedWord === cardId;
@@ -477,44 +518,49 @@ export default function CountingImmersionScreen({
                 return (
                   <Pressable
                     key={cardId}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${translate("ÉCOUTER")} · ${exp.word} · ${translate(exp.mean)}`}
                     onPress={() => playRecordedAudio(exp.audio, cardId)}
                     style={({ pressed }) => [
-                      styles.cardPressable,
+                      styles.vocabPressable,
+                      twoColumns && styles.vocabPressableWide,
                       pressed && { transform: [{ scale: 0.985 }] },
                     ]}
                   >
                     <BlurView
-                      intensity={18}
+                      intensity={14}
                       tint="dark"
                       style={[
                         styles.vocabCard,
-                        isActive && { borderColor: activeScene.accent },
+                        isActive && {
+                          borderColor: activeScene.accent,
+                        },
                       ]}
                     >
-                      <View
-                        style={[
-                          styles.vocabAccent,
-                          {
-                            backgroundColor: activeScene.accent,
-                            opacity: isActive ? 1 : 0.8,
-                          },
-                        ]}
+                      <LinearGradient
+                        colors={[isActive ? `${activeScene.accent}29` : `${activeScene.accent}13`, "transparent"]}
+                        start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                        style={ABSOLUTE_FILL} pointerEvents="none"
                       />
-                      <View style={styles.vocabInner}>
+
+                      <View style={[styles.vocabContent, compact && styles.vocabContentCompact]}>
                         <View style={styles.vocabTopRow}>
-                          <View style={{ flex: 1 }}>
+                          <View
+                            style={styles.vocabAudioCopy}
+                          >
                             <AppText
                               variant="koreanPrimary"
                               script="korean"
-                              lineContract="fluid"
-                              style={styles.vocabWord}
+                              style={styles.vocabKr}
                             >
                               {exp.word}
                             </AppText>
                             <AppText
-                              variant="sectionLabel"
-                              lineContract="twoLines"
-                              style={{ color: activeScene.accent }}
+                              variant="caption"
+                              style={[
+                                styles.vocabRom,
+                                { color: activeScene.accent },
+                              ]}
                             >
                               {exp.rom}
                             </AppText>
@@ -524,39 +570,22 @@ export default function CountingImmersionScreen({
                             style={[
                               styles.listenPill,
                               {
-                                backgroundColor: `${activeScene.accent}20`,
-                                borderColor: `${activeScene.accent}55`,
+                                backgroundColor: `${activeScene.accent}${isActive ? "36" : "1C"}`,
+                                borderColor: `${activeScene.accent}${isActive ? "C0" : "60"}`,
                               },
                             ]}
                           >
-                            <AppText
-                              variant="label"
-                              lineContract="singleLine"
-                              style={{ color: activeScene.accent }}
-                            >
-                              {isActive ? "●" : "▶"}
-                            </AppText>
-                            <AppText
-                              variant="label"
-                              tone="muted"
-                              lineContract="fluid"
-                            >
-                              ÉCOUTER
-                            </AppText>
+                            {isActive ? <AudioLines size={22} strokeWidth={2} color={activeScene.accent} /> : <Volume2 size={22} strokeWidth={1.8} color={activeScene.accent} />}
                           </View>
                         </View>
 
-                        <AppText
-                          variant="bodyStrong"
-                          lineContract="fluid"
-                          style={styles.vocabMean}
-                        >
+                        <AppText variant="bodyStrong" style={styles.vocabMean}>
                           {exp.mean}
                         </AppText>
                         <AppText
                           variant="bodySecondary"
                           tone="muted"
-                          lineContract="fluid"
+                          style={styles.vocabCtx}
                         >
                           {exp.context}
                         </AppText>
@@ -575,133 +604,57 @@ export default function CountingImmersionScreen({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
-  bg: { flex: 1 },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(2,3,6,0.85)",
-  },
-  scroll: { paddingHorizontal: 22, paddingBottom: 60 },
-
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginVertical: 15,
-  },
-  backBtn: { flexDirection: "row", alignItems: "center", gap: 8 },
-  badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
-    borderWidth: 1,
-  },
-
-  tabContainer: { flexDirection: "row", gap: 10, marginBottom: 25 },
-  tab: {
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-    alignItems: "center",
-  },
-
-  stageCard: {
-    borderRadius: 32,
-    padding: 25,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-  },
-  stageInfo: { marginBottom: 30 },
-  krTitle: { marginBottom: 2 },
-  mainSub: {
-    fontStyle: "italic",
-    marginTop: 8,
-  },
-
-  scriptBox: { gap: 28 },
-  bubble: {
-    maxWidth: "88%",
-    padding: 18,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "transparent",
-  },
-  bubbleL: {
-    alignSelf: "flex-start",
-    backgroundColor: "rgba(255,255,255,0.04)",
-    borderBottomLeftRadius: 4,
-  },
-  bubbleR: {
-    alignSelf: "flex-end",
-    backgroundColor: "rgba(255,255,255,0.1)",
-    borderBottomRightRadius: 4,
-  },
-  charTag: { marginBottom: 6 },
-  krScript: { marginBottom: 4 },
-  typingBubble: {
-    minWidth: 110,
-  },
-  typingDots: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    paddingTop: 2,
-  },
-  dot: {
-    width: 7,
-    height: 7,
-    borderRadius: 999,
-    opacity: 0.85,
-  },
-  tapHint: {
-    alignSelf: "stretch",
-    flexShrink: 1,
-    paddingHorizontal: 8,
-    marginTop: 4,
-  },
-
-  toolbox: { marginTop: 40 },
-  toolboxHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 15,
-    marginBottom: 20,
-  },
-  toolboxLine: { flex: 1, height: 1, opacity: 0.2 },
-
-  grid: { gap: 14 },
-  cardPressable: { width: "100%" },
-  vocabCard: {
-    borderRadius: 24,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-  },
-  vocabAccent: {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: 4,
-  },
-  vocabInner: { padding: 20 },
-  vocabTopRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 14,
-    marginBottom: 10,
-  },
-  vocabWord: { marginBottom: 2 },
-  vocabMean: { marginBottom: 4 },
-  listenPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
+  bg: { flex: 1, position: "relative", overflow: "hidden" },
+  bgLayer: { ...ABSOLUTE_FILL },
+  overlay: { ...ABSOLUTE_FILL },
+  scroll: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 48 },
+  topNav: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 22 },
+  brandGroup: { flexDirection: "row", alignItems: "center", gap: 9, flex: 1, minWidth: 0 },
+  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  navTitle: { color: COLORS.txt },
+  collectionHeading: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },
+  collectionHeadingText: { color: COLORS.txt, flexShrink: 1 },
+  sectionMarker: { width: 3, height: 18, borderRadius: 2, flexShrink: 0 },
+  tabContainer: { flexDirection: "row", gap: 8, marginBottom: 20, alignItems: "stretch" },
+  tabsStacked: { flexDirection: "column" },
+  tab: { flex: 1, minWidth: 0, minHeight: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, paddingVertical: 10, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.35)", backgroundColor: "rgba(25,27,51,0.78)" },
+  tabStacked: { flex: 0, width: "100%" },
+  tabText: { color: COLORS.muted, textAlign: "center" },
+  glassCard: { borderRadius: 24, padding: 18, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, backgroundColor: "rgba(21,24,44,0.75)" },
+  glassCompact: { padding: 14 },
+  cardHeader: { gap: 3, marginBottom: 10 },
+  krLabel: { marginBottom: 1 },
+  sceneMainTitle: { color: COLORS.txt },
+  sceneDesc: { color: COLORS.muted, marginBottom: 20 },
+  dialogueList: { gap: 12 },
+  bubble: { maxWidth: "94%", minWidth: 0, padding: 13, borderRadius: 17, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.30)" },
+  bubbleLeft: { alignSelf: "flex-start", backgroundColor: "rgba(30,34,56,0.84)", borderBottomLeftRadius: 6 },
+  bubbleRight: { alignSelf: "flex-end", backgroundColor: "rgba(255,255,255,0.10)", borderBottomRightRadius: 6 },
+  bubbleHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 5 },
+  bubbleChar: { flexShrink: 1 },
+  bubbleKr: { color: COLORS.txt, marginBottom: 5 },
+  bubbleFr: { color: COLORS.muted },
+  typingBubble: { minWidth: 92, paddingVertical: 12 },
+  typingDots: { flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 4 },
+  dot: { width: 6, height: 6, borderRadius: 3, opacity: 0.85 },
+  advanceButton: { alignSelf: "center", maxWidth: "100%", minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", paddingHorizontal: 8, paddingVertical: 5, gap: 5 },
+  tapHint: { flexShrink: 1, color: COLORS.muted },
+  toolbox: { marginTop: 28 },
+  toolboxTitleRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },
+  toolboxTitle: { color: COLORS.txt, flexShrink: 1 },
+  toolboxLine: { flex: 1, minWidth: 8, height: StyleSheet.hairlineWidth, opacity: 0.48 },
+  vocabGrid: { gap: 12 },
+  vocabGridWide: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "stretch" },
+  vocabPressable: { width: "100%" },
+  vocabPressableWide: { width: "48.5%" },
+  vocabCard: { flex: 1, borderRadius: 20, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.32)", backgroundColor: "rgba(22,25,46,0.84)" },
+  vocabContent: { padding: 16 },
+  vocabContentCompact: { padding: 13 },
+  vocabTopRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  vocabAudioCopy: { flex: 1, minWidth: 0, gap: 2 },
+  vocabKr: { color: COLORS.txt },
+  vocabRom: {},
+  vocabMean: { color: COLORS.txt, marginBottom: 4 },
+  vocabCtx: { color: COLORS.muted },
+  listenPill: { width: 44, height: 44, flexShrink: 0, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth, borderRadius: 22 },
 });
