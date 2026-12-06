@@ -591,13 +591,13 @@ function getDerivedResumeSequence(
 // HERO
 // ──────────────────────────────────────────────
 
-function SeoulHero({ compact }: { compact: boolean }) {
+function SeoulHero({ compact, wide, dense }: { compact: boolean; wide: boolean; dense: boolean }) {
   const translate = useVocabularyText();
   const { i18n } = useTranslation("navigation");
   const isJapanese = (i18n.resolvedLanguage ?? i18n.language) === "ja";
-  const variant = compact ? "welcomeTitleCompact" : "welcomeTitle";
+  const variant = compact ? "welcomeTitleCompact" : wide ? "welcomeTitleWide" : "welcomeTitle";
   return (
-    <View style={styles.hero}>
+    <View style={[styles.hero, dense && styles.heroDense, wide && !dense && styles.heroWide]}>
       <View style={styles.heroEyebrowRow}>
         <View style={styles.heroLiveDot} />
         <AppText variant="sectionLabel" style={styles.heroEyebrow}>SÉOUL</AppText>
@@ -610,7 +610,7 @@ function SeoulHero({ compact }: { compact: boolean }) {
           </LinearGradient>
         </MaskedView>
       </View>
-      <AppText variant="body" style={styles.heroSubtitle}>Continue ton apprentissage en immersion.</AppText>
+      <AppText variant={dense && !wide ? "bodySecondary" : "body"} style={styles.heroSubtitle}>Continue ton apprentissage en immersion.</AppText>
     </View>
   );
 }
@@ -620,7 +620,8 @@ function HomeContent() {
   const listenText = (key: ListeningKey, values?: Record<string, string | number>) =>
     resolveDisplayMessage({ namespace: "listening", key, values }, i18n);
   const { progress, setTrack, isHydrated } = useStore();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const isLandscape = width > height;
 
   const auth = useAuth();
@@ -631,13 +632,19 @@ function HomeContent() {
     maxWidth: isLandscape ? 1120 : 900,
   });
 
-  const { fontScale } = useWindowDimensions();
-  const effectiveGap = responsive.safeContentWidth < 340 ? 8 : 10;
-  // Match the four square tiles on normal phones; reflow at accessibility sizes.
-  const tileColumns = fontScale > 1.2 || responsive.safeContentWidth < 252 ? 2 : 4;
-  const tileWidth = Math.max(1, (responsive.safeContentWidth - effectiveGap * (tileColumns - 1)) / tileColumns);
-  const practiceColumns = fontScale > 1.5 || responsive.safeContentWidth < 250 ? 1 : 2;
-  const practiceWidth = Math.max(1, (responsive.safeContentWidth - effectiveGap * (practiceColumns - 1)) / practiceColumns);
+  // Home-only layout: cap tile heights independently of the available width.
+  const availableHeight = height - insets.top - insets.bottom;
+  const wide = responsive.safeContentWidth >= 500;
+  const dense = availableHeight < 740;
+  const split = isLandscape && responsive.safeContentWidth >= 900 && fontScale <= 1.2;
+  const columnGap = 24;
+  const leftWidth = split ? Math.round((responsive.safeContentWidth - columnGap) * 0.39) : responsive.safeContentWidth;
+  const moduleWidth = split ? responsive.safeContentWidth - columnGap - leftWidth : responsive.safeContentWidth;
+  const effectiveGap = moduleWidth < 340 ? 8 : wide ? 12 : 10;
+  const tileColumns = fontScale > 1.2 || moduleWidth < 304 ? 2 : 4;
+  const tileWidth = Math.max(1, (moduleWidth - effectiveGap * (tileColumns - 1)) / tileColumns);
+  const practiceColumns = fontScale > 1.5 || moduleWidth < 270 ? 1 : 2;
+  const practiceWidth = Math.max(1, (moduleWidth - effectiveGap * (practiceColumns - 1)) / practiceColumns);
   const hubProgress = getHubProgress(progress);
 
   const [resumeContext, setResumeContext] = useState<HomeResumeContext | null>(
@@ -888,34 +895,40 @@ function HomeContent() {
         />
         <SafeAreaView style={styles.safeContent}>
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[
-            styles.scrollContent, isLandscape && styles.scrollContentLandscape,
+            styles.scrollContent, (isLandscape || dense) && styles.scrollContentLandscape,
             { paddingHorizontal: responsive.horizontalPadding },
           ]}>
             <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
               <GlassHeader cityTime={seoulTime} isProtected={auth.isPermanentAccount}
                 onOpenProfile={() => router.push("/account")} />
-              <SeoulHero compact={responsive.isCompact || fontScale > 1.2} />
-              <HubProgressCard compact={responsive.isCompact} ratio={isHydrated ? hubProgress.ratio : null} onPress={() => router.push("/progression" as any)} />
+              <SeoulHero compact={responsive.isCompact || fontScale > 1.2} wide={wide} dense={dense || split} />
+              <View style={split && styles.homeColumns}>
+                <View style={split ? { width: leftWidth } : undefined}>
+                  <HubProgressCard compact={responsive.isCompact || dense} wide={wide} ratio={isHydrated ? hubProgress.ratio : null} onPress={() => router.push("/progression" as any)} />
 
-              <HubSection title="CONTINUER" accent={PINK} />
-              <MainActionCard sequence={activeSeq} narrative={activeSeqNarrative}
-                progress={activeSeqProgress} count={resumeCount} scene={activeScene?.label}
-                onPress={() => openSequence(activeSeq)} />
+                  <HubSection title="CONTINUER" accent={PINK} dense={dense || split} />
+                  <MainActionCard sequence={activeSeq} narrative={activeSeqNarrative}
+                    progress={activeSeqProgress} count={resumeCount} scene={activeScene?.label}
+                    wide={wide} dense={dense} onPress={() => openSequence(activeSeq)} />
+                </View>
 
-              <HubSection title="DÉCOUVRE LA LANGUE" accent={CYAN} />
-              <View style={[styles.tileGrid, { gap: effectiveGap }]}>
-                {discoverySequences.map(item => (
-                  <SequenceCard key={item.trackKey} item={item}
-                    width={tileWidth} onPress={() => openSequence(item)} />
-                ))}
-              </View>
+                <View style={split ? { width: moduleWidth } : undefined}>
+                  <HubSection title="DÉCOUVRE LA LANGUE" accent={CYAN} dense={dense || split} first={split} />
+                  <View style={[styles.tileGrid, { gap: effectiveGap }]}>
+                    {discoverySequences.map(item => (
+                      <SequenceCard key={item.trackKey} item={item}
+                        width={tileWidth} wide={wide} dense={dense} onPress={() => openSequence(item)} />
+                    ))}
+                  </View>
 
-              <HubSection title="PRATIQUE LA LANGUE" accent={PINK} />
-              <View style={[styles.tileGrid, { gap: effectiveGap }]}>
-                {practiceSequences.map(item => (
-                  <PracticeCard key={item.trackKey} item={item}
-                    width={practiceWidth} onPress={() => openSequence(item)} />
-                ))}
+                  <HubSection title="PRATIQUE LA LANGUE" accent={PINK} dense={dense || split} />
+                  <View style={[styles.tileGrid, { gap: effectiveGap }]}>
+                    {practiceSequences.map(item => (
+                      <PracticeCard key={item.trackKey} item={item}
+                        width={practiceWidth} wide={wide} dense={dense} onPress={() => openSequence(item)} />
+                    ))}
+                  </View>
+                </View>
               </View>
             </View>
           </ScrollView>
@@ -1064,23 +1077,23 @@ function HubIcon({ track, color, size = 28 }: { track: string; color: string; si
   }
 }
 
-function HubSection({ title, accent }: { title: string; accent: string }) {
+function HubSection({ title, accent, dense, first = false }: { title: string; accent: string; dense: boolean; first?: boolean }) {
   return (
-    <View style={styles.sectionHeader}>
+    <View style={[styles.sectionHeader, dense && styles.sectionHeaderDense, first && styles.sectionHeaderFirst]}>
       <View style={[styles.sectionMarker, { backgroundColor: accent }]} />
       <AppText variant="sectionLabel" accessibilityRole="header" style={styles.sectionTitle}>{title}</AppText>
     </View>
   );
 }
 
-function HubProgressCard({ ratio, compact, onPress }: { ratio: number | null; compact: boolean; onPress: () => void }) {
+function HubProgressCard({ ratio, compact, wide, onPress }: { ratio: number | null; compact: boolean; wide: boolean; onPress: () => void }) {
   const translate = useVocabularyText();
   const percent = ratio === null ? "—" : `${Math.round(ratio * 100)} %`;
   const length = 2 * Math.PI * 28;
-  const ringSize = compact ? 58 : 66;
+  const ringSize = compact ? 54 : wide ? 70 : 66;
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate("Ta progression")}, ${percent}`}
-      onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.progressCard, pressed && styles.pressablePressed]}>
+      onPress={onPress} style={({ pressed }) => [styles.glassCard, styles.progressCard, compact && styles.progressCardDense, pressed && styles.pressablePressed]}>
       <View style={[styles.progressRing, { width: ringSize, height: ringSize }]}>
         <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
         <Svg width={ringSize} height={ringSize} viewBox="0 0 64 64">
@@ -1096,17 +1109,17 @@ function HubProgressCard({ ratio, compact, onPress }: { ratio: number | null; co
       </View>
       <View style={styles.verticalRule} />
       <View style={styles.flexCopy}>
-        <AppText variant="cardTitle" style={styles.white}>Ta progression</AppText>
-        <AppText variant="caption" style={styles.muted}>Hangul · Grammaire · Écoute · Immersions</AppText>
+        <AppText variant={wide ? "sectionTitle" : "cardTitle"} style={styles.white}>Ta progression</AppText>
+        <AppText variant={wide ? "bodySecondary" : "caption"} style={styles.muted}>Hangul · Grammaire · Écoute · Immersions</AppText>
       </View>
       <ChevronRight size={22} strokeWidth={1.8} color="#CBD2E1" />
     </Pressable>
   );
 }
 
-function MainActionCard({ sequence, narrative, progress, count, scene, onPress }: {
+function MainActionCard({ sequence, narrative, progress, count, scene, wide, dense, onPress }: {
   sequence: any; narrative: string; progress: number | null;
-  count?: { completed: number; total: number }; scene?: string; onPress: () => void;
+  count?: { completed: number; total: number }; scene?: string; wide: boolean; dense: boolean; onPress: () => void;
 }) {
   const translate = useVocabularyText();
   const { i18n } = useTranslation("listening");
@@ -1124,17 +1137,17 @@ function MainActionCard({ sequence, narrative, progress, count, scene, onPress }
     <Pressable accessibilityRole="link" onPress={onPress}
       accessibilityLabel={isListening ? listenText("home.resumeA11y", { title: displayLabel, narrative }) : resumeAnnouncement}
       accessibilityHint={isListening ? listenText("home.resumeHint") : translate("Ouvre le parcours actif")}
-      style={({ pressed }) => [styles.glassCard, styles.resumeCard, pressed && styles.pressablePressed]}>
-      <View style={[styles.resumeIcon, { backgroundColor: `${accent}28`, borderColor: `${accent}45` }]}>
+      style={({ pressed }) => [styles.glassCard, styles.resumeCard, dense && styles.resumeCardDense, pressed && styles.pressablePressed]}>
+      <View style={[styles.resumeIcon, dense && styles.resumeIconDense, { backgroundColor: `${accent}28`, borderColor: `${accent}45` }]}>
         <HubIcon track={sequence.trackKey} color="#F1EAF8" size={29} />
       </View>
       <View style={styles.flexCopy}>
         <AppText variant="sectionLabel" style={{ color: accent }}>{scene ? "IMMERSION" : "À CONTINUER"}</AppText>
-        <AppText variant="sectionTitle" style={styles.white}>{resumeTitle}</AppText>
-        <AppText variant="bodySecondary" style={styles.muted}>{resumeSubtitle}</AppText>
+        <AppText variant={wide ? "spatialCardTitle" : "sectionTitle"} style={styles.white}>{resumeTitle}</AppText>
+        <AppText variant={wide ? "body" : "bodySecondary"} style={styles.muted}>{resumeSubtitle}</AppText>
         {progress !== null && count && count.total > 0 && (
           <View style={styles.resumeProgress}>
-            <View style={styles.progressTrack}>
+            <View style={[styles.progressTrack, wide && styles.progressTrackWide]}>
               <View style={[styles.progressFill, { width: `${Math.max(0, Math.min(1, progress)) * 100}%` }]}>
                 <LinearGradient colors={[accent, "#F6A2D2"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               </View>
@@ -1148,14 +1161,15 @@ function MainActionCard({ sequence, narrative, progress, count, scene, onPress }
   );
 }
 
-function SequenceCard({ item, width, onPress }: { item: any; width: number; onPress: () => void }) {
+function SequenceCard({ item, width, wide, dense, onPress }: { item: any; width: number; wide: boolean; dense: boolean; onPress: () => void }) {
   const translate = useVocabularyText();
   const colors: Record<string, string> = { hangul: "#E38CB7", vocab: "#67CBD4", grammar: "#8BA5E1", numbers: "#90A9D2" };
   const accent = colors[item.trackKey] ?? CYAN;
   const { fontScale } = useWindowDimensions();
-  const iconSize = Math.min(28, Math.max(20, width * 0.32));
+  const iconSize = Math.min(wide ? 32 : 28, Math.max(20, width * 0.32));
   const iconSlotHeight = Math.max(34, 34 * fontScale);
-  const minHeight = iconSlotHeight + Math.max(16, 16 * fontScale) + 18;
+  const minHeight = Math.max(wide ? (dense ? 94 : 108) : 74,
+    iconSlotHeight + (wide ? 22 : 16) * Math.max(1, fontScale) + 18);
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
@@ -1164,12 +1178,12 @@ function SequenceCard({ item, width, onPress }: { item: any; width: number; onPr
       <View style={[styles.tileIconSlot, { height: iconSlotHeight }]}>
         <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
       </View>
-      <AppText variant="caption" align="center" lineContract="singleLine" adjustsFontSizeToFit minimumFontScale={0.8} style={styles.tileLabel}>{item.title}</AppText>
+      <AppText variant={wide ? "bodyStrong" : "caption"} align="center" style={styles.tileLabel}>{item.title}</AppText>
     </Pressable>
   );
 }
 
-function PracticeCard({ item, width, onPress }: { item: any; width: number; onPress: () => void }) {
+function PracticeCard({ item, width, wide, dense, onPress }: { item: any; width: number; wide: boolean; dense: boolean; onPress: () => void }) {
   const translate = useVocabularyText();
   const immersion = item.trackKey === "dialogs";
   const label = immersion ? "Immersion" : "Écoute";
@@ -1178,13 +1192,13 @@ function PracticeCard({ item, width, onPress }: { item: any; width: number; onPr
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.practiceTile, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.practiceTile, dense && styles.practiceTileDense, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}30`, `${accent}06`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={styles.practiceIconSlot}>
         <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
       </View>
-      <AppText variant="cardTitle" style={styles.practiceTitle}>{label}</AppText>
-      <AppText variant="bodySecondary" style={styles.practiceDescription}>{description}</AppText>
+      <AppText variant={wide ? "sectionTitle" : "cardTitle"} style={styles.practiceTitle}>{label}</AppText>
+      <AppText variant={wide ? "body" : "bodySecondary"} style={styles.practiceDescription}>{description}</AppText>
     </Pressable>
   );
 }
@@ -1196,6 +1210,7 @@ const styles = StyleSheet.create({
   scrollContent: { flexGrow: 1, paddingTop: 16, paddingBottom: 32 },
   scrollContentLandscape: { paddingTop: 12, paddingBottom: 24 },
   contentFrame: { width: "100%", alignSelf: "center" },
+  homeColumns: { flexDirection: "row", alignItems: "flex-start", gap: 24 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 44 },
   brandGroup: { flexDirection: "row", alignItems: "center", gap: 10 },
   brandIcon: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
@@ -1203,6 +1218,8 @@ const styles = StyleSheet.create({
   profileStatusDot: { position: "absolute", bottom: 3, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: "#8BDCC3" },
   a11yClock: { position: "absolute", width: 1, height: 1, opacity: 0 },
   hero: { marginTop: 36, marginBottom: 38, gap: 9, paddingHorizontal: 3 },
+  heroDense: { marginTop: 16, marginBottom: 18, gap: 5 },
+  heroWide: { marginTop: 28, marginBottom: 28 },
   heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   heroLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: CYAN },
   heroEyebrow: { color: "#DFE7F7" },
@@ -1212,25 +1229,32 @@ const styles = StyleSheet.create({
   muted: { color: "rgba(222,224,238,0.73)" },
   glassCard: { borderWidth: 1, borderColor: "rgba(218,221,242,0.15)", borderRadius: 20, backgroundColor: "rgba(19,23,37,0.76)", overflow: "hidden" },
   progressCard: { flexDirection: "row", alignItems: "center", padding: 14, gap: 11, minHeight: 90 },
+  progressCardDense: { minHeight: 76, padding: 10, gap: 8 },
   progressRing: { position: "relative", flexShrink: 0, alignItems: "center", justifyContent: "center" },
   ringLabel: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center", paddingHorizontal: 9 },
   ringText: { color: "#F7F6FD", textAlign: "center", width: "100%" },
   verticalRule: { width: 1, alignSelf: "stretch", marginVertical: 5, backgroundColor: "rgba(226,232,248,0.11)" },
   flexCopy: { flex: 1, minWidth: 0, gap: 3 },
   sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 26, marginBottom: 12 },
+  sectionHeaderDense: { marginTop: 16, marginBottom: 8 },
+  sectionHeaderFirst: { marginTop: 0 },
   sectionMarker: { width: 3, height: 18, borderRadius: 2 },
   sectionTitle: { color: "rgba(237,235,247,0.85)" },
   resumeCard: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, minHeight: 110 },
+  resumeCardDense: { minHeight: 94, padding: 10, gap: 8 },
+  resumeIconDense: { width: 44, height: 44 },
   resumeIcon: { width: 56, height: 56, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center", flexShrink: 0 },
   playButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.05)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   resumeProgress: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 5 },
   progressTrack: { flex: 1, height: 4, borderRadius: 4, backgroundColor: "rgba(234,238,250,0.16)", overflow: "hidden" },
+  progressTrackWide: { maxWidth: 420 },
   progressFill: { height: "100%", borderRadius: 4, overflow: "hidden" },
   tileGrid: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
-  tile: { aspectRatio: 1, borderRadius: 16, borderWidth: 1, paddingHorizontal: 3, paddingVertical: 5, alignItems: "center", justifyContent: "center", gap: 6, overflow: "hidden", backgroundColor: "#151D2C" },
+  tile: { borderRadius: 16, borderWidth: 1, paddingHorizontal: 3, paddingVertical: 5, alignItems: "center", justifyContent: "center", gap: 6, overflow: "hidden", backgroundColor: "#151D2C" },
   tileIconSlot: { width: "100%", alignItems: "center", justifyContent: "center" },
   tileLabel: { color: "#EDEBF5", width: "100%", textAlign: "center" },
   practiceTile: { minHeight: 112, borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 14, justifyContent: "flex-start", gap: 5, overflow: "hidden", backgroundColor: "#151D2C" },
+  practiceTileDense: { minHeight: 96, paddingVertical: 10, gap: 3 },
   practiceIconSlot: { height: 34, alignItems: "flex-start", justifyContent: "center" },
   practiceTitle: { color: "#F7F6FD" },
   practiceDescription: { color: "rgba(232,232,246,0.78)" },
