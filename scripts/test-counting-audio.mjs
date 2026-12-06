@@ -89,3 +89,17 @@ test("les chemins audio Comptage sont des fichiers MP3 valides et non vides", ()
     }
   }
 });
+
+test("la nouvelle présentation sépare l’avance du dialogue de la réécoute et conserve les MP3", () => {
+  const component = readFileSync(comptageComponent, "utf8");
+  assert.match(component, /onPress=\{advanceDialogue\} disabled=\{isTyping\}/u);
+  assert.match(component, /event\.stopPropagation\(\)/u);
+  assert.match(component, /playRecordedAudio\(chat\.audio, `\$\{activeScene\.id\}-dialogue-\$\{idx\}`\)/u);
+  assert.equal((component.match(/playAudio\(nextMessage\.audio, nextMessageId\)/gu) ?? []).length, 2);
+  assert.match(component, /onPress=\{\(\) => playRecordedAudio\(exp\.audio, cardId\)\}/u);
+  assert.match(component, /advanceButton: \{ alignSelf: "center", maxWidth: "100%"/u);
+  assert.doesNotMatch(component, /advanceButton: \{[^}]*backgroundColor/u);
+  for (const lessonFile of lessonFiles) {
+    assert.match(readFileSync(lessonFile, "utf8"), /<CountingImmersionScreen\b/u);
+  }
+});
