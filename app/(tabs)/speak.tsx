@@ -198,7 +198,7 @@ function SpeakHero({ compact }: { compact: boolean }) {
           <AppText variant="sectionLabel" style={styles.practiceText}>PRATIQUE ORALE</AppText>
         </View>
         <View style={styles.metaRule} />
-        <AppText variant="caption" style={styles.muted}>{translate("4 scènes")}</AppText>
+        <AppText variant="caption" style={styles.muted}>{PUBLIC_THEME_KEYS.length}{" "}{translate("scènes")}</AppText>
       </View>
     </View>
   );
@@ -212,7 +212,7 @@ function getSceneCarouselMetrics(width: number, fontScale: number) {
   const cardHeight = Math.max(310, Math.min(540, cardWidth * 1.34), 310 + Math.max(0, fontScale - 1) * 145);
   const sideHeight = cardHeight * 0.76;
   const step = Math.max(92, width * 0.48);
-  const stageHeight = cardHeight + 48;
+  const stageHeight = cardHeight + 2 * Math.max(24, cardHeight * 0.10);
   return { cardWidth, sideWidth, cardHeight, sideHeight, step, stageHeight };
 }
 
@@ -288,8 +288,8 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
             locations={[0, 0.38, 1]} style={StyleSheet.absoluteFill} />
           <View style={[StyleSheet.absoluteFill, styles.foldedRim, { borderRadius: radius, borderColor: `${config.accent}58` }]} />
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[styles.rim, { width: cardWidth, height: cardHeight }, glowStyle]}>
-          <Svg width={cardWidth} height={cardHeight} viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, glowStyle]}>
+          <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`} preserveAspectRatio="none">
             <Defs>
               <SvgLinearGradient id={`speakRim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
                 <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
@@ -308,7 +308,7 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
         ]}>
           <View style={styles.kicker}>
             <View style={[styles.dot, { backgroundColor: config.accent }]} />
-            <AppText variant="sectionLabel" style={styles.white}>{translate(`SCÈNE ${String(index + 1).padStart(2, "0")}`)}</AppText>
+            <AppText variant="sectionLabel" style={styles.white}>{translate("SCÈNE")}{" "}{String(index + 1).padStart(2, "0")}</AppText>
           </View>
           <View style={styles.detailBottom}>
             <AppText script="korean" variant="koreanSecondary" style={{ color: config.accent }}>{config.korean}</AppText>
@@ -475,7 +475,6 @@ const styles = StyleSheet.create({
   sceneShell: { position: "absolute", overflow: "visible" },
   glow: { position: "absolute" },
   sceneSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222" },
-  rim: { position: "absolute", top: 0, left: 0 },
   foldedRim: { borderWidth: StyleSheet.hairlineWidth },
   details: { position: "absolute", top: 0, left: 0, justifyContent: "space-between" },
   kicker: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, borderWidth: 1, borderColor: "rgba(226,232,248,0.28)", backgroundColor: "rgba(15,13,28,0.60)", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10 },
