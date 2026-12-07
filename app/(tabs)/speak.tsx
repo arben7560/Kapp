@@ -218,6 +218,15 @@ function getSceneCarouselMetrics(width: number, fontScale: number) {
 
 type SceneMetrics = ReturnType<typeof getSceneCarouselMetrics>;
 
+// Both the shell and its detailed content use the same local panel dimensions.
+function getProjectedPanelSize(distance: number, cardWidth: number, cardHeight: number, sideWidth: number, sideHeight: number) {
+  "worklet";
+  return {
+    width: interpolate(distance, [0, 1, 2], [cardWidth, sideWidth, sideWidth * 0.7]),
+    height: interpolate(distance, [0, 1, 2], [cardHeight, sideHeight, sideHeight * 0.8]),
+  };
+}
+
 function SceneCard({ theme, index, position, width, metrics, selected, reduceMotion, onPress }: {
   theme: ThemeKey; index: number; position: SharedValue<number>; width: number;
   metrics: SceneMetrics; selected: boolean; reduceMotion: boolean; onPress: () => void;
@@ -232,13 +241,12 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   const padY = Math.max(24, cardHeight * 0.10);
   const compact = cardWidth < 230;
 
-  // Animate actual card dimensions, not text scale. Peripheral labels keep
-  // normal proportions while the surface folds away from the center.
+  // Rotate the entire panel once, including its content. Its detailed face
+  // also contracts with the shell in local coordinates before the 3D rotation.
   const projection = useAnimatedStyle(() => {
     const d = circularDistance(index, position.value);
     const distance = Math.abs(d);
-    const w = interpolate(distance, [0, 1, 2], [cardWidth, sideWidth, sideWidth * 0.7]);
-    const h = interpolate(distance, [0, 1, 2], [cardHeight, sideHeight, sideHeight * 0.8]);
+    const { width: w, height: h } = getProjectedPanelSize(distance, cardWidth, cardHeight, sideWidth, sideHeight);
     const x = interpolate(d, [-2, -1, 0, 1, 2], [-width * 0.83, -width * 0.39, 0, width * 0.39, width * 0.83]);
     return {
       width: w, height: h,
@@ -256,8 +264,26 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   const glowStyle = useAnimatedStyle(() => ({
     opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.22, 0.72, 2], [1, 0.85, 0, 0]),
   }));
-  const detailStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.18, 0.56, 2], [1, 1, 0, 0]),
+  const detailStyle = useAnimatedStyle(() => {
+    const distance = Math.abs(circularDistance(index, position.value));
+    const panel = getProjectedPanelSize(distance, cardWidth, cardHeight, sideWidth, sideHeight);
+    // Keep the full face laid out once. React Native scales around its center;
+    // the translation aligns that center with the shrinking shell. This keeps
+    // both edges inside the panel and prevents reflow or clipping mid-swipe.
+    return {
+      opacity: interpolate(distance, [0, 0.10, 0.43, 2], [1, 1, 0, 0]),
+      transform: [
+        { translateX: (panel.width - cardWidth) / 2 },
+        { translateY: (panel.height - cardHeight) / 2 },
+        { scaleX: panel.width / cardWidth },
+        { scaleY: panel.height / cardHeight },
+      ],
+    };
+  });
+  // The simplified label appears only once the detailed face has faded out.
+  // It inherits the shell perspective without the detailed face compression.
+  const foldedCopyStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.43, 0.76, 2], [0, 0, 1, 1]),
   }));
   const foldedStyle = useAnimatedStyle(() => ({
     opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.30, 0.68, 2], [0, 0, 1, 1]),
@@ -327,7 +353,7 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
             </View>
           </View>
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[styles.foldedCopy, foldedStyle]}>
+        <Animated.View pointerEvents="none" style={[styles.foldedCopy, foldedCopyStyle]}>
           <View style={styles.foldedIcon}><Icon size={20} strokeWidth={1.7} color={WHITE} /></View>
           <AppText variant="caption" lineContract="twoLines" align="center" maxFontSizeMultiplier={1.3} style={styles.white}>{config.title}</AppText>
         </Animated.View>
@@ -476,7 +502,7 @@ const styles = StyleSheet.create({
   glow: { position: "absolute" },
   sceneSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222" },
   foldedRim: { borderWidth: StyleSheet.hairlineWidth },
-  details: { position: "absolute", top: 0, left: 0, justifyContent: "space-between" },
+  details: { position: "absolute", top: 0, left: 0, justifyContent: "space-between", flexShrink: 0 },
   kicker: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, borderWidth: 1, borderColor: "rgba(226,232,248,0.28)", backgroundColor: "rgba(15,13,28,0.60)", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10 },
   dot: { width: 6, height: 6, borderRadius: 3 },
   detailBottom: { gap: 4 },
