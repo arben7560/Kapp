@@ -26,7 +26,7 @@ import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Path, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Ellipse, Path, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
 
@@ -207,6 +207,11 @@ function SpatialCard({
   const glowPaddingY = cardHeight * 0.27;
   const glowWidth = cardWidth + glowPaddingX * 2;
   const glowHeight = cardHeight + glowPaddingY * 2;
+  // The highlights are attached to the card, in its own local coordinates.
+  const cornerX = radius * 0.36;
+  const cornerY = radius * 0.25;
+  const rimWidth = 0.5;
+  const rimInset = 0.48;
   const orbit = getSpatialOrbitGeometry(stageWidth, stageHeight);
   const animatedStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
@@ -280,12 +285,36 @@ function SpatialCard({
       ]}>
         <Image
           source={SPATIAL_GLOW_SOURCE}
-          style={[StyleSheet.absoluteFill, { opacity: 0.62 }]}
+          style={[StyleSheet.absoluteFill, { opacity: 0.28 }]}
           contentFit="fill"
           cachePolicy="memory"
           transition={0}
           accessible={false}
         />
+        {/* A soft, localized bloom rather than another uniform outline. */}
+        <Svg width="100%" height="100%" viewBox={`0 0 ${glowWidth} ${glowHeight}`} style={StyleSheet.absoluteFill}>
+          <Defs>
+            <RadialGradient id={`outerFlash${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#F8B5EA" stopOpacity={0.37} />
+              <Stop offset="0.22" stopColor="#E4A4E8" stopOpacity={0.24} />
+              <Stop offset="0.48" stopColor="#C18AF1" stopOpacity={0.105} />
+              <Stop offset="0.76" stopColor="#AA80E8" stopOpacity={0.026} />
+              <Stop offset="1" stopColor="#AA80E8" stopOpacity={0} />
+            </RadialGradient>
+            <RadialGradient id={`outerReflection${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#F2B1CC" stopOpacity={0.16} />
+              <Stop offset="0.35" stopColor="#D994BF" stopOpacity={0.085} />
+              <Stop offset="0.70" stopColor="#C48CBC" stopOpacity={0.022} />
+              <Stop offset="1" stopColor="#C48CBC" stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Ellipse cx={glowPaddingX + cornerX} cy={glowPaddingY + cornerY}
+            rx={glowPaddingX + cornerX - 1} ry={glowPaddingY * 0.87 + cornerY}
+            fill={`url(#outerFlash${index})`} />
+          <Ellipse cx={glowPaddingX + cardWidth - cornerX} cy={glowPaddingY + cardHeight - cornerY}
+            rx={glowPaddingX + cornerX - 1} ry={glowPaddingY * 0.78 + cornerY}
+            fill={`url(#outerReflection${index})`} />
+        </Svg>
       </Animated.View>
       <Pressable
         accessibilityRole="button"
@@ -307,13 +336,6 @@ function SpatialCard({
             contentPosition="right center" cachePolicy="memory-disk" blurRadius={3} />
         </Animated.View>
         <LinearGradient
-          colors={["#151222", "rgba(17,13,28,0.94)", "rgba(16,12,25,0.40)", "rgba(13,10,23,0.05)"]}
-          locations={[0, 0.27, 0.60, 1]}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          style={StyleSheet.absoluteFill}
-        />
-        <LinearGradient
           colors={["rgba(17,11,30,0.08)", "transparent", "rgba(20,13,39,0.28)"]}
           locations={[0, 0.45, 1]}
           style={StyleSheet.absoluteFill}
@@ -322,15 +344,65 @@ function SpatialCard({
           <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
             <Defs>
               <SvgLinearGradient id={`rim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
-                <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
-                <Stop offset="0.22" stopColor="#BA96F5" stopOpacity={0.95} />
-                <Stop offset="0.52" stopColor="#8D78AE" stopOpacity={0.65} />
-                <Stop offset="0.82" stopColor="#C28EBB" stopOpacity={0.7} />
-                <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
+                <Stop offset="0" stopColor="#FFDDF2" stopOpacity={0.76} />
+                <Stop offset="0.16" stopColor="#C6A7ED" stopOpacity={0.64} />
+                <Stop offset="0.34" stopColor="#B49BD9" stopOpacity={0.48} />
+                <Stop offset="0.55" stopColor="#BFA6E5" stopOpacity={0.66} />
+                <Stop offset="0.72" stopColor="#B498CA" stopOpacity={0.42} />
+                <Stop offset="0.90" stopColor="#E8B4D3" stopOpacity={0.73} />
+                <Stop offset="1" stopColor="#F3C4DC" stopOpacity={0.80} />
               </SvgLinearGradient>
+              {/* Gaussian-like falloff: the corner reflects light into the photo. */}
+              <RadialGradient id={`innerFlash${index}`} gradientUnits="userSpaceOnUse"
+                cx={cornerX} cy={cornerY} rx={cardWidth * 0.25} ry={cardHeight * 0.40}>
+                <Stop offset="0" stopColor="#F4B5E4" stopOpacity={0.28} />
+                <Stop offset="0.20" stopColor="#E6AFE9" stopOpacity={0.17} />
+                <Stop offset="0.48" stopColor="#BF93E8" stopOpacity={0.065} />
+                <Stop offset="0.76" stopColor="#A987DA" stopOpacity={0.016} />
+                <Stop offset="1" stopColor="#A987DA" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`innerViolet${index}`} gradientUnits="userSpaceOnUse"
+                cx={radius * 0.28} cy={cardHeight - radius * 0.28} rx={cardWidth * 0.20} ry={cardHeight * 0.32}>
+                <Stop offset="0" stopColor="#C697F9" stopOpacity={0.17} />
+                <Stop offset="0.40" stopColor="#A985E6" stopOpacity={0.065} />
+                <Stop offset="0.75" stopColor="#A985E6" stopOpacity={0.014} />
+                <Stop offset="1" stopColor="#A985E6" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`innerRose${index}`} gradientUnits="userSpaceOnUse"
+                cx={cardWidth - cornerX} cy={cardHeight - cornerY} rx={cardWidth * 0.22} ry={cardHeight * 0.34}>
+                <Stop offset="0" stopColor="#F6C0D4" stopOpacity={0.19} />
+                <Stop offset="0.36" stopColor="#E7A8C9" stopOpacity={0.074} />
+                <Stop offset="0.75" stopColor="#C998C0" stopOpacity={0.014} />
+                <Stop offset="1" stopColor="#C998C0" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`rimFlash${index}`} gradientUnits="userSpaceOnUse"
+                cx={cornerX} cy={cornerY} rx={cardWidth * 0.20} ry={cardHeight * 0.32}>
+                <Stop offset="0" stopColor="#FFF1FA" stopOpacity={0.99} />
+                <Stop offset="0.23" stopColor="#F9D8F4" stopOpacity={0.83} />
+                <Stop offset="0.52" stopColor="#E6B8FA" stopOpacity={0.34} />
+                <Stop offset="0.82" stopColor="#D7B3F5" stopOpacity={0.06} />
+                <Stop offset="1" stopColor="#D7B3F5" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`rimRose${index}`} gradientUnits="userSpaceOnUse"
+                cx={cardWidth - cornerX} cy={cardHeight - cornerY} rx={cardWidth * 0.19} ry={cardHeight * 0.30}>
+                <Stop offset="0" stopColor="#FFE3EB" stopOpacity={0.78} />
+                <Stop offset="0.38" stopColor="#F0B9D7" stopOpacity={0.40} />
+                <Stop offset="0.76" stopColor="#E1A4CE" stopOpacity={0.07} />
+                <Stop offset="1" stopColor="#E1A4CE" stopOpacity={0} />
+              </RadialGradient>
             </Defs>
-            <Rect x={0.325} y={0.325} width={cardWidth - 0.65} height={cardHeight - 0.65}
-              rx={radius - 0.325} fill="none" stroke={`url(#rim${index})`} strokeWidth={0.65} />
+            {[`innerFlash${index}`, `innerViolet${index}`, `innerRose${index}`].map(id => (
+              <Rect key={id} x={0} y={0} width={cardWidth} height={cardHeight}
+                rx={radius} fill={`url(#${id})`} />
+            ))}
+            {/* The thin base stays geometrically clean. Only local light
+                changes its apparent thickness, with no stacked solid rims. */}
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rim${index})`} strokeWidth={rimWidth} />
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rimFlash${index})`} strokeWidth={0.92} />
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rimRose${index})`} strokeWidth={0.78} />
           </Svg>
         </Animated.View>
         <Animated.View pointerEvents="none" style={[styles.spatialCardCopy, styles.spatialSimpleTitle, { paddingHorizontal: compact ? 16 : 24 }, simpleTitleStyle]}>
