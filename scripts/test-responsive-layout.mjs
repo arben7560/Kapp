@@ -79,7 +79,7 @@ test("Speak folding cards stay centered across mobile and tablet sizes", () => {
   assert.match(source, /strokeWidth=\{rimWidth\}/u);
   assert.match(source, /<SpatialInnerEdge\b/u);
   assert.match(source, /<SpatialPeripheralMask\b/u);
-  assert.match(source, /blurRadius=\{5\}/u);
+  assert.match(source, /blurRadius=\{2\.5\}/u);
   assert.match(source, /rotateY:/u);
   assert.match(source, /gesture\.dx/u);
   assert.match(source, /withDecay\(/u);
