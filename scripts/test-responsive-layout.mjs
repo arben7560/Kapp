@@ -75,7 +75,11 @@ test("Speak folding cards stay centered across mobile and tablet sizes", () => {
   assert.equal(circularDistance(3, 0), -1);
   assert.equal(circularDistance(1, 0), 1);
   assert.match(source, /SPATIAL_GLOW_SOURCE/u);
-  assert.match(source, /strokeWidth=\{0\.65\}/u);
+  assert.match(source, /const rimWidth = 0\.5/u);
+  assert.match(source, /strokeWidth=\{rimWidth\}/u);
+  assert.match(source, /<SpatialInnerEdge\b/u);
+  assert.match(source, /<SpatialPeripheralMask\b/u);
+  assert.match(source, /blurRadius=\{5\}/u);
   assert.match(source, /rotateY:/u);
   assert.match(source, /gesture\.dx/u);
   assert.match(source, /withDecay\(/u);
@@ -328,7 +332,8 @@ test("only the requested hub card images use the dedicated Web framing", () => {
   const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
   for (const path of ["app/(tabs)/voc/index.tsx", "app/(tabs)/comptage/index.tsx", "app/(tabs)/speak.tsx"]) {
     const screen = source(path);
-    assert.equal((screen.match(/<ResponsiveCardBackground\b/gu) ?? []).length, path.endsWith("/speak.tsx") ? 1 : 2, path);
+    assert.equal((screen.match(/<ResponsiveCardBackground\b/gu) ?? []).length, path.endsWith("/speak.tsx") ? 0 : 2, path);
+    if (path.endsWith("/speak.tsx")) assert.match(screen, /<PeripheralMaskedView\b/u, path);
     assert.match(screen, /<ResponsiveImmersiveBackground\b/u, path);
     assert.doesNotMatch(screen, /<ImageBackground\b/u, path);
   }
