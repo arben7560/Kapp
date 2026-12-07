@@ -329,8 +329,8 @@ function SpatialCard({
                 <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
               </SvgLinearGradient>
             </Defs>
-            <Rect x={0.55} y={0.55} width={cardWidth - 1.1} height={cardHeight - 1.1}
-              rx={radius - 0.55} fill="none" stroke={`url(#rim${index})`} strokeWidth={1.1} />
+            <Rect x={0.325} y={0.325} width={cardWidth - 0.65} height={cardHeight - 0.65}
+              rx={radius - 0.325} fill="none" stroke={`url(#rim${index})`} strokeWidth={0.65} />
           </Svg>
         </Animated.View>
         <Animated.View pointerEvents="none" style={[styles.spatialCardCopy, styles.spatialSimpleTitle, { paddingHorizontal: compact ? 16 : 24 }, simpleTitleStyle]}>
