@@ -1,27 +1,32 @@
 import { Image } from "expo-image";
+import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import { ChevronLeft, ChevronRight, Coffee, Plane, Sparkles, TrainFront, Utensils } from "lucide-react-native";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo, PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View,
-  type ImageSourcePropType,
+  type ImageSourcePropType, type ViewProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Ellipse, G, Mask, Path, Rect, Stop } from "react-native-svg";
 
 import { AppText } from "../../components/app-text";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
-import { ResponsiveCardBackground } from "../../components/ui/responsive-card-background";
 import { SPATIAL_GLOW_SOURCE } from "../../components/ui/spatial-glow-texture";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
 import { useResponsiveLayout } from "../../hooks/useResponsiveLayout";
+
+const PeripheralMaskedView = NativeMaskedView as unknown as ComponentType<ViewProps & {
+  maskElement: ReactElement;
+  androidRenderingMode?: "software" | "hardware";
+}>;
 
 const BACKGROUND_SOURCE = require("../../assets/images/speak.jpg");
 const WHITE = "#F7F6FD";
@@ -252,6 +257,128 @@ function getProjectedPanelSize(distance: number, cardWidth: number, cardHeight: 
   };
 }
 
+const INNER_EDGE_PROFILE = [
+  [0, 1], [0.10, 0.83], [0.23, 0.58], [0.40, 0.32],
+  [0.60, 0.115], [0.80, 0.025], [1, 0],
+] as const;
+
+function SpatialInnerEdge({ width, height, radius, index }: {
+  width: number; height: number; radius: number; index: number;
+}) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const id = (name: string) => `spatialEdge-${index}-${name}`;
+  const paint = (name: string) => `url(#${id(name)})`;
+  const sides = [
+    { name: "top", x: r, y: 0, width: width - 2 * r, height: r, x1: 0, y1: 0, x2: 0, y2: r },
+    { name: "right", x: width - r, y: r, width: r, height: height - 2 * r, x1: width, y1: 0, x2: width - r, y2: 0 },
+    { name: "bottom", x: r, y: height - r, width: width - 2 * r, height: r, x1: 0, y1: height, x2: 0, y2: height - r },
+    { name: "left", x: 0, y: r, width: r, height: height - 2 * r, x1: 0, y1: 0, x2: r, y2: 0 },
+  ];
+  const corners = [
+    { name: "tl", cx: r, cy: r, d: `M ${r} 0 A ${r} ${r} 0 0 0 0 ${r} L ${r} ${r} Z` },
+    { name: "tr", cx: width - r, cy: r, d: `M ${width - r} 0 A ${r} ${r} 0 0 1 ${width} ${r} L ${width - r} ${r} Z` },
+    { name: "br", cx: width - r, cy: height - r, d: `M ${width} ${height - r} A ${r} ${r} 0 0 1 ${width - r} ${height} L ${width - r} ${height - r} Z` },
+    { name: "bl", cx: r, cy: height - r, d: `M ${r} ${height} A ${r} ${r} 0 0 1 0 ${height - r} L ${r} ${height - r} Z` },
+  ];
+  // Broad, overlapping reflections from the reference, not discrete spots.
+  // The lower-left arc is intentionally violet and the lower-right pearl pink.
+  const lights = [
+    { name: "pearlTL", cx: r * 0.65, cy: r * 0.35, rx: width * 0.32, ry: height * 0.42, color: "#FFD9F0", strength: 0.43 },
+    { name: "topSoft", cx: width * 0.66, cy: 0, rx: width * 0.43, ry: height * 0.30, color: "#F5C8DF", strength: 0.19 },
+    { name: "leftSoft", cx: 0, cy: height * 0.46, rx: width * 0.19, ry: height * 0.36, color: "#D8B7EE", strength: 0.13 },
+    { name: "violetBL", cx: r * 0.68, cy: height - r * 0.35, rx: width * 0.37, ry: height * 0.49, color: "#C49AF8", strength: 0.53 },
+    { name: "bottomSoft", cx: width * 0.52, cy: height, rx: width * 0.41, ry: height * 0.31, color: "#AFA8F0", strength: 0.16 },
+    { name: "pearlBR", cx: width - r * 0.63, cy: height - r * 0.36, rx: width * 0.34, ry: height * 0.45, color: "#FFD5E3", strength: 0.46 },
+    { name: "rightSoft", cx: width, cy: height * 0.31, rx: width * 0.20, ry: height * 0.40, color: "#DDB8E4", strength: 0.12 },
+  ];
+  return (
+    <Svg width="100%" height="100%" viewBox={`0 0 ${width} ${height}`} style={StyleSheet.absoluteFill}>
+      <Defs>
+        {sides.map(({ name, x1, y1, x2, y2 }) => (
+          <SvgLinearGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse"
+            x1={x1} y1={y1} x2={x2} y2={y2}>
+            {INNER_EDGE_PROFILE.map(([offset, opacity]) => (
+              <Stop key={offset} offset={offset} stopColor="#FFFFFF" stopOpacity={opacity} />
+            ))}
+          </SvgLinearGradient>
+        ))}
+        {corners.map(({ name, cx, cy }) => (
+          <RadialGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={r} ry={r}>
+            {[...INNER_EDGE_PROFILE].reverse().map(([offset, opacity]) => (
+              <Stop key={offset} offset={1 - offset} stopColor="#FFFFFF" stopOpacity={opacity} />
+            ))}
+          </RadialGradient>
+        ))}
+        <Mask id={id("distance")} x={0} y={0} width={width} height={height} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+          {sides.map(({ name, x, y, width: w, height: h }) => (
+            <Rect key={name} x={x} y={y} width={w} height={h} fill={paint(name)} />
+          ))}
+          {corners.map(({ name, d }) => <Path key={name} d={d} fill={paint(name)} />)}
+        </Mask>
+        {lights.map(({ name, cx, cy, rx, ry, color, strength }) => (
+          <RadialGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={rx} ry={ry}>
+            <Stop offset={0} stopColor={color} stopOpacity={strength} />
+            <Stop offset={0.28} stopColor={color} stopOpacity={strength * 0.73} />
+            <Stop offset={0.56} stopColor={color} stopOpacity={strength * 0.31} />
+            <Stop offset={0.81} stopColor={color} stopOpacity={strength * 0.065} />
+            <Stop offset={1} stopColor={color} stopOpacity={0} />
+          </RadialGradient>
+        ))}
+      </Defs>
+      <G mask={paint("distance")}>
+        <Rect width={width} height={height} fill="#C5ADEB" opacity={0.075} />
+        {lights.map(({ name }) => <Rect key={name} width={width} height={height} fill={paint(name)} />)}
+      </G>
+    </Svg>
+  );
+}
+
+// A static alpha mask softens the actual silhouette, not just the photo.
+// Its straight edges and corner arcs share the same inward falloff.
+function SpatialPeripheralMask({ width, height, radius, index }: {
+  width: number; height: number; radius: number; index: number;
+}) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const feather = Math.min(7.5, r * 0.42);
+  const edge = (name: string) => `peripheral-${index}-${name}`;
+  const paint = (name: string) => `url(#${edge(name)})`;
+  const sides = [
+    { name: "top", x: r, y: 0, w: width - 2 * r, h: r, x1: 0, y1: 0, x2: 0, y2: r },
+    { name: "right", x: width - r, y: r, w: r, h: height - 2 * r, x1: width, y1: 0, x2: width - r, y2: 0 },
+    { name: "bottom", x: r, y: height - r, w: width - 2 * r, h: r, x1: 0, y1: height, x2: 0, y2: height - r },
+    { name: "left", x: 0, y: r, w: r, h: height - 2 * r, x1: 0, y1: 0, x2: r, y2: 0 },
+  ];
+  const corners = [
+    { name: "tl", cx: r, cy: r, d: `M ${r} 0 A ${r} ${r} 0 0 0 0 ${r} L ${r} ${r} Z` },
+    { name: "tr", cx: width - r, cy: r, d: `M ${width - r} 0 A ${r} ${r} 0 0 1 ${width} ${r} L ${width - r} ${r} Z` },
+    { name: "br", cx: width - r, cy: height - r, d: `M ${width} ${height - r} A ${r} ${r} 0 0 1 ${width - r} ${height} L ${width - r} ${height - r} Z` },
+    { name: "bl", cx: r, cy: height - r, d: `M ${r} ${height} A ${r} ${r} 0 0 1 0 ${height - r} L ${r} ${height - r} Z` },
+  ];
+  const profile = [[0, 0], [0.20, 0.10], [0.44, 0.41], [0.72, 0.82], [1, 1]] as const;
+  const fraction = feather / r;
+  return (
+    <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <Defs>
+        {sides.map(({ name, x1, y1, x2, y2 }) => (
+          <SvgLinearGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
+            {profile.map(([offset, opacity]) => <Stop key={offset} offset={offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
+            <Stop offset={1} stopColor="#FFFFFF" />
+          </SvgLinearGradient>
+        ))}
+        {corners.map(({ name, cx, cy }) => (
+          <RadialGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={r} ry={r}>
+            <Stop offset={0} stopColor="#FFFFFF" />
+            {[...profile].reverse().map(([offset, opacity]) => <Stop key={offset} offset={1 - offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
+          </RadialGradient>
+        ))}
+      </Defs>
+      <Rect x={r} y={r} width={width - 2 * r} height={height - 2 * r} fill="#FFFFFF" />
+      {sides.map(({ name, x, y, w, h }) => <Rect key={name} x={x} y={y} width={w} height={h} fill={paint(name)} />)}
+      {corners.map(({ name, d }) => <Path key={name} d={d} fill={paint(name)} />)}
+    </Svg>
+  );
+}
+
 function SceneCard({ theme, index, position, width, metrics, selected, reduceMotion, onPress }: {
   theme: ThemeKey; index: number; position: SharedValue<number>; width: number;
   metrics: SceneMetrics; selected: boolean; reduceMotion: boolean; onPress: () => void;
@@ -264,6 +391,10 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   const radius = Math.max(19, Math.min(32, cardWidth * 0.095));
   const padX = Math.max(28, cardWidth * 0.15);
   const compact = cardWidth < 230;
+  const glowPaddingX = padX, glowPaddingY = padY;
+  const glowWidth = cardWidth + 2 * padX, glowHeight = cardHeight + 2 * padY;
+  const cornerX = radius * 0.36, cornerY = radius * 0.25;
+  const rimWidth = 0.5, rimInset = 0.48;
 
   // Rotate the entire panel once, including its content. Its detailed face
   // also contracts with the shell in local coordinates before the 3D rotation.
@@ -309,17 +440,66 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   const foldedCopyStyle = useAnimatedStyle(() => ({
     opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.43, 0.76, 2], [0, 0, 1, 1]),
   }));
-  const foldedStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.30, 0.68, 2], [0, 0, 1, 1]),
+  const peripheralStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.12, 0.65, 1, 2], [0, 0, 0.72, 1, 1]),
   }));
+  const sharpSurfaceStyle = useAnimatedStyle(() => ({
+    opacity: 1 - interpolate(Math.abs(circularDistance(index, position.value)), [0, 0.12, 0.65, 1, 2], [0, 0, 0.72, 1, 1]),
+  }));
+  // Scale a static mask and its image together with the folding panel.
+  const featheredPanelStyle = useAnimatedStyle(() => {
+    const panel = getProjectedPanelSize(Math.abs(circularDistance(index, position.value)), cardWidth, cardHeight, sideWidth, sideHeight);
+    return { transform: [
+      { translateX: (panel.width - cardWidth) / 2 },
+      { translateY: (panel.height - cardHeight) / 2 },
+      { scaleX: panel.width / cardWidth },
+      { scaleY: panel.height / cardHeight },
+    ] };
+  });
+  const peripheralMask = useMemo(() => (
+    <View style={{ width: cardWidth, height: cardHeight }}>
+      <SpatialPeripheralMask width={cardWidth} height={cardHeight} radius={radius} index={index} />
+    </View>
+  ), [cardWidth, cardHeight, radius, index]);
   return (
     <Animated.View style={[styles.sceneShell, projection]}>
       <Animated.View pointerEvents="none" style={[
-        styles.glow, { width: cardWidth + 2 * padX, height: cardHeight + 2 * padY, left: -padX, top: -padY }, glowStyle,
+        styles.glow,
+        { left: -glowPaddingX, top: -glowPaddingY, width: glowWidth, height: glowHeight },
+        glowStyle,
       ]}>
-        <Image source={SPATIAL_GLOW_SOURCE}
-          style={[StyleSheet.absoluteFill, { opacity: 0.72 }]}
-          contentFit="fill" cachePolicy="memory" transition={0} accessible={false} />
+        <Image
+          source={SPATIAL_GLOW_SOURCE}
+          style={[StyleSheet.absoluteFill, { opacity: 0.28 }]}
+          contentFit="fill"
+          cachePolicy="memory"
+          transition={0}
+          accessible={false}
+        />
+        {/* A soft, localized bloom rather than another uniform outline. */}
+        <Svg width="100%" height="100%" viewBox={`0 0 ${glowWidth} ${glowHeight}`} style={StyleSheet.absoluteFill}>
+          <Defs>
+            <RadialGradient id={`outerFlash${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#F8B5EA" stopOpacity={0.37} />
+              <Stop offset="0.22" stopColor="#E4A4E8" stopOpacity={0.24} />
+              <Stop offset="0.48" stopColor="#C18AF1" stopOpacity={0.105} />
+              <Stop offset="0.76" stopColor="#AA80E8" stopOpacity={0.026} />
+              <Stop offset="1" stopColor="#AA80E8" stopOpacity={0} />
+            </RadialGradient>
+            <RadialGradient id={`outerReflection${index}`} cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor="#F2B1CC" stopOpacity={0.16} />
+              <Stop offset="0.35" stopColor="#D994BF" stopOpacity={0.085} />
+              <Stop offset="0.70" stopColor="#C48CBC" stopOpacity={0.022} />
+              <Stop offset="1" stopColor="#C48CBC" stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Ellipse cx={glowPaddingX + cornerX} cy={glowPaddingY + cornerY}
+            rx={glowPaddingX + cornerX - 1} ry={glowPaddingY * 0.87 + cornerY}
+            fill={`url(#outerFlash${index})`} />
+          <Ellipse cx={glowPaddingX + cardWidth - cornerX} cy={glowPaddingY + cardHeight - cornerY}
+            rx={glowPaddingX + cornerX - 1} ry={glowPaddingY * 0.78 + cornerY}
+            fill={`url(#outerReflection${index})`} />
+        </Svg>
       </Animated.View>
       <Pressable accessibilityRole="button"
         accessibilityLabel={t("flow.startSceneLabel", { scene: t(`scenes.${theme}.title`) })}
@@ -328,29 +508,96 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
         onPress={onPress}
         style={[styles.sceneSurface, { borderRadius: radius }]}
       >
-        <ResponsiveCardBackground source={config.image} resizeMode="cover" style={StyleSheet.absoluteFill} />
-        <LinearGradient
-          colors={["rgba(12,10,26,0.12)", "rgba(14,11,28,0.08)", "rgba(14,11,28,0.55)", "#151222"]}
-          locations={[0, 0.37, 0.66, 1]} style={StyleSheet.absoluteFill} pointerEvents="none"
-        />
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, foldedStyle]}>
-          <LinearGradient colors={["rgba(17,19,39,0.30)", "rgba(17,19,39,0.10)", "rgba(17,19,39,0.78)"]}
-            locations={[0, 0.38, 1]} style={StyleSheet.absoluteFill} />
-          <View style={[StyleSheet.absoluteFill, styles.foldedRim, { borderRadius: radius, borderColor: `${config.accent}58` }]} />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.sharpSurface, sharpSurfaceStyle]}>
+          <Image
+            source={config.image}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            contentPosition="center"
+            cachePolicy="memory-disk"
+          />
+          <LinearGradient
+            colors={["rgba(17,11,30,0.08)", "transparent", "rgba(20,13,39,0.28)"]}
+            locations={[0, 0.45, 1]}
+            style={StyleSheet.absoluteFill}
+          />
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, glowStyle]}>
-          <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`} preserveAspectRatio="none">
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
+          <Animated.View style={[styles.featheredPanel, { width: cardWidth, height: cardHeight }, featheredPanelStyle]}>
+          <PeripheralMaskedView style={StyleSheet.absoluteFill} maskElement={peripheralMask} androidRenderingMode="hardware">
+            <Image source={config.image} style={StyleSheet.absoluteFill} contentFit="cover"
+              contentPosition="center" cachePolicy="memory-disk" blurRadius={5} />
+            <LinearGradient
+              colors={["rgba(17,11,30,0.14)", "rgba(18,16,35,0.10)", "rgba(20,13,39,0.33)"]}
+              locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill}
+            />
+          </PeripheralMaskedView>
+          </Animated.View>
+        </Animated.View>
+        <Animated.View pointerEvents="none" style={[styles.featheredPanel, { width: cardWidth, height: cardHeight }, featheredPanelStyle, glowStyle]}>
+          <SpatialInnerEdge width={cardWidth} height={cardHeight} radius={radius} index={index} />
+          <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
             <Defs>
-              <SvgLinearGradient id={`speakRim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
-                <Stop offset="0" stopColor="#FFE0F4" stopOpacity={0.98} />
-                <Stop offset="0.22" stopColor="#BA96F5" stopOpacity={0.95} />
-                <Stop offset="0.52" stopColor="#8D78AE" stopOpacity={0.65} />
-                <Stop offset="0.82" stopColor={config.accent} stopOpacity={0.78} />
-                <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
+              <SvgLinearGradient id={`rim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
+                <Stop offset="0" stopColor="#FFDDF2" stopOpacity={0.76} />
+                <Stop offset="0.16" stopColor="#C6A7ED" stopOpacity={0.64} />
+                <Stop offset="0.34" stopColor="#B49BD9" stopOpacity={0.48} />
+                <Stop offset="0.55" stopColor="#BFA6E5" stopOpacity={0.66} />
+                <Stop offset="0.72" stopColor="#B498CA" stopOpacity={0.42} />
+                <Stop offset="0.90" stopColor="#E8B4D3" stopOpacity={0.73} />
+                <Stop offset="1" stopColor="#F3C4DC" stopOpacity={0.80} />
               </SvgLinearGradient>
+              {/* Gaussian-like falloff: the corner reflects light into the photo. */}
+              <RadialGradient id={`innerFlash${index}`} gradientUnits="userSpaceOnUse"
+                cx={cornerX} cy={cornerY} rx={cardWidth * 0.25} ry={cardHeight * 0.40}>
+                <Stop offset="0" stopColor="#F4B5E4" stopOpacity={0.19} />
+                <Stop offset="0.20" stopColor="#E6AFE9" stopOpacity={0.12} />
+                <Stop offset="0.48" stopColor="#BF93E8" stopOpacity={0.065} />
+                <Stop offset="0.76" stopColor="#A987DA" stopOpacity={0.016} />
+                <Stop offset="1" stopColor="#A987DA" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`innerViolet${index}`} gradientUnits="userSpaceOnUse"
+                cx={radius * 0.28} cy={cardHeight - radius * 0.28} rx={cardWidth * 0.20} ry={cardHeight * 0.32}>
+                <Stop offset="0" stopColor="#C697F9" stopOpacity={0.12} />
+                <Stop offset="0.40" stopColor="#A985E6" stopOpacity={0.065} />
+                <Stop offset="0.75" stopColor="#A985E6" stopOpacity={0.014} />
+                <Stop offset="1" stopColor="#A985E6" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`innerRose${index}`} gradientUnits="userSpaceOnUse"
+                cx={cardWidth - cornerX} cy={cardHeight - cornerY} rx={cardWidth * 0.22} ry={cardHeight * 0.34}>
+                <Stop offset="0" stopColor="#F6C0D4" stopOpacity={0.13} />
+                <Stop offset="0.36" stopColor="#E7A8C9" stopOpacity={0.074} />
+                <Stop offset="0.75" stopColor="#C998C0" stopOpacity={0.014} />
+                <Stop offset="1" stopColor="#C998C0" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`rimFlash${index}`} gradientUnits="userSpaceOnUse"
+                cx={cornerX} cy={cornerY} rx={cardWidth * 0.20} ry={cardHeight * 0.32}>
+                <Stop offset="0" stopColor="#FFF1FA" stopOpacity={0.99} />
+                <Stop offset="0.23" stopColor="#F9D8F4" stopOpacity={0.83} />
+                <Stop offset="0.52" stopColor="#E6B8FA" stopOpacity={0.34} />
+                <Stop offset="0.82" stopColor="#D7B3F5" stopOpacity={0.06} />
+                <Stop offset="1" stopColor="#D7B3F5" stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id={`rimRose${index}`} gradientUnits="userSpaceOnUse"
+                cx={cardWidth - cornerX} cy={cardHeight - cornerY} rx={cardWidth * 0.19} ry={cardHeight * 0.30}>
+                <Stop offset="0" stopColor="#FFE3EB" stopOpacity={0.78} />
+                <Stop offset="0.38" stopColor="#F0B9D7" stopOpacity={0.40} />
+                <Stop offset="0.76" stopColor="#E1A4CE" stopOpacity={0.07} />
+                <Stop offset="1" stopColor="#E1A4CE" stopOpacity={0} />
+              </RadialGradient>
             </Defs>
-            <Rect x={0.325} y={0.325} width={cardWidth - 0.65} height={cardHeight - 0.65}
-              rx={radius - 0.325} fill="none" stroke={`url(#speakRim${index})`} strokeWidth={0.65} />
+            {[`innerFlash${index}`, `innerViolet${index}`, `innerRose${index}`].map(id => (
+              <Rect key={id} x={0} y={0} width={cardWidth} height={cardHeight}
+                rx={radius} fill={`url(#${id})`} />
+            ))}
+            {/* The thin base stays geometrically clean. Only local light
+                changes its apparent thickness, with no stacked solid rims. */}
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rim${index})`} strokeWidth={rimWidth} />
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rimFlash${index})`} strokeWidth={0.92} />
+            <Rect x={rimInset} y={rimInset} width={cardWidth - rimInset * 2} height={cardHeight - rimInset * 2}
+              rx={radius - rimInset} fill="none" stroke={`url(#rimRose${index})`} strokeWidth={0.78} />
           </Svg>
         </Animated.View>
         <Animated.View pointerEvents="none" style={[
@@ -358,16 +605,16 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
         ]}>
           <View style={[styles.kicker, compactLandscape && { paddingVertical: 3, paddingHorizontal: 8 }]}>
             <View style={[styles.dot, { backgroundColor: config.accent }]} />
-            <AppText variant="sectionLabel" style={styles.white}>{translate("SCÈNE")}{" "}{String(index + 1).padStart(2, "0")}</AppText>
+            <AppText variant="sectionLabel" style={[styles.white, styles.cardTextShadow]}>{translate("SCÈNE")}{" "}{String(index + 1).padStart(2, "0")}</AppText>
           </View>
           <View style={[styles.detailBottom, compactLandscape && { gap: 2 }]}>
-            <AppText script="korean" variant={compactLandscape ? "onboardingKoreanCompact" : "koreanSecondary"} style={{ color: config.accent }}>{config.korean}</AppText>
-            <AppText variant={compactLandscape ? "sectionTitle" : "featureTitle"} style={styles.white}>{config.title}</AppText>
-            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={styles.muted}>{config.sub}</AppText>
-            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={[styles.description, compactLandscape && { marginTop: 1 }]}>{t(`scenes.${theme}.subtitle`)}</AppText>
+            <AppText script="korean" variant={compactLandscape ? "onboardingKoreanCompact" : "koreanSecondary"} style={[{ color: config.accent }, styles.cardTextShadow]}>{config.korean}</AppText>
+            <AppText variant={compactLandscape ? "spatialCardTitleCompact" : "spatialCardTitle"} style={[styles.white, styles.cardTextShadow]}>{config.title}</AppText>
+            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={[styles.muted, styles.cardTextShadow]}>{config.sub}</AppText>
+            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={[styles.description, styles.cardTextShadow, compactLandscape && { marginTop: 1 }]}>{t(`scenes.${theme}.subtitle`)}</AppText>
             <View style={[styles.actionRow, compactLandscape && { marginTop: 5 }]}>
               <View style={[styles.actionCopy, compactLandscape && { gap: 4 }]}>
-                <AppText variant={compactLandscape ? "button" : "bodyStrong"} style={styles.white}>{t("flow.guidedTitle")}</AppText>
+                <AppText variant={compactLandscape ? "button" : "bodyStrong"} style={[styles.white, styles.cardTextShadow]}>{t("flow.guidedTitle")}</AppText>
                 <LinearGradient colors={[config.accent, `${config.accent}00`]}
                   start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.actionLine} />
               </View>
@@ -379,7 +626,7 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
         </Animated.View>
         <Animated.View pointerEvents="none" style={[styles.foldedCopy, compactLandscape && { bottom: 10, gap: 4 }, foldedCopyStyle]}>
           <View style={[styles.foldedIcon, compactLandscape && { width: 28, height: 28 }]}><Icon size={compactLandscape ? 17 : 20} strokeWidth={1.7} color={WHITE} /></View>
-          <AppText variant="caption" lineContract="twoLines" align="center" maxFontSizeMultiplier={1.3} style={styles.white}>{config.title}</AppText>
+          <AppText variant="caption" lineContract="twoLines" align="center" maxFontSizeMultiplier={1.3} style={[styles.white, styles.cardTextShadow]}>{config.title}</AppText>
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -528,8 +775,10 @@ const styles = StyleSheet.create({
   stage: { position: "relative", overflow: "hidden" },
   sceneShell: { position: "absolute", overflow: "visible" },
   glow: { position: "absolute" },
-  sceneSurface: { flex: 1, overflow: "hidden", backgroundColor: "#151222" },
-  foldedRim: { borderWidth: StyleSheet.hairlineWidth },
+  sceneSurface: { flex: 1, overflow: "hidden", backgroundColor: "transparent" },
+  sharpSurface: { backgroundColor: "#1B152A" },
+  featheredPanel: { position: "absolute", left: 0, top: 0 },
+  cardTextShadow: { textShadowColor: "rgba(0,0,0,0.78)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2.5 },
   details: { position: "absolute", top: 0, left: 0, justifyContent: "space-between", flexShrink: 0 },
   kicker: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, borderWidth: 1, borderColor: "rgba(226,232,248,0.28)", backgroundColor: "rgba(15,13,28,0.60)", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10 },
   dot: { width: 6, height: 6, borderRadius: 3 },
