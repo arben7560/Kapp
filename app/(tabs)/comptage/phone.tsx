@@ -38,52 +38,52 @@ const withSceneAudio = (scenes: any[], audioSets: CountingAudioSet[]) =>
 
 const ECHANGE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/telephone-contact/echange/echange-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/echange-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/echange-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/echange-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Dialogue/01 - 번호 좀 알려주시겠어요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Dialogue/02 - 네, 제 번호는 공일공-이삼사-오육칠팔이에요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Dialogue/03 - 다시 한번 천천히 말씀해 주시겠어요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Dialogue/04 - 공일공, 이삼사, 오육칠팔이에요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/echange/toolbox/echange-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/번호.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/공일공.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/알려주다.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/다시 한번.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/천천히.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/오육칠팔.mp3"),
   ],
 };
 
 const TELEPHONE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/telephone-contact/telephone/telephone-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/telephone-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/telephone-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/telephone-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Dialogue/01 - 여보세요, 김수현 씨 계십니까.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Dialogue/02 - 네, 제가 김수현입니다. 누구세요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Dialogue/03 - 회의 시간이 세 시에서 네 시로 바뀌었어요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Dialogue/04 - 네, 네 시에 다시 전화드릴게요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/telephone/toolbox/telephone-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/여보세요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/부재중.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/통화 중.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/누구세요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/다시 전화드릴게요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/바뀌었어요.mp3"),
   ],
 };
 
 const MESSAGERIE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/messagerie-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/messagerie-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/messagerie-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/messagerie-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Dialogue/01 - 카톡 확인해봐! 이모티콘 보냈어.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Dialogue/02 - 답장이 늦어서 미안! 이따가 봐.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Dialogue/03 - 괜찮아, 여덟 시 전에만 답장해 줘.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Dialogue/04 - 응, 일곱 시 반쯤 보낼게.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/telephone-contact/messagerie/toolbox/messagerie-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/카톡.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/답장.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/읽씹.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/확인해봐.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/이따가.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/일곱 시 반.mp3"),
   ],
 };
 

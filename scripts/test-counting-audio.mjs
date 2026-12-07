@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
 
 const root = resolve(import.meta.dirname, "..");
 const comptageAppDirectory = join(root, "app", "(tabs)", "comptage");
@@ -40,6 +42,28 @@ function getRequiredAudioPaths(source, sourceFile) {
   );
 }
 
+function getLessonScenes(sourceFile) {
+  const source = readFileSync(sourceFile, "utf8");
+  // Evaluate only the lesson constants, with require returning asset paths.
+  // React Native and the screen component are never imported or rendered.
+  const data = source.slice(0, source.indexOf("export default"))
+    .replace(/^import .*;\r?\n/gmu, "");
+  const context = {
+    require: (requestedPath) => resolve(dirname(sourceFile), requestedPath),
+  };
+  const { outputText } = ts.transpileModule(data + "\nglobalThis.scenes = SCENES;", {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+  });
+  runInNewContext(outputText, context);
+  return context.scenes;
+}
+
+function phraseFileName(text) {
+  return text.normalize("NFC").replaceAll("/", " - ")
+    .replace(/[<>:"\\|?*\u0000-\u001f]/gu, "")
+    .replace(/\s+/gu, " ").trim().replace(/[. ]+$/gu, "");
+}
+
 test("Comptage n’utilise aucune synthèse expo-speech", () => {
   const sources = [comptageComponent, ...lessonFiles]
     .map((file) => readFileSync(file, "utf8"))
@@ -63,18 +87,55 @@ test("Comptage n’utilise aucune synthèse expo-speech", () => {
 test("chaque dialogue et chaque carte Comptage référence son MP3 intégré", () => {
   const assets = listFiles(audioDirectory)
     .filter((path) => path.endsWith(".mp3"))
+    .filter((path) => relative(audioDirectory, path).split(/[\\/]/u)[0] !== "_archives")
     .map(normalize)
     .sort();
   const requiredAssets = lessonFiles
     .flatMap((file) => getRequiredAudioPaths(readFileSync(file, "utf8"), file))
     .sort();
 
-  // Only lesson-referenced MP3 files form the runtime contract. The asset
-  // directory can legitimately contain additional unused recordings.
+  // Unidentified legacy recordings live in _archives and are never bundled.
   assert.equal(requiredAssets.length, 246); // 24 scenes: 96 dialogue clips + 150 expression clips.
   assert.equal(new Set(requiredAssets).size, requiredAssets.length);
-  const missing = requiredAssets.filter((path) => !assets.includes(path));
-  assert.deepEqual(missing, [], "Lesson MP3 files missing from the bundled assets");
+  assert.deepEqual(requiredAssets, assets, "Active assets must exactly match lesson MP3 references");
+});
+
+test("les 24 scènes associent chaque audio à sa phrase coréenne et au bon dossier", () => {
+  let dialogueCount = 0;
+  let expressionCount = 0;
+  const missing = [];
+
+  for (const lessonFile of lessonFiles) {
+    const scenes = getLessonScenes(lessonFile);
+    assert.equal(scenes.length, 3, basename(lessonFile));
+
+    for (const scene of scenes) {
+      assert.equal(scene.dialogue.length, 4, scene.title);
+      for (const [kind, items] of [["Dialogue", scene.dialogue], ["Expressions", scene.expressions]]) {
+        items.forEach((item, index) => {
+          const phrase = kind === "Dialogue" ? item.kr : item.word;
+          if (!item.audio) {
+            missing.push(`${basename(lessonFile)}:${scene.id}:${phrase}`);
+            return;
+          }
+          const parts = relative(audioDirectory, item.audio).split(/[\\/]/u);
+          assert.equal(parts.length, 4, item.audio);
+          assert.equal(parts[1], scene.title, item.audio);
+          assert.equal(parts[2], kind, item.audio);
+          const prefix = kind === "Dialogue" ? `${String(index + 1).padStart(2, "0")} - ` : "";
+          assert.equal(parts[3], `${prefix}${phraseFileName(phrase)}.mp3`);
+          if (kind === "Dialogue") dialogueCount++;
+          else expressionCount++;
+        });
+      }
+    }
+  }
+
+  assert.equal(dialogueCount, 96);
+  assert.equal(expressionCount, 150);
+  // This pre-existing gap is explicitly documented in the lesson. The new
+  // delivery contains dialogue recordings only; never substitute another word.
+  assert.deepEqual(missing, ["dates.tsx:weekly:수요일"]);
 });
 
 test("les chemins audio Comptage sont des fichiers MP3 valides et non vides", () => {

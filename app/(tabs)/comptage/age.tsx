@@ -38,52 +38,52 @@ const withSceneAudio = (scenes: any[], audioSets: CountingAudioSet[]) =>
 
 const HIERARCHIE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/age/hierarchie/hierarchie-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/hierarchie-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/hierarchie-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/hierarchie-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Dialogue/01 - 나이가 어떻게 되세요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Dialogue/02 - 저는 서른 살이에요. 인호 씨는요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Dialogue/03 - 네, 저도 서른 살이에요. 우리 동갑이네요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Dialogue/04 - 그럼 편하게 말해도 돼요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/age/hierarchie/toolbox/hierarchie-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/살.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/동갑.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른 살.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/말 편하게 말하다.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/이라고 불러도 돼요.mp3"),
   ],
 };
 
 const SYSTEM_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/age/system/system-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/age/system/system-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/age/system/system-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/age/system/system-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Dialogue/01 - 이제 한국도 '만 나이'를 쓰죠.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Dialogue/02 - 네. 만 나이는 생일이 지날 때마다 한 살씩 늘어요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Dialogue/03 - 그럼 생일 전에는 아직 스물아홉 살이에요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Dialogue/04 - 맞아요, 생일이 지나면 서른 살이에요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/age/system/toolbox/system-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/만 나이.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/띠.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/연도.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일 전.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일이 지나다.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/스물아홉 살.mp3"),
   ],
 };
 
 const MAJORITE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/age/majorité/majorité-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/majorité-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/majorité-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/majorité-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Dialogue/01 - 드디어 만 열아홉 살이네! 성인이 된 걸 축하해!.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Dialogue/02 - 고마워! 술은 이미 올해 1월 1일부터 살 수 있었어.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Dialogue/03 - 그래도 천천히 마셔. 오늘은 특별한 날이야.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Dialogue/04 - 알겠어. 성년이 되는 날과 술을 살 수 있는 기준은 다르구나.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/age/majorité/toolbox/majorité-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/스무 살.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/성년의 날.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/미성년자.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/첫날.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/천천히 마시다.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/특별한 날.mp3"),
   ],
 };
 

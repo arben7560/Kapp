@@ -41,52 +41,52 @@ const withSceneAudio = (
 
 const CLASSEMENT_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/ordinal/classement/classement-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/classement-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/classement-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/classement-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/01 - 누가 일등이에요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/02 - 제가 일등이에요! 정말 기뻐요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/03 - 일등 참가자도 곧 발표하겠습니다.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/04 - 마지막까지 긴장했어요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/ordinal/classement/toolbox/classement-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/일등.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/이등.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/마지막.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/우승자.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/참가자.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/발표하다.mp3"),
   ],
 };
 
 const FAMILLE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/ordinal/famille/famille-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/famille-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/famille-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/famille-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Dialogue/01 - 형제가 어떻게 되세요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Dialogue/02 - 저는 첫째 아들이고, 둘째는 여동생이에요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Dialogue/03 - 그럼 막내는 누구예요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Dialogue/04 - 셋째 남동생이 막내예요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/ordinal/famille/toolbox/famille-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 - 둘째.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/막내.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/셋째 - 넷째.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 아들.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/여동생.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/남동생.mp3"),
   ],
 };
 
 const PREMIERE_FOIS_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/premierefois-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/premierefois-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/premierefois-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/premierefois-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Dialogue/01 - 한국 방문은 이번이 처음이에요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Dialogue/02 - 두 번째 방문 때는 경주에 꼭 가보세요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Dialogue/03 - 좋아요, 다음 여행은 경주가 첫 번째예요.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Dialogue/04 - 마지막 날에는 한옥 마을도 좋아요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/ordinal/premiere-fois/toolbox/premierefois-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/처음.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/이번.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/다음.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/첫 번째 여행.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/두 번째 방문.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/마지막 날.mp3"),
   ],
 };
 

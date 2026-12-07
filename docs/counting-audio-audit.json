@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-07",
+  "sourceDirectory": "assets/audio/Nouveau comptage",
+  "destinationDirectory": "assets/audio/comptage",
+  "incomingDialogueFiles": 96,
+  "expectedDialogueFiles": 96,
+  "replacedDialogueFiles": 96,
+  "preservedExpressionFiles": 150,
+  "activeFiles": 246,
+  "naming": {
+    "dialogue": "<parcours>/<scène>/Dialogue/<01–04> - <phrase coréenne>.mp3",
+    "expressions": "<parcours>/<scène>/Expressions/<expression coréenne>.mp3",
+    "sanitization": "Caractères interdits sous Windows supprimés ; / remplacé par - ; points et espaces finaux supprimés."
+  },
+  "checks": {
+    "inputHashesMatchIntegratedFiles": true,
+    "expressionBytesUnchanged": true,
+    "pedagogicalDataUnchanged": true,
+    "decodedWithoutErrorsOrFullSilence": 246,
+    "automatedCountingAudioTestsPassed": 4,
+    "automatedCountingLocalizationTestsPassed": 5,
+    "eslintPassed": true,
+    "spokenContentManuallyChecked": false,
+    "expoWebExportPassed": true,
+    "exportedCountingAudioFiles": 246,
+    "exportedAudioHashesMatchIntegratedFiles": true,
+    "archivedFilesExcludedFromExport": true
+  },
+  "knownMissingExpression": {
+    "route": "dates",
+    "scene": "weekly",
+    "phrase": "수요일",
+    "note": "Absence préexistante signalée dans la leçon. Aucun nouvel audio d’expression livré ; aucun fichier inconnu substitué."
+  },
+  "archivedUnreferencedFiles": [
+    {
+      "path": "assets/audio/comptage/_archives/date-calendrier/semaine/toolbox/semaine-toolbox-10.mp3",
+      "sha256": "f16e629913caa0426ca4470bb01dade625391c00054e90a5e6de22d7acfd86ce",
+      "note": "Fichier déjà non référencé avant migration ; contenu à identifier avant réutilisation."
+    },
+    {
+      "path": "assets/audio/comptage/_archives/nombres de bases/entrainement/entrainement-toolbox-4.mp3",
+      "sha256": "c492a9cd22b36a0571884384d4a30a50e58d1f7ee97dfa4835433d4f59418ff1",
+      "note": "Fichier déjà non référencé avant migration ; contenu à identifier avant réutilisation."
+    },
+    {
+      "path": "assets/audio/comptage/_archives/sino/shooping/toolbox/shopping-toolbox-8.mp3",
+      "sha256": "373c8543e5f808a9ad020a8754a580b48dce0d1438668bf222c8e5df91c6e8da",
+      "note": "Fichier déjà non référencé avant migration ; contenu à identifier avant réutilisation."
+    }
+  ],
+  "removedMetadata": "assets/audio/comptage/ordinal/classement/toolbox/desktop.ini",
+  "scenes": [
+    {
+      "route": "base",
+      "scene": "cafe",
+      "directory": "Nombres de base/Au café",
+      "dialogue": 4,
+      "expressions": 7,
+      "recordedExpressions": 7
+    },
+    {
+      "route": "base",
+      "scene": "workout",
+      "directory": "Nombres de base/Entraînement",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "base",
+      "scene": "birthday",
+      "directory": "Nombres de base/L’anniversaire",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "sino",
+      "scene": "shopping",
+      "directory": "Nombres sino-coréens/Le magasin",
+      "dialogue": 4,
+      "expressions": 9,
+      "recordedExpressions": 9
+    },
+    {
+      "route": "sino",
+      "scene": "appointment",
+      "directory": "Nombres sino-coréens/Le rendez-vous",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "sino",
+      "scene": "phone",
+      "directory": "Nombres sino-coréens/Coordonnées",
+      "dialogue": 4,
+      "expressions": 5,
+      "recordedExpressions": 5
+    },
+    {
+      "route": "heures",
+      "scene": "appointment",
+      "directory": "Heures et minutes/Le rendez-vous",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "heures",
+      "scene": "last-train",
+      "directory": "Heures et minutes/Le dernier métro",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "heures",
+      "scene": "early-bird",
+      "directory": "Heures et minutes/L’aube à Séoul",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "prix",
+      "scene": "department-store",
+      "directory": "Magasin et prix/Le grand magasin",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "prix",
+      "scene": "market",
+      "directory": "Magasin et prix/Marché traditionnel",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "prix",
+      "scene": "convenience",
+      "directory": "Magasin et prix/La supérette",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "phone",
+      "scene": "exchange",
+      "directory": "Téléphone et contacts/L’échange",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "phone",
+      "scene": "call",
+      "directory": "Téléphone et contacts/Au téléphone",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "phone",
+      "scene": "messaging",
+      "directory": "Téléphone et contacts/Messagerie",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "dates",
+      "scene": "birthday",
+      "directory": "Dates et calendrier/L’anniversaire",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "dates",
+      "scene": "travel",
+      "directory": "Dates et calendrier/Le voyage",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "dates",
+      "scene": "weekly",
+      "directory": "Dates et calendrier/La semaine",
+      "dialogue": 4,
+      "expressions": 10,
+      "recordedExpressions": 9
+    },
+    {
+      "route": "age",
+      "scene": "introduction",
+      "directory": "Âge et vie/La hiérarchie",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "age",
+      "scene": "system",
+      "directory": "Âge et vie/Âge coréen et âge international",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "age",
+      "scene": "majority",
+      "directory": "Âge et vie/La majorité",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "ordinals",
+      "scene": "ranking",
+      "directory": "Ordinaux/Le classement",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "ordinals",
+      "scene": "family",
+      "directory": "Ordinaux/La fratrie",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    },
+    {
+      "route": "ordinals",
+      "scene": "experience",
+      "directory": "Ordinaux/La première fois",
+      "dialogue": 4,
+      "expressions": 6,
+      "recordedExpressions": 6
+    }
+  ]
+}

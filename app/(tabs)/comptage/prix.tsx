@@ -38,52 +38,52 @@ const withSceneAudio = (scenes: any[], audioSets: CountingAudioSet[]) =>
 
 const STORE_SHOPPING_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/store-shopping-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/store-shopping-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/store-shopping-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/store-shopping-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Dialogue/01 - 이 가방은 얼마예요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Dialogue/02 - 이십오만 팔천 원입니다. 할부로 하시겠어요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Dialogue/03 - 삼 개월 할부도 가능해요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Dialogue/04 - 네, 삼 개월 할부로 결제해 드릴게요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/store-shopping/toolbox/store-shopping-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/만 (萬).mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/할부.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/면세.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/이십오만 팔천 원.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/삼 개월 할부.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Le grand magasin/Expressions/결제하다.mp3"),
   ],
 };
 
 const MARKET_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/shopping-prix/market/market-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/market-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/market-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/market-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Dialogue/01 - 사장님, 너무 비싸요! 좀 깎아주세요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Dialogue/02 - 그래요, 만 원만 내요. 서비스로 양말도 줄게요!.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Dialogue/03 - 좋아요, 현금으로 만 원 드릴게요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Dialogue/04 - 두 켤레 가져가세요. 서비스예요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/market/toolbox/market-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/깎아주세요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/서비스.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/현금.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/만 원만.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/두 켤레.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/Marché traditionnel/Expressions/사장님.mp3"),
   ],
 };
 
 const CONVENIENCE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/shopping-prix/convenience/convenience-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/convenience-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/convenience-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/convenience-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Dialogue/01 - 이거 원 플러스 원 맞죠.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Dialogue/02 - 네, 맞아요. 영수증 필요하세요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Dialogue/03 - 네, 그리고 봉투 하나 주세요.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Dialogue/04 - 봉투는 백 원 추가됩니다.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toobox-1.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/shopping-prix/convenience/toolbox/convenience-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/원 플러스 원.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/영수증.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/봉투.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/백 원.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/추가됩니다.mp3"),
+    require("../../../assets/audio/comptage/Magasin et prix/La supérette/Expressions/맞죠.mp3"),
   ],
 };
 

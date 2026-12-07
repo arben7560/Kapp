@@ -38,52 +38,52 @@ const withSceneAudio = (scenes: any[], audioSets: CountingAudioSet[]) =>
 
 const HEURE_RDV_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/heure/rdv/heure-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/heure-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/heure-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/heure-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Dialogue/01 - 우리 몇 시에 만날까요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Dialogue/02 - 일곱 시 삼십분에 봐요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Dialogue/03 - 그럼 강남역 몇 번 출구예요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Dialogue/04 - 이 번 출구에서 일곱 시 반에 만나요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/heure/rdv/toolbox/heure-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/시 - 분.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/삼십분 - 반.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시 반.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/몇 번 출구.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/이 번 출구.mp3"),
   ],
 };
 
 const DERNIER_METRO_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/heure/dernier-metro/metro-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/metro-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/metro-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/metro-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Dialogue/01 - 막차가 몇 시예요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Dialogue/02 - 밤 열두 시 십오 분에 끊겨요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Dialogue/03 - 그럼 열한 시 오십 분까지 타야겠네요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Dialogue/04 - 네, 십 분 전에 오시면 안전해요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/heure/dernier-metro/toolbox/metro-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열두 시.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십오 분.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/오전 - 오후.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/막차.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열한 시 오십 분.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십 분 전.mp3"),
   ],
 };
 
 const AUBE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/heure/aube/aube-bulle-1.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/aube-bulle-2.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/aube-bulle-3.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/aube-bulle-4.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Dialogue/01 - 지금 몇 시예요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Dialogue/02 - 새벽 다섯 시 사십오 분이에요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Dialogue/03 - 여섯 시 전에 한강에 도착할 수 있어요.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Dialogue/04 - 네, 지금 출발하면 다섯 시 오십오 분쯤 도착해요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-1.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-2.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-3.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-4.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-5.mp3"),
-    require("../../../assets/audio/comptage/heure/aube/toolbox/aube-toolbox-6.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/사십오 분.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/새벽.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/여섯 시 전.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시 오십오 분.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/도착하다.mp3"),
   ],
 };
 
