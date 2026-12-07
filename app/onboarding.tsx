@@ -2,10 +2,11 @@ import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
+import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
@@ -16,6 +17,7 @@ import {
   StyleSheet,
   useWindowDimensions,
   View,
+  type ViewProps,
 } from "react-native";
 import {
   SafeAreaView,
@@ -29,6 +31,11 @@ import Animated, {
 import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Ellipse, G, Mask, Path, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
+
+const PeripheralMaskedView = NativeMaskedView as unknown as ComponentType<ViewProps & {
+  maskElement: ReactElement;
+  androidRenderingMode?: "software" | "hardware";
+}>;
 
 const CAFE_IMAGE = require("../assets/images/cafeIA.jpg");
 const METRO_IMAGE = require("../assets/images/metroIA.jpg");
@@ -269,6 +276,52 @@ function SpatialInnerEdge({ width, height, radius, index }: {
   );
 }
 
+// A static alpha mask softens the actual silhouette, not just the photo.
+// Its straight edges and corner arcs share the same inward falloff.
+function SpatialPeripheralMask({ width, height, radius, index }: {
+  width: number; height: number; radius: number; index: number;
+}) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const feather = Math.min(7.5, r * 0.42);
+  const edge = (name: string) => `peripheral-${index}-${name}`;
+  const paint = (name: string) => `url(#${edge(name)})`;
+  const sides = [
+    { name: "top", x: r, y: 0, w: width - 2 * r, h: r, x1: 0, y1: 0, x2: 0, y2: r },
+    { name: "right", x: width - r, y: r, w: r, h: height - 2 * r, x1: width, y1: 0, x2: width - r, y2: 0 },
+    { name: "bottom", x: r, y: height - r, w: width - 2 * r, h: r, x1: 0, y1: height, x2: 0, y2: height - r },
+    { name: "left", x: 0, y: r, w: r, h: height - 2 * r, x1: 0, y1: 0, x2: r, y2: 0 },
+  ];
+  const corners = [
+    { name: "tl", cx: r, cy: r, d: `M ${r} 0 A ${r} ${r} 0 0 0 0 ${r} L ${r} ${r} Z` },
+    { name: "tr", cx: width - r, cy: r, d: `M ${width - r} 0 A ${r} ${r} 0 0 1 ${width} ${r} L ${width - r} ${r} Z` },
+    { name: "br", cx: width - r, cy: height - r, d: `M ${width} ${height - r} A ${r} ${r} 0 0 1 ${width - r} ${height} L ${width - r} ${height - r} Z` },
+    { name: "bl", cx: r, cy: height - r, d: `M ${r} ${height} A ${r} ${r} 0 0 1 0 ${height - r} L ${r} ${height - r} Z` },
+  ];
+  const profile = [[0, 0], [0.20, 0.10], [0.44, 0.41], [0.72, 0.82], [1, 1]] as const;
+  const fraction = feather / r;
+  return (
+    <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <Defs>
+        {sides.map(({ name, x1, y1, x2, y2 }) => (
+          <SvgLinearGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
+            {profile.map(([offset, opacity]) => <Stop key={offset} offset={offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
+            <Stop offset={1} stopColor="#FFFFFF" />
+          </SvgLinearGradient>
+        ))}
+        {corners.map(({ name, cx, cy }) => (
+          <RadialGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={r} ry={r}>
+            <Stop offset={0} stopColor="#FFFFFF" />
+            {[...profile].reverse().map(([offset, opacity]) => <Stop key={offset} offset={1 - offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
+          </RadialGradient>
+        ))}
+      </Defs>
+      <Rect x={r} y={r} width={width - 2 * r} height={height - 2 * r} fill="#FFFFFF" />
+      {sides.map(({ name, x, y, w, h }) => <Rect key={name} x={x} y={y} width={w} height={h} fill={paint(name)} />)}
+      {corners.map(({ name, d }) => <Path key={name} d={d} fill={paint(name)} />)}
+    </Svg>
+  );
+}
+
 function SpatialCard({
   scene, index, position, selected, cardWidth, cardHeight, stageWidth, stageHeight,
   compact, reduceMotion, onPress,
@@ -337,14 +390,23 @@ function SpatialCard({
     const distance = Math.abs(d);
     const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
     return {
-      opacity: interpolate(distance, [0, 0.18, 0.65, 2.5], [0, 0, 1, 1]),
+      opacity: interpolate(distance, [0, 0.18, 0.65, 1, 2, 2.5], [0, 0, 0.94, 0.88, 0.78, 0.76]),
       transform: [{ scaleY: 1 / verticalScale }],
     };
   });
   const peripheralStyle = useAnimatedStyle(() => {
     const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
-    return { opacity: Math.min(1, Math.abs(d)) * 0.8 };
+    return { opacity: interpolate(Math.abs(d), [0, 0.12, 0.65, 1, 2.5], [0, 0, 0.72, 1, 1]) };
   });
+  const sharpSurfaceStyle = useAnimatedStyle(() => {
+    const d = (((index - position.value + 1.5) % 4) + 4) % 4 - 1.5;
+    return { opacity: 1 - interpolate(Math.abs(d), [0, 0.12, 0.65, 1, 2.5], [0, 0, 0.72, 1, 1]) };
+  });
+  const peripheralMask = useMemo(() => (
+    <View style={{ width: cardWidth, height: cardHeight }}>
+      <SpatialPeripheralMask width={cardWidth} height={cardHeight} radius={radius} index={index} />
+    </View>
+  ), [cardWidth, cardHeight, radius, index]);
   return (
     <Animated.View
       style={[
@@ -403,22 +465,30 @@ function SpatialCard({
         onPress={onPress}
         style={[styles.spatialCardSurface, { borderRadius: radius }]}
       >
-        <Image
-          source={scene.image}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          contentPosition="right center"
-          cachePolicy="memory-disk"
-        />
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
-          <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
-            contentPosition="right center" cachePolicy="memory-disk" blurRadius={3} />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.spatialSharpSurface, sharpSurfaceStyle]}>
+          <Image
+            source={scene.image}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            contentPosition="right center"
+            cachePolicy="memory-disk"
+          />
+          <LinearGradient
+            colors={["rgba(17,11,30,0.08)", "transparent", "rgba(20,13,39,0.28)"]}
+            locations={[0, 0.45, 1]}
+            style={StyleSheet.absoluteFill}
+          />
         </Animated.View>
-        <LinearGradient
-          colors={["rgba(17,11,30,0.08)", "transparent", "rgba(20,13,39,0.28)"]}
-          locations={[0, 0.45, 1]}
-          style={StyleSheet.absoluteFill}
-        />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
+          <PeripheralMaskedView style={StyleSheet.absoluteFill} maskElement={peripheralMask} androidRenderingMode="hardware">
+            <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
+              contentPosition="right center" cachePolicy="memory-disk" blurRadius={5} />
+            <LinearGradient
+              colors={["rgba(17,11,30,0.14)", "rgba(18,16,35,0.10)", "rgba(20,13,39,0.33)"]}
+              locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill}
+            />
+          </PeripheralMaskedView>
+        </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, activeStyle]}>
           <SpatialInnerEdge width={cardWidth} height={cardHeight} radius={radius} index={index} />
           <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
@@ -872,16 +942,17 @@ const styles = StyleSheet.create({
   spatialCard: { position: "absolute" },
   spatialCardGlow: { position: "absolute" },
   spatialCardSurface: {
-    flex: 1, overflow: "hidden", borderRadius: 24, backgroundColor: "#1B152A",
+    flex: 1, overflow: "hidden", borderRadius: 24, backgroundColor: "transparent",
     justifyContent: "center",
   },
+  spatialSharpSurface: { backgroundColor: "#1B152A" },
   spatialCardCopy: { flexDirection: "row", alignItems: "center", gap: 8 },
   spatialSimpleTitle: { ...StyleSheet.absoluteFillObject, justifyContent: "flex-start", alignItems: "center" },
   spatialCardDetails: { position: "absolute", left: 0, right: 0, top: 0, bottom: 0, justifyContent: "center", gap: 6, paddingVertical: 12 },
   spatialCardDetailsCompact: { gap: 3, paddingVertical: 6 },
   spatialDetailIconCompact: { width: 24, height: 24, borderRadius: 8 },
   spatialCardDescription: { color: "rgba(255,255,255,0.87)", flexShrink: 1 },
-  spatialCardHint: { color: "rgba(224,195,251,0.65)" },
+  spatialCardHint: { color: "rgba(240,219,255,0.84)", textShadowColor: "rgba(12,8,22,0.78)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
   spatialIcon: {
     width: 40, height: 40, borderRadius: 12, borderWidth: 1,
     borderColor: "rgba(235,220,255,0.25)", backgroundColor: "rgba(105,86,147,0.30)",
