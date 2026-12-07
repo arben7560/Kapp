@@ -158,6 +158,7 @@ export type AppTypographyToken = Readonly<{
   fontSize: number;
   lineHeight: number;
   letterSpacing: number;
+  japaneseLetterSpacing?: number;
   textTransform: NonNullable<TextStyle['textTransform']>;
 }>;
 
@@ -165,11 +166,11 @@ export type AppTypographyToken = Readonly<{
 export const AppTypography = {
   spatialCardTitle: {
     fontRole: 'semibold', script: 'latin', fontSize: 22, lineHeight: 27,
-    letterSpacing: -0.3, textTransform: 'none',
+    letterSpacing: 0.65, japaneseLetterSpacing: 0.45, textTransform: 'none',
   },
   spatialCardTitleCompact: {
     fontRole: 'semibold', script: 'latin', fontSize: 18, lineHeight: 23,
-    letterSpacing: -0.2, textTransform: 'none',
+    letterSpacing: 0.55, japaneseLetterSpacing: 0.35, textTransform: 'none',
   },
   spatialSelectionTitle: {
     fontRole: 'medium', script: 'latin', fontSize: 28, lineHeight: 31,
