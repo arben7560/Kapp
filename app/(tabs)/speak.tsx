@@ -526,7 +526,7 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
           <Animated.View style={[styles.featheredPanel, { width: cardWidth, height: cardHeight }, featheredPanelStyle]}>
           <PeripheralMaskedView style={StyleSheet.absoluteFill} maskElement={peripheralMask} androidRenderingMode="hardware">
             <Image source={config.image} style={StyleSheet.absoluteFill} contentFit="cover"
-              contentPosition="center" cachePolicy="memory-disk" blurRadius={5} />
+              contentPosition="center" cachePolicy="memory-disk" blurRadius={2.5} />
             <LinearGradient
               colors={["rgba(17,11,30,0.14)", "rgba(18,16,35,0.10)", "rgba(20,13,39,0.33)"]}
               locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill}
