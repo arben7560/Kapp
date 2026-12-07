@@ -90,7 +90,7 @@ function SpeakScreenContent() {
   const translate = useVocabularyText();
   const responsive = useResponsiveLayout({ maxWidth: 920 });
   const { fontScale } = useWindowDimensions();
-  const [viewportWidth, setViewportWidth] = useState(0);
+  const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const [carouselTouchActive, setCarouselTouchActive] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const leaving = useRef(false);
@@ -127,8 +127,9 @@ function SpeakScreenContent() {
     }
   }, []);
 
-  const stageWidth = Math.min(viewportWidth, responsive.maxWidth);
-  const compact = responsive.isCompact || fontScale > 1.2;
+  const layout = getSpeakLayout(viewport.width, viewport.height, responsive.isLandscape, fontScale);
+  const stageWidth = layout.stageWidth;
+  const compact = responsive.isCompact || fontScale > 1.2 || responsive.isLandscape;
   return (
     <View style={styles.safe}>
       <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
@@ -140,11 +141,14 @@ function SpeakScreenContent() {
           <ScrollView
             scrollEnabled={!carouselTouchActive}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.scroll}
-            onLayout={event => setViewportWidth(event.nativeEvent.layout.width)}
+            contentContainerStyle={[styles.scroll, responsive.isLandscape && styles.scrollLandscape]}
+            onLayout={event => {
+              const { width, height } = event.nativeEvent.layout;
+              setViewport(previous => previous.width === width && previous.height === height ? previous : { width, height });
+            }}
           >
-            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
-              <View style={[styles.introFrame, { paddingHorizontal: responsive.horizontalPadding }]}>
+            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }, layout.split && styles.contentFrameLandscape]}>
+              <View style={[styles.introFrame, { paddingHorizontal: layout.split ? 16 : responsive.horizontalPadding }, layout.split && { width: layout.introWidth, gap: 12, flexShrink: 0 }]}>
                 <View style={styles.header}>
                   <Pressable accessibilityRole="button"
                     accessibilityLabel={translate("Retour à l’écran précédent")}
@@ -160,11 +164,13 @@ function SpeakScreenContent() {
                     <AppText variant="welcomeBrand" style={styles.white}>{"K-App"}</AppText>
                   </View>
                 </View>
-                <SpeakHero compact={compact} />
+                <SpeakHero compact={compact} landscape={responsive.isLandscape} />
               </View>
-              <View style={styles.carouselSlot}>
+              <View style={[styles.carouselSlot, responsive.isLandscape && styles.carouselSlotLandscape, layout.split && styles.carouselSlotSplit]}>
                 {stageWidth > 0 && <Scenes
                   width={stageWidth}
+                  viewportHeight={viewport.height}
+                  landscape={responsive.isLandscape}
                   fontScale={fontScale}
                   reduceMotion={reduceMotion}
                   onSelectTheme={openTheme}
@@ -179,21 +185,21 @@ function SpeakScreenContent() {
   );
 }
 
-function SpeakHero({ compact }: { compact: boolean }) {
+function SpeakHero({ compact, landscape }: { compact: boolean; landscape: boolean }) {
   const translate = useVocabularyText();
   return (
-    <View style={styles.hero}>
+    <View style={[styles.hero, landscape && { gap: 9 }]}>
       <View style={styles.eyebrow}>
         <View style={styles.marker} />
         <AppText variant="sectionLabel" style={styles.sectionText}>IMMERSION · CONVERSATION</AppText>
       </View>
       <View style={styles.titleGroup}>
-        <AppText variant="koreanPrimary" script="korean" style={styles.white}>대화</AppText>
-        <AppText variant={compact ? "welcomeTitleCompact" : "welcomeTitle"} accessibilityRole="header" style={styles.white}>Scène guidée</AppText>
+        <AppText variant={landscape ? "koreanSecondary" : "koreanPrimary"} script="korean" style={styles.white}>대화</AppText>
+        <AppText variant={landscape ? "spatialSelectionTitleCompact" : compact ? "welcomeTitleCompact" : "welcomeTitle"} accessibilityRole="header" style={styles.white}>Scène guidée</AppText>
         <AppText variant="bodySecondary" style={styles.muted}>Choisis un lieu, vis la situation, parle coréen.</AppText>
       </View>
       <View style={styles.heroMetaRow}>
-        <View style={styles.practicePill}>
+        <View style={[styles.practicePill, landscape && { paddingVertical: 5, paddingHorizontal: 9 }]}>
           <Sparkles size={15} strokeWidth={1.8} color={PINK} />
           <AppText variant="sectionLabel" style={styles.practiceText}>PRATIQUE ORALE</AppText>
         </View>
@@ -204,16 +210,35 @@ function SpeakHero({ compact }: { compact: boolean }) {
   );
 }
 
-/** Width and height in dp; the outer scroll remains available in landscape
- * and at larger accessibility font sizes. No fixed device resolution. */
-function getSceneCarouselMetrics(width: number, fontScale: number) {
-  const cardWidth = Math.min(440, width * 0.60);
-  const sideWidth = Math.min(204, width * 0.245);
-  const cardHeight = Math.max(310, Math.min(540, cardWidth * 1.34), 310 + Math.max(0, fontScale - 1) * 145);
+// The safe ScrollView viewport is measured after system bars and insets.
+// Wide landscape screens use two columns; narrow or enlarged-text layouts
+// retain vertical scrolling rather than squeezing the introduction.
+function getSpeakLayout(width: number, height: number, landscape: boolean, fontScale: number) {
+  const frameWidth = Math.min(width, 920);
+  const split = landscape && frameWidth >= 560 && fontScale <= 1.3;
+  const introWidth = split ? Math.min(320, Math.max(195, frameWidth * 0.34)) : frameWidth;
+  const availableWidth = split ? frameWidth - introWidth : frameWidth;
+  const stageWidth = landscape ? Math.min(availableWidth, Math.max(280, height * 1.65)) : availableWidth;
+  return { split, introWidth, stageWidth };
+}
+
+/** Size the landscape panel against the usable height, including the halo,
+ * pagination and scroll padding. Very short viewports keep a readable
+ * minimum and can scroll vertically instead of cropping the panel. */
+function getSceneCarouselMetrics(width: number, fontScale: number, viewportHeight: number, landscape: boolean) {
+  const baseWidth = Math.min(440, width * 0.60);
+  const extraText = Math.max(0, fontScale - 1) * 145;
+  const heightBudget = Math.max(0, Math.min((viewportHeight - 71) / 1.16, viewportHeight - 103));
+  const cardHeight = landscape
+    ? Math.max(230 + extraText, Math.min(420, baseWidth * 1.22, heightBudget))
+    : Math.max(310, Math.min(540, baseWidth * 1.34), 310 + extraText);
+  const cardWidth = landscape ? Math.min(baseWidth, cardHeight * 1.24) : baseWidth;
+  const sideWidth = Math.min(204, width * 0.245, cardWidth * 0.43);
   const sideHeight = cardHeight * 0.76;
   const step = Math.max(92, width * 0.48);
-  const stageHeight = cardHeight + 2 * Math.max(24, cardHeight * 0.10);
-  return { cardWidth, sideWidth, cardHeight, sideHeight, step, stageHeight };
+  const padY = landscape ? Math.max(16, cardHeight * 0.08) : Math.max(24, cardHeight * 0.10);
+  const stageHeight = cardHeight + 2 * padY;
+  return { cardWidth, sideWidth, cardHeight, sideHeight, step, stageHeight, padY, compactLandscape: landscape && cardHeight < 320 };
 }
 
 type SceneMetrics = ReturnType<typeof getSceneCarouselMetrics>;
@@ -235,10 +260,9 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   const translate = useVocabularyText();
   const { t } = useTranslation("onboarding");
   const Icon = ICONS[theme];
-  const { cardWidth, cardHeight, sideWidth, sideHeight, stageHeight } = metrics;
+  const { cardWidth, cardHeight, sideWidth, sideHeight, stageHeight, padY, compactLandscape } = metrics;
   const radius = Math.max(19, Math.min(32, cardWidth * 0.095));
   const padX = Math.max(28, cardWidth * 0.15);
-  const padY = Math.max(24, cardHeight * 0.10);
   const compact = cardWidth < 230;
 
   // Rotate the entire panel once, including its content. Its detailed face
@@ -325,36 +349,36 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
                 <Stop offset="1" stopColor="#E4B0D5" stopOpacity={0.85} />
               </SvgLinearGradient>
             </Defs>
-            <Rect x={0.55} y={0.55} width={cardWidth - 1.1} height={cardHeight - 1.1}
-              rx={radius - 0.55} fill="none" stroke={`url(#speakRim${index})`} strokeWidth={1.1} />
+            <Rect x={0.325} y={0.325} width={cardWidth - 0.65} height={cardHeight - 0.65}
+              rx={radius - 0.325} fill="none" stroke={`url(#speakRim${index})`} strokeWidth={0.65} />
           </Svg>
         </Animated.View>
         <Animated.View pointerEvents="none" style={[
-          styles.details, { width: cardWidth, height: cardHeight, padding: compact ? 14 : 20 }, detailStyle,
+          styles.details, { width: cardWidth, height: cardHeight, padding: compactLandscape ? 10 : compact ? 14 : 20 }, detailStyle,
         ]}>
-          <View style={styles.kicker}>
+          <View style={[styles.kicker, compactLandscape && { paddingVertical: 3, paddingHorizontal: 8 }]}>
             <View style={[styles.dot, { backgroundColor: config.accent }]} />
             <AppText variant="sectionLabel" style={styles.white}>{translate("SCÈNE")}{" "}{String(index + 1).padStart(2, "0")}</AppText>
           </View>
-          <View style={styles.detailBottom}>
-            <AppText script="korean" variant="koreanSecondary" style={{ color: config.accent }}>{config.korean}</AppText>
-            <AppText variant="featureTitle" style={styles.white}>{config.title}</AppText>
-            <AppText variant="bodySecondary" style={styles.muted}>{config.sub}</AppText>
-            <AppText variant="bodySecondary" style={styles.description}>{t(`scenes.${theme}.subtitle`)}</AppText>
-            <View style={styles.actionRow}>
-              <View style={styles.actionCopy}>
-                <AppText variant="bodyStrong" style={styles.white}>{t("flow.guidedTitle")}</AppText>
+          <View style={[styles.detailBottom, compactLandscape && { gap: 2 }]}>
+            <AppText script="korean" variant={compactLandscape ? "onboardingKoreanCompact" : "koreanSecondary"} style={{ color: config.accent }}>{config.korean}</AppText>
+            <AppText variant={compactLandscape ? "sectionTitle" : "featureTitle"} style={styles.white}>{config.title}</AppText>
+            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={styles.muted}>{config.sub}</AppText>
+            <AppText variant={compactLandscape ? "caption" : "bodySecondary"} style={[styles.description, compactLandscape && { marginTop: 1 }]}>{t(`scenes.${theme}.subtitle`)}</AppText>
+            <View style={[styles.actionRow, compactLandscape && { marginTop: 5 }]}>
+              <View style={[styles.actionCopy, compactLandscape && { gap: 4 }]}>
+                <AppText variant={compactLandscape ? "button" : "bodyStrong"} style={styles.white}>{t("flow.guidedTitle")}</AppText>
                 <LinearGradient colors={[config.accent, `${config.accent}00`]}
                   start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.actionLine} />
               </View>
-              <View style={[styles.arrow, { borderColor: `${config.accent}80`, backgroundColor: `${config.accent}24` }]}>
-                <ChevronRight size={22} strokeWidth={2} color={config.accent} />
+              <View style={[styles.arrow, compactLandscape && { width: 28, height: 28, borderRadius: 14 }, { borderColor: `${config.accent}80`, backgroundColor: `${config.accent}24` }]}>
+                <ChevronRight size={compactLandscape ? 17 : 22} strokeWidth={2} color={config.accent} />
               </View>
             </View>
           </View>
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[styles.foldedCopy, foldedCopyStyle]}>
-          <View style={styles.foldedIcon}><Icon size={20} strokeWidth={1.7} color={WHITE} /></View>
+        <Animated.View pointerEvents="none" style={[styles.foldedCopy, compactLandscape && { bottom: 10, gap: 4 }, foldedCopyStyle]}>
+          <View style={[styles.foldedIcon, compactLandscape && { width: 28, height: 28 }]}><Icon size={compactLandscape ? 17 : 20} strokeWidth={1.7} color={WHITE} /></View>
           <AppText variant="caption" lineContract="twoLines" align="center" maxFontSizeMultiplier={1.3} style={styles.white}>{config.title}</AppText>
         </Animated.View>
       </Pressable>
@@ -362,15 +386,15 @@ function SceneCard({ theme, index, position, width, metrics, selected, reduceMot
   );
 }
 
-function Scenes({ width, fontScale, reduceMotion, onSelectTheme, onTouchActiveChange }: {
-  width: number; fontScale: number; reduceMotion: boolean;
+function Scenes({ width, fontScale, viewportHeight, landscape, reduceMotion, onSelectTheme, onTouchActiveChange }: {
+  width: number; fontScale: number; viewportHeight: number; landscape: boolean; reduceMotion: boolean;
   onSelectTheme: (theme: ThemeKey) => void; onTouchActiveChange: (active: boolean) => void;
 }) {
   const { t } = useTranslation("onboarding");
   const position = useSharedValue(0);
   const dragging = useSharedValue(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const metrics = getSceneCarouselMetrics(width, fontScale);
+  const metrics = getSceneCarouselMetrics(width, fontScale, viewportHeight, landscape);
   const config = useRef({ step: metrics.step, reduceMotion });
   config.current = { step: metrics.step, reduceMotion };
   const drag = useRef<{ start: number; originX: number; step: number; latest: number } | null>(null);
@@ -477,7 +501,9 @@ const styles = StyleSheet.create({
   background: { flex: 1 },
   safeArea: { flex: 1 },
   scroll: { flexGrow: 1, paddingTop: 12, paddingBottom: 32 },
+  scrollLandscape: { paddingTop: 12, paddingBottom: 12 },
   contentFrame: { flexGrow: 1, width: "100%", alignSelf: "center" },
+  contentFrameLandscape: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   introFrame: { gap: 24 },
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
   backButton: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
@@ -496,6 +522,8 @@ const styles = StyleSheet.create({
   practiceText: { color: "#F5B7E9", flexShrink: 1 },
   metaRule: { width: 1, height: 18, backgroundColor: "rgba(226,232,248,0.23)" },
   carouselSlot: { flexGrow: 1, justifyContent: "center", paddingTop: 20, paddingBottom: 12 },
+  carouselSlotLandscape: { paddingTop: 0, paddingBottom: 0, alignItems: "center" },
+  carouselSlotSplit: { flex: 1, minWidth: 0 },
   carousel: { width: "100%", alignItems: "center" },
   stage: { position: "relative", overflow: "hidden" },
   sceneShell: { position: "absolute", overflow: "visible" },
