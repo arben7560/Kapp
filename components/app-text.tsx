@@ -25,6 +25,7 @@ import {
   type AppTextScript,
   type AppTextTone,
   type AppTextVariant,
+  type AppTypographyToken,
 } from '@/constants/theme';
 
 /**
@@ -270,7 +271,7 @@ export const AppText = React.forwardRef<
   const customFontsAvailable = React.useContext(AppFontsAvailableContext);
   const japaneseFontsAvailable = React.useContext(AppJapaneseFontsAvailableContext);
   const vocabularyText = React.useContext(VocabularyTextContext);
-  const token = AppTypography[variant];
+  const token: AppTypographyToken = AppTypography[variant];
   const resolvedScript = script ?? token.script;
 
   const safeStyle = sanitizeTextStyle(style);
@@ -297,7 +298,7 @@ export const AppText = React.forwardRef<
     lineHeight: usesJapaneseMetrics
       ? getJapaneseLineHeight(token.fontSize, token.lineHeight)
       : token.lineHeight,
-    letterSpacing: usesJapaneseMetrics ? 0 : token.letterSpacing,
+    letterSpacing: usesJapaneseMetrics ? (token.japaneseLetterSpacing ?? 0) : token.letterSpacing,
     textAlign: AppTextAlignments[align],
     textTransform: usesJapaneseMetrics ? 'none' : token.textTransform,
     ...(wrapJapaneseLabel ? { flexShrink: 1 } : {}),
