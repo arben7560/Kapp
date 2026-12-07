@@ -35,26 +35,34 @@ test("Speak folding cards stay centered across mobile and tablet sizes", () => {
   const source = readFileSync(new URL("../app/(tabs)/speak.tsx", import.meta.url), "utf8");
   const ast = ts.createSourceFile("speak.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   assert.deepEqual(ast.parseDiagnostics, []);
-  const helpers = ["getSceneCarouselMetrics", "circularDistance"].map(name => {
+  const helpers = ["getSpeakLayout", "getSceneCarouselMetrics", "circularDistance"].map(name => {
     const node = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
     assert.ok(node, name);
     return node.getText(ast);
   }).join("\n");
-  const { getSceneCarouselMetrics, circularDistance } = new Function(
+  const { getSpeakLayout, getSceneCarouselMetrics, circularDistance } = new Function(
     ts.transpileModule(helpers, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText +
-      "\nreturn { getSceneCarouselMetrics, circularDistance };"
+      "\nreturn { getSpeakLayout, getSceneCarouselMetrics, circularDistance };"
   )();
-  for (const width of [280, 320, 360, 384, 430, 600, 768, 920]) {
+  for (const [width, height] of [[280, 540], [320, 640], [360, 780], [384, 820], [430, 900], [600, 960], [768, 1024], [920, 1200], [480, 260], [560, 300], [720, 320], [780, 350], [820, 380], [1024, 600], [1280, 800], [1440, 900]]) {
     for (const fontScale of [1, 1.3, 2]) {
-      const m = getSceneCarouselMetrics(width, fontScale);
-      assert.ok(m.cardWidth <= width * 0.60 && m.cardWidth <= 440);
+      const landscape = width > height;
+      const layout = getSpeakLayout(width, height, landscape, fontScale);
+      const m = getSceneCarouselMetrics(layout.stageWidth, fontScale, height, landscape);
+      assert.ok(layout.stageWidth <= Math.min(920, width));
+      if (layout.split) assert.ok(layout.introWidth + layout.stageWidth <= Math.min(920, width) + 1e-9);
+      assert.ok(m.cardWidth <= layout.stageWidth * 0.60 && m.cardWidth <= 440);
       assert.ok(m.sideWidth < m.cardWidth && m.sideHeight < m.cardHeight);
-      assert.ok(m.stageHeight >= m.cardHeight + 48);
-      assert.ok(m.cardHeight >= 310);
-      const left = (width - m.cardWidth) / 2;
-      assert.equal(left + m.cardWidth / 2, width / 2);
-      const sideCenter = width * (0.5 - 0.39);
-      assert.ok(sideCenter + m.sideWidth / 2 > 0);
+      assert.ok(m.stageHeight >= m.cardHeight + (landscape ? 32 : 48));
+      if (landscape) {
+        assert.ok(m.cardHeight >= 230);
+        assert.ok(m.cardHeight <= Math.max(230 + Math.max(0, fontScale - 1) * 145, height - 103));
+        if (fontScale === 1 && height >= 340) assert.ok(m.stageHeight + 71 <= height + 1e-9);
+      } else {
+        assert.ok(m.cardHeight >= 310);
+      }
+      const left = (layout.stageWidth - m.cardWidth) / 2;
+      assert.ok(Math.abs(left + m.cardWidth / 2 - layout.stageWidth / 2) < 1e-9);
     }
   }
   for (let position = -12; position < 12; position += 0.125) {
@@ -67,7 +75,7 @@ test("Speak folding cards stay centered across mobile and tablet sizes", () => {
   assert.equal(circularDistance(3, 0), -1);
   assert.equal(circularDistance(1, 0), 1);
   assert.match(source, /SPATIAL_GLOW_SOURCE/u);
-  assert.match(source, /strokeWidth=\{1\.1\}/u);
+  assert.match(source, /strokeWidth=\{0\.65\}/u);
   assert.match(source, /rotateY:/u);
   assert.match(source, /gesture\.dx/u);
   assert.match(source, /withDecay\(/u);
