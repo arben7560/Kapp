@@ -26,7 +26,7 @@ import Animated, {
   cancelAnimation, Easing, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDecay, withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Ellipse, Path, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, LinearGradient as SvgLinearGradient, RadialGradient, Circle, Ellipse, G, Mask, Path, Rect, Stop } from "react-native-svg";
 import { AppText } from "../components/app-text";
 import { SPATIAL_GLOW_SOURCE } from "../components/ui/spatial-glow-texture";
 
@@ -190,6 +190,85 @@ function ViewOrbitSpark({ cx, cy }: { cx: number; cy: number }) {
   );
 }
 
+// A continuous inner reflection, measured from the real rounded edge.
+// White alpha in the mask is the edge-distance falloff; the light field
+// behind it varies along the perimeter. No blurred or stacked solid strokes.
+const INNER_EDGE_PROFILE = [
+  [0, 1], [0.10, 0.83], [0.23, 0.58], [0.40, 0.32],
+  [0.60, 0.115], [0.80, 0.025], [1, 0],
+] as const;
+
+function SpatialInnerEdge({ width, height, radius, index }: {
+  width: number; height: number; radius: number; index: number;
+}) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const id = (name: string) => `spatialEdge-${index}-${name}`;
+  const paint = (name: string) => `url(#${id(name)})`;
+  const sides = [
+    { name: "top", x: r, y: 0, width: width - 2 * r, height: r, x1: 0, y1: 0, x2: 0, y2: r },
+    { name: "right", x: width - r, y: r, width: r, height: height - 2 * r, x1: width, y1: 0, x2: width - r, y2: 0 },
+    { name: "bottom", x: r, y: height - r, width: width - 2 * r, height: r, x1: 0, y1: height, x2: 0, y2: height - r },
+    { name: "left", x: 0, y: r, width: r, height: height - 2 * r, x1: 0, y1: 0, x2: r, y2: 0 },
+  ];
+  const corners = [
+    { name: "tl", cx: r, cy: r, d: `M ${r} 0 A ${r} ${r} 0 0 0 0 ${r} L ${r} ${r} Z` },
+    { name: "tr", cx: width - r, cy: r, d: `M ${width - r} 0 A ${r} ${r} 0 0 1 ${width} ${r} L ${width - r} ${r} Z` },
+    { name: "br", cx: width - r, cy: height - r, d: `M ${width} ${height - r} A ${r} ${r} 0 0 1 ${width - r} ${height} L ${width - r} ${height - r} Z` },
+    { name: "bl", cx: r, cy: height - r, d: `M ${r} ${height} A ${r} ${r} 0 0 1 0 ${height - r} L ${r} ${height - r} Z` },
+  ];
+  // Broad, overlapping reflections from the reference, not discrete spots.
+  // The lower-left arc is intentionally violet and the lower-right pearl pink.
+  const lights = [
+    { name: "pearlTL", cx: r * 0.65, cy: r * 0.35, rx: width * 0.32, ry: height * 0.42, color: "#FFD9F0", strength: 0.43 },
+    { name: "topSoft", cx: width * 0.66, cy: 0, rx: width * 0.43, ry: height * 0.30, color: "#F5C8DF", strength: 0.19 },
+    { name: "leftSoft", cx: 0, cy: height * 0.46, rx: width * 0.19, ry: height * 0.36, color: "#D8B7EE", strength: 0.13 },
+    { name: "violetBL", cx: r * 0.68, cy: height - r * 0.35, rx: width * 0.37, ry: height * 0.49, color: "#C49AF8", strength: 0.53 },
+    { name: "bottomSoft", cx: width * 0.52, cy: height, rx: width * 0.41, ry: height * 0.31, color: "#AFA8F0", strength: 0.16 },
+    { name: "pearlBR", cx: width - r * 0.63, cy: height - r * 0.36, rx: width * 0.34, ry: height * 0.45, color: "#FFD5E3", strength: 0.46 },
+    { name: "rightSoft", cx: width, cy: height * 0.31, rx: width * 0.20, ry: height * 0.40, color: "#DDB8E4", strength: 0.12 },
+  ];
+  return (
+    <Svg width="100%" height="100%" viewBox={`0 0 ${width} ${height}`} style={StyleSheet.absoluteFill}>
+      <Defs>
+        {sides.map(({ name, x1, y1, x2, y2 }) => (
+          <SvgLinearGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse"
+            x1={x1} y1={y1} x2={x2} y2={y2}>
+            {INNER_EDGE_PROFILE.map(([offset, opacity]) => (
+              <Stop key={offset} offset={offset} stopColor="#FFFFFF" stopOpacity={opacity} />
+            ))}
+          </SvgLinearGradient>
+        ))}
+        {corners.map(({ name, cx, cy }) => (
+          <RadialGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={r} ry={r}>
+            {[...INNER_EDGE_PROFILE].reverse().map(([offset, opacity]) => (
+              <Stop key={offset} offset={1 - offset} stopColor="#FFFFFF" stopOpacity={opacity} />
+            ))}
+          </RadialGradient>
+        ))}
+        <Mask id={id("distance")} x={0} y={0} width={width} height={height} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+          {sides.map(({ name, x, y, width: w, height: h }) => (
+            <Rect key={name} x={x} y={y} width={w} height={h} fill={paint(name)} />
+          ))}
+          {corners.map(({ name, d }) => <Path key={name} d={d} fill={paint(name)} />)}
+        </Mask>
+        {lights.map(({ name, cx, cy, rx, ry, color, strength }) => (
+          <RadialGradient key={name} id={id(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={rx} ry={ry}>
+            <Stop offset={0} stopColor={color} stopOpacity={strength} />
+            <Stop offset={0.28} stopColor={color} stopOpacity={strength * 0.73} />
+            <Stop offset={0.56} stopColor={color} stopOpacity={strength * 0.31} />
+            <Stop offset={0.81} stopColor={color} stopOpacity={strength * 0.065} />
+            <Stop offset={1} stopColor={color} stopOpacity={0} />
+          </RadialGradient>
+        ))}
+      </Defs>
+      <G mask={paint("distance")}>
+        <Rect width={width} height={height} fill="#C5ADEB" opacity={0.075} />
+        {lights.map(({ name }) => <Rect key={name} width={width} height={height} fill={paint(name)} />)}
+      </G>
+    </Svg>
+  );
+}
+
 function SpatialCard({
   scene, index, position, selected, cardWidth, cardHeight, stageWidth, stageHeight,
   compact, reduceMotion, onPress,
@@ -341,6 +420,7 @@ function SpatialCard({
           style={StyleSheet.absoluteFill}
         />
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, activeStyle]}>
+          <SpatialInnerEdge width={cardWidth} height={cardHeight} radius={radius} index={index} />
           <Svg width="100%" height="100%" viewBox={`0 0 ${cardWidth} ${cardHeight}`}>
             <Defs>
               <SvgLinearGradient id={`rim${index}`} x1="0%" y1="0%" x2="100%" y2="72%">
@@ -355,22 +435,22 @@ function SpatialCard({
               {/* Gaussian-like falloff: the corner reflects light into the photo. */}
               <RadialGradient id={`innerFlash${index}`} gradientUnits="userSpaceOnUse"
                 cx={cornerX} cy={cornerY} rx={cardWidth * 0.25} ry={cardHeight * 0.40}>
-                <Stop offset="0" stopColor="#F4B5E4" stopOpacity={0.28} />
-                <Stop offset="0.20" stopColor="#E6AFE9" stopOpacity={0.17} />
+                <Stop offset="0" stopColor="#F4B5E4" stopOpacity={0.19} />
+                <Stop offset="0.20" stopColor="#E6AFE9" stopOpacity={0.12} />
                 <Stop offset="0.48" stopColor="#BF93E8" stopOpacity={0.065} />
                 <Stop offset="0.76" stopColor="#A987DA" stopOpacity={0.016} />
                 <Stop offset="1" stopColor="#A987DA" stopOpacity={0} />
               </RadialGradient>
               <RadialGradient id={`innerViolet${index}`} gradientUnits="userSpaceOnUse"
                 cx={radius * 0.28} cy={cardHeight - radius * 0.28} rx={cardWidth * 0.20} ry={cardHeight * 0.32}>
-                <Stop offset="0" stopColor="#C697F9" stopOpacity={0.17} />
+                <Stop offset="0" stopColor="#C697F9" stopOpacity={0.12} />
                 <Stop offset="0.40" stopColor="#A985E6" stopOpacity={0.065} />
                 <Stop offset="0.75" stopColor="#A985E6" stopOpacity={0.014} />
                 <Stop offset="1" stopColor="#A985E6" stopOpacity={0} />
               </RadialGradient>
               <RadialGradient id={`innerRose${index}`} gradientUnits="userSpaceOnUse"
                 cx={cardWidth - cornerX} cy={cardHeight - cornerY} rx={cardWidth * 0.22} ry={cardHeight * 0.34}>
-                <Stop offset="0" stopColor="#F6C0D4" stopOpacity={0.19} />
+                <Stop offset="0" stopColor="#F6C0D4" stopOpacity={0.13} />
                 <Stop offset="0.36" stopColor="#E7A8C9" stopOpacity={0.074} />
                 <Stop offset="0.75" stopColor="#C998C0" stopOpacity={0.014} />
                 <Stop offset="1" stopColor="#C998C0" stopOpacity={0} />
