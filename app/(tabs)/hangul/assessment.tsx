@@ -1,9 +1,6 @@
-import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
-import { BlurView } from "expo-blur";
+import { HangulLessonBackground, HangulLessonBrand, HangulLessonVisual as HV } from "../../../components/hangul/HangulLessonChrome";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { AppBackButton } from "../../../components/ui/app-back-button";
-import { ABSOLUTE_FILL } from "../../../constants/layout";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -33,7 +30,6 @@ import { hangulUiText, hangulContentText, type HangulUiKey } from "../../../lib/
 import { needsHangulOptionTranslation, originalHangulOptionIndex } from "../../../data/localized/hangulRegistry";
 import { shuffleHangulQuestions } from "../../../lib/hangulQuiz";
 
-const BACKGROUND_SOURCE = require("../../../assets/images/vowelbasic.jpg");
 const createAssessmentQuestions = () =>
   shuffleHangulQuestions(HANGUL_ASSESSMENT_QUESTIONS);
 
@@ -169,18 +165,8 @@ export default function HangulAssessmentScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.bgImage} resizeMode="cover">
-        <BlurView intensity={18} tint="dark" style={styles.bgBlur} />
-        <View style={styles.vignetteOverlay} />
-        <LinearGradient
-          colors={["rgba(2,3,6,0.10)", "rgba(2,3,6,0.22)", "rgba(2,3,6,0.72)"]}
-          locations={[0, 0.44, 1]}
-          style={StyleSheet.absoluteFill}
-          pointerEvents="none"
-        />
-        <View style={styles.ambientGlowTop} pointerEvents="none" />
-        <View style={styles.ambientGlowBottom} pointerEvents="none" />
+    <HangulLessonBackground>
+      <SafeAreaView style={styles.safe}>
         <ScrollView
           showsVerticalScrollIndicator={!useLandscapeLayout}
           contentContainerStyle={[
@@ -205,11 +191,11 @@ export default function HangulAssessmentScreen() {
               }
             >
               <View style={[styles.back, useLandscapeLayout && styles.backLandscape]}>
-                <AppBackButton label={l("common.back")} labelScript={uiScript} accessibilityLabel={l("common.backA11y")} accessibilityHint={l("common.backHint")} />
+                <HangulLessonBrand />
               </View>
-              <AppText script={uiScript} variant="sectionLabel" style={styles.gold}>{l("assessment.eyebrow")}</AppText>
+              <View style={styles.eyebrowRow}><View style={styles.marker} /><AppText script={uiScript} variant="sectionLabel" style={styles.gold}>{l("assessment.eyebrow")}</AppText></View>
               <AppText script={uiScript}
-                variant="screenTitle"
+                variant={responsive.isCompact || useLandscapeLayout ? "welcomeTitleCompact" : "welcomeTitle"}
                 style={[styles.title, useLandscapeLayout && styles.titleLandscape]}
               >
                 {l("assessment.title")}
@@ -221,40 +207,37 @@ export default function HangulAssessmentScreen() {
 
             <View style={useLandscapeLayout ? styles.assessmentColumn : undefined}>
               {!started ? (
-              <BlurView
-                intensity={55}
-                tint="dark"
+              <View
                 style={[styles.card, useLandscapeLayout && styles.cardLandscape]}
               >
-                <AppText script={uiScript} variant="sceneTitle">{l("assessment.programTitle")}</AppText>
+                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+                <AppText script={uiScript} variant="featureTitle">{l("assessment.programTitle")}</AppText>
                 <AppText script={uiScript} variant="body">{l("assessment.program")}</AppText>
                 {saved ? <AppText script={uiScript} variant="bodySecondary" tone="muted">{l("assessment.best", { score: saved.bestScore, total: saved.total, attempts: saved.attempts })}</AppText> : null}
                 {!curriculumReady && missingModule ? <AppText script={uiScript} variant="bodySecondary" style={styles.warning}>{l("assessment.completePrerequisite", { title: moduleTitle(missingModule.id, missingModule.title) })}</AppText> : null}
                 <Pressable onPress={start} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{curriculumReady ? l("assessment.start") : l("assessment.openPrerequisite", { title: missingModule ? moduleTitle(missingModule.id, missingModule.title) : "" })}</AppText></Pressable>
-              </BlurView>
+              </View>
               ) : finished ? (
-              <BlurView
-                intensity={55}
-                tint="dark"
+              <View
                 style={[styles.card, useLandscapeLayout && styles.cardLandscape]}
               >
+                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
                 <AppText script={uiScript} variant="sectionLabel" style={{ color: score >= HANGUL_ASSESSMENT_PASS_SCORE ? "#4ADE80" : "#FDE047" }}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passed") : l("assessment.failed")}</AppText>
                 <AppText script={uiScript} variant="numericValue">{score}/{HANGUL_ASSESSMENT_QUESTIONS.length}</AppText>
                 <AppText script={uiScript} variant="bodySecondary" tone="muted" align="center">{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passedDescription") : l("assessment.failedDescription")}</AppText>
                 <Pressable onPress={() => score >= HANGUL_ASSESSMENT_PASS_SCORE ? router.push("/(tabs)/hangul/bridge" as never) : start()} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.openBridge") : l("assessment.restart")}</AppText></Pressable>
-              </BlurView>
+              </View>
               ) : (
-              <BlurView
-                intensity={70}
-                tint="dark"
+              <View
                 style={[styles.card, useLandscapeLayout && styles.cardLandscape]}
               >
+                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
                 <View style={styles.questionHeader}>
                   <AppText script={uiScript} variant="sectionLabel" style={styles.gold}>{l("assessment.question", { current: index + 1, total: HANGUL_ASSESSMENT_QUESTIONS.length })}</AppText>
-                  {current.audio ? <HangulReplayButton accent="#FDE047" onPress={() => playAudio(current.audio!)} /> : null}
+                  {current.audio ? <HangulReplayButton accent={HV.cyan} onPress={() => playAudio(current.audio!)} /> : null}
                 </View>
                 {current.display ? <AppText variant="koreanHero" script="korean" align="center" style={styles.display}>{current.display}</AppText> : null}
-                <AppText script={uiScript} variant="sceneTitle" align="center">{q(current.id, "prompt", current.prompt)}</AppText>
+                <AppText script={uiScript} variant="featureTitle" align="center">{q(current.id, "prompt", current.prompt)}</AppText>
                 <View
                   style={[
                     styles.options,
@@ -280,44 +263,20 @@ export default function HangulAssessmentScreen() {
                     <Pressable onPress={next} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{index + 1 < HANGUL_ASSESSMENT_QUESTIONS.length ? l("assessment.next") : l("assessment.finish")}</AppText></Pressable>
                   </View>
                 ) : null}
-              </BlurView>
+              </View>
               )}
             </View>
           </View>
         </ScrollView>
-      </ResponsiveImmersiveBackground>
-    </SafeAreaView>
+      </SafeAreaView>
+    </HangulLessonBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#020306" },
-  bgImage: { flex: 1, overflow: "hidden", backgroundColor: "#020306" },
-  bgBlur: { ...ABSOLUTE_FILL },
-  vignetteOverlay: {
-    ...ABSOLUTE_FILL,
-    backgroundColor: "rgba(2,3,6,0.52)",
-  },
-  ambientGlowTop: {
-    position: "absolute",
-    top: 100,
-    right: -110,
-    width: 250,
-    height: 250,
-    borderRadius: 125,
-    backgroundColor: "rgba(103,232,249,0.05)",
-    boxShadow: "0px 0px 90px rgba(103,232,249,0.10)",
-  },
-  ambientGlowBottom: {
-    position: "absolute",
-    top: 510,
-    left: -130,
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    backgroundColor: "rgba(94,234,212,0.035)",
-    boxShadow: "0px 0px 100px rgba(94,234,212,0.07)",
-  },
+  safe: { flex: 1 },
+  eyebrowRow: { flexDirection: "row", alignItems: "center", gap: 9 },
+  marker: { width: 3, height: 18, borderRadius: 2, backgroundColor: HV.pink },
   scroll: { paddingTop: 16, paddingBottom: 100 },
   scrollLandscape: { paddingTop: 8, paddingBottom: 36 },
   frame: { width: "100%", alignSelf: "center" },
@@ -329,18 +288,18 @@ const styles = StyleSheet.create({
   assessmentColumn: { flex: 1, minWidth: 0 },
   back: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 26 },
   backLandscape: { marginBottom: 18 },
-  gold: { color: "#FDE047" },
+  gold: { color: HV.gold, flexShrink: 1 },
   title: { marginTop: 15, marginBottom: 18 },
   titleLandscape: { marginTop: 10, marginBottom: 12 },
-  card: { marginTop: 24, borderRadius: 26, borderWidth: 1, borderColor: "rgba(255,255,255,0.14)", padding: 22, gap: 16, overflow: "hidden" },
+  card: { marginTop: 24, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, borderColor: HV.border, backgroundColor: HV.surface, padding: 22, gap: 16, overflow: "hidden" },
   cardLandscape: { marginTop: 0, padding: 18, gap: 12 },
-  button: { marginTop: 8, borderRadius: 15, paddingVertical: 15, paddingHorizontal: 18, alignItems: "center", backgroundColor: "#FDE047" },
-  buttonText: { color: "#020306" },
-  questionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  display: { color: "#FDE047", marginVertical: 10 },
+  button: { marginTop: 8, borderRadius: 20, paddingVertical: 15, paddingHorizontal: 18, alignItems: "center", backgroundColor: HV.cyan },
+  buttonText: { color: HV.bg },
+  questionHeader: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" },
+  display: { color: HV.cyan, marginVertical: 10 },
   options: { gap: 10 },
   optionsLandscape: { flexDirection: "row", flexWrap: "wrap" },
-  option: { borderWidth: 1, borderColor: "rgba(255,255,255,0.16)", backgroundColor: "rgba(255,255,255,0.07)", borderRadius: 15, padding: 15 },
+  option: { borderWidth: StyleSheet.hairlineWidth, borderColor: HV.cyanBorder, backgroundColor: HV.surface, borderRadius: 20, padding: 15 },
   correct: { borderColor: "#4ADE80", backgroundColor: "rgba(74,222,128,0.14)" },
   wrong: { borderColor: "#F87171", backgroundColor: "rgba(248,113,113,0.14)" },
   feedback: { gap: 8, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.12)", paddingTop: 15 },
