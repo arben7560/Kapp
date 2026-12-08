@@ -12,7 +12,6 @@ import {
 
 import { ABSOLUTE_FILL } from "../../constants/layout";
 import {
-  HubModuleAccents,
   SeoulMidnightGlass,
 } from "../../constants/theme";
 import {
@@ -27,7 +26,7 @@ import { GrammarLessonGuide as GrammarLessonGuideContent } from "./GrammarLesson
 import { useGrammarModalLayout } from "./useGrammarModalLayout";
 
 const COLORS = SeoulMidnightGlass.colors;
-const GRAMMAR_ACCENT = HubModuleAccents.grammar;
+import { grammarVisual as GV, grammarLessonAccent as GRAMMAR_ACCENT } from "./grammarVisualTheme";
 
 type GrammarLessonGuideModalProps = React.PropsWithChildren<{
   visible: boolean;
@@ -231,7 +230,7 @@ export function GrammarLessonGuideModal({
     <AppDialog
       visible={visible}
       onRequestClose={onRequestClose}
-      accentColor={GRAMMAR_ACCENT.base}
+      accentColor={GV.action}
       animationType="fade"
       accessibilityLabel={translate(`Explication de la leçon ${title}`)}
       maxWidth={920}
@@ -282,9 +281,9 @@ export function GrammarLessonGuideModal({
           <LinearGradient
             pointerEvents="none"
             colors={[
-              GRAMMAR_ACCENT.surfaceStrong,
-              GRAMMAR_ACCENT.decorative,
-              "transparent",
+              "#302A45",
+              "#20243D",
+              GV.bg,
             ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 0.78, y: 1 }}
@@ -300,8 +299,8 @@ export function GrammarLessonGuideModal({
               },
             ]}
           >
-            <View style={styles.heroOrbLarge} />
-            <View style={styles.heroOrbSmall} />
+            <LinearGradient colors={["rgba(230,156,207,0.12)", "transparent", "rgba(116,221,238,0.05)"]}
+              start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
           </Animated.View>
 
           <View style={styles.headerTopRow}>
@@ -517,7 +516,8 @@ export function GrammarLessonGuideModal({
               label="Accéder aux exercices"
               accessibilityHint={translate("Ferme l’explication et ouvre les exercices de cette leçon")}
               size={layout.isVeryShortHeight || (isQuickGuide && layout.isShortHeight) ? "regular" : "large"}
-              accentColor={GRAMMAR_ACCENT.base}
+              accentColor={GV.action}
+              labelColor={GV.bg}
               onPress={onAccessExercises}
               style={styles.exerciseButton}
             />
@@ -530,8 +530,9 @@ export function GrammarLessonGuideModal({
 
 const styles = StyleSheet.create({
   modalCard: {
-    borderColor: GRAMMAR_ACCENT.cardBorder,
-    backgroundColor: "rgba(5,7,13,0.985)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: GV.bg,
     ...Platform.select({
       web: { boxShadow: "0 24px 38px rgba(0,0,0,0.48)" },
       default: {
@@ -590,29 +591,6 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
 
-  heroOrbLarge: {
-    position: "absolute",
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    right: -112,
-    top: -138,
-    borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.cardBorder,
-    backgroundColor: GRAMMAR_ACCENT.decorative,
-  },
-
-  heroOrbSmall: {
-    position: "absolute",
-    width: 92,
-    height: 92,
-    borderRadius: 46,
-    right: 76,
-    top: 62,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
-  },
-
   headerTopRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -645,20 +623,20 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: GRAMMAR_ACCENT.base,
+    backgroundColor: GV.pink,
   },
 
   accentText: {
-    color: GRAMMAR_ACCENT.base,
+    color: GV.action,
   },
 
   closeButton: {
     width: 42,
     height: 42,
-    borderRadius: 21,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: "rgba(2,3,6,0.38)",
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: "rgba(118,116,161,0.20)",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -695,7 +673,7 @@ const styles = StyleSheet.create({
   goalRail: {
     width: 2,
     borderRadius: 2,
-    backgroundColor: GRAMMAR_ACCENT.mutedText,
+    backgroundColor: GV.cyan,
   },
 
   goalCopy: {
@@ -737,7 +715,8 @@ const styles = StyleSheet.create({
   exerciseFooter: {
     flexShrink: 0,
     borderTopWidth: 1,
-    borderTopColor: GRAMMAR_ACCENT.cardBorder,
+    borderTopColor: GV.line,
+    backgroundColor: GV.bg,
     paddingHorizontal: 22,
     paddingVertical: 16,
     gap: 14,
@@ -806,11 +785,11 @@ const styles = StyleSheet.create({
   },
 
   exerciseButton: {
-    borderRadius: 18,
+    borderRadius: 22,
     ...Platform.select({
-      web: { boxShadow: `0 10px 18px ${GRAMMAR_ACCENT.base}38` },
+      web: { boxShadow: `0 10px 18px ${GV.action}38` },
       default: {
-        shadowColor: GRAMMAR_ACCENT.base,
+        shadowColor: GV.action,
         shadowOffset: { width: 0, height: 10 },
         shadowOpacity: 0.22,
         shadowRadius: 18,
