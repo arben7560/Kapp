@@ -1,3 +1,4 @@
+import { returnTo } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import type { ScrollViewInstance } from "react-native";
@@ -675,7 +676,7 @@ export default function GrammarLessonScreen() {
           <AppText variant="sectionTitle">Cette leçon n’existe pas.</AppText>
           <PrimaryButton
             label="RETOUR AU PARCOURS"
-            onPress={() => router.replace("/grammar" as never)}
+            onPress={() => returnTo("/(tabs)/grammar")}
           />
         </View>
       </SafeAreaView>
@@ -702,7 +703,7 @@ export default function GrammarLessonScreen() {
             <View style={styles.navRow}>
               <View style={styles.brandGroup}>
                 <Pressable accessibilityRole="button" accessibilityLabel={translate("Retour au parcours Grammaire")} hitSlop={8}
-                  onPress={() => router.canGoBack() ? router.back() : router.replace("/(tabs)")}
+                  onPress={() => returnTo("/(tabs)/grammar")}
                   style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
                   <ChevronLeft size={24} strokeWidth={2} color={GV.text} />
                 </Pressable>
@@ -1558,7 +1559,7 @@ function LessonResult({
           />
         ) : null}
         <Pressable
-          onPress={() => router.replace("/grammar" as never)}
+          onPress={() => returnTo("/(tabs)/grammar")}
           style={styles.textButton}
         >
           <AppText variant="button" tone="muted">
@@ -1585,7 +1586,7 @@ function LockedLesson({ stageId }: { stageId: GrammarStageId }) {
       </AppText>
       <PrimaryButton
         label="VOIR LE PARCOURS"
-        onPress={() => router.replace("/grammar" as never)}
+        onPress={() => returnTo("/(tabs)/grammar")}
       />
     </View>
   );
