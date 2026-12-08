@@ -83,7 +83,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     hangulContentText(i18n, "question", [module.id, activeScene.id, questionId], field, original);
 
   const { progress, updateHangulProgress, complete } = useStore();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const isLandscape = width > height;
   const responsive = useResponsiveLayout({
     maxWidth: isLandscape ? 1120 : 920,
@@ -91,17 +91,16 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const discoveryGridGap = 14;
   const discoveryMinCardWidth = 220;
   const safeContentWidth = responsive.safeContentWidth;
-  const landscapeDiscoveryColumns = isLandscape
+  const discoveryColumns = (isLandscape || responsive.isTablet || responsive.isDesktop) && fontScale <= 1.3
     ? responsive.getColumns({
         minColumnWidth: discoveryMinCardWidth,
-        maxColumns: 3,
+        maxColumns: isLandscape ? 3 : 2,
         gap: discoveryGridGap,
       })
     : 1;
-  const landscapeCardWidth =
-    isLandscape && landscapeDiscoveryColumns > 1
-      ? responsive.getGridItemWidth(landscapeDiscoveryColumns, discoveryGridGap)
-      : "100%";
+  const discoveryCardWidth = discoveryColumns > 1
+    ? responsive.getGridItemWidth(discoveryColumns, discoveryGridGap)
+    : "100%";
   const batchimHighlightValuesRef = React.useRef<Record<string, Animated.Value[]>>({});
   const activeBatchimHighlightRef = React.useRef<{ cardId: string; index: number } | null>(null);
   const highlightBatchimSegment = React.useCallback((cardId: string, index: number | null) => {
@@ -202,8 +201,8 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const teacherFeedback = currentQuestion
     ? l(`feedback.${currentQuestion.type}.${isCurrentAnswerCorrect ? "correct" : "incorrect"}` as HangulUiKey)
     : "";
-  const useCompactOptions = (currentQuestion?.options.length ?? 0) > 4;
-  const useLandscapeQuizLayout = isLandscape && safeContentWidth >= 680;
+  const useCompactOptions = (currentQuestion?.options.length ?? 0) > 4 && fontScale <= 1.3 && safeContentWidth >= 280;
+  const useLandscapeQuizLayout = isLandscape && safeContentWidth >= 680 && fontScale <= 1.3;
   const useLandscapeQuizOptionGrid =
     useLandscapeQuizLayout &&
     !currentQuestion?.options.some((option) => !!option.audio);
@@ -473,6 +472,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     return (
       <HangulLessonBackground>
       <SafeAreaView style={styles.safe}>
+          <ScrollView contentContainerStyle={styles.gateScroll} showsVerticalScrollIndicator={false}>
           <View
             style={[
               styles.gateFrame,
@@ -483,6 +483,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               },
             ]}
           >
+            <View style={styles.gateHeader}><HangulLessonBrand /></View>
             <View
               style={[styles.gateCard, isLandscape && styles.gateCardLandscape]}
             >
@@ -535,6 +536,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               </Pressable>
             </View>
           </View>
+          </ScrollView>
         </SafeAreaView>
     </HangulLessonBackground>
     );
@@ -920,11 +922,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                     onPress={() => discover(item.id, item.audio)}
                     style={({ pressed }) => [
                       styles.cardPressable,
-                      isLandscape && {
-                        width: landscapeCardWidth,
-                        flexBasis: "auto",
-                        flexGrow: 0,
-                      },
+                      { width: discoveryCardWidth, flexBasis: "auto", flexGrow: 0 },
                       pressed && styles.pressablePressed,
                     ]}
                   >
@@ -1597,7 +1595,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   headerSide: { flexShrink: 0, alignItems: "flex-start" },
-  headerSideRight: { flexShrink: 1, alignItems: "flex-end", maxWidth: "100%" },
+  headerSideRight: { flexShrink: 0, alignItems: "flex-end", maxWidth: "100%" },
   helpToggle: {
     minHeight: 38,
     flexDirection: "row",
@@ -1625,7 +1623,7 @@ const styles = StyleSheet.create({
     backgroundColor: HANGUL_ACCENT,
 
   },
-  helpText: { color: "rgba(241,245,249,0.66)" },
+  helpText: { color: "rgba(241,245,249,0.80)", flexShrink: 1 },
   helpTextActive: { color: "rgba(103,232,249,0.88)" },
   hero: { paddingHorizontal: 2, marginBottom: 20 },
   heroLandscape: { marginBottom: 8, paddingHorizontal: 0 },
@@ -1642,7 +1640,7 @@ const styles = StyleSheet.create({
     marginRight: 9,
     backgroundColor: HV.pink,
   },
-  heroEyebrow: { color: HV.text, letterSpacing: 1.3 },
+  heroEyebrow: { color: HV.text, letterSpacing: 1.3, flexShrink: 1 },
   heroTitle: { color: TXT, maxWidth: 700 },
   heroSubtitle: { marginTop: 8, maxWidth: 600, color: MUTED },
   heroSubtitleLandscape: { marginTop: 0, maxWidth: 760 },
@@ -1855,10 +1853,11 @@ const styles = StyleSheet.create({
   sectionEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 9 },
   sectionMarker: { width: 3, height: 18, borderRadius: 2, backgroundColor: HV.cyan },
   sectionHeaderLandscape: { marginTop: 16, marginBottom: 10 },
-  sectionEyebrow: { color: HV.text, letterSpacing: 1.15 },
+  sectionEyebrow: { color: HV.text, letterSpacing: 1.15, flexShrink: 1 },
   sectionSubtitle: { marginTop: 3, color: HV.muted },
   sectionLineWrap: {
     flex: 1,
+    minWidth: 0,
     height: 10,
     justifyContent: "center",
     marginBottom: 2,
@@ -1873,9 +1872,9 @@ const styles = StyleSheet.create({
     opacity: 0.82,
   },
   sectionCount: { color: "rgba(241,245,249,0.86)", marginBottom: 1 },
-  cardGrid: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
+  cardGrid: { flexDirection: "row", flexWrap: "wrap", gap: 14, alignItems: "stretch" },
   cardGridLandscape: { alignItems: "stretch" },
-  cardPressable: { flexGrow: 1, flexBasis: 280, minWidth: 0 },
+  cardPressable: { minWidth: 0 },
   card: {
     minHeight: 168,
     padding: 18,
@@ -2024,9 +2023,11 @@ const styles = StyleSheet.create({
     borderColor: "rgba(74,222,128,0.20)",
     backgroundColor: "rgba(5,25,17,0.70)",
   },
+  gateScroll: { flexGrow: 1, paddingVertical: 12 },
+  gateHeader: { marginBottom: 20 },
   gateFrame: {
     width: "100%",
-    flex: 1,
+    flexGrow: 1,
     alignSelf: "center",
     justifyContent: "center",
   },
