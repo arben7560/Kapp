@@ -24,7 +24,8 @@ import { usePaywall } from "../../../lib/paywall/PaywallProvider";
 import { premiumRoute } from "../../../lib/paywall/purchaseIntent";
 import { useVocabularyText } from "../../../lib/i18n/VocabularyTextContext.ts";
 
-const BACKGROUND_SOURCE = require("../../../assets/images/vocabulaire.jpg");
+const MOBILE_BACKGROUND_SOURCE = require("../../../assets/images/vocabulaire-mobile.png");
+const TABLET_BACKGROUND_SOURCE = require("../../../assets/images/vocabulaire-tablette.png");
 const WHITE = "#F7F6FD";
 const MUTED = "rgba(232,232,246,0.82)";
 const CYAN = "#74DDEE";
@@ -210,7 +211,7 @@ export default function VocabHub() {
 
   return (
     <View style={styles.safe}>
-      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
+      <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
         <LinearGradient
           colors={["rgba(14,17,37,0.46)", "rgba(18,19,43,0.66)", "rgba(14,17,37,0.94)"]}
           locations={[0, 0.43, 1]}
