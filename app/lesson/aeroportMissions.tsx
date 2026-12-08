@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
 import { LinearGradient } from "expo-linear-gradient";
@@ -74,12 +75,7 @@ function AeroportMissionsContent() {
   const [section, setSection] = React.useState<ImmersionSection>("missions");
 
   const handleBack = React.useCallback(() => {
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)");
+    backOrReplace("/(tabs)/speak");
   }, []);
 
   const openMission = (mission: AeroportMission) => {
