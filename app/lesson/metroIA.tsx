@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
@@ -953,12 +954,7 @@ function MetroIaContent() {
       choiceTransitionTimerRef.current = null;
     }
     transitionLockRef.current = false;
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)");
+    backOrReplace("/(tabs)/speak");
   }, [cancelSpeechRecognition]);
 
   const handleOpenVocabulary = useCallback(() => {
