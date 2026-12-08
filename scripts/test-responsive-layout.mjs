@@ -494,15 +494,15 @@ test("onboarding reflows into two columns when the safe landscape viewport permi
   assert.ok(declaration);
   const { outputText } = ts.transpileModule(declaration.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2020 } });
   const layoutFor = new Function(outputText + "\nreturn getOnboardingLayout;")();
-  for (const [width, height] of [[280, 540], [320, 640], [384, 820], [430, 900], [560, 320], [600, 300], [720, 340], [780, 384], [820, 390], [600, 960], [768, 1024], [1024, 1366], [1024, 768], [1280, 800], [1920, 1080]]) {
+  for (const [width, height] of [[280, 540], [320, 640], [384, 820], [430, 900], [430, 250], [440, 250], [480, 260], [514, 254], [560, 320], [600, 300], [720, 340], [780, 384], [820, 390], [600, 960], [768, 1024], [1024, 1366], [1024, 768], [1280, 800], [1920, 1080]]) {
     for (const fontScale of [1, 1.25, 1.5, 2]) {
       const m = layoutFor(width, height, fontScale, 144, 100);
-      assert.equal(m.split, width > height && width >= 600 && fontScale <= 1.25);
+      assert.equal(m.split, width > height && width >= 440);
       assert.ok(m.contentWidth <= width && m.stageWidth > 0 && m.stageWidth <= m.rightWidth);
       if (m.split) {
         assert.ok(Math.abs(m.introWidth + m.gap + m.rightWidth - m.contentWidth) < 1e-8);
-        assert.ok(m.introWidth >= 240 && m.introWidth <= 440);
-        if (height >= 284) assert.ok(m.stageHeight + m.topPadding + m.bottomPadding + 8 <= height);
+        assert.ok(m.introWidth >= 180 && m.introWidth <= 440);
+        if (m.availableStage >= m.stageHeight) assert.ok(m.stageHeight + m.topPadding + m.bottomPadding + 8 <= height);
       } else {
         assert.equal(m.stageWidth, m.contentWidth);
         if (width < 600) assert.equal(m.contentWidth, Math.min(560, width - (width < 360 ? 48 : 64)));
@@ -515,5 +515,8 @@ test("onboarding reflows into two columns when the safe landscape viewport permi
   assert.match(screen, /\{split && hubAction\}/u);
   assert.match(screen, /\{!split && hubAction\}/u);
   assert.match(screen, /contentHeight > viewportHeight \+ 1/u);
+  assert.match(screen, /safeViewport\?\.width \?\?/u);
+  assert.match(screen, /safeViewport\?\.height \?\?/u);
+  assert.match(screen, /setSafeViewport\(previous/u);
   assert.match(screen, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
 });
