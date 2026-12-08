@@ -1,3 +1,4 @@
+import { backOrReplace } from "../lib/backNavigation";
 import React from "react";
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
@@ -18,7 +19,7 @@ function ProgressionContent() {
   const responsive = useResponsiveLayout({ maxWidth: 720 });
   const translate = useVocabularyText();
   const data = getHubProgress(progress);
-  const back = () => { if (router.canGoBack()) router.back(); else router.replace("/(tabs)"); };
+  const back = () => backOrReplace();
   const renderRow = (row: { title: string; accent: string; completed: number; total: number }, onPress: () => void) => {
     const ratio = row.total ? Math.min(1, row.completed / row.total) : 0;
     return (
