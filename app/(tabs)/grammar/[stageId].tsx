@@ -1,21 +1,25 @@
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import type { ScrollViewInstance } from "react-native";
-import { BlurView } from "expo-blur";
+import { Image as ExpoImage } from "expo-image";
+import { ChevronLeft } from "lucide-react-native";
+import { GRAMMAR_MOBILE_BACKGROUND, GRAMMAR_TABLET_BACKGROUND } from "../../../constants/grammar-backgrounds";
+import { grammarVisual as GV, grammarLessonAccent as GRAMMAR_ACCENT } from "../../../components/grammar/grammarVisualTheme";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-    Pressable,
+  Image,
+  Pressable,
   ScrollView,
   StyleSheet,
   Vibration,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { QuestionDisplay } from "../../../components/grammar/QuestionDisplay";
-import { AppBackButton } from "../../../components/ui/app-back-button";
 
 import { useStore } from "../../../_store";
 import { AppText } from "../../../components/app-text";
@@ -27,7 +31,7 @@ import { getJapaneseGrammarVocabulary } from "../../../data/localized/grammarVoc
 import { useGrammarModalLayout } from "../../../components/grammar/useGrammarModalLayout";
 import { StatusBadge } from "../../../components/ui/status-badge";
 import { ABSOLUTE_FILL } from "../../../constants/layout";
-import { HubModuleAccents, SeoulMidnightGlass } from "../../../constants/theme";
+import { SeoulMidnightGlass } from "../../../constants/theme";
 import {
   CONTENT_REFS,
   GRAMMAR_CONCEPTS,
@@ -61,8 +65,6 @@ import { usePaywall } from "../../../lib/paywall/PaywallProvider";
 import { premiumRoute } from "../../../lib/paywall/purchaseIntent";
 import { buildProgressId } from "../../../lib/progressIds";
 
-const BACKGROUND_SOURCE = require("../../../assets/images/vowelbasic.jpg");
-const GRAMMAR_ACCENT = HubModuleAccents.grammar;
 const SUCCESS = "#86EFAC";
 const ERROR = "#FDA4AF";
 const COLORS = SeoulMidnightGlass.colors;
@@ -419,6 +421,13 @@ export default function GrammarLessonScreen() {
     usePaywall();
   const { completeDailyActivity } = useDailyStreak();
   const responsive = useResponsiveLayout({ maxWidth: 900 });
+  const { width, height, fontScale } = useWindowDimensions();
+  const landscape = width > height;
+  const backgroundSource = responsive.isTablet || responsive.isDesktop || landscape ? GRAMMAR_TABLET_BACKGROUND : GRAMMAR_MOBILE_BACKGROUND;
+  const artwork = Image.resolveAssetSource(backgroundSource);
+  const artworkRatio = artwork?.width && artwork.height ? artwork.width / artwork.height : 9 / 16;
+  const artworkWidth = Math.min(width, height * artworkRatio / (landscape ? 0.48 : 0.90));
+  const artworkHeight = artworkWidth / artworkRatio;
   const completionInFlight = React.useRef(new Set<string>());
   const scrollRef = React.useRef<ScrollViewInstance>(null);
   const [dismissedTheoryStageId, setDismissedTheoryStageId] =
@@ -642,7 +651,7 @@ export default function GrammarLessonScreen() {
       return (
         <PracticePanel
           session={session}
-          useWideOptions={responsive.safeContentWidth >= 700}
+          useWideOptions={responsive.safeContentWidth >= 700 && fontScale <= 1.3}
           onAnswer={chooseAnswer}
           onDraft={updateDraft}
           onContinue={continuePractice}
@@ -674,36 +683,34 @@ export default function GrammarLessonScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView
-        ref={scrollRef}
-        style={styles.background}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scroll}
-      >
-        <ResponsiveImmersiveBackground
-          source={BACKGROUND_SOURCE}
-          style={[
-            styles.backgroundContent,
-            { paddingHorizontal: responsive.horizontalPadding },
-          ]}
-          resizeMode="cover"
-        >
-          <BlurView
-            intensity={84}
-            tint="dark"
-            style={styles.backgroundBlur}
-            pointerEvents="none"
-          />
-          <LinearGradient
-            colors={["rgba(2,3,6,0.55)", "rgba(2,3,6,0.94)", "#020306"]}
-            style={ABSOLUTE_FILL}
-            pointerEvents="none"
-          />
+    <View style={styles.safe}>
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {artworkWidth < width - 1 && <ResponsiveImmersiveBackground source={backgroundSource} resizeMode="cover"
+          blurRadius={18} style={StyleSheet.absoluteFill} imageStyle={{ opacity: 0.18 }} />}
+        <View style={[styles.artworkFrame, { width: artworkWidth, height: artworkHeight }]}>
+          <ExpoImage source={backgroundSource} contentFit="contain" contentPosition="top center"
+            cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={["transparent", "rgba(14,17,37,0.38)", GV.bg]} locations={[0, 0.58, 1]} style={StyleSheet.absoluteFill} />
+        </View>
+        <LinearGradient colors={["rgba(14,17,37,0.54)", "rgba(18,19,43,0.74)", GV.bg]}
+          locations={[0, 0.48, 1]} style={StyleSheet.absoluteFill} />
+      </View>
+      <SafeAreaView style={styles.safeArea}>
+      <ScrollView ref={scrollRef} style={styles.background} showsVerticalScrollIndicator={false}
+        contentContainerStyle={[styles.scroll, styles.backgroundContent, { paddingHorizontal: responsive.horizontalPadding }]}>
           <View style={[styles.frame, { maxWidth: responsive.maxWidth }]}>
             <View style={styles.navRow}>
-              <View style={styles.backButton}>
-                <AppBackButton accessibilityLabel={translate("Retour au parcours Grammaire")} />
+              <View style={styles.brandGroup}>
+                <Pressable accessibilityRole="button" accessibilityLabel={translate("Retour au parcours Grammaire")} hitSlop={8}
+                  onPress={() => router.canGoBack() ? router.back() : router.replace("/(tabs)")}
+                  style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+                  <ChevronLeft size={24} strokeWidth={2} color={GV.text} />
+                </Pressable>
+                <View style={styles.brandIcon}>
+                  <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
+                  <AppText variant="symbol" style={styles.white}>K</AppText>
+                </View>
+                <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
               </View>
               <AppText variant="caption" tone="soft">
                 {stage.number} / {GRAMMAR_STAGE_IDS.length}
@@ -726,15 +733,16 @@ export default function GrammarLessonScreen() {
               </View>
               <AppText
                 accessibilityRole="header"
-                variant={responsive.isCompact ? "featureTitle" : "screenTitle"}
+                variant={responsive.isCompact ? "welcomeTitleCompact" : "welcomeTitle"}
+                style={styles.white}
               >
                 {stage.title}
               </AppText>
-              <AppText variant="subtitle" tone="muted">
+              <AppText variant="bodySecondary" style={styles.muted}>
                 {stage.communicativeGoal}
               </AppText>
               <View style={styles.headerProgressTrack}>
-                <View
+                <LinearGradient colors={["#A58DDF", GV.action]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                   style={[
                     styles.headerProgressFill,
                     {
@@ -747,7 +755,6 @@ export default function GrammarLessonScreen() {
 
             {renderContent()}
           </View>
-        </ResponsiveImmersiveBackground>
       </ScrollView>
 
       <GrammarLessonGuideModal
@@ -766,7 +773,8 @@ export default function GrammarLessonScreen() {
           />
         ) : null}
       </GrammarLessonGuideModal>
-    </SafeAreaView>
+      </SafeAreaView>
+    </View>
   );
 }
 
@@ -820,7 +828,7 @@ function GrammarLessonTheory({
             {isGeneralReview ? "REPÈRES DE RÉVISION" : "LA RÈGLE"}
           </AppText>
           {isGeneralReview ? (
-            <BlurView intensity={50} tint="dark" style={styles.ruleCard}>
+            <View style={styles.ruleCard}>
               <LinearGradient
                 colors={[
                   GRAMMAR_ACCENT.surfaceStrong,
@@ -835,13 +843,11 @@ function GrammarLessonTheory({
                 Repère la particule ou la terminaison utile, vérifie sa place,
                 puis lis la phrase entière avant de répondre.
               </AppText>
-            </BlurView>
+            </View>
           ) : (
             concepts.map((concept) => (
-              <BlurView
+              <View
                 key={concept.id}
-                intensity={50}
-                tint="dark"
                 style={styles.ruleCard}
               >
                 <LinearGradient
@@ -876,7 +882,7 @@ function GrammarLessonTheory({
                     ? "À comprendre et à utiliser"
                     : "À reconnaître"}
                 </AppText>
-              </BlurView>
+              </View>
             ))
           )}
         </View>
@@ -891,10 +897,8 @@ function GrammarLessonTheory({
             EXEMPLES
           </AppText>
           {stage.canonicalExamples.map((example, index) => (
-            <BlurView
+            <View
               key={`${example.korean}-${index}`}
-              intensity={46}
-              tint="dark"
               style={styles.exampleCard}
             >
               <AppText
@@ -913,7 +917,7 @@ function GrammarLessonTheory({
               {example.note ? (
                 <EditorialNote note={example.note} boxed />
               ) : null}
-            </BlurView>
+            </View>
           ))}
           {!isGeneralReview
             ? detailExamples.map((example, index) => (
@@ -1003,7 +1007,7 @@ function LessonOverview({
 }) {
   const translate = useVocabularyText();
   return (
-    <BlurView intensity={55} tint="dark" style={styles.practiceLaunchCard}>
+    <View style={styles.practiceLaunchCard}>
       <LinearGradient
         colors={[GRAMMAR_ACCENT.surfaceStrong, "rgba(255,255,255,0.02)"]}
         style={ABSOLUTE_FILL}
@@ -1043,7 +1047,7 @@ function LessonOverview({
       ) : (
         <PrimaryButton label="OUVRIR L’EXPLICATION" onPress={onOpenExplanation} />
       )}
-    </BlurView>
+    </View>
   );
 }
 
@@ -1102,7 +1106,7 @@ function PracticePanel({
         </View>
       </View>
       <View style={styles.exerciseProgressTrack}>
-        <View
+        <LinearGradient colors={["#A58DDF", GV.action]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
           style={[
             styles.exerciseProgressFill,
             {
@@ -1112,9 +1116,7 @@ function PracticePanel({
         />
       </View>
 
-      <BlurView
-        intensity={58}
-        tint="dark"
+      <View
         style={[
           styles.questionCard,
           question.stageId === "sentence-structure" && styles.questionCardStageOne,
@@ -1134,6 +1136,8 @@ function PracticePanel({
           GRAMMAR_STAGE_IDS.slice(14, 40).includes(question.stageId) && styles.questionCardStageFourteen,
         ]}
       >
+        <LinearGradient colors={GV.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill} pointerEvents="none" />
         {question.exerciseGroup ? (
           <AppText variant="sectionLabel" style={styles.accentText}>
             {exerciseGroupLabel(question.exerciseGroup)}
@@ -1166,7 +1170,7 @@ function PracticePanel({
             }
           />
         ) : null}
-      </BlurView>
+      </View>
 
       {question.kind === "order" ? (
         <OrderAnswer
@@ -1328,9 +1332,7 @@ function FeedbackCard({
       : getGrammarIncorrectFeedback(question, response.answer);
 
   return (
-    <BlurView
-      intensity={58}
-      tint="dark"
+    <View
       style={[
         styles.feedbackCard,
         response.correct ? styles.feedbackCorrect : styles.feedbackWrong,
@@ -1398,7 +1400,7 @@ function FeedbackCard({
         label={isLast ? "VOIR MON BILAN" : "CONTINUER"}
         onPress={onContinue}
       />
-    </BlurView>
+    </View>
   );
 }
 
@@ -1430,9 +1432,7 @@ function LessonResult({
 
   return (
     <View style={styles.resultStack}>
-      <BlurView
-        intensity={62}
-        tint="dark"
+      <View
         style={[
           styles.resultCard,
           passed ? styles.resultPassed : styles.resultRetry,
@@ -1471,7 +1471,7 @@ function LessonResult({
           <Metric value={`${wrongResponses.length}`} label="POINTS À REVOIR" />
           <Metric value={`${session.attemptNumber}`} label="TENTATIVE" />
         </View>
-      </BlurView>
+      </View>
 
       {hasFamilyScores ? (
         <View style={styles.reviewBox}>
@@ -1573,7 +1573,7 @@ function LessonResult({
 function LockedLesson({ stageId }: { stageId: GrammarStageId }) {
   const stage = GRAMMAR_STAGE_BY_ID[stageId];
   return (
-    <BlurView intensity={58} tint="dark" style={styles.lockedCard}>
+    <View style={styles.lockedCard}>
       <AppText variant="sectionLabel" tone="soft">
         ÉTAPE VERROUILLÉE
       </AppText>
@@ -1587,16 +1587,14 @@ function LockedLesson({ stageId }: { stageId: GrammarStageId }) {
         label="VOIR LE PARCOURS"
         onPress={() => router.replace("/grammar" as never)}
       />
-    </BlurView>
+    </View>
   );
 }
 
 function PremiumLockedLesson({ stageId }: { stageId: GrammarStageId }) {
   const stage = GRAMMAR_STAGE_BY_ID[stageId];
   return (
-    <BlurView
-      intensity={58}
-      tint="dark"
+    <View
       style={[styles.lockedCard, styles.premiumLockedCard]}
     >
       <EntitlementBadge requiresPremium hasPremiumAccess={false} />
@@ -1609,7 +1607,7 @@ function PremiumLockedLesson({ stageId }: { stageId: GrammarStageId }) {
         onPress={() => router.replace(premiumRoute(`/grammar/${stage.id}`))}
         premium
       />
-    </BlurView>
+    </View>
   );
 }
 
@@ -1710,9 +1708,12 @@ function exerciseGroupLabel(
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: COLORS.bgDeep },
-  background: { flex: 1, backgroundColor: COLORS.bgDeep },
-  backgroundBlur: { ...ABSOLUTE_FILL },
+  safe: { flex: 1, backgroundColor: GV.bg, overflow: "hidden" },
+  safeArea: { flex: 1 },
+  background: { flex: 1 },
+  artworkFrame: { position: "absolute", top: 0, alignSelf: "center", overflow: "hidden" },
+  white: { color: GV.text },
+  muted: { color: GV.muted },
   scroll: { flexGrow: 1 },
   backgroundContent: {
     flexGrow: 1,
@@ -1735,7 +1736,9 @@ const styles = StyleSheet.create({
     gap: 12,
     marginBottom: 24,
   },
-  backButton: { flexDirection: "row", alignItems: "center", gap: 8 },
+  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
+  backButton: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
+  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   lessonHeader: { gap: 7, marginBottom: 26 },
   lessonMetaRow: {
     flexDirection: "row",
@@ -1744,7 +1747,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
   },
-  accentText: { color: GRAMMAR_ACCENT.base },
+  accentText: { color: GV.lilac },
   premiumText: { color: COLORS.premiumGold },
   successText: { color: SUCCESS },
   errorText: { color: ERROR },
@@ -1758,7 +1761,7 @@ const styles = StyleSheet.create({
   },
   headerProgressFill: {
     height: "100%",
-    backgroundColor: GRAMMAR_ACCENT.base,
+    backgroundColor: GV.pink,
     borderRadius: 999,
   },
   contentStack: { gap: 22 },
@@ -1767,6 +1770,7 @@ const styles = StyleSheet.create({
   explanationColumn: { gap: 10 },
   explanationColumnTablet: { flex: 1 },
   ruleCard: {
+    backgroundColor: GV.surface,
     borderRadius: 22,
     borderWidth: 1,
     borderColor: GRAMMAR_ACCENT.featuredShadow,
@@ -1777,9 +1781,10 @@ const styles = StyleSheet.create({
   ruleParts: { gap: 10 },
   rulePart: { gap: 3, paddingTop: 2 },
   exampleCard: {
+    backgroundColor: GV.surface,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
+    borderColor: GV.border,
     padding: 18,
     gap: 7,
     overflow: "hidden",
@@ -1819,6 +1824,7 @@ const styles = StyleSheet.create({
   },
   advancedLockedCopy: { flex: 1, minWidth: 0, gap: 3 },
   practiceLaunchCard: {
+    backgroundColor: GV.surface,
     borderRadius: 24,
     borderWidth: 1,
     borderColor: GRAMMAR_ACCENT.cardBorder,
@@ -1935,10 +1941,11 @@ const styles = StyleSheet.create({
   },
   questionCard: {
     minHeight: 190,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.selectedShadow,
-    padding: 22,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: GV.surface,
+    padding: 20,
     justifyContent: "center",
     gap: 12,
     overflow: "hidden",
@@ -1949,9 +1956,9 @@ const styles = StyleSheet.create({
   optionButton: {
     minHeight: 62,
     borderRadius: 18,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.13)",
-    backgroundColor: "rgba(255,255,255,0.045)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.cyanBorder,
+    backgroundColor: GV.surface,
     alignItems: "center",
     justifyContent: "center",
     padding: 14,
@@ -1959,11 +1966,11 @@ const styles = StyleSheet.create({
   optionButtonTablet: { width: "49%", flexGrow: 1 },
   optionCorrect: {
     borderColor: "rgba(134,239,172,0.7)",
-    backgroundColor: "rgba(134,239,172,0.12)",
+    backgroundColor: "#203D3A",
   },
   optionWrong: {
     borderColor: "rgba(253,164,175,0.7)",
-    backgroundColor: "rgba(253,164,175,0.1)",
+    backgroundColor: "#412B3E",
   },
   orderStack: { gap: 12 },
   orderAnswerZone: {
@@ -1996,6 +2003,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
   },
   feedbackCard: {
+    backgroundColor: GV.surface,
     borderRadius: 24,
     borderWidth: 1,
     padding: 20,
@@ -2012,8 +2020,9 @@ const styles = StyleSheet.create({
   },
   resultStack: { gap: 18 },
   resultCard: {
-    borderRadius: 28,
-    borderWidth: 1,
+    backgroundColor: GV.surface,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
     padding: 24,
     gap: 10,
     overflow: "hidden",
@@ -2044,9 +2053,10 @@ const styles = StyleSheet.create({
   },
   resultActions: { gap: 10 },
   lockedCard: {
+    backgroundColor: GV.surface,
     borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)",
+    borderColor: GV.border,
     padding: 22,
     gap: 12,
     overflow: "hidden",
@@ -2057,21 +2067,22 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     minHeight: 52,
-    borderRadius: 16,
-    backgroundColor: GRAMMAR_ACCENT.base,
+    borderRadius: 22,
+    backgroundColor: GV.action,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 18,
     marginTop: 6,
   },
-  primaryButtonText: { color: COLORS.bgDeep },
+  primaryButtonText: { color: GV.bg },
   primaryButtonPremium: { backgroundColor: COLORS.premiumGold },
   primaryButtonPremiumText: { color: COLORS.premiumInk },
   secondaryButton: {
     minHeight: 52,
-    borderRadius: 16,
-    borderWidth: 1,
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GRAMMAR_ACCENT.featuredBorder,
+    backgroundColor: GV.surface,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 18,
