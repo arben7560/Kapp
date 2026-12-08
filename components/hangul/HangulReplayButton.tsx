@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { hangulUiText } from "../../lib/i18n/hangulDisplay";
 
@@ -24,23 +24,12 @@ export function HangulReplayButton({
         styles.button,
         {
           borderColor: `${accent}70`,
-          backgroundColor: `${accent}12`,
-          shadowColor: accent,
+          backgroundColor: `${accent}19`,
         },
         pressed && styles.pressed,
       ]}
     >
-      <View
-        style={[
-          styles.iconWell,
-          {
-            borderColor: `${accent}55`,
-            backgroundColor: `${accent}20`,
-          },
-        ]}
-      >
-        <Ionicons name="volume-high" size={17} color={accent} />
-      </View>
+      <Ionicons name="volume-high" size={17} color={accent} />
       <AppText script={uiScript} variant="caption" style={styles.label}>
         {hangulUiText(i18n, "replay.label")}
       </AppText>
@@ -55,22 +44,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 9,
     borderRadius: 999,
-    borderWidth: 1,
-    paddingLeft: 5,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingLeft: 12,
     paddingRight: 14,
     paddingVertical: 5,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.18,
-    shadowRadius: 12,
-    elevation: 2,
-  },
-  iconWell: {
-    width: 34,
-    height: 34,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 17,
-    borderWidth: 1,
   },
   label: {
     color: "rgba(255,255,255,0.94)",
