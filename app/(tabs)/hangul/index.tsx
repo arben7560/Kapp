@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -272,10 +273,7 @@ export default function HangulHub() {
   const ringSize = responsive.isCompact ? 72 : 80;
   const ringLength = 2 * Math.PI * 28;
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const back = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const back = () => backOrReplace();
 
   return (
     <View style={styles.safe}>
