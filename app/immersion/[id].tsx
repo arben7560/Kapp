@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
@@ -228,12 +229,7 @@ export default function ImmersionScene() {
   const handleExit = React.useCallback(() => {
     if (exitLockRef.current) return;
     exitLockRef.current = true;
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)/immersion");
+    backOrReplace("/(tabs)/immersion");
   }, []);
 
   if (!scene) {
