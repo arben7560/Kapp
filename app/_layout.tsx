@@ -25,6 +25,7 @@ import {
 } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React from "react";
+import { APP_STACK_OPTIONS, ONBOARDING_FADE_MS } from "../constants/navigation";
 import { StoreProvider } from "../_store";
 import { AppTextProvider } from "../components/app-text";
 import { OAuthNavigationDiagnostics } from "../components/debug/OAuthNavigationDiagnostics";
@@ -235,27 +236,22 @@ export default function RootLayout() {
                         <InitialOnboardingRoute />
 
                         <Stack
-                          screenOptions={{
-                            headerShown: false,
-                            contentStyle: {
-                              backgroundColor: "#000000",
-                            },
-                            animation: "fade",
-                            animationDuration: 220,
-                          }}
+                          screenOptions={{ ...APP_STACK_OPTIONS, contentStyle: { backgroundColor: "#000000" } }}
                         >
                           <Stack.Screen
                             name="index"
                             options={{
                               animation: "fade",
-                              animationDuration: 420,
+                              animationDuration: ONBOARDING_FADE_MS,
+                              animationTypeForReplace: "push",
                             }}
                           />
                           <Stack.Screen
                             name="onboarding"
                             options={{
                               animation: "fade",
-                              animationDuration: 420,
+                              animationDuration: ONBOARDING_FADE_MS,
+                              animationTypeForReplace: "push",
                             }}
                           />
                           <Stack.Screen name="account" />
@@ -263,10 +259,7 @@ export default function RootLayout() {
                           <Stack.Screen name="streak" />
                           <Stack.Screen name="progression" />
                           <Stack.Screen name="(tabs)" />
-                          <Stack.Screen
-                            name="listen/teacherIA"
-                            options={{ animation: "none" }}
-                          />
+                          <Stack.Screen name="listen/teacherIA" />
                           <Stack.Screen name="listen/teacherIARealtime" />
                         </Stack>
                       </ReleaseRouteGuard>
