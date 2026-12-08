@@ -1,3 +1,3 @@
-// Safe bundled fallback until the supplied artwork is installed.
-export const GRAMMAR_MOBILE_BACKGROUND = require("../assets/images/grammar.jpg");
-export const GRAMMAR_TABLET_BACKGROUND = require("../assets/images/grammar.jpg");
+// Dedicated artwork for the grammar hub. Metro bundles both local assets.
+export const GRAMMAR_MOBILE_BACKGROUND = require("../assets/images/grammar-mobile.webp");
+export const GRAMMAR_TABLET_BACKGROUND = require("../assets/images/grammar-tablet.webp");
