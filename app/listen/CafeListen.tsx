@@ -1,5 +1,5 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Pressable, ScrollView, View } from "react-native";
 import {
@@ -530,7 +530,7 @@ export default function CafeListenScreen() {
                   />
                   <ActionButton
                     label="Retour à l’écoute"
-                    onPress={() => router.back()}
+                    onPress={() => backOrReplace("/(tabs)/listen")}
                     tone="ghost"
                   />
                 </View>
@@ -574,6 +574,7 @@ export default function CafeListenScreen() {
         >
           <View style={{ width: "100%", maxWidth: responsive.maxWidth }}>
           <AppBackButton
+            fallbackHref="/(tabs)/listen"
             accessibilityLabel="Quitter la scène"
             style={{ marginBottom: 10 }}
           />
