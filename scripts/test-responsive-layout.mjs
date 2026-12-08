@@ -486,3 +486,34 @@ test("Hangul artwork fits both viewport dimensions with an ambient extension", (
     }
   }
 });
+
+test("onboarding reflows into two columns when the safe landscape viewport permits", () => {
+  const screen = source("app/onboarding.tsx");
+  const ast = ts.createSourceFile("onboarding.tsx", screen, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declaration = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "getOnboardingLayout");
+  assert.ok(declaration);
+  const { outputText } = ts.transpileModule(declaration.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2020 } });
+  const layoutFor = new Function(outputText + "\nreturn getOnboardingLayout;")();
+  for (const [width, height] of [[280, 540], [320, 640], [384, 820], [430, 900], [560, 320], [600, 300], [720, 340], [780, 384], [820, 390], [600, 960], [768, 1024], [1024, 1366], [1024, 768], [1280, 800], [1920, 1080]]) {
+    for (const fontScale of [1, 1.25, 1.5, 2]) {
+      const m = layoutFor(width, height, fontScale, 144, 100);
+      assert.equal(m.split, width > height && width >= 600 && fontScale <= 1.25);
+      assert.ok(m.contentWidth <= width && m.stageWidth > 0 && m.stageWidth <= m.rightWidth);
+      if (m.split) {
+        assert.ok(Math.abs(m.introWidth + m.gap + m.rightWidth - m.contentWidth) < 1e-8);
+        assert.ok(m.introWidth >= 240 && m.introWidth <= 440);
+        if (height >= 284) assert.ok(m.stageHeight + m.topPadding + m.bottomPadding + 8 <= height);
+      } else {
+        assert.equal(m.stageWidth, m.contentWidth);
+        if (width < 600) assert.equal(m.contentWidth, Math.min(560, width - (width < 360 ? 48 : 64)));
+      }
+      const cardWidth = Math.min(m.stageWidth * 0.90, m.stageHeight * 0.88, 470);
+      const cardHeight = Math.min(cardWidth * 0.72, m.stageHeight * 0.39);
+      assert.ok(cardWidth > 0 && cardHeight > 0 && cardWidth <= m.stageWidth && cardHeight <= m.stageHeight);
+    }
+  }
+  assert.match(screen, /\{split && hubAction\}/u);
+  assert.match(screen, /\{!split && hubAction\}/u);
+  assert.match(screen, /contentHeight > viewportHeight \+ 1/u);
+  assert.match(screen, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
+});
