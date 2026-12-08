@@ -210,6 +210,7 @@ export default function ComptageHub() {
   return (
     <View style={styles.safe}>
       <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
+        <View style={styles.backgroundVeil} pointerEvents="none" />
         <LinearGradient
           colors={["rgba(14,17,37,0.46)", "rgba(18,19,43,0.66)", "rgba(14,17,37,0.94)"]}
           locations={[0, 0.43, 1]}
@@ -392,6 +393,7 @@ function CardArrow({ locked, featured = false }: { locked: boolean; featured?: b
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#0E1125" },
   background: { flex: 1 },
+  backgroundVeil: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.16)" },
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 24 },
