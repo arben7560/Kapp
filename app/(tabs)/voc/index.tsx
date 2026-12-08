@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
@@ -193,10 +194,7 @@ export default function VocabHub() {
   };
 
   const translate = useVocabularyText();
-  const back = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const back = () => backOrReplace();
 
   const renderCollection = (theme: VocabularyTheme) => (
     <View key={theme.id} style={{ width: gridItemWidth }}>
