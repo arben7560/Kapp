@@ -469,3 +469,20 @@ test("Hangul lesson screens use the shared responsive K-App chrome and lightweig
   assert.match(lesson, /discover\(item.id, item.audio\)/u);
   assert.match(lesson, /answerQuestion\(item.value\)/u);
 });
+
+test("Hangul artwork fits both viewport dimensions with an ambient extension", () => {
+  const chrome = source("components/hangul/HangulLessonChrome.tsx");
+  assert.match(chrome, /const artWidth = Math.min\(width, height \* ratio\);/u);
+  assert.match(chrome, /const artHeight = artWidth \/ ratio;/u);
+  assert.match(chrome, /const needsExtension = artWidth < width - 1 \|\| artHeight < height - 1;/u);
+  assert.match(chrome, /\{needsExtension && <ResponsiveImmersiveBackground/u);
+  for (const [width, height] of [[280, 540], [360, 800], [412, 915], [540, 280], [915, 412], [768, 1024], [1024, 768], [1440, 900]]) {
+    for (const ratio of [9 / 16, 3 / 4, 1, 16 / 9]) {
+      const artWidth = Math.min(width, height * ratio);
+      const artHeight = artWidth / ratio;
+      assert.ok(artWidth <= width + 1e-8 && artHeight <= height + 1e-8);
+      assert.ok(Math.abs(artWidth / artHeight - ratio) < 1e-8);
+      assert.ok(Math.abs(artWidth - width) < 1e-8 || Math.abs(artHeight - height) < 1e-8);
+    }
+  }
+});
