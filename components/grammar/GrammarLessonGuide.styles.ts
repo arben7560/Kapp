@@ -1,12 +1,11 @@
 import { StyleSheet } from "react-native";
 
 import {
-  HubModuleAccents,
   SeoulMidnightGlass,
 } from "../../constants/theme";
 
 const COLORS = SeoulMidnightGlass.colors;
-const GRAMMAR_ACCENT = HubModuleAccents.grammar;
+import { grammarVisual as GV, grammarLessonAccent as GRAMMAR_ACCENT } from "./grammarVisualTheme";
 const SUCCESS = "#86EFAC";
 const ERROR = "#FDA4AF";
 
@@ -16,9 +15,9 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   sectionStack: { gap: 14 },
   quickGuideCard: {
     borderRadius: 22,
-    borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.iconBorder,
-    backgroundColor: COLORS.glassSurface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: GV.surface,
     padding: 16,
     gap: 13,
     overflow: "hidden",
@@ -32,18 +31,18 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   },
   quickGuideExample: {
     borderRadius: 17,
-    borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.cardBorder,
-    backgroundColor: GRAMMAR_ACCENT.rain,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.cyanBorder,
+    backgroundColor: "rgba(116,221,238,0.055)",
     padding: 12,
     gap: 4,
   },
   quickDetailsButton: {
     minHeight: 60,
     borderRadius: 18,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GRAMMAR_ACCENT.cardBorder,
-    backgroundColor: GRAMMAR_ACCENT.surface,
+    backgroundColor: GV.surface,
     paddingHorizontal: 14,
     paddingVertical: 10,
     flexDirection: "row",
@@ -52,7 +51,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   },
   quickDetailsCopy: { flex: 1, minWidth: 0, gap: 4 },
   quickDetailsButtonPressed: { opacity: 0.83 },
-  accentText: { color: GRAMMAR_ACCENT.base },
+  accentText: { color: GV.lilac },
   successText: { color: SUCCESS },
   errorText: { color: ERROR },
   sectionHeading: {
@@ -66,17 +65,17 @@ export const grammarLessonGuideStyles = StyleSheet.create({
     height: 30,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.iconBorder,
+    borderColor: GV.border,
     backgroundColor: GRAMMAR_ACCENT.surface,
     alignItems: "center",
     justifyContent: "center",
   },
   sectionHeadingCopy: { flexShrink: 1, gap: 1 },
   editorialCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.iconBorder,
-    backgroundColor: COLORS.glassSurface,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: GV.surface,
     padding: 20,
     overflow: "hidden",
   },
@@ -134,13 +133,13 @@ export const grammarLessonGuideStyles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: GRAMMAR_ACCENT.base,
+    backgroundColor: GV.pink,
   },
   formulaCard: {
-    borderRadius: 26,
-    borderWidth: 1,
+    borderRadius: 22,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.line,
-    backgroundColor: COLORS.glassSurface,
+    backgroundColor: GV.surface,
     padding: 18,
     gap: 13,
     overflow: "hidden",
@@ -165,7 +164,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   formulaPattern: {
     minHeight: 76,
     borderRadius: 19,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GRAMMAR_ACCENT.cardBorder,
     backgroundColor: GRAMMAR_ACCENT.rain,
     paddingHorizontal: 18,
@@ -188,7 +187,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   stepsTrackTablet: { flexDirection: "row", alignItems: "stretch" },
   stepCard: {
     borderRadius: 20,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.lineSoft,
     backgroundColor: "rgba(255,255,255,0.035)",
     padding: 15,
@@ -208,7 +207,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: GRAMMAR_ACCENT.iconBorder,
+    borderColor: GV.border,
     backgroundColor: GRAMMAR_ACCENT.surface,
     alignItems: "center",
     justifyContent: "center",
@@ -240,9 +239,9 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   examplesGridTablet: { flexDirection: "row", alignItems: "stretch" },
   exampleCard: {
     borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: COLORS.glassSurface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: GV.border,
+    backgroundColor: GV.surface,
     padding: 18,
     gap: 14,
     overflow: "hidden",
@@ -269,7 +268,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
     flexGrow: 1,
     flexBasis: 0,
     borderRadius: 16,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GRAMMAR_ACCENT.cardBorder,
     backgroundColor: GRAMMAR_ACCENT.decorative,
     padding: 11,
@@ -294,7 +293,7 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   comparisonGridTablet: { flexDirection: "row", alignItems: "stretch" },
   comparisonCard: {
     borderRadius: 22,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.line,
     backgroundColor: "rgba(255,255,255,0.025)",
     padding: 10,
@@ -354,9 +353,9 @@ export const grammarLessonGuideStyles = StyleSheet.create({
   },
   memoryCard: {
     borderRadius: 24,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: GRAMMAR_ACCENT.cardBorder,
-    backgroundColor: COLORS.glassSurface,
+    backgroundColor: GV.surface,
     padding: 18,
     flexDirection: "row",
     alignItems: "center",
