@@ -279,6 +279,7 @@ export default function HangulHub() {
   return (
     <View style={styles.safe}>
       <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
+        <View style={styles.backgroundVeil} pointerEvents="none" />
         <LinearGradient
           colors={["rgba(13,15,37,0.08)", "rgba(16,18,42,0.18)", "rgba(15,17,37,0.92)", "#0E1125"]}
           locations={[0, 0.24, 0.49, 0.85]}
@@ -432,6 +433,7 @@ function GradientBar({ progress }: { progress: number }) {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#0E1125" },
   background: { flex: 1 },
+  backgroundVeil: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.16)" },
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 20 },
