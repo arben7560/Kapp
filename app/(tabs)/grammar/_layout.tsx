@@ -1,15 +1,24 @@
-import { Slot, usePathname } from "expo-router";
+import { Stack } from "expo-router";
+import type { ReactNode } from "react";
 
+import { APP_STACK_OPTIONS } from "../../../constants/navigation";
 import { ContentLocalizationProvider } from "../../../lib/i18n/ContentLocalizationProvider";
 
-/** Same language-reactive, display-only bridge as Vocabulaire and Comptage.
- * Neither the route identity nor a running grammar exercise is remounted. */
-export default function GrammarLayout() {
-  const pathname = usePathname();
-
+// Each retained screen gets its own translation scope, including during a pop.
+// Do not use the global active pathname to translate an outgoing screen.
+function localizeScreen({ route, children }: { route: { name: string; params?: object }; children: ReactNode }) {
+  const stageId = (route.params as { stageId?: string } | undefined)?.stageId;
+  const screen = route.name === "[stageId]" ? stageId : route.name;
+  const pathname = screen && screen !== "index" ? `/grammar/${screen}` : "/grammar";
   return (
     <ContentLocalizationProvider pathname={pathname}>
-      <Slot />
+      {children}
     </ContentLocalizationProvider>
   );
+}
+
+export const unstable_settings = { initialRouteName: "index" };
+
+export default function GrammarLayout() {
+  return <Stack screenOptions={APP_STACK_OPTIONS} screenLayout={localizeScreen} />;
 }
