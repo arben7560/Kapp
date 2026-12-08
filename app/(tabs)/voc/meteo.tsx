@@ -1,10 +1,10 @@
+import { backOrReplace } from "../../../lib/backNavigation";
 import { usePedagogicalLayout } from "../../../hooks/usePedagogicalLayout";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { Volume2 } from "lucide-react-native";
-import { router } from "expo-router";
 import { AppBackButton } from "../../../components/ui/app-back-button";
 import * as Speech from "@/lib/speechPlayback";
 import React, { useRef, useState } from "react";
@@ -145,8 +145,7 @@ export default function MeteoCyberScreen() {
               <AppBackButton
                 onPress={() => {
                   triggerHaptic();
-                  if (router.canGoBack()) router.back();
-                  else router.replace("/(tabs)");
+                  backOrReplace("/(tabs)/voc");
                 }}
               />
               <View>
