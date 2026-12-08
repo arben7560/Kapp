@@ -1,6 +1,6 @@
+import { returnTo } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { router } from "expo-router";
 import { useCallback, useState } from "react";
 import {
     Pressable,
@@ -278,11 +278,7 @@ function CafeLessonContent({ embedded = false }: { embedded?: boolean }) {
 
   const handleBack = useCallback(() => {
     stopAudio();
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-    router.replace("/(tabs)");
+    returnTo("/(tabs)/speak");
   }, [stopAudio]);
 
   const handleSceneChange = (scene: (typeof SCENES)[number]) => {
