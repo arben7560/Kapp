@@ -15,7 +15,8 @@ import { HANGUL_MODULES as HANGUL_CURRICULUM_MODULES } from "../../../data/hangu
 import { useResponsiveLayout } from "../../../hooks/useResponsiveLayout";
 import { hangulUiText, hangulContentText, type HangulUiKey } from "../../../lib/i18n/hangulDisplay";
 
-const BACKGROUND_SOURCE = require("../../../assets/images/hero.jpg");
+const MOBILE_BACKGROUND_SOURCE = require("../../../assets/images/hangul-mobile.png");
+const TABLET_BACKGROUND_SOURCE = require("../../../assets/images/hangul-tablette.png");
 const CYAN = "#74DDEE";
 const PINK = "#E69CCF";
 const LAVENDER = "#B8A0F4";
@@ -277,7 +278,7 @@ export default function HangulHub() {
 
   return (
     <View style={styles.safe}>
-      <ResponsiveImmersiveBackground source={BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
+      <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
         <LinearGradient
           colors={["rgba(13,15,37,0.08)", "rgba(16,18,42,0.18)", "rgba(15,17,37,0.92)", "#0E1125"]}
           locations={[0, 0.24, 0.49, 0.85]}
