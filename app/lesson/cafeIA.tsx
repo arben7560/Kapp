@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useVideoPlayer, VideoView } from "expo-video";
@@ -701,12 +702,7 @@ function CafeIaScreenContent() {
       choiceTransitionTimerRef.current = null;
     }
     transitionLockRef.current = false;
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)");
+    backOrReplace("/(tabs)/speak");
   }, [cancelSpeechRecognition]);
 
   const handleOpenVocabulary = useCallback(() => {
