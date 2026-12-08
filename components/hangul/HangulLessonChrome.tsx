@@ -43,8 +43,11 @@ export function HangulLessonBackground({ children, style }: {
   const height = frame?.height ?? window.height;
   const asset = Image.resolveAssetSource(ARTWORK);
   const ratio = asset?.width && asset.height ? asset.width / asset.height : 9 / 16;
-  const artWidth = Math.min(width, height * ratio / (width > height ? 0.48 : 0.90));
+  // Fit the complete photograph within the measured viewport on every device.
+  // Only the soft ambient extension may be cropped to fill unused space.
+  const artWidth = Math.min(width, height * ratio);
   const artHeight = artWidth / ratio;
+  const needsExtension = artWidth < width - 1 || artHeight < height - 1;
   return (
     <View style={[styles.background, style]} onLayout={({ nativeEvent: { layout } }) => {
       if (layout.width > 0 && layout.height > 0) setFrame(previous =>
@@ -52,7 +55,7 @@ export function HangulLessonBackground({ children, style }: {
           { width: layout.width, height: layout.height });
     }}>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        {artWidth < width - 1 && <ResponsiveImmersiveBackground source={ARTWORK} resizeMode="cover"
+        {needsExtension && <ResponsiveImmersiveBackground source={ARTWORK} resizeMode="cover"
           style={StyleSheet.absoluteFill} blurRadius={12} imageStyle={{ opacity: 0.20 }} />}
         <View style={[styles.artwork, { width: artWidth, height: artHeight }]}>
           <ExpoImage source={ARTWORK} contentFit="contain" contentPosition="top center"
