@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router, type Href, usePathname } from "expo-router";
+import { type Href, usePathname } from "expo-router";
+import { backOrReplace, returnTo } from "../../lib/backNavigation";
 import { useTranslation } from "react-i18next";
 import {
   Pressable,
@@ -46,27 +47,25 @@ export function AppBackButton({
   const { t } = useTranslation("common");
 
   const handlePress = () => {
-    if (pathname === "/speak") {
-      router.replace("/(tabs)");
-      return;
-    }
-
-    if (SPEAK_EXPRESSION_ROUTES.has(pathname)) {
-      router.replace("/(tabs)/speak");
-      return;
-    }
-
+    // Cleanup callbacks (audio, microphone, haptics) must run first.
     if (onPress) {
       onPress();
       return;
     }
-
-    if (router.canGoBack()) {
-      router.back();
+    if (pathname === "/speak") {
+      returnTo("/(tabs)");
       return;
     }
-
-    router.replace(fallbackHref);
+    if (SPEAK_EXPRESSION_ROUTES.has(pathname)) {
+      returnTo("/(tabs)/speak");
+      return;
+    }
+    const module = pathname.split("/").filter(Boolean)[0];
+    const isLesson = pathname.split("/").filter(Boolean).length > 1;
+    const moduleFallback = isLesson && [ "voc", "comptage", "classificateur", "hangul", "grammar" ].includes(module)
+      ? (`/(tabs)/${module}` as Href)
+      : fallbackHref;
+    backOrReplace(fallbackHref === "/(tabs)" ? moduleFallback : fallbackHref);
   };
 
   return (
