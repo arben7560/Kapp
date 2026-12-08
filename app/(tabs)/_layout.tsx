@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Redirect, Stack } from "expo-router";
 import React from "react";
+import { APP_STACK_OPTIONS } from "../../constants/navigation";
 
 const ONBOARDING_KEY = "kapp_onboarding_completed";
 
@@ -40,12 +41,7 @@ export default function Layout() {
 
   return (
     <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: "fade",
-        animationDuration: 220,
-        contentStyle: { backgroundColor: "#040509" },
-      }}
+      screenOptions={APP_STACK_OPTIONS}
     />
   );
 }
