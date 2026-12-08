@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { Image as ExpoImage } from "expo-image";
@@ -117,10 +118,7 @@ export default function GrammarHubScreen() {
   const frameHeight = backgroundFrame?.height ?? height;
   const artWidth = Math.min(frameWidth, frameHeight * ratio / (frameWidth > frameHeight ? 0.48 : 0.90));
   const artHeight = artWidth / ratio;
-  const back = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const back = () => backOrReplace();
 
   const grammarProgress = progress.grammarProgress;
   const completedContentRefs = React.useMemo(
