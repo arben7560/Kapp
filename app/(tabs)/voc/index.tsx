@@ -211,7 +211,7 @@ export default function VocabHub() {
 
   return (
     <View style={styles.safe}>
-      <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="cover">
+      <ResponsiveImmersiveBackground source={responsive.isTablet || responsive.isDesktop ? TABLET_BACKGROUND_SOURCE : MOBILE_BACKGROUND_SOURCE} style={styles.background} resizeMode="contain">
         <LinearGradient
           colors={["rgba(14,17,37,0.46)", "rgba(18,19,43,0.66)", "rgba(14,17,37,0.94)"]}
           locations={[0, 0.43, 1]}
