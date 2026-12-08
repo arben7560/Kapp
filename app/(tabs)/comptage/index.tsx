@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
@@ -191,10 +192,7 @@ export default function ComptageHub() {
   };
 
   const translate = useVocabularyText();
-  const back = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const back = () => backOrReplace();
 
   const renderModule = (module: CountingModule) => (
     <View key={module.id} style={{ width: gridItemWidth }}>
