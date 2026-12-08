@@ -1,5 +1,6 @@
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
+import { Image as ExpoImage } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
@@ -12,7 +13,6 @@ import {
 import React from "react";
 import {
   Image,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -108,12 +108,15 @@ export default function GrammarHubScreen() {
   // A wide window uses the wider composition, even on a rotated phone.
   const backgroundSource = responsive.isTablet || responsive.isDesktop || isLandscape
     ? GRAMMAR_TABLET_BACKGROUND : GRAMMAR_MOBILE_BACKGROUND;
-  // Preserve the city and lamp in landscape instead of center-cropping
-  // down into the desk. On Web, retain the shared immersive framing.
-  const artwork = Platform.OS !== "web" && isLandscape
-    ? Image.resolveAssetSource(backgroundSource) : undefined;
-  const landscapeImageHeight = artwork?.width && artwork.height
-    ? Math.max(height, width * artwork.height / artwork.width) : undefined;
+  // Fit the supplied composition by width on phones in portrait; on wider
+  // windows cap the foreground scale so the city and lamp stay in view.
+  const artwork = Image.resolveAssetSource(backgroundSource);
+  const ratio = artwork?.width && artwork.height ? artwork.width / artwork.height : 9 / 16;
+  const [backgroundFrame, setBackgroundFrame] = React.useState<{ width: number; height: number } | null>(null);
+  const frameWidth = backgroundFrame?.width ?? width;
+  const frameHeight = backgroundFrame?.height ?? height;
+  const artWidth = Math.min(frameWidth, frameHeight * ratio / (frameWidth > frameHeight ? 0.48 : 0.90));
+  const artHeight = artWidth / ratio;
   const back = () => {
     if (router.canGoBack()) router.back();
     else router.replace("/(tabs)");
@@ -180,8 +183,23 @@ export default function GrammarHubScreen() {
 
   return (
     <View style={styles.safe}>
-      <ResponsiveImmersiveBackground source={backgroundSource} style={styles.background} resizeMode="cover"
-        imageStyle={landscapeImageHeight ? { height: landscapeImageHeight, top: 0 } : undefined}>
+      <View style={styles.background} onLayout={({ nativeEvent: { layout } }) => {
+        if (layout.width > 0 && layout.height > 0) setBackgroundFrame(previous =>
+          previous?.width === layout.width && previous.height === layout.height ? previous :
+            { width: layout.width, height: layout.height });
+      }}>
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          {artWidth < frameWidth - 1 && (
+            <ResponsiveImmersiveBackground source={backgroundSource} resizeMode="cover"
+              blurRadius={18} style={StyleSheet.absoluteFill} imageStyle={{ opacity: 0.22 }} />
+          )}
+          <View style={[styles.artworkFrame, { width: artWidth, height: artHeight }]}>
+            <ExpoImage source={backgroundSource} contentFit="contain" contentPosition="top center"
+              cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={["transparent", "rgba(14,17,37,0.12)", "#0E1125"]}
+              locations={[0, 0.65, 1]} style={StyleSheet.absoluteFill} />
+          </View>
+        </View>
         <LinearGradient colors={["rgba(14,17,37,0.32)", "rgba(18,19,43,0.45)", "rgba(14,17,37,0.88)"]}
           locations={[0, 0.43, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
         <SafeAreaView style={styles.safeArea}>
@@ -307,7 +325,7 @@ export default function GrammarHubScreen() {
           </View>
           </ScrollView>
         </SafeAreaView>
-      </ResponsiveImmersiveBackground>
+      </View>
     </View>
   );
 }
@@ -506,7 +524,8 @@ function StatusPill({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#0E1125" },
-  background: { flex: 1, overflow: "hidden" },
+  background: { flex: 1, overflow: "hidden", backgroundColor: "#0E1125" },
+  artworkFrame: { position: "absolute", top: 0, alignSelf: "center", overflow: "hidden" },
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 24 },
