@@ -1,5 +1,4 @@
-import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
-import { BlurView } from "expo-blur";
+import { HangulLessonBackground, HangulLessonBrand, HangulLessonVisual as HV } from "./HangulLessonChrome";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
@@ -25,8 +24,6 @@ import {
 } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { ABSOLUTE_FILL } from "../../constants/layout";
-import { HubModuleAccents, SeoulMidnightGlass } from "../../constants/theme";
 import { getHangulModule, HANGUL_MODULES } from "../../data/hangul/curriculum";
 import {
   createEmptyHangulLessonProgress,
@@ -46,19 +43,15 @@ import {
 } from "../../lib/hangulQuiz";
 import { trackHangulExerciseCompleted } from "../../lib/immersionStreak";
 import { AnimatedAppText, AppText } from "../app-text";
-import { AppBackButton } from "../ui/app-back-button";
 import { HangulAudioBadge } from "./HangulAudioBadge";
 import { HangulReplayButton } from "./HangulReplayButton";
 
-const BACKGROUND_SOURCE = require("../../assets/images/vowelbasic.jpg");
-
-const BG_DEEP = SeoulMidnightGlass.colors.bgDeep;
-const TXT = SeoulMidnightGlass.colors.text;
-const MUTED = "rgba(241,245,249,0.78)";
-const SOFT = "rgba(241,245,249,0.58)";
-const HAIRLINE = "rgba(255,255,255,0.12)";
-const HANGUL_ACCENT = HubModuleAccents.hangul.base;
-const HANGUL_SECONDARY = "#5EEAD4";
+const BG_DEEP = HV.bg;
+const TXT = HV.text;
+const MUTED = HV.muted;
+const SOFT = HV.soft;
+const HAIRLINE = HV.border;
+const HANGUL_ACCENT = HV.cyan;
 const SUCCESS = "#4ADE80";
 const WARNING = "#FDE047";
 const ERROR = "#F87171";
@@ -476,30 +469,10 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     if (nextScene) selectScene(nextScene.id);
   };
 
-  const BackgroundLayers = () => (
-    <>
-      <BlurView intensity={18} tint="dark" style={styles.bgBlur} />
-      <View style={styles.vignetteOverlay} />
-      <LinearGradient
-        colors={["rgba(2,3,6,0.10)", "rgba(2,3,6,0.22)", "rgba(2,3,6,0.72)"]}
-        locations={[0, 0.44, 1]}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-      <View style={styles.ambientGlowTop} pointerEvents="none" />
-      <View style={styles.ambientGlowBottom} pointerEvents="none" />
-    </>
-  );
-
   if (!moduleUnlocked && prerequisite) {
     return (
+      <HangulLessonBackground>
       <SafeAreaView style={styles.safe}>
-        <ResponsiveImmersiveBackground
-          source={BACKGROUND_SOURCE}
-          style={styles.bgImage}
-          resizeMode="cover"
-        >
-          <BackgroundLayers />
           <View
             style={[
               styles.gateFrame,
@@ -510,29 +483,25 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               },
             ]}
           >
-            <BlurView
-              intensity={72}
-              tint="dark"
+            <View
               style={[styles.gateCard, isLandscape && styles.gateCardLandscape]}
             >
               <LinearGradient
                 colors={[
-                  "rgba(103,232,249,0.08)",
-                  "rgba(5,10,16,0.90)",
-                  "rgba(2,3,6,0.97)",
+                  "#29263D", "#1C213C", "#181B30"
                 ]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFillObject}
               />
-              <View style={styles.glassTopHairline} />
+              
               <View style={styles.gateIcon}>
                 <LockKeyhole size={26} color={HANGUL_ACCENT} strokeWidth={2} />
               </View>
               <AppText script={uiScript} variant="sectionLabel" style={styles.gateEyebrow}>
                 {l("lesson.gateEyebrow")}
               </AppText>
-              <AppText script={uiScript} variant="screenTitle" style={styles.gateTitle}>
+              <AppText script={uiScript} variant="welcomeTitleCompact" style={styles.gateTitle}>
                 {l("lesson.gateTitle")}
               </AppText>
               <AppText script={uiScript}
@@ -550,7 +519,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                 ]}
               >
                 <LinearGradient
-                  colors={[HANGUL_ACCENT, HANGUL_SECONDARY]}
+                  colors={HV.actionGradient}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={[
@@ -564,21 +533,16 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   <ChevronRight size={18} strokeWidth={2.3} color="#020306" />
                 </LinearGradient>
               </Pressable>
-            </BlurView>
+            </View>
           </View>
-        </ResponsiveImmersiveBackground>
-      </SafeAreaView>
+        </SafeAreaView>
+    </HangulLessonBackground>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ResponsiveImmersiveBackground
-        source={BACKGROUND_SOURCE}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
-        <BackgroundLayers />
+    <HangulLessonBackground>
+      <SafeAreaView style={styles.safe}>
 
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -592,23 +556,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
             <View
               style={[styles.header, isLandscape && styles.headerLandscape]}
             >
-              <View style={isLandscape ? styles.headerSide : undefined}>
-                <AppBackButton />
+              <View style={styles.headerSide}>
+                <HangulLessonBrand />
               </View>
 
-              {isLandscape ? (
-                <View style={styles.headerCenter} pointerEvents="none">
-                  <AppText script={uiScript}
-                    variant="screenTitle"
-                    lineContract="singleLine"
-                    style={styles.headerLandscapeTitle}
-                  >
-                    {mc("title", module.title)}
-                  </AppText>
-                </View>
-              ) : null}
-
-              <View style={isLandscape ? styles.headerSideRight : undefined}>
+              <View style={styles.headerSideRight}>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={
@@ -658,11 +610,9 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   {l("lesson.heroEyebrow", { title: mc("eyebrow", module.eyebrow) })}
                 </AppText>
               </View>
-              {!isLandscape ? (
-                <AppText script={uiScript} variant="screenTitle" style={styles.heroTitle}>
-                  {mc("title", module.title)}
-                </AppText>
-              ) : null}
+              <AppText script={uiScript} variant={responsive.isCompact || isLandscape ? "welcomeTitleCompact" : "welcomeTitle"} style={styles.heroTitle}>
+                {mc("title", module.title)}
+              </AppText>
               <AppText script={uiScript}
                 variant="bodySecondary"
                 tone="muted"
@@ -791,9 +741,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               })}
             </ScrollView>
 
-            <BlurView
-              intensity={68}
-              tint="dark"
+            <View
               style={[
                 styles.sceneCard,
                 isLandscape && styles.sceneCardLandscape,
@@ -801,17 +749,15 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
             >
               <LinearGradient
                 colors={[
-                  "rgba(34,211,238,0.10)",
-                  "rgba(7,13,20,0.84)",
-                  "rgba(2,3,6,0.95)",
+                  "#29263D", "#1C213C", "#181B30"
                 ]}
                 locations={[0, 0.4, 1]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFillObject}
               />
-              <View style={styles.sceneGlow} />
-              <View style={styles.glassTopHairline} />
+              
+              
               <View
                 style={[
                   styles.sceneTopRow,
@@ -857,7 +803,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                 </View>
               </View>
               <View style={styles.sceneTitleBlock}>
-                <AppText script={uiScript} variant="sceneTitle" style={styles.sceneTitle}>
+                <AppText script={uiScript} variant="featureTitle" style={styles.sceneTitle}>
                   {sc(activeScene, "title", activeScene.title)}
                 </AppText>
                 <AppText
@@ -913,7 +859,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                 </View>
                 <AnimatedProgressBar progress={discoveryProgress} />
               </View>
-            </BlurView>
+            </View>
 
             <View
               style={[
@@ -921,10 +867,10 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                 isLandscape && styles.sectionHeaderLandscape,
               ]}
             >
-              <View>
-                <AppText script={uiScript} variant="sectionLabel" style={styles.sectionEyebrow}>
+              <View style={styles.sectionCopy}>
+                <View style={styles.sectionEyebrowRow}><View style={styles.sectionMarker} /><AppText script={uiScript} variant="sectionLabel" style={styles.sectionEyebrow}>
                   {l("lesson.discovery")}
-                </AppText>
+                </AppText></View>
                 <AppText script={uiScript} variant="caption" style={styles.sectionSubtitle}>
                   {l("lesson.discoveryHint")}
                 </AppText>
@@ -932,7 +878,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               <View style={styles.sectionLineWrap}>
                 <View style={styles.sectionLineBase} />
                 <LinearGradient
-                  colors={["transparent", HANGUL_ACCENT, HANGUL_SECONDARY]}
+                  colors={["transparent", HV.cyan, HV.pink]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={styles.sectionLineGlow}
@@ -982,9 +928,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                       pressed && styles.pressablePressed,
                     ]}
                   >
-                    <BlurView
-                      intensity={discovered ? 58 : 48}
-                      tint="dark"
+                    <View
                       style={[
                         styles.card,
                         isLandscape && styles.cardLandscape,
@@ -995,22 +939,18 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                         colors={
                           discovered
                             ? [
-                                "rgba(34,211,238,0.08)",
-                                "rgba(5,9,15,0.84)",
-                                "rgba(2,3,6,0.94)",
+                                "#253744", "#22243D", "#191D32"
                               ]
                             : [
-                                "rgba(255,255,255,0.015)",
-                                "rgba(5,9,15,0.82)",
-                                "rgba(2,3,6,0.94)",
+                                "#25283E", "#1C213C", "#181B30"
                               ]
                         }
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={StyleSheet.absoluteFillObject}
                       />
-                      <View style={styles.glassTopHairline} />
-                      {discovered ? <View style={styles.cardGlow} /> : null}
+                      
+                      
                       <View
                         style={[
                           styles.cardTop,
@@ -1171,7 +1111,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                           </View>
                         ) : null}
                       </View>
-                    </BlurView>
+                    </View>
                   </Pressable>
                 );
               })}
@@ -1190,7 +1130,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               <LinearGradient
                 colors={
                   canStartQuiz
-                    ? [HANGUL_ACCENT, HANGUL_SECONDARY]
+                    ? HV.actionGradient
                     : ["rgba(148,163,184,0.18)", "rgba(148,163,184,0.10)"]
                 }
                 start={{ x: 0, y: 0 }}
@@ -1231,12 +1171,10 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   pressed && styles.pressablePressed,
                 ]}
               >
-                <BlurView intensity={62} tint="dark" style={styles.nextCard}>
+                <View style={styles.nextCard}>
                   <LinearGradient
                     colors={[
-                      "rgba(45,212,191,0.08)",
-                      "rgba(5,9,15,0.86)",
-                      "rgba(2,3,6,0.95)",
+                      "#263B40", "#1C2937", "#181B30"
                     ]}
                     style={StyleSheet.absoluteFillObject}
                   />
@@ -1260,7 +1198,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   <View style={styles.nextCardArrow}>
                     <ChevronRight size={18} strokeWidth={2.3} color={SUCCESS} />
                   </View>
-                </BlurView>
+                </View>
               </Pressable>
             ) : null}
           </View>
@@ -1273,9 +1211,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               useLandscapeQuizLayout && styles.overlayLandscape,
             ]}
           >
-            <BlurView
-              intensity={100}
-              tint="dark"
+            <View
               style={[
                 styles.quizSheet,
                 useLandscapeQuizLayout && styles.quizSheetLandscape,
@@ -1283,15 +1219,13 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
             >
               <LinearGradient
                 colors={[
-                  "rgba(15,27,36,0.98)",
-                  "rgba(4,8,13,0.99)",
-                  "rgba(2,3,6,1)",
+                  "#29263D", "#1C213C", "#0E1125"
                 ]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFillObject}
               />
-              <View style={styles.quizTopHairline} />
+              
               <ScrollView
                 bounces={false}
                 style={styles.quizScroll}
@@ -1336,7 +1270,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                         ) : null}
                       </View>
                       <View style={styles.quizProgressTrack}>
-                        <View
+                        <LinearGradient colors={HV.progressGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                           style={[
                             styles.quizProgressFill,
                             {
@@ -1464,9 +1398,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                         })}
                       </View>
                       {answered !== null ? (
-                        <BlurView
-                          intensity={52}
-                          tint="dark"
+                        <View
                           style={[
                             styles.feedback,
                             useLandscapeQuizLayout && styles.feedbackLandscape,
@@ -1511,7 +1443,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                             style={styles.continueButton}
                           >
                             <LinearGradient
-                              colors={[HANGUL_ACCENT, HANGUL_SECONDARY]}
+                              colors={HV.actionGradient}
                               start={{ x: 0, y: 0 }}
                               end={{ x: 1, y: 0 }}
                               style={styles.continueGradient}
@@ -1529,7 +1461,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                               />
                             </LinearGradient>
                           </Pressable>
-                        </BlurView>
+                        </View>
                       ) : null}
                     </View>
                   </View>
@@ -1581,7 +1513,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                       ]}
                     >
                       <LinearGradient
-                        colors={[HANGUL_ACCENT, HANGUL_SECONDARY]}
+                        colors={HV.actionGradient}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 0 }}
                         style={styles.continueGradient}
@@ -1601,11 +1533,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   </View>
                 )}
               </ScrollView>
-            </BlurView>
+            </View>
           </View>
         ) : null}
-      </ResponsiveImmersiveBackground>
-    </SafeAreaView>
+      </SafeAreaView>
+    </HangulLessonBackground>
   );
 }
 
@@ -1635,7 +1567,7 @@ function AnimatedProgressBar({ progress }: { progress: number }) {
     <View style={styles.progressTrack}>
       <Animated.View style={[styles.progressFill, { width }]}>
         <LinearGradient
-          colors={[HANGUL_ACCENT, HANGUL_SECONDARY]}
+          colors={HV.progressGradient}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={StyleSheet.absoluteFillObject}
@@ -1646,78 +1578,40 @@ function AnimatedProgressBar({ progress }: { progress: number }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG_DEEP },
-  bgImage: { flex: 1, overflow: "hidden", backgroundColor: BG_DEEP },
-  bgBlur: { ...ABSOLUTE_FILL },
-  vignetteOverlay: { ...ABSOLUTE_FILL, backgroundColor: "rgba(2,3,6,0.52)" },
-  ambientGlowTop: {
-    position: "absolute",
-    top: 100,
-    right: -110,
-    width: 250,
-    height: 250,
-    borderRadius: 125,
-    backgroundColor: "rgba(103,232,249,0.05)",
-    boxShadow: "0px 0px 90px rgba(103,232,249,0.10)",
-  },
-  ambientGlowBottom: {
-    position: "absolute",
-    top: 510,
-    left: -130,
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    backgroundColor: "rgba(94,234,212,0.035)",
-    boxShadow: "0px 0px 100px rgba(94,234,212,0.07)",
-  },
+  safe: { flex: 1 },
   scroll: { paddingTop: 8, paddingBottom: 120 },
   scrollLandscape: { paddingTop: 4, paddingBottom: 64 },
   frame: { width: "100%", alignSelf: "center" },
   pressablePressed: { opacity: 0.84, transform: [{ scale: 0.992 }] },
-  glassTopHairline: {
-    position: "absolute",
-    top: 0,
-    left: 18,
-    right: 18,
-    height: 1,
-    backgroundColor: "rgba(255,255,255,0.18)",
-    opacity: 0.72,
-  },
   header: {
     minHeight: 60,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 14,
-    marginBottom: 28,
+    gap: 12,
+    flexWrap: "wrap",
+    marginBottom: 24,
   },
   headerLandscape: {
     minHeight: 52,
     marginBottom: 10,
   },
-  headerSide: { flex: 1, alignItems: "flex-start" },
-  headerSideRight: { flex: 1, alignItems: "flex-end" },
-  headerCenter: { flex: 1, alignItems: "center", justifyContent: "center" },
-  headerLandscapeTitle: {
-    color: TXT,
-    textAlign: "center",
-    fontSize: 24,
-    lineHeight: 30,
-  },
+  headerSide: { flexShrink: 0, alignItems: "flex-start" },
+  headerSideRight: { flexShrink: 1, alignItems: "flex-end", maxWidth: "100%" },
   helpToggle: {
     minHeight: 38,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 13,
     borderRadius: 999,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(3,8,14,0.66)",
+    backgroundColor: "rgba(28,33,60,0.90)",
   },
   helpToggleLandscape: { minHeight: 34, paddingHorizontal: 11 },
   helpToggleActive: {
     borderColor: "rgba(103,232,249,0.22)",
-    backgroundColor: "rgba(12,28,38,0.76)",
+    backgroundColor: "rgba(36,55,68,0.92)",
   },
   helpTogglePressed: { opacity: 0.75 },
   helpDot: {
@@ -1729,7 +1623,7 @@ const styles = StyleSheet.create({
   },
   helpDotActive: {
     backgroundColor: HANGUL_ACCENT,
-    boxShadow: "0px 0px 7px rgba(103,232,249,0.70)",
+
   },
   helpText: { color: "rgba(241,245,249,0.66)" },
   helpTextActive: { color: "rgba(103,232,249,0.88)" },
@@ -1742,18 +1636,18 @@ const styles = StyleSheet.create({
   },
   heroEyebrowRowLandscape: { marginBottom: 5 },
   heroDot: {
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    marginRight: 8,
-    backgroundColor: HANGUL_ACCENT,
-    boxShadow: "0px 0px 8px rgba(103,232,249,0.72)",
+    width: 3,
+    height: 18,
+    borderRadius: 2,
+    marginRight: 9,
+    backgroundColor: HV.pink,
   },
-  heroEyebrow: { color: "rgba(226,242,254,0.68)", letterSpacing: 1.3 },
+  heroEyebrow: { color: HV.text, letterSpacing: 1.3 },
   heroTitle: { color: TXT, maxWidth: 700 },
   heroSubtitle: { marginTop: 8, maxWidth: 600, color: MUTED },
   heroSubtitleLandscape: { marginTop: 0, maxWidth: 760 },
   heroMetaRow: {
+    flexWrap: "wrap",
     marginTop: 20,
     flexDirection: "row",
     alignItems: "center",
@@ -1767,7 +1661,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 11,
     borderRadius: 999,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(103,232,249,0.20)",
     backgroundColor: "rgba(5,17,25,0.70)",
   },
@@ -1800,14 +1694,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 12,
     borderRadius: 999,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.10)",
-    backgroundColor: "rgba(3,8,14,0.68)",
+    backgroundColor: "rgba(28,33,60,0.90)",
   },
   tabLandscape: { minHeight: 36, paddingHorizontal: 10 },
   tabActive: {
-    borderColor: "rgba(103,232,249,0.26)",
-    backgroundColor: "rgba(12,28,38,0.82)",
+    borderColor: HV.cyanBorder,
+    backgroundColor: "rgba(36,55,68,0.92)",
   },
   tabMastered: {
     borderColor: "rgba(74,222,128,0.18)",
@@ -1822,12 +1716,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: 7,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.10)",
     backgroundColor: "rgba(2,5,9,0.72)",
   },
   tabIndexActive: {
-    borderColor: "rgba(103,232,249,0.26)",
+    borderColor: HV.cyanBorder,
     backgroundColor: "rgba(103,232,249,0.10)",
   },
   tabIndexMastered: {
@@ -1849,27 +1743,17 @@ const styles = StyleSheet.create({
   sceneCard: {
     minHeight: 250,
     padding: 20,
-    borderRadius: 30,
+    borderRadius: 24,
     overflow: "hidden",
     position: "relative",
-    borderWidth: 1,
-    borderColor: "rgba(103,232,249,0.24)",
-    backgroundColor: "rgba(2,3,6,0.56)",
-    boxShadow: "0px 12px 30px rgba(10,18,28,0.30)",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: HV.border,
+    backgroundColor: HV.surface,
+
   },
   sceneCardLandscape: { minHeight: 0, padding: 16, borderRadius: 24 },
-  sceneGlow: {
-    position: "absolute",
-    top: -84,
-    right: -58,
-    width: 185,
-    height: 185,
-    borderRadius: 93,
-    backgroundColor: HANGUL_ACCENT,
-    opacity: 0.04,
-    boxShadow: "0px 0px 48px rgba(103,232,249,0.12)",
-  },
   sceneTopRow: {
+    flexWrap: "wrap",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1883,7 +1767,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 10,
     borderRadius: 999,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.11)",
     backgroundColor: "rgba(2,7,12,0.68)",
   },
@@ -1894,14 +1778,14 @@ const styles = StyleSheet.create({
     marginRight: 7,
     backgroundColor: HANGUL_ACCENT,
   },
-  sceneKickerText: { color: "rgba(241,245,249,0.66)" },
+  sceneKickerText: { color: HV.text },
   stateBadge: {
     minHeight: 29,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 10,
     borderRadius: 999,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   stateBadgeActive: {
     borderColor: "rgba(103,232,249,0.25)",
@@ -1926,7 +1810,7 @@ const styles = StyleSheet.create({
     color: HANGUL_ACCENT,
     textShadowColor: "rgba(103,232,249,0.18)",
     textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 10,
+    textShadowRadius: 2,
   },
   sceneDescription: {
     marginTop: 18,
@@ -1939,7 +1823,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     borderRadius: 16,
     overflow: "hidden",
-    backgroundColor: "rgba(7,12,18,0.68)",
+    backgroundColor: "rgba(116,221,238,0.08)",
   },
   instructionLandscape: { marginTop: 10 },
   instructionAccent: { width: 3, backgroundColor: HANGUL_ACCENT },
@@ -1967,9 +1851,12 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     gap: 12,
   },
+  sectionCopy: { flexShrink: 1, minWidth: 0 },
+  sectionEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 9 },
+  sectionMarker: { width: 3, height: 18, borderRadius: 2, backgroundColor: HV.cyan },
   sectionHeaderLandscape: { marginTop: 16, marginBottom: 10 },
-  sectionEyebrow: { color: "rgba(241,245,249,0.72)", letterSpacing: 1.15 },
-  sectionSubtitle: { marginTop: 3, color: "rgba(241,245,249,0.54)" },
+  sectionEyebrow: { color: HV.text, letterSpacing: 1.15 },
+  sectionSubtitle: { marginTop: 3, color: HV.muted },
   sectionLineWrap: {
     flex: 1,
     height: 10,
@@ -1981,7 +1868,7 @@ const styles = StyleSheet.create({
   sectionLineGlow: {
     position: "absolute",
     right: 0,
-    width: 92,
+    left: 0,
     height: 1,
     opacity: 0.82,
   },
@@ -1995,10 +1882,10 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: "hidden",
     position: "relative",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: HAIRLINE,
-    backgroundColor: "rgba(2,3,6,0.56)",
-    boxShadow: "0px 10px 24px rgba(0,0,0,0.28)",
+    backgroundColor: HV.surface,
+
   },
   cardLandscape: {
     minHeight: 138,
@@ -2007,18 +1894,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   cardDiscovered: {
-    borderColor: "rgba(103,232,249,0.26)",
-    boxShadow: "0px 12px 26px rgba(12,20,30,0.30)",
-  },
-  cardGlow: {
-    position: "absolute",
-    top: -55,
-    right: -45,
-    width: 125,
-    height: 125,
-    borderRadius: 63,
-    backgroundColor: HANGUL_ACCENT,
-    opacity: 0.035,
+    borderColor: HV.cyanBorder,
+
   },
   cardTop: {
     flexDirection: "row",
@@ -2036,7 +1913,7 @@ const styles = StyleSheet.create({
     color: HANGUL_ACCENT,
     textShadowColor: "rgba(103,232,249,0.20)",
     textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 9,
+    textShadowRadius: 2,
   },
   romanization: { marginTop: 2, color: "rgba(103,232,249,0.86)" },
   cardCopy: { marginTop: 14, maxWidth: 540 },
@@ -2080,7 +1957,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(103,232,249,0.22)",
     backgroundColor: "rgba(6,24,32,0.74)",
   },
@@ -2088,7 +1965,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
     borderRadius: 20,
     overflow: "hidden",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(103,232,249,0.18)",
   },
   primaryButtonLandscape: { marginTop: 16 },
@@ -2109,9 +1986,9 @@ const styles = StyleSheet.create({
     marginTop: 16,
     borderRadius: 24,
     overflow: "hidden",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(74,222,128,0.17)",
-    backgroundColor: "rgba(2,3,6,0.50)",
+    backgroundColor: HV.surface,
   },
   nextCard: {
     minHeight: 112,
@@ -2128,7 +2005,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: 13,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(74,222,128,0.20)",
     backgroundColor: "rgba(5,25,17,0.70)",
   },
@@ -2143,7 +2020,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 12,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(74,222,128,0.20)",
     backgroundColor: "rgba(5,25,17,0.70)",
   },
@@ -2157,12 +2034,12 @@ const styles = StyleSheet.create({
   gateCard: {
     minHeight: 280,
     padding: 24,
-    borderRadius: 30,
+    borderRadius: 24,
     overflow: "hidden",
     position: "relative",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(103,232,249,0.20)",
-    backgroundColor: "rgba(2,3,6,0.70)",
+    backgroundColor: HV.surface,
   },
   gateCardLandscape: {
     minHeight: 0,
@@ -2176,7 +2053,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 20,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(103,232,249,0.20)",
     backgroundColor: "rgba(6,24,32,0.72)",
   },
@@ -2195,12 +2072,15 @@ const styles = StyleSheet.create({
   },
   quizSheet: {
     height: "92%",
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     overflow: "hidden",
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: 0,
-    borderColor: "rgba(103,232,249,0.14)",
+    borderColor: HV.border,
     backgroundColor: BG_DEEP,
   },
   quizSheetLandscape: {
@@ -2210,15 +2090,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 24,
     borderBottomWidth: 1,
-  },
-  quizTopHairline: {
-    position: "absolute",
-    top: 0,
-    left: 36,
-    right: 36,
-    height: 1,
-    zIndex: 2,
-    backgroundColor: "rgba(103,232,249,0.34)",
   },
   quizScroll: { flex: 1 },
   quizContent: { paddingHorizontal: 22, paddingTop: 25, paddingBottom: 38 },
@@ -2244,6 +2115,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   quizHeader: {
+    flexWrap: "wrap",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -2268,7 +2140,7 @@ const styles = StyleSheet.create({
     color: HANGUL_ACCENT,
     textShadowColor: "rgba(103,232,249,0.18)",
     textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 12,
+    textShadowRadius: 2,
   },
   questionDisplayLandscape: { marginTop: 16 },
   prompt: { marginTop: 20, marginBottom: 22, color: TXT },
@@ -2277,10 +2149,10 @@ const styles = StyleSheet.create({
   compactOptions: { flexDirection: "row", flexWrap: "wrap" },
   optionsLandscape: { flexDirection: "row", flexWrap: "wrap" },
   option: {
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.13)",
-    backgroundColor: "rgba(7,12,18,0.82)",
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: HV.cyanBorder,
+    backgroundColor: HV.surface,
     paddingHorizontal: 16,
     paddingVertical: 16,
   },
@@ -2307,9 +2179,9 @@ const styles = StyleSheet.create({
   audioListenCopy: { gap: 2 },
   audioListenLabel: { color: "rgba(103,232,249,0.84)" },
   audioChoose: {
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 999,
-    borderColor: "rgba(103,232,249,0.24)",
+    borderColor: HV.border,
     backgroundColor: "rgba(6,24,32,0.78)",
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -2326,7 +2198,7 @@ const styles = StyleSheet.create({
   feedback: {
     marginTop: 20,
     borderRadius: 22,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     padding: 17,
     overflow: "hidden",
   },
@@ -2366,7 +2238,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 19,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   resultIconSuccess: {
     borderColor: "rgba(74,222,128,0.24)",
