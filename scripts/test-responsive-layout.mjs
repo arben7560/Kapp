@@ -109,7 +109,11 @@ test("immersive routes share Web framing and retain the native ImageBackground",
     ...["index", "basics", "emotion", "famille", "gastronomie", "health", "kdrama", "lieux", "meteo", "nuit", "objets", "romance", "sante", "transport", "voyage", "work"]
       .map(name => `app/(tabs)/voc/${name}.tsx`),
   ]) {
-    assert.match(source(path), /<ResponsiveImmersiveBackground\b/u, path);
+    if (["components/hangul/HangulLessonScreen.tsx", "app/(tabs)/hangul/assessment.tsx", "app/(tabs)/hangul/bridge.tsx"].includes(path)) {
+      assert.match(source(path), /<HangulLessonBackground\b/u, path);
+    } else {
+      assert.match(source(path), /<ResponsiveImmersiveBackground\b/u, path);
+    }
   }
   assert.match(source("components/ui/responsive-immersive-background.tsx"), /return <ImageBackground \{\.\.\.props\}>\{children\}<\/ImageBackground>/u);
   const web = source("components/ui/responsive-immersive-background.web.tsx");
@@ -443,4 +447,25 @@ test("onboarding spatial drag stays continuous across rerenders until finger rel
   assert.equal(starts, 1, "peripheral card only selects");
   assert.equal(position.value, 6);
   assert.match(source, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
+});
+
+test("Hangul lesson screens use the shared responsive K-App chrome and lightweight card surfaces", () => {
+  const chrome = source("components/hangul/HangulLessonChrome.tsx");
+  assert.match(chrome, /<ResponsiveImmersiveBackground\b/u);
+  assert.match(chrome, /contentFit="contain"/u);
+  assert.match(chrome, /contentPosition="top center"/u);
+  assert.match(chrome, /backOrReplace\("\/\(tabs\)\/hangul"\)/u);
+  for (const path of ["components/hangul/HangulLessonScreen.tsx", "app/(tabs)/hangul/assessment.tsx", "app/(tabs)/hangul/bridge.tsx"]) {
+    const screen = source(path);
+    assert.match(screen, /<HangulLessonBackground\b/u, path);
+    assert.match(screen, /<HangulLessonBrand\b/u, path);
+    assert.match(screen, /<ScrollView\b/u, path);
+    assert.doesNotMatch(screen, /<BlurView\b/u, path);
+    assert.match(screen, /useHangulAudio\(/u, path);
+    assert.match(screen, /useTranslation\("hangul"\)/u, path);
+  }
+  const lesson = source("components/hangul/HangulLessonScreen.tsx");
+  assert.match(lesson, /colors=\{HV.progressGradient\}/u);
+  assert.match(lesson, /discover\(item.id, item.audio\)/u);
+  assert.match(lesson, /answerQuestion\(item.value\)/u);
 });
