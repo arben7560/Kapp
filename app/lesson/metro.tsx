@@ -1,6 +1,6 @@
+import { returnTo } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { router } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import {
     ImageSourcePropType,
@@ -260,12 +260,7 @@ function MetroLessonScreen({ embedded = false }: { embedded?: boolean }) {
   const handleBack = useCallback(() => {
     stopAudio();
 
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)");
+    returnTo("/(tabs)/speak");
   }, [stopAudio]);
 
   const handleSceneChange = (scene: Scene) => {
