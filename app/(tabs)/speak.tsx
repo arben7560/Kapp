@@ -1,3 +1,4 @@
+import { backOrReplace } from "../../lib/backNavigation";
 import { Image } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
@@ -114,10 +115,7 @@ function SpeakScreenContent() {
     return () => { mounted = false; listener.remove(); };
   }, []);
 
-  const back = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const back = () => backOrReplace();
 
   const openTheme = useCallback((theme: ThemeKey) => {
     if (leaving.current) return;
