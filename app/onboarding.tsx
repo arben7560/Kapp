@@ -891,7 +891,7 @@ export default function OnboardingScreen() {
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
-            variant={compact ? "spatialSelectionTitleCompact" : introWidth > 380 ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
+            variant={compact ? "spatialSelectionTitleCompact" : introWidth > (split ? 380 : 420) ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
             style={styles.spatialWhite}
           >
             {t("flow.title")}
