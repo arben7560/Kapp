@@ -738,25 +738,26 @@ function SpatialCarousel({
 }
 
 // Structural responsive layout based on the safe viewport, not device names.
-// Narrow/large-text windows retain the vertical reading order and scrolling.
+// Narrow windows retain vertical reading order; larger text enables scrolling.
 function getOnboardingLayout(availableWidth: number, viewportHeight: number, fontScale: number, headerHeight: number, footerHeight: number) {
   const landscape = availableWidth > viewportHeight;
   const tabletPortrait = !landscape && availableWidth >= 600;
   const largeText = fontScale > 1.25;
-  const split = landscape && availableWidth >= 600 && !largeText;
+  const split = landscape && availableWidth >= 440;
   const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
-  const horizontalPadding = split ? (availableWidth >= 1000 ? 40 : 24) : availableWidth < 360 ? 24 : 32;
+  const horizontalPadding = split ? (availableWidth >= 1000 ? 40 : availableWidth < 600 ? 12 : 24) : availableWidth < 360 ? 24 : 32;
   const contentWidth = Math.min(split ? 1160 : tabletPortrait ? 680 : 560,
     Math.max(1, availableWidth - horizontalPadding * 2));
   const topPadding = split ? (viewportHeight < 440 ? 8 : 20) : compact ? 4 : 8;
   const bottomPadding = split ? (viewportHeight < 440 ? 8 : 20) : compact ? 12 : 16;
-  const gap = split ? (contentWidth >= 900 ? 40 : 20) : 0;
-  const introWidth = split ? Math.min(440, Math.max(240, (contentWidth - gap) * 0.40)) : contentWidth;
+  const gap = split ? (contentWidth >= 900 ? 40 : contentWidth < 560 ? 12 : 20) : 0;
+  const introWidth = split ? Math.min(440, Math.max(contentWidth < 560 ? 180 : 240, (contentWidth - gap) * 0.40)) : contentWidth;
   const rightWidth = split ? contentWidth - gap - introWidth : contentWidth;
   const headerEstimate = headerHeight || (compact ? 144 : 168);
   const footerEstimate = footerHeight || 100;
   const availableStage = viewportHeight - topPadding - bottomPadding - 8 - (split ? 0 : headerEstimate + footerEstimate);
-  const stageHeight = Math.max(260, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
+  const minimumStage = split ? 260 + Math.max(0, fontScale - 1.25) * 100 : 260;
+  const stageHeight = Math.max(minimumStage, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
   // Cap the width on panoramic windows to keep the circular orbit and its
   // cards proportional to the available height. On phones keep the old width.
   const stageWidth = split ? Math.min(rightWidth, Math.max(260, stageHeight * 1.38), 680) : contentWidth;
@@ -777,6 +778,7 @@ export default function OnboardingScreen() {
   const [footerHeight, setFooterHeight] = useState(0);
   const [headerHeight, setHeaderHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
+  const [safeViewport, setSafeViewport] = useState<{ width: number; height: number } | null>(null);
   const leaving = useRef(false);
 
   useEffect(() => {
@@ -788,13 +790,15 @@ export default function OnboardingScreen() {
     return () => { mounted = false; subscription.remove(); };
   }, []);
 
-  const availableWidth = Math.max(0, width - insets.left - insets.right);
-  const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
+  // The ScrollView already sits inside the SafeAreaView. Its native layout
+  // is the actual usable surface, with no second subtraction of Android insets.
+  const availableWidth = safeViewport?.width ?? Math.max(0, width - insets.left - insets.right);
+  const viewportHeight = safeViewport?.height ?? Math.max(0, height - insets.top - insets.bottom);
   const layout = getOnboardingLayout(availableWidth, viewportHeight, fontScale, headerHeight, footerHeight);
   const { split, tabletPortrait, largeText, compact, contentWidth, topPadding, bottomPadding,
     introWidth, rightWidth, gap, stageWidth, stageHeight, availableStage } = layout;
   // Actual measured overflow is authoritative, including long localized copy.
-  const needsScroll = availableStage < 260 || largeText || contentHeight > viewportHeight + 1;
+  const needsScroll = availableStage < stageHeight || largeText || contentHeight > viewportHeight + 1;
 
   const selectScene = useCallback((scene: SceneKey) => {
     if (scene !== selectedSceneRef.current) {
@@ -867,7 +871,7 @@ export default function OnboardingScreen() {
       <View style={[styles.spatialTop, compact && styles.spatialTopCompact,
         split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}
         onLayout={(event) => { if (!split) setHeaderHeight(event.nativeEvent.layout.height); }}>
-        <View style={styles.spatialHeader}>
+        <View style={[styles.spatialHeader, split && introWidth < 260 && styles.spatialHeaderNarrow]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("flow.returnWelcome")}
@@ -931,6 +935,11 @@ export default function OnboardingScreen() {
       <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
         <ScrollView
           style={styles.spatialScroll}
+          onLayout={({ nativeEvent: { layout: measured } }) => {
+            if (measured.width > 0 && measured.height > 0) setSafeViewport(previous =>
+              previous?.width === measured.width && previous.height === measured.height ? previous :
+                { width: measured.width, height: measured.height });
+          }}
           contentContainerStyle={styles.spatialScrollContent}
           onContentSizeChange={(_width, measuredHeight) => setContentHeight(previous => Math.abs(previous - measuredHeight) < 1 ? previous : measuredHeight)}
           scrollEnabled={needsScroll && !carouselTouchActive}
@@ -952,6 +961,7 @@ const styles = StyleSheet.create({
   spatialPage: { flexGrow: 1, alignSelf: "center" },
   spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
+  spatialHeaderNarrow: { gap: 6, flexWrap: "wrap" },
   spatialTop: { gap: 16 },
   spatialTopCompact: { gap: 12 },
   spatialTopSplit: { flexShrink: 0, justifyContent: "center" },
@@ -1003,7 +1013,7 @@ const styles = StyleSheet.create({
     minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 48,
     backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
-  spatialContinueSplit: { paddingVertical: 12, paddingHorizontal: 36 },
+  spatialContinueSplit: { paddingVertical: 12, paddingHorizontal: 32 },
   spatialHubArrowSplit: { right: 14 },
   spatialContinueText: { color: "#0B0B10" },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
