@@ -1,10 +1,9 @@
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { Pressable, View } from "react-native";
 
 import { ABSOLUTE_FILL } from "../../constants/layout";
-import { HubModuleAccents } from "../../constants/theme";
+import { grammarVisual as GV, grammarLessonAccent as GRAMMAR_ACCENT } from "./grammarVisualTheme";
 import {
   isGrammarQuickGuideStage,
   type GrammarLessonGuide as GrammarLessonGuideData,
@@ -16,7 +15,6 @@ import { grammarLessonGuideStyles as styles } from "./GrammarLessonGuide.styles"
 import { GRAMMAR_REGISTER_NOTES } from "./grammarRegisterNotes";
 import { useGrammarModalLayout } from "./useGrammarModalLayout";
 
-const GRAMMAR_ACCENT = HubModuleAccents.grammar;
 
 type GrammarLessonGuideProps = {
   guide: GrammarLessonGuideData;
@@ -66,10 +64,10 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
     >
       {isQuickGuide ? (
         <>
-          <BlurView intensity={58} tint="dark" style={styles.quickGuideCard}>
+          <View style={styles.quickGuideCard}>
             <LinearGradient
               pointerEvents="none"
-              colors={[GRAMMAR_ACCENT.surfaceStrong, GRAMMAR_ACCENT.decorative]}
+              colors={GV.gradient}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={ABSOLUTE_FILL}
@@ -101,7 +99,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
                 </AppText>
               </View>
             ) : null}
-          </BlurView>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ expanded: showDetails }}
@@ -134,13 +132,13 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
       ) : null}
 
       {!isQuickGuide ? (
-      <BlurView intensity={62} tint="dark" style={styles.editorialCard}>
+      <View style={styles.editorialCard}>
         <LinearGradient
           pointerEvents="none"
           colors={[
-            GRAMMAR_ACCENT.surfaceStrong,
-            GRAMMAR_ACCENT.decorative,
-            "rgba(255,255,255,0.015)",
+            GV.surfaceLight,
+            GV.surface,
+            GV.surfaceDeep,
           ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -201,15 +199,15 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
             <AppText variant="bodyStrong">{guide.mainRule}</AppText>
           </View>
         </View>
-      </BlurView>
+      </View>
       ) : null}
 
       {(!isQuickGuide || showDetails) ? (
         <>
-      <BlurView intensity={58} tint="dark" style={styles.formulaCard}>
+      <View style={styles.formulaCard}>
         <LinearGradient
           pointerEvents="none"
-          colors={["rgba(255,255,255,0.045)", GRAMMAR_ACCENT.decorative]}
+          colors={GV.gradient}
           style={ABSOLUTE_FILL}
         />
         <View style={styles.formulaHeader}>
@@ -233,7 +231,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
         <AppText variant="bodySecondary" tone="muted">
           {guide.formula.explanation}
         </AppText>
-      </BlurView>
+      </View>
 
       <View style={styles.sectionStack}>
         <SectionHeading
@@ -299,10 +297,8 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
           ]}
         >
           {guide.examples.map((example, exampleIndex) => (
-            <BlurView
+            <View
               key={example.korean}
-              intensity={52}
-              tint="dark"
               style={[
                 styles.exampleCard,
                 layout.useWideLayout && styles.exampleCardTablet,
@@ -310,7 +306,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
             >
               <LinearGradient
                 pointerEvents="none"
-                colors={[GRAMMAR_ACCENT.surface, "rgba(255,255,255,0.018)"]}
+                colors={["#29263D", "#1C213C"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 0.7, y: 1 }}
                 style={ABSOLUTE_FILL}
@@ -368,7 +364,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
                   </View>
                 ))}
               </View>
-            </BlurView>
+            </View>
           ))}
         </View>
       </View>
@@ -381,10 +377,8 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
             detail="Repère plusieurs constructions dans un vrai échange"
           />
           {GRAMMAR_STAGE_BY_ID["a1-validation"].canonicalExamples.map((dialogue, index) => (
-            <BlurView
+            <View
               key={dialogue.korean}
-              intensity={52}
-              tint="dark"
               style={styles.exampleCard}
             >
               <AppText variant="sectionLabel" style={styles.accentText}>
@@ -401,7 +395,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
                   {dialogue.note}
                 </AppText>
               ) : null}
-            </BlurView>
+            </View>
           ))}
         </View>
       ) : null}
@@ -486,10 +480,10 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
         </View>
       </View>
 
-      <BlurView intensity={60} tint="dark" style={styles.memoryCard}>
+      <View style={styles.memoryCard}>
         <LinearGradient
           pointerEvents="none"
-          colors={[GRAMMAR_ACCENT.surfaceStrong, GRAMMAR_ACCENT.decorative]}
+          colors={GV.gradient}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={ABSOLUTE_FILL}
@@ -512,7 +506,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
           </AppText>
           <AppText variant="bodyStrong">{guide.memoryTip}</AppText>
         </View>
-      </BlurView>
+      </View>
         </>
       ) : null}
     </View>
