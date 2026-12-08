@@ -737,6 +737,33 @@ function SpatialCarousel({
   );
 }
 
+// Structural responsive layout based on the safe viewport, not device names.
+// Narrow/large-text windows retain the vertical reading order and scrolling.
+function getOnboardingLayout(availableWidth: number, viewportHeight: number, fontScale: number, headerHeight: number, footerHeight: number) {
+  const landscape = availableWidth > viewportHeight;
+  const tabletPortrait = !landscape && availableWidth >= 600;
+  const largeText = fontScale > 1.25;
+  const split = landscape && availableWidth >= 600 && !largeText;
+  const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
+  const horizontalPadding = split ? (availableWidth >= 1000 ? 40 : 24) : availableWidth < 360 ? 24 : 32;
+  const contentWidth = Math.min(split ? 1160 : tabletPortrait ? 680 : 560,
+    Math.max(1, availableWidth - horizontalPadding * 2));
+  const topPadding = split ? (viewportHeight < 440 ? 8 : 20) : compact ? 4 : 8;
+  const bottomPadding = split ? (viewportHeight < 440 ? 8 : 20) : compact ? 12 : 16;
+  const gap = split ? (contentWidth >= 900 ? 40 : 20) : 0;
+  const introWidth = split ? Math.min(440, Math.max(240, (contentWidth - gap) * 0.40)) : contentWidth;
+  const rightWidth = split ? contentWidth - gap - introWidth : contentWidth;
+  const headerEstimate = headerHeight || (compact ? 144 : 168);
+  const footerEstimate = footerHeight || 100;
+  const availableStage = viewportHeight - topPadding - bottomPadding - 8 - (split ? 0 : headerEstimate + footerEstimate);
+  const stageHeight = Math.max(260, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
+  // Cap the width on panoramic windows to keep the circular orbit and its
+  // cards proportional to the available height. On phones keep the old width.
+  const stageWidth = split ? Math.min(rightWidth, Math.max(260, stageHeight * 1.38), 680) : contentWidth;
+  return { split, tabletPortrait, largeText, compact, contentWidth, topPadding, bottomPadding,
+    introWidth, rightWidth, gap, stageWidth, stageHeight, availableStage };
+}
+
 export default function OnboardingScreen() {
   const { t, i18n } = useTranslation("onboarding");
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
@@ -749,6 +776,7 @@ export default function OnboardingScreen() {
   const [carouselTouchActive, setCarouselTouchActive] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
   const leaving = useRef(false);
 
   useEffect(() => {
@@ -761,21 +789,12 @@ export default function OnboardingScreen() {
   }, []);
 
   const availableWidth = Math.max(0, width - insets.left - insets.right);
-  const horizontalPadding = availableWidth < 360 ? 24 : 32;
-  const contentWidth = Math.min(560, Math.max(1, availableWidth - horizontalPadding * 2));
-  // Restore the original common, centered content frame for the carousel.
-  const stageWidth = contentWidth;
   const viewportHeight = Math.max(0, height - insets.top - insets.bottom);
-  const largeText = fontScale > 1.25;
-  const compact = availableWidth < 360 || viewportHeight < 660 || largeText;
-  const topPadding = compact ? 4 : 8;
-  const bottomPadding = compact ? 12 : 16;
-  // Header measurement includes the introductory copy; footer measures only the Hub action.
-  const headerEstimate = headerHeight || (compact ? 144 : 168);
-  const footerEstimate = footerHeight || 100;
-  const availableStage = viewportHeight - headerEstimate - footerEstimate - topPadding - bottomPadding - 8;
-  const stageHeight = Math.max(260, Math.min(560, availableStage));
-  const needsScroll = availableStage < 260 || largeText;
+  const layout = getOnboardingLayout(availableWidth, viewportHeight, fontScale, headerHeight, footerHeight);
+  const { split, tabletPortrait, largeText, compact, contentWidth, topPadding, bottomPadding,
+    introWidth, rightWidth, gap, stageWidth, stageHeight, availableStage } = layout;
+  // Actual measured overflow is authoritative, including long localized copy.
+  const needsScroll = availableStage < 260 || largeText || contentHeight > viewportHeight + 1;
 
   const selectScene = useCallback((scene: SceneKey) => {
     if (scene !== selectedSceneRef.current) {
@@ -812,11 +831,42 @@ export default function OnboardingScreen() {
     } finally { leaving.current = false; }
   };
 
+  const hubAction = (
+    <View style={[styles.spatialFooter, (split || tabletPortrait) && styles.spatialFooterWide]} onLayout={(event) => { if (!split) setFooterHeight(event.nativeEvent.layout.height); }}>
+        <View style={styles.spatialHubAction}>
+          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
+            {t("flow.hubAlternative")}
+          </AppText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("flow.hubButton")}
+            accessibilityHint={t("flow.hubHint")}
+            onPress={openHub}
+            style={({ pressed }) => [styles.spatialContinue, split && styles.spatialContinueSplit, pressed && styles.pressed]}
+          >
+            <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+              {t("flow.hubButton")}
+            </AppText>
+            <View pointerEvents="none" style={[styles.spatialHubArrow, split && styles.spatialHubArrowSplit]}>
+              <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
+            </View>
+          </Pressable>
+          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
+            {t("flow.hubButtonDescription")}
+          </AppText>
+        </View>
+      </View>
+  );
+
   const sceneContent = (
     <View
-      style={[styles.spatialPage, { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding }]}
+      style={[styles.spatialPage, split && styles.spatialPageSplit,
+        { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding },
+        split && { columnGap: gap }]}
     >
-      <View style={[styles.spatialTop, compact && styles.spatialTopCompact]} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+      <View style={[styles.spatialTop, compact && styles.spatialTopCompact,
+        split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}
+        onLayout={(event) => { if (!split) setHeaderHeight(event.nativeEvent.layout.height); }}>
         <View style={styles.spatialHeader}>
         <Pressable
           accessibilityRole="button"
@@ -841,7 +891,7 @@ export default function OnboardingScreen() {
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
-            variant={compact ? "spatialSelectionTitleCompact" : contentWidth > 420 ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
+            variant={compact ? "spatialSelectionTitleCompact" : introWidth > 380 ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
             style={styles.spatialWhite}
           >
             {t("flow.title")}
@@ -850,8 +900,9 @@ export default function OnboardingScreen() {
             {t("flow.subtitle")}
           </AppText>
         </View>
+        {split && hubAction}
       </View>
-      <View style={styles.spatialCarouselSlot}>
+      <View style={[styles.spatialCarouselSlot, split && styles.spatialCarouselSlotSplit, split && { width: rightWidth }]}>
         <View style={[styles.spatialOrbitFrame, { width: stageWidth, height: stageHeight }]}>
           <SpatialOrbit width={stageWidth} height={stageHeight} />
           <SpatialCarousel
@@ -861,30 +912,7 @@ export default function OnboardingScreen() {
           />
         </View>
       </View>
-      <View style={styles.spatialFooter} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
-        <View style={styles.spatialHubAction}>
-          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
-            {t("flow.hubAlternative")}
-          </AppText>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("flow.hubButton")}
-            accessibilityHint={t("flow.hubHint")}
-            onPress={openHub}
-            style={({ pressed }) => [styles.spatialContinue, pressed && styles.pressed]}
-          >
-            <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
-              {t("flow.hubButton")}
-            </AppText>
-            <View pointerEvents="none" style={styles.spatialHubArrow}>
-              <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
-            </View>
-          </Pressable>
-          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
-            {t("flow.hubButtonDescription")}
-          </AppText>
-        </View>
-      </View>
+      {!split && hubAction}
     </View>
   );
 
@@ -904,6 +932,7 @@ export default function OnboardingScreen() {
         <ScrollView
           style={styles.spatialScroll}
           contentContainerStyle={styles.spatialScrollContent}
+          onContentSizeChange={(_width, measuredHeight) => setContentHeight(previous => Math.abs(previous - measuredHeight) < 1 ? previous : measuredHeight)}
           scrollEnabled={needsScroll && !carouselTouchActive}
           showsVerticalScrollIndicator={false}
           bounces={false}
@@ -921,9 +950,11 @@ const styles = StyleSheet.create({
   spatialScroll: { flex: 1 },
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
   spatialPage: { flexGrow: 1, alignSelf: "center" },
+  spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
   spatialTop: { gap: 16 },
   spatialTopCompact: { gap: 12 },
+  spatialTopSplit: { flexShrink: 0, justifyContent: "center" },
   spatialOrbitFrame: { position: "relative", alignSelf: "center" },
   spatialBack: {
     width: 48, height: 48, borderRadius: 16, borderWidth: 1,
@@ -938,6 +969,7 @@ const styles = StyleSheet.create({
   spatialSeoul: { color: WHITE, flexShrink: 0 },
   spatialWhite: { color: WHITE },
   spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 4 },
+  spatialCarouselSlotSplit: { flexGrow: 0, flexShrink: 0, alignItems: "center" },
   spatialStage: { position: "relative", alignSelf: "center" },
   spatialCard: { position: "absolute" },
   spatialCardGlow: { position: "absolute" },
@@ -961,6 +993,7 @@ const styles = StyleSheet.create({
   spatialIconCompact: { width: 32, height: 32, borderRadius: 8 },
   spatialCardTitle: { color: WHITE, flexShrink: 1, textShadowColor: "rgba(0,0,0,0.78)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2.5 },
   spatialFooter: { gap: 16 },
+  spatialFooterWide: { width: "100%", maxWidth: 520, alignSelf: "center" },
   spatialIntro: { paddingHorizontal: 8, gap: 8 },
   spatialSubtitle: { color: "rgba(235,231,247,0.73)" },
   spatialHubAction: { gap: 8 },
@@ -970,6 +1003,8 @@ const styles = StyleSheet.create({
     minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 48,
     backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
+  spatialContinueSplit: { paddingVertical: 12, paddingHorizontal: 36 },
+  spatialHubArrowSplit: { right: 14 },
   spatialContinueText: { color: "#0B0B10" },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
 });
