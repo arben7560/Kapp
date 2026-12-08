@@ -11,6 +11,8 @@ import {
 } from "lucide-react-native";
 import React from "react";
 import {
+  Image,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -46,7 +48,6 @@ import { usePaywall } from "../../../lib/paywall/PaywallProvider";
 import { premiumRoute } from "../../../lib/paywall/purchaseIntent";
 
 const WHITE = "#F7F6FD";
-const TXT = WHITE;
 const MUTED = "rgba(232,232,246,0.82)";
 const SOFT = "rgba(232,232,246,0.62)";
 const CYAN = "#74DDEE";
@@ -104,8 +105,15 @@ export default function GrammarHubScreen() {
     (numericCardWidth < 310 ? 12 : 0) + textExpansion * 150);
   const featureHeight = Math.round(Math.max(198, Math.min(286, responsive.safeContentWidth * 0.51)) +
     (numericCardWidth < 310 ? 18 : 0) + textExpansion * 155);
-  const backgroundSource = responsive.isTablet || responsive.isDesktop
+  // A wide window uses the wider composition, even on a rotated phone.
+  const backgroundSource = responsive.isTablet || responsive.isDesktop || isLandscape
     ? GRAMMAR_TABLET_BACKGROUND : GRAMMAR_MOBILE_BACKGROUND;
+  // Preserve the city and lamp in landscape instead of center-cropping
+  // down into the desk. On Web, retain the shared immersive framing.
+  const artwork = Platform.OS !== "web" && isLandscape
+    ? Image.resolveAssetSource(backgroundSource) : undefined;
+  const landscapeImageHeight = artwork?.width && artwork.height
+    ? Math.max(height, width * artwork.height / artwork.width) : undefined;
   const back = () => {
     if (router.canGoBack()) router.back();
     else router.replace("/(tabs)");
@@ -172,7 +180,8 @@ export default function GrammarHubScreen() {
 
   return (
     <View style={styles.safe}>
-      <ResponsiveImmersiveBackground source={backgroundSource} style={styles.background} resizeMode="cover">
+      <ResponsiveImmersiveBackground source={backgroundSource} style={styles.background} resizeMode="cover"
+        imageStyle={landscapeImageHeight ? { height: landscapeImageHeight, top: 0 } : undefined}>
         <LinearGradient colors={["rgba(14,17,37,0.32)", "rgba(18,19,43,0.45)", "rgba(14,17,37,0.88)"]}
           locations={[0, 0.43, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
         <SafeAreaView style={styles.safeArea}>
@@ -372,7 +381,7 @@ function FeaturedGrammarCard({ stageId, isResume, premiumLocked, prerequisiteLoc
               <View style={styles.progressRow}>
                 <View style={styles.progressTrack}>
                   <LinearGradient colors={["#A58DDF", "#F5B7E9"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-                    style={[styles.progressFill, { width: `${percent}%` }]} />
+                    style={[styles.progressFill, { width: `${percent}%` as `${number}%` }]} />
                 </View>
                 <AppText variant="caption" style={styles.muted}>{percent}%</AppText>
               </View>
@@ -497,7 +506,7 @@ function StatusPill({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#0E1125" },
-  background: { flex: 1 },
+  background: { flex: 1, overflow: "hidden" },
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 24 },
