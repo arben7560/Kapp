@@ -635,7 +635,7 @@ function HomeContent() {
   // Home-only layout: cap tile heights independently of the available width.
   const availableHeight = height - insets.top - insets.bottom;
   const wide = responsive.safeContentWidth >= 500;
-  const dense = availableHeight < 740;
+  const dense = availableHeight < 740 || (!wide && availableHeight < 820);
   const split = isLandscape && responsive.safeContentWidth >= 900 && fontScale <= 1.2;
   const columnGap = 24;
   const leftWidth = split ? Math.round((responsive.safeContentWidth - columnGap) * 0.39) : responsive.safeContentWidth;
@@ -1218,7 +1218,7 @@ const styles = StyleSheet.create({
   profileStatusDot: { position: "absolute", bottom: 3, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: "#8BDCC3" },
   a11yClock: { position: "absolute", width: 1, height: 1, opacity: 0 },
   hero: { marginTop: 36, marginBottom: 38, gap: 9, paddingHorizontal: 3 },
-  heroDense: { marginTop: 16, marginBottom: 18, gap: 5 },
+  heroDense: { marginTop: 22, marginBottom: 24, gap: 7 },
   heroWide: { marginTop: 28, marginBottom: 28 },
   heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   heroLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: CYAN },
@@ -1236,7 +1236,7 @@ const styles = StyleSheet.create({
   verticalRule: { width: 1, alignSelf: "stretch", marginVertical: 5, backgroundColor: "rgba(226,232,248,0.11)" },
   flexCopy: { flex: 1, minWidth: 0, gap: 3 },
   sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 26, marginBottom: 12 },
-  sectionHeaderDense: { marginTop: 16, marginBottom: 8 },
+  sectionHeaderDense: { marginTop: 20, marginBottom: 10 },
   sectionHeaderFirst: { marginTop: 0 },
   sectionMarker: { width: 3, height: 18, borderRadius: 2 },
   sectionTitle: { color: "rgba(237,235,247,0.85)" },
