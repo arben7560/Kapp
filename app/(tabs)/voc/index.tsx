@@ -224,7 +224,7 @@ export default function VocabHub() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[styles.scroll, { paddingHorizontal: responsive.horizontalPadding }]}
           >
-            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
+            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth, gap: responsive.safeContentWidth < 380 ? 20 : 24 }]}>
               <View style={styles.header}>
                 <Pressable accessibilityRole="button"
                   accessibilityLabel={translate("Retour à l’écran précédent")}
@@ -313,7 +313,7 @@ function FeaturedCollectionCard({ theme, height, isResume, hasPremiumAccess, onP
           <View style={styles.featureTop}>
             <View style={styles.kicker}>
               <View style={[styles.dot, { backgroundColor: PINK }]} />
-              <AppText variant="sectionLabel" style={styles.sectionText}>{isResume ? "À CONTINUER" : "POUR COMMENCER"}</AppText>
+              <AppText variant="sectionLabel" style={[styles.sectionText, { flexShrink: 1 }]}>{isResume ? "À CONTINUER" : "POUR COMMENCER"}</AppText>
             </View>
             <EntitlementBadge requiresPremium={theme.isLocked} hasPremiumAccess={hasPremiumAccess} />
           </View>
@@ -362,7 +362,7 @@ function VocabularyCollectionCard({ theme, height, hasPremiumAccess, isCurrent, 
       accessibilityHint={translate(locked ? "Ouvre l'accès Premium" : "Ouvre cette collection")}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.collectionCard, { height },
+        styles.collectionCard, { minHeight: height },
         theme.isLocked ? styles.premiumCard : styles.includedCard,
         isCurrent && styles.currentCard, pressed && styles.pressed,
       ]}>
