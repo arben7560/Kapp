@@ -696,30 +696,11 @@ export default function ListenScreen() {
             </Pressable>
           </View>
 
-          <View style={styles.progressRow}>
-            {exercises.map((exercise, currentExerciseIndex) => (
-              <Pressable
-                key={exercise.id}
-                accessibilityRole="button"
-                accessibilityLabel={l("ui.questionPosition", { current: currentExerciseIndex + 1, total: exercises.length })}
-                accessibilityState={{
-                  selected: currentExerciseIndex === exerciseIndex,
-                }}
-                aria-selected={currentExerciseIndex === exerciseIndex}
-                onPress={() => {
-                  clearAudioError();
-                  setExerciseIndex(currentExerciseIndex);
-                  resetAnswer();
-                }}
-                style={styles.dotButton}
-              >
-                <View
-                  style={[
-                    styles.dot,
-                    currentExerciseIndex === exerciseIndex && styles.dotActive,
-                  ]}
-                />
-              </Pressable>
+          <View style={styles.progressRow} accessible={false} pointerEvents="none">
+            {TRAINING_ORDER.map((kind, index) => (
+              <View key={kind} style={styles.trainingSegmentSlot}>
+                <View style={[styles.dot, index === trainingIndex && styles.dotActive]} />
+              </View>
             ))}
           </View>
           </View>
@@ -753,6 +734,33 @@ export default function ListenScreen() {
                 {String(exercises.length).padStart(2, "0")}
               </AppText>
             </View>
+
+          <View style={styles.questionProgressRow}>
+            {exercises.map((exercise, currentExerciseIndex) => (
+              <Pressable
+                key={exercise.id}
+                accessibilityRole="button"
+                accessibilityLabel={l("ui.questionPosition", { current: currentExerciseIndex + 1, total: exercises.length })}
+                accessibilityState={{
+                  selected: currentExerciseIndex === exerciseIndex,
+                }}
+                aria-selected={currentExerciseIndex === exerciseIndex}
+                onPress={() => {
+                  clearAudioError();
+                  setExerciseIndex(currentExerciseIndex);
+                  resetAnswer();
+                }}
+                style={styles.dotButton}
+              >
+                <View
+                  style={[
+                    styles.questionDot,
+                    currentExerciseIndex === exerciseIndex && styles.questionDotActive,
+                  ]}
+                />
+              </Pressable>
+            ))}
+          </View>
 
             <View style={styles.skillRow}>
               <AppText script={uiScript} variant="label" tone="strong" style={styles.skillPill}>
@@ -1205,6 +1213,10 @@ const styles = StyleSheet.create({
   },
   modeCenterLabel: { color: COLORS.text, textAlign: "center" },
   progressRow: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 4 },
+  trainingSegmentSlot: { flex: 1, minWidth: 0, maxWidth: 64, height: 24, alignItems: "center", justifyContent: "center" },
+  questionProgressRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 },
+  questionDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "rgba(206,198,238,0.28)" },
+  questionDotActive: { backgroundColor: LISTEN_ACCENT.base, width: 10, height: 10, borderRadius: 5 },
   dotButton: { flex: 1, minWidth: 0, maxWidth: 64, minHeight: 44, alignItems: "center", justifyContent: "center" },
   dot: { width: "82%", height: 4, borderRadius: 4, backgroundColor: "rgba(206,198,238,0.23)" },
   dotActive: { backgroundColor: LISTEN_ACCENT.base, height: 5 },
