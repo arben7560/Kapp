@@ -339,7 +339,7 @@ function HeroEntryScreen({
             showsVerticalScrollIndicator={false}
             bounces={false}
           >
-            <View style={styles.heroTopRow}><KappBrand /></View>
+            <View style={styles.heroTopRow}><KappBrand compactOnSmallScreen={false} /></View>
 
             <View style={[styles.heroUpperSpace, compactHeight && styles.heroSpaceCompact]} />
 
