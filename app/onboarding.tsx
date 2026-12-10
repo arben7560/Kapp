@@ -12,6 +12,7 @@ import {
   AccessibilityInfo,
   BackHandler,
   PanResponder,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
@@ -120,7 +121,7 @@ type SpatialOrbitGeometry = {
 };
 
 function getSpatialOrbitGeometry(width: number, height: number): SpatialOrbitGeometry {
-  const centerY = height * 0.415;
+  const centerY = height * 0.46;
   const maxDy = height * 0.57;
   // Bound the sagitta (horizontal depth of the arc) on narrow phones.
   // A larger radius on tall, narrow screens keeps the circle round, not elliptical.
@@ -130,7 +131,7 @@ function getSpatialOrbitGeometry(width: number, height: number): SpatialOrbitGeo
     radius,
     centerY,
     threadX: width * 0.23,
-    angleUnit: Math.asin(height * 0.30 / radius),
+    angleUnit: Math.asin(height * 0.25 / radius),
     startAngle: Math.asin((height * 0.015 - centerY) / radius),
     endAngle: Math.asin((height * 0.985 - centerY) / radius),
   };
@@ -356,7 +357,7 @@ function SpatialCard({
     const opticalCenterOffset = cardWidth * 0.07;
     const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.88, 0.78, 0.60]);
     const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.58, 1, 0.58, 0.32, 0]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.78, 1, 0.78, 0.40, 0]);
     // Follow the circle tangent, but only partially rotate the face for readability.
     const arcFraction = angle / orbit.endAngle;
     const pitch = -5 + 21 * arcFraction;
@@ -481,6 +482,13 @@ function SpatialCard({
           />
         </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
+          {Platform.OS === "web" ? (
+            <View style={StyleSheet.absoluteFill}>
+              <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
+                contentPosition="right center" cachePolicy="memory-disk" blurRadius={2.5} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(17,11,30,0.42)" }]} />
+            </View>
+          ) : (
           <PeripheralMaskedView style={StyleSheet.absoluteFill} maskElement={peripheralMask} androidRenderingMode="hardware">
             <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
               contentPosition="right center" cachePolicy="memory-disk" blurRadius={5} />
@@ -489,6 +497,7 @@ function SpatialCard({
               locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill}
             />
           </PeripheralMaskedView>
+          )}
         </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, activeStyle]}>
           <SpatialInnerEdge width={cardWidth} height={cardHeight} radius={radius} index={index} />
@@ -605,7 +614,7 @@ function SpatialCarousel({
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
   // Reserve enough room for both neighbouring cards and the final orbital card.
   // The added stage space keeps the foreground card generous on tall phones.
-  const cardHeight = Math.min(cardWidth * 0.72, height * 0.39);
+  const cardHeight = Math.min(cardWidth * 0.72, height * 0.35);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -758,8 +767,8 @@ function getOnboardingLayout(availableWidth: number, viewportHeight: number, fon
   const footerEstimate = footerHeight || 52;
   const introEstimate = introHeight || (compact ? 34 : 42);
   // The shared header stays above both steps, including in landscape.
-  // Reserve the page/body gaps and the carousel slot's vertical padding.
-  const availableStage = viewportHeight - topPadding - bottomPadding - headerEstimate - 16
+  // Reserve the 8dp page gap, 24dp carousel padding and two portrait body gaps.
+  const availableStage = viewportHeight - topPadding - bottomPadding - headerEstimate - 32
     - (split ? 0 : introEstimate + footerEstimate + 16);
   const minimumStage = split ? 240 + Math.max(0, fontScale - 1.25) * 100 : 260;
   const stageHeight = Math.max(minimumStage, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
@@ -1125,7 +1134,7 @@ const styles = StyleSheet.create({
   },
   spatialSeoul: { color: WHITE, flexShrink: 0 },
   spatialWhite: { color: WHITE },
-  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 4 },
+  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 12 },
   spatialCarouselSlotSplit: { flexGrow: 0, flexShrink: 0, alignItems: "center" },
   spatialStage: { position: "relative", alignSelf: "center" },
   spatialCard: { position: "absolute" },

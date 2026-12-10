@@ -6,6 +6,8 @@ import { getCardImageFrame } from "../components/ui/responsive-card-image-layout
 import { getImmersiveLandscapeLayout, getImmersivePhoneLandscapeLayout, IMMERSIVE_PORTRAIT_MEDIA_ASPECT_RATIO } from "../constants/immersive-layout.ts";
 import { getViewportClass, getSafeContentWidth, getWebImmersiveSceneWidth, getWebImmersiveSceneFade, getHubGrid, getGridColumns, getGridItemWidth, getPedagogicalFrame, getTabletDialogFrame } from "../constants/responsive-layout.ts";
 
+const source = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
 test("portrait scene fills phones and grows continuously with browser width", () => {
   for (const height of [360, 768, 900, 1024, 1440, 2160]) {
     let previous = 0;
@@ -508,7 +510,7 @@ test("onboarding reflows into two columns when the safe landscape viewport permi
         if (width < 600) assert.equal(m.contentWidth, Math.min(560, width - (width < 360 ? 48 : 64)));
       }
       const cardWidth = Math.min(m.stageWidth * 0.90, m.stageHeight * 0.88, 470);
-      const cardHeight = Math.min(cardWidth * 0.72, m.stageHeight * 0.39);
+      const cardHeight = Math.min(cardWidth * 0.72, m.stageHeight * 0.35);
       assert.ok(cardWidth > 0 && cardHeight > 0 && cardWidth <= m.stageWidth && cardHeight <= m.stageHeight);
     }
   }
@@ -542,10 +544,19 @@ test("onboarding path choices share the same adaptive card dimensions", () => {
   assert.ok(layoutDeclaration);
   const layoutSource = ts.transpileModule(layoutDeclaration.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
   const immersionLayout = new Function(layoutSource + "\nreturn getOnboardingLayout;")();
-  for (const [width, height] of [[748, 336], [780, 336], [800, 360], [320, 540], [360, 720]]) {
+  for (const [width, height] of [[748, 336], [780, 336], [800, 360], [320, 540], [360, 720], [768, 1024], [1024, 768]]) {
     const layout = immersionLayout(width, height, 1, 48, 52, 40);
     assert.ok(layout.availableStage >= layout.stageHeight, `${width}x${height}`);
+    // Include the rendered header, page gap and both 12px carousel paddings.
+    // Portrait also stacks the measured intro, return button and two body gaps.
+    const renderedHeight = layout.topPadding + layout.bottomPadding + 48 + 8
+      + layout.stageHeight + 2 * 12 + (layout.split ? 0 : 40 + 52 + 2 * 8);
+    assert.ok(renderedHeight <= height, `${width}x${height}: content must fit without scrolling`);
   }
+  const shortViewport = immersionLayout(748, 280, 1, 48, 52, 40);
+  assert.ok(shortViewport.availableStage < shortViewport.stageHeight, "short viewports retain necessary scrolling");
+  const largeText = immersionLayout(320, 540, 2, 96, 100, 100);
+  assert.ok(largeText.availableStage < largeText.stageHeight, "large text retains necessary scrolling");
   assert.match(screen, /useState<OnboardingStep>\("choice"\)/u);
   assert.match(screen, /onPress: openHub/u);
   assert.match(screen, /onPress: \(\) => changeStep\("immersions"\)/u);
