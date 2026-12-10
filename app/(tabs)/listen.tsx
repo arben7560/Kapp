@@ -18,7 +18,11 @@ import { usePedagogicalLayout } from "../../hooks/usePedagogicalLayout";
 import { useStore } from "../../_store";
 import { AppText } from "../../components/app-text";
 import { ListenTrainingCompletionModal } from "../../components/listen/ListenTrainingCompletionModal";
-import { AppBackButton } from "../../components/ui/app-back-button";
+import { KappHeader } from "../../components/ui/kapp-header";
+import { LinearGradient } from "expo-linear-gradient";
+import { backOrReplace } from "../../lib/backNavigation";
+import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
+import { useResponsiveLayout } from "../../hooks/useResponsiveLayout";
 import { HubModuleAccents } from "../../constants/theme";
 import {
   EXERCISES_BY_KIND,
@@ -41,11 +45,11 @@ const BG_URL =
   "https://images.unsplash.com/photo-1741533911359-943221043128?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=75&w=1600";
 
 const COLORS = {
-  bg: "#07080d",
-  card: "rgba(14, 17, 28, 0.78)",
-  cardSoft: "rgba(255,255,255,0.08)",
-  line: "rgba(255,255,255,0.14)",
-  text: "#ffffff",
+  bg: "#0E1125",
+  card: "rgba(24, 28, 51, 0.94)",
+  cardSoft: "rgba(124,126,177,0.11)",
+  line: "rgba(206,198,238,0.20)",
+  text: "#F7F6FD",
   muted: "rgba(255,255,255,0.66)",
   faint: "rgba(255,255,255,0.42)",
   red: "#ff4f66",
@@ -134,7 +138,11 @@ export default function ListenScreen() {
     requestedExercise,
   );
   const { height, width } = useWindowDimensions();
-  const pedagogicalFrame = usePedagogicalLayout();
+  const tabletFrame = usePedagogicalLayout();
+  const responsive = useResponsiveLayout();
+  const pedagogicalFrame = tabletFrame ?? { paddingHorizontal: responsive.horizontalPadding };
+  const translate = useVocabularyText();
+  const compact = responsive.safeContentWidth < 340;
   const isLandscape = width > height;
   const isShortLandscape = isLandscape && height <= 430;
   const { complete, isHydrated, setTrack } = useStore();
@@ -207,12 +215,12 @@ export default function ListenScreen() {
     return {
       paddingTop: scrollY.interpolate({
         inputRange: [0, collapseDistance],
-        outputRange: [35, compactPadding],
+        outputRange: [12, compactPadding],
         extrapolate: "clamp" as const,
       }),
       paddingBottom: scrollY.interpolate({
         inputRange: [0, collapseDistance],
-        outputRange: [18, compactPadding],
+        outputRange: [10, compactPadding],
         extrapolate: "clamp" as const,
       }),
     };
@@ -624,11 +632,11 @@ export default function ListenScreen() {
       style={styles.bg}
       resizeMode="cover"
     >
-      <View style={styles.overlay} />
+      <LinearGradient pointerEvents="none" colors={["rgba(14,17,37,0.42)", "rgba(18,19,43,0.68)", "rgba(14,17,37,0.96)"]} locations={[0, 0.43, 1]} style={StyleSheet.absoluteFill} />
 
       <SafeAreaView style={styles.safe}>
         <Animated.View style={[styles.header, landscapeHeaderStyle, pedagogicalFrame]}>
-          <AppBackButton />
+          <KappHeader onBack={() => backOrReplace("/(tabs)")} backLabel={translate("Retour à l’écran précédent")} backHint={translate("Revient à l’écran précédent")} />
         </Animated.View>
 
         <Animated.ScrollView
@@ -638,17 +646,17 @@ export default function ListenScreen() {
           scrollEventThrottle={isLandscape ? 16 : undefined}
           onScroll={handleScroll}
         >
-          <View style={styles.modePill}>
-            <Ionicons
-              name="volume-high"
-              size={16}
-              color={LISTEN_ACCENT.base}
-            />
-            <AppText script={uiScript} variant="label" tone="strong" style={styles.modeText}>
-              {l("ui.module")}
-            </AppText>
+          <View style={styles.hero}>
+            <View style={styles.modePill}>
+              <View style={styles.sectionMarker} />
+              <Ionicons name="headset-outline" size={16} color={LISTEN_ACCENT.base} />
+              <AppText script={uiScript} variant="sectionLabel" style={styles.modeText}>{l("ui.training")}</AppText>
+            </View>
+            <AppText script={uiScript} variant={compact ? "welcomeTitleCompact" : "welcomeTitle"} accessibilityRole="header" style={styles.heroTitle}>{l("ui.module")}</AppText>
           </View>
 
+          <View style={styles.trainingPanel}>
+          <LinearGradient pointerEvents="none" colors={["rgba(168,125,231,0.15)", "rgba(20,23,43,0.15)"]} style={StyleSheet.absoluteFill} />
           <View style={styles.modeSwitcherWrap}>
             <Pressable
               accessibilityRole="button"
@@ -714,8 +722,10 @@ export default function ListenScreen() {
               </Pressable>
             ))}
           </View>
+          </View>
 
-          <View style={styles.card}>
+          <View style={[styles.card, compact && styles.cardCompact]}>
+            <LinearGradient pointerEvents="none" colors={["rgba(113,81,170,0.16)", "rgba(25,30,51,0.12)", "rgba(14,17,37,0.40)"]} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
             <View style={styles.cardTop}>
               <View style={styles.cardTopTitleWrap}>
                 <AppText script={uiScript}
@@ -773,12 +783,16 @@ export default function ListenScreen() {
                   styles.disabledButton,
               ]}
             >
-              <Ionicons name="play" size={18} color={COLORS.text} />
+              <View style={styles.playGlyph}><Ionicons name={isPlayingCurrentAudio ? "volume-high" : "play"} size={19} color={COLORS.text} /></View>
               <AppText script={uiScript} variant="button" tone="strong" style={styles.listenText}>
                 {l(hasPlayedCurrentAudio ? "ui.relisten" : "ui.listen")}
               </AppText>
+              <View accessible={false} pointerEvents="none" style={styles.waveform}>
+                {[10, 19, 13, 25, 16, 22, 10].map((barHeight, index) => <View key={index} style={[styles.waveBar, { height: barHeight }]} />)}
+              </View>
             </Pressable>
 
+            {(!audioSource || isPlayingCurrentAudio || (hasPlayedCurrentAudio && !hasCompletedCurrentAudio)) && (
             <AppText script={uiScript}
               variant="caption"
               tone="soft"
@@ -795,6 +809,7 @@ export default function ListenScreen() {
                       : ""
                 : l("ui.unavailable")}
             </AppText>
+            )}
 
             {!!audioPlaybackError && (
               <View
@@ -1056,13 +1071,14 @@ export default function ListenScreen() {
           </View>
 
           <View style={styles.footerNote}>
+            <View style={styles.footerHeading}><View style={styles.sectionMarker} />
             <AppText script={uiScript}
               variant="sectionLabel"
               tone="brand"
               style={styles.footerTitle}
             >
               {l("ui.objective")}
-            </AppText>
+            </AppText></View>
             <AppText script={uiScript} variant="body" tone="muted" style={styles.footerText}>
               {l("ui.objectiveDescription")}
             </AppText>
@@ -1123,13 +1139,15 @@ function ChoiceButton({
         wrong && styles.choiceWrong,
       ]}
     >
+      <View pointerEvents="none" style={[styles.choiceIndicator, active && styles.choiceIndicatorActive, correct && styles.choiceIndicatorCorrect, wrong && styles.choiceIndicatorWrong]}>
+        {active && <Ionicons name={correct ? "checkmark" : wrong ? "close" : "ellipse"} size={correct || wrong ? 15 : 9} color={correct ? COLORS.green : wrong ? COLORS.red : LISTEN_ACCENT.base} />}
+      </View>
       <AppText
         variant="koreanSecondary"
         tone="strong"
         script="korean"
         accessibilityLanguage="ko"
-        align="center"
-        style={styles.optionText}
+        style={[styles.optionText, styles.choiceLabel]}
       >
         {label}
       </AppText>
@@ -1138,6 +1156,20 @@ function ChoiceButton({
 }
 
 const styles = StyleSheet.create({
+  hero: { gap: 5, marginBottom: 14 },
+  heroTitle: { color: COLORS.text },
+  sectionMarker: { width: 3, height: 16, borderRadius: 2, backgroundColor: LISTEN_ACCENT.base, flexShrink: 0 },
+  trainingPanel: { paddingHorizontal: 10, paddingTop: 8, borderRadius: 20, borderWidth: 1, borderColor: COLORS.line, backgroundColor: "rgba(24,28,51,0.82)", overflow: "hidden", marginBottom: 14 },
+  cardCompact: { padding: 14 },
+  playGlyph: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: LISTEN_ACCENT.selectedBorder, backgroundColor: "rgba(14,17,37,0.32)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  waveform: { flexDirection: "row", alignItems: "center", gap: 3, flexShrink: 0 },
+  waveBar: { width: 3, borderRadius: 3, backgroundColor: LISTEN_ACCENT.base, opacity: 0.7 },
+  choiceIndicator: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, borderColor: COLORS.line, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  choiceIndicatorActive: { borderColor: LISTEN_ACCENT.base },
+  choiceIndicatorCorrect: { borderColor: COLORS.green },
+  choiceIndicatorWrong: { borderColor: COLORS.red },
+  choiceLabel: { flex: 1, minWidth: 0, textAlign: "left" },
+  footerHeading: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 6 },
   bg: {
     flex: 1,
     backgroundColor: COLORS.bg,
@@ -1149,14 +1181,7 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 35,
-    paddingBottom: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
+  header: { paddingTop: 12, paddingBottom: 8, alignSelf: "center", width: "100%" },
   headerTextWrap: {
     flex: 1,
     paddingHorizontal: 16,
@@ -1168,98 +1193,22 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     marginTop: 3,
   },
-  content: {
-    paddingHorizontal: 22,
-    paddingBottom: 32,
-    paddingTop: 14,
-  },
-  modePill: {
-    alignSelf: "center",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: LISTEN_ACCENT.iconBorder,
-    backgroundColor: LISTEN_ACCENT.iconSurface,
-    marginBottom: 22,
-  },
-  modeText: {
-    color: COLORS.text,
-  },
-  modeSwitcherWrap: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    marginBottom: 28,
-  },
-  arrowButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  modeCenterPill: {
-    flex: 1,
-    minWidth: 0,
-    maxWidth: 158,
-    minHeight: 54,
-    borderRadius: 23,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    backgroundColor: "rgba(14,17,28,0.58)",
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  content: { paddingBottom: 32, paddingTop: 6, width: "100%", alignSelf: "center" },
+  modePill: { flexDirection: "row", alignItems: "center", gap: 8 },
+  modeText: { color: LISTEN_ACCENT.base, flexShrink: 1 },
+  modeSwitcherWrap: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  arrowButton: { width: 44, height: 44, borderRadius: 14, backgroundColor: "rgba(118,116,161,0.16)", borderWidth: 1, borderColor: COLORS.line, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  modeCenterPill: { flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 4, paddingVertical: 3, alignItems: "center", justifyContent: "center" },
   modeCenterMini: {
     color: COLORS.faint,
     marginBottom: 1,
   },
-  modeCenterLabel: {
-    color: COLORS.text,
-  },
-  progressRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 22,
-  },
-  dotButton: {
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  dot: {
-    width: 11,
-    height: 11,
-    borderRadius: 11,
-    backgroundColor: "rgba(255,255,255,0.22)",
-  },
-  dotActive: {
-    backgroundColor: LISTEN_ACCENT.base,
-    transform: [{ scale: 1.2 }],
-  },
-  card: {
-    borderRadius: 32,
-    paddingTop: 24,
-    paddingBottom: 26,
-    paddingLeft: 22,
-    paddingRight: 28,
-    backgroundColor: COLORS.card,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    overflow: "hidden",
-  },
+  modeCenterLabel: { color: COLORS.text, textAlign: "center" },
+  progressRow: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 4 },
+  dotButton: { flex: 1, minWidth: 0, maxWidth: 64, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  dot: { width: "82%", height: 4, borderRadius: 4, backgroundColor: "rgba(206,198,238,0.23)" },
+  dotActive: { backgroundColor: LISTEN_ACCENT.base, height: 5 },
+  card: { borderRadius: 24, padding: 18, backgroundColor: COLORS.card, borderWidth: 1, borderColor: LISTEN_ACCENT.iconBorder, overflow: "hidden" },
   cardTop: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1273,59 +1222,15 @@ const styles = StyleSheet.create({
   theme: {
     color: LISTEN_ACCENT.base,
   },
-  title: {
-    color: COLORS.text,
-    marginTop: 7,
-  },
-  counter: {
-    color: COLORS.faint,
-    paddingTop: 4,
-    minWidth: 40,
-    textAlign: "right",
-  },
-  skillRow: {
-    marginTop: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
-  skillPill: {
-    color: COLORS.text,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
-    backgroundColor: LISTEN_ACCENT.surface,
-    overflow: "hidden",
-  },
-  skillText: {
-    color: COLORS.muted,
-  },
-  instruction: {
-    color: COLORS.muted,
-    marginTop: 18,
-  },
-  listenButton: {
-    marginTop: 22,
-    minHeight: 56,
-    paddingVertical: 14,
-    borderRadius: 28,
-    backgroundColor: LISTEN_ACCENT.surface,
-    borderWidth: 1,
-    borderColor: LISTEN_ACCENT.selectedBorder,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-  },
-  listenText: {
-    color: COLORS.text,
-  },
-  audioHint: {
-    color: COLORS.faint,
-    textAlign: "center",
-    marginTop: 10,
-    marginBottom: 18,
-  },
+  title: { color: COLORS.text, marginTop: 4 },
+  counter: { color: COLORS.muted, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 12, borderWidth: 1, borderColor: COLORS.line, backgroundColor: "rgba(14,17,37,0.52)", textAlign: "right", flexShrink: 0 },
+  skillRow: { marginTop: 12, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 },
+  skillPill: { color: COLORS.text, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 12, backgroundColor: LISTEN_ACCENT.surface, overflow: "hidden", maxWidth: "100%" },
+  skillText: { color: COLORS.muted, flexShrink: 1 },
+  instruction: { color: COLORS.muted, marginTop: 10 },
+  listenButton: { marginTop: 14, marginBottom: 12, minHeight: 62, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 18, backgroundColor: LISTEN_ACCENT.surface, borderWidth: 1, borderColor: LISTEN_ACCENT.selectedBorder, flexDirection: "row", alignItems: "center", gap: 10 },
+  listenText: { color: COLORS.text, flex: 1, minWidth: 0 },
+  audioHint: { color: COLORS.muted, textAlign: "center", marginTop: -4, marginBottom: 12 },
   audioError: {
     alignItems: "center",
     backgroundColor: "rgba(255,79,102,0.12)",
@@ -1348,19 +1253,8 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 18,
   },
-  choiceStack: {
-    gap: 12,
-  },
-  choice: {
-    minHeight: 58,
-    borderRadius: 20,
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.cardSoft,
-    justifyContent: "center",
-  },
+  choiceStack: { gap: 8 },
+  choice: { minHeight: 52, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: COLORS.line, backgroundColor: COLORS.cardSoft, flexDirection: "row", alignItems: "center", gap: 10 },
   choiceActive: {
     borderColor: LISTEN_ACCENT.base,
     backgroundColor: LISTEN_ACCENT.surface,
@@ -1505,16 +1399,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 12,
   },
-  actionButton: {
-    flex: 1,
-    minHeight: 52,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    borderRadius: 18,
-    backgroundColor: LISTEN_ACCENT.base,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  actionButton: { flex: 1, minWidth: 0, minHeight: 48, paddingHorizontal: 10, paddingVertical: 10, borderRadius: 16, backgroundColor: LISTEN_ACCENT.base, alignItems: "center", justifyContent: "center" },
   secondaryButton: {
     backgroundColor: "rgba(255,255,255,0.08)",
     borderWidth: 1,
@@ -1534,18 +1419,8 @@ const styles = StyleSheet.create({
     marginTop: 12,
     textAlign: "center",
   },
-  footerNote: {
-    marginTop: 16,
-    padding: 18,
-    borderRadius: 24,
-    backgroundColor: "rgba(0,0,0,0.24)",
-    borderWidth: 1,
-    borderColor: COLORS.line,
-  },
-  footerTitle: {
-    color: LISTEN_ACCENT.base,
-    marginBottom: 8,
-  },
+  footerNote: { marginTop: 14, padding: 14, borderRadius: 20, backgroundColor: "rgba(24,28,51,0.72)", borderWidth: 1, borderColor: COLORS.line },
+  footerTitle: { color: LISTEN_ACCENT.base, flexShrink: 1 },
   footerText: {
     color: COLORS.muted,
   },
