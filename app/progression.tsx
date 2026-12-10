@@ -1,8 +1,9 @@
+import { KappHeader } from "../components/ui/kapp-header";
 import { backOrReplace } from "../lib/backNavigation";
 import React from "react";
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { ChevronLeft, ChevronRight, Flame } from "lucide-react-native";
+import { ChevronRight, Flame } from "lucide-react-native";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useStore } from "../_store";
@@ -41,11 +42,7 @@ function ProgressionContent() {
       <SafeAreaView style={styles.safe}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.scroll, { paddingHorizontal: responsive.horizontalPadding }]}>
           <View style={[styles.frame, { maxWidth: responsive.maxWidth }]}>
-            <View style={styles.header}>
-              <Pressable accessibilityRole="button" accessibilityLabel={translate("Retour")} onPress={back} style={styles.back}><ChevronLeft color="#FFFFFF" size={24} /></Pressable>
-              <View style={styles.brandIcon}><LinearGradient colors={["rgba(244,114,182,0.26)", "#141024"]} style={StyleSheet.absoluteFill} /><AppText variant="symbol" style={styles.white}>K</AppText></View>
-              <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
-            </View>
+            <KappHeader onBack={back} backLabel={translate("Retour")} style={{ marginBottom: 20 }} />
             <AppText variant="welcomeTitle" accessibilityRole="header" style={styles.white}>Ta progression</AppText>
             <AppText variant="numericValue" style={styles.percent}>{isHydrated ? `${Math.round(data.ratio * 100)} %` : "—"}</AppText>
             <AppText variant="body" style={styles.muted}>Activités terminées</AppText>
@@ -72,9 +69,6 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { paddingTop: 16, paddingBottom: 28 },
   frame: { width: "100%", alignSelf: "center", gap: 8 },
-  header: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 20 },
-  back: { width: 48, height: 48, borderRadius: 16, borderWidth: 1, borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)", alignItems: "center", justifyContent: "center" },
-  brandIcon: { width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1, borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center" },
   white: { color: "#F7F6FD" },
   percent: { color: "#86DCE8", marginTop: 12 },
   muted: { color: "rgba(222,224,238,0.73)" },

@@ -1,3 +1,4 @@
+import { KappBrand } from "../../components/ui/kapp-header";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
@@ -961,13 +962,6 @@ function GlassHeader({ cityTime, isProtected, onOpenProfile }: {
   const translate = useVocabularyText();
   return (
     <View style={styles.header}>
-      <View style={styles.brandGroup}>
-        <View style={styles.brandIcon}>
-          <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} />
-          <AppText variant="symbol" style={styles.white}>K</AppText>
-        </View>
-        <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
-      </View>
       <Pressable accessibilityRole="button"
         accessibilityLabel={translate("Ouvrir mon profil")}
         accessibilityHint={translate("Ouvre la page Mon profil")}
@@ -976,6 +970,7 @@ function GlassHeader({ cityTime, isProtected, onOpenProfile }: {
         <UserRound size={23} strokeWidth={1.7} color="#EFF0FA" />
         {isProtected && <View style={styles.profileStatusDot} pointerEvents="none" />}
       </Pressable>
+      <KappBrand />
       {/* Retain local Seoul time as accessible information without adding visual clutter. */}
       <View accessible accessibilityLabel={translate("Heure à Séoul : {{time}}").replace("{{time}}", cityTime)} style={styles.a11yClock} />
     </View>
@@ -1212,8 +1207,6 @@ const styles = StyleSheet.create({
   contentFrame: { width: "100%", alignSelf: "center" },
   homeColumns: { flexDirection: "row", alignItems: "flex-start", gap: 24 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 44 },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10 },
-  brandIcon: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   profileButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: "rgba(226,232,248,0.15)", backgroundColor: "rgba(118,116,161,0.13)", alignItems: "center", justifyContent: "center" },
   profileStatusDot: { position: "absolute", bottom: 3, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: "#8BDCC3" },
   a11yClock: { position: "absolute", width: 1, height: 1, opacity: 0 },

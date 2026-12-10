@@ -1,3 +1,4 @@
+import { KappBrand } from "../components/ui/kapp-header";
 import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-image";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient as ExpoLinearGradient } from "expo-linear-gradient";
@@ -338,22 +339,7 @@ function HeroEntryScreen({
             showsVerticalScrollIndicator={false}
             bounces={false}
           >
-            <View style={styles.heroTopRow}>
-              <View style={styles.heroBrandIcon}>
-                <ExpoLinearGradient
-                  colors={["rgba(244,114,182,0.28)", "rgba(12,15,28,0.68)"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.heroBrandGradient}
-                />
-                <AppText variant="symbol" style={styles.heroBrandLetter}>
-                  {"K"}
-                </AppText>
-              </View>
-              <AppText variant="welcomeBrand" style={styles.heroBrandName}>
-                {"K-App"}
-              </AppText>
-            </View>
+            <View style={styles.heroTopRow}><KappBrand /></View>
 
             <View style={[styles.heroUpperSpace, compactHeight && styles.heroSpaceCompact]} />
 
@@ -851,29 +837,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-  },
-  heroBrandIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 9,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(244,174,205,0.54)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  heroBrandGradient: {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-  },
-  heroBrandLetter: {
-    color: HERO_TEXT,
-  },
-  heroBrandName: {
-    color: HERO_TEXT,
   },
   heroUpperSpace: {
     flex: 0.30,
