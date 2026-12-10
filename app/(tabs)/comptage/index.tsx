@@ -258,7 +258,7 @@ export default function ComptageHub() {
             ]}
           >
             <View
-              style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}
+              style={[styles.contentFrame, { maxWidth: responsive.maxWidth, gap: responsive.safeContentWidth < 380 ? 20 : 24 }]}
             >
               <View style={styles.header}>
                 <Pressable
@@ -446,7 +446,7 @@ function FeaturedPathCard({
           <View style={styles.featureTop}>
             <View style={styles.kicker}>
               <View style={[styles.dot, { backgroundColor: PINK }]} />
-              <AppText variant="sectionLabel" style={styles.sectionText}>
+              <AppText variant="sectionLabel" style={[styles.sectionText, { flexShrink: 1 }]}>
                 {isResume ? "À CONTINUER" : "POUR COMMENCER"}
               </AppText>
             </View>
@@ -551,7 +551,7 @@ function CountingPathCard({
       onPress={onPress}
       style={({ pressed }) => [
         styles.collectionCard,
-        { height },
+        { minHeight: height },
         module.isLocked ? styles.premiumCard : styles.includedCard,
         isCurrent && styles.currentCard,
         pressed && styles.pressed,
