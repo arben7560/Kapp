@@ -113,7 +113,7 @@ export default function GrammarHubScreen() {
   // windows cap the foreground scale so the city and lamp stay in view.
   const artwork = Asset.fromModule(backgroundSource);
   const [loadedArtwork, setLoadedArtwork] = React.useState<{ source: typeof backgroundSource; width: number; height: number } | null>(null);
-  const dimensions = loadedArtwork?.source === backgroundSource ? loadedArtwork : artwork;
+  const dimensions = loadedArtwork && loadedArtwork.source === backgroundSource ? loadedArtwork : artwork;
   const ratio = dimensions.width && dimensions.height ? dimensions.width / dimensions.height : 9 / 16;
   const [backgroundFrame, setBackgroundFrame] = React.useState<{ width: number; height: number } | null>(null);
   const frameWidth = backgroundFrame?.width ?? width;
