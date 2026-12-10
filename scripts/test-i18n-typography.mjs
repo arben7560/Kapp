@@ -25,6 +25,7 @@ registerHooks({
           return style || {};
         }
         export const StyleSheet = { flatten };
+        export const useWindowDimensions = () => ({ width: globalThis.__kappTypographyTestWidth ?? 412, height: 900, fontScale: 1 });
         export const Platform = { select: (values) => values.ios ?? values.default };
         export function Text({ style, accessibilityLanguage, children, numberOfLines, adjustsFontSizeToFit }) {
           return React.createElement('span', {
@@ -51,6 +52,7 @@ registerHooks({
 
 const { AppText, AppTextInput, AppMixedText, AppTextProvider, useJapaneseHeroTypography } = await import('../components/app-text.tsx');
 const { AppTypography, resolveAppFontFamily, getJapaneseLineHeight } = await import('../constants/theme.ts');
+const { getTypographyScale, getResponsiveTypographyMetrics } = await import('../constants/responsive-typography.ts');
 
 function render(Component, props, { frenchFonts = true, japaneseFonts = true } = {}) {
   return renderToStaticMarkup(React.createElement(AppTextProvider, {
@@ -207,4 +209,44 @@ test('native permissions have matching French defaults and Japanese iOS localiza
   assert.equal(speech.microphonePermission, config.ios.infoPlist.NSMicrophoneUsageDescription);
   assert.equal(audio.microphonePermission, config.ios.infoPlist.NSMicrophoneUsageDescription);
   assert.equal(speech.speechRecognitionPermission, config.ios.infoPlist.NSSpeechRecognitionUsageDescription);
+});
+
+test('viewport typography interpolates continuously and never enlarges tablets', () => {
+  for (const [width, scale] of [[280, .88], [320, .88], [360, .94], [390, .97], [412, 1], [800, 1]]) {
+    assert.ok(Math.abs(getTypographyScale(width) - scale) < 1e-10);
+  }
+  for (let width = 321; width <= 800; width++) {
+    assert.ok(getTypographyScale(width) >= getTypographyScale(width - 1));
+  }
+  assert.equal(getTypographyScale(340), .91);
+});
+
+test('responsive text preserves compact tokens and the reading floors', () => {
+  for (const [variant, token] of Object.entries(AppTypography)) {
+    const metrics = getResponsiveTypographyMetrics(token, variant, .88, token.script === 'korean');
+    assert.ok(metrics.fontSize <= token.fontSize);
+    assert.ok(metrics.lineHeight >= metrics.fontSize);
+    if (variant.endsWith('Compact') || token.fontSize <= 12) {
+      assert.deepEqual(metrics, { fontSize: token.fontSize, lineHeight: token.lineHeight });
+    }
+  }
+  assert.equal(getResponsiveTypographyMetrics(AppTypography.body, 'body', .88, false).fontSize, 13.2);
+  assert.equal(getResponsiveTypographyMetrics(AppTypography.koreanSecondary, 'koreanSecondary', .88, true).fontSize, 16);
+});
+
+test('AppText and inputs resolve viewport metrics while retaining Japanese spacing', () => {
+  globalThis.__kappTypographyTestWidth = 360;
+  try {
+    const [body] = decodedStyles(render(AppText, { children: 'Français', variant: 'body' }));
+    assert.equal(body.fontSize, 14.1);
+    assert.equal(body.lineHeight, 20.7);
+    const [compact] = decodedStyles(render(AppText, { variant: 'conversationTitleCompact', children: 'Cafés à Séoul' }));
+    assert.equal(compact.fontSize, 30);
+    assert.equal(compact.lineHeight, 40);
+    const [input] = decodedStyles(render(AppTextInput, { script: 'japanese' }));
+    assert.equal(input.fontSize, 14.1);
+    assert.ok(input.lineHeight >= Math.ceil(input.fontSize * 1.4));
+  } finally {
+    delete globalThis.__kappTypographyTestWidth;
+  }
 });
