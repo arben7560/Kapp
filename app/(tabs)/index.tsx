@@ -1168,7 +1168,7 @@ function SequenceCard({ item, width, wide, dense, onPress }: { item: any; width:
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.tile, { width, minHeight, borderColor: `${accent}66` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.tile, { width, minHeight, borderColor: `${accent}33` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}38`, `${accent}0D`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={[styles.tileIconSlot, { height: iconSlotHeight }]}>
         <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
@@ -1187,7 +1187,7 @@ function PracticeCard({ item, width, wide, dense, onPress }: { item: any; width:
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.practiceTile, dense && styles.practiceTileDense, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.practiceTile, dense && styles.practiceTileDense, { width, borderColor: `${accent}33` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}30`, `${accent}06`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={styles.practiceIconSlot}>
         <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
