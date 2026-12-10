@@ -218,7 +218,7 @@ test('viewport typography interpolates continuously and never enlarges tablets',
   for (let width = 321; width <= 800; width++) {
     assert.ok(getTypographyScale(width) >= getTypographyScale(width - 1));
   }
-  assert.equal(getTypographyScale(340), .91);
+  assert.ok(Math.abs(getTypographyScale(340) - .91) < 1e-10);
 });
 
 test('responsive text preserves compact tokens and the reading floors', () => {
