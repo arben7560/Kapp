@@ -1,14 +1,15 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { ChevronLeft } from "lucide-react-native";
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import { AppText } from "../app-text";
 
-export function KappBrand() {
+export function KappBrand({ compactOnSmallScreen = true }: { compactOnSmallScreen?: boolean } = {}) {
+  const { width } = useWindowDimensions();
   return (
     <View style={styles.brand}>
       <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
-      <View style={styles.logo}>
+      <View style={[styles.logo, compactOnSmallScreen && width <= 360 && styles.logoCompact]}>
         <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
         <AppText variant="symbol" style={styles.white}>K</AppText>
       </View>
@@ -43,6 +44,7 @@ const styles = StyleSheet.create({
   back: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   brand: { flexDirection: "row", alignItems: "center", gap: 10, flexShrink: 0 },
   logo: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  logoCompact: { width: 35, height: 35 },
   center: { flex: 1, minWidth: 0, alignItems: "center" },
   white: { color: "#F7F6FD" },
   pressed: { opacity: 0.78 },
