@@ -212,14 +212,14 @@ export default function HangulHub() {
   const columns =
     fontScale > 1.6
       ? 1
-      : fontScale > 1.2 || responsive.safeContentWidth < 300
+      : fontScale > 1.2
         ? 2
-        : 4;
+        : responsive.safeContentWidth < 300 ? 3 : 4;
   const tileWidth = responsive.getGridItemWidth(columns, gap);
   // Near-square tiles on phones; grow only when accessibility text requires it.
   const tileHeight =
     columns === 4
-      ? Math.max(tileWidth * 0.96, 76 * fontScale)
+      ? Math.max(tileWidth * 0.96, 96 * fontScale)
       : Math.max(100, Math.min(154, tileWidth * 0.96), 76 * fontScale);
   const stacked = fontScale > 1.3 || responsive.safeContentWidth < 285;
   const scrollRef = useRef<ScrollView>(null);
@@ -745,9 +745,7 @@ export default function HangulHub() {
                             script={uiScript}
                             variant="caption"
                             align="center"
-                            lineContract={columns === 4 ? "twoLines" : "fluid"}
-                            adjustsFontSizeToFit={columns === 4}
-                            minimumFontScale={0.78}
+                            lineContract="fluid"
                             style={styles.tileLabel}
                           >
                             {index + 1}. {module.title}
