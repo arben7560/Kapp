@@ -373,8 +373,11 @@ function AccountScreenContent() {
       locations={[0, 0.34, 0.72, 1]}
       style={styles.screen}
     >
-      <View pointerEvents="none" style={styles.ambientTop} />
-      <View pointerEvents="none" style={styles.ambientBottom} />
+      {/* Keep oversized ambient artwork inside its own viewport-sized decorative layer. */}
+      <View pointerEvents="none" style={styles.ambientLayer}>
+        <View style={styles.ambientTop} />
+        <View style={styles.ambientBottom} />
+      </View>
       <SafeAreaView style={styles.safe}>
         <View style={{ width: "100%", maxWidth: responsive.maxWidth, alignSelf: "center", paddingHorizontal: responsive.horizontalPadding }}>
           <PurchaseSuccessNotice />
@@ -716,7 +719,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(74,222,128,0.08)",
   },
   screen: { flex: 1, backgroundColor: "#020306" },
-  safe: { flex: 1 },
+  safe: { flex: 1, minWidth: 0 },
+  ambientLayer: { ...StyleSheet.absoluteFillObject, overflow: "hidden" },
   ambientTop: {
     position: "absolute",
     top: -160,
@@ -749,7 +753,7 @@ const styles = StyleSheet.create({
     gap: 16,
     marginBottom: 24,
   },
-  headingCopy: { flex: 1, gap: 5 },
+  headingCopy: { flex: 1, minWidth: 0, gap: 5 },
   profileGlyph: {
     width: 52,
     height: 52,
@@ -794,7 +798,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     gap: 9,
   },
-  noticeCopy: { flex: 1, color: COLORS.amber },
+  noticeCopy: { flex: 1, minWidth: 0, color: COLORS.amber },
   primaryActions: { gap: 10, marginTop: 24 },
   providerButton: {
     minHeight: 54,
@@ -810,7 +814,7 @@ const styles = StyleSheet.create({
   },
   providerButtonPressed: { backgroundColor: "rgba(255,255,255,0.12)" },
   providerButtonDisabled: { opacity: 0.48 },
-  providerButtonLabel: { color: COLORS.text },
+  providerButtonLabel: { color: COLORS.text, flexShrink: 1, minWidth: 0 },
   lineProviderButton: { backgroundColor: "#4CC764", borderColor: "#4CC764" },
   lineProviderButtonPressed: { backgroundColor: "#358B46", borderColor: "#358B46" },
   lineProviderButtonDisabled: { backgroundColor: "#FFFFFF", borderColor: "#E5E5E5" },
