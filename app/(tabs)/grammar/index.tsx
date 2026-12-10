@@ -2,6 +2,7 @@ import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { Image as ExpoImage } from "expo-image";
+import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
@@ -13,7 +14,6 @@ import {
 } from "lucide-react-native";
 import React from "react";
 import {
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -111,8 +111,10 @@ export default function GrammarHubScreen() {
     ? GRAMMAR_TABLET_BACKGROUND : GRAMMAR_MOBILE_BACKGROUND;
   // Fit the supplied composition by width on phones in portrait; on wider
   // windows cap the foreground scale so the city and lamp stay in view.
-  const artwork = Image.resolveAssetSource(backgroundSource);
-  const ratio = artwork?.width && artwork.height ? artwork.width / artwork.height : 9 / 16;
+  const artwork = Asset.fromModule(backgroundSource);
+  const [loadedArtwork, setLoadedArtwork] = React.useState<{ source: typeof backgroundSource; width: number; height: number } | null>(null);
+  const dimensions = loadedArtwork?.source === backgroundSource ? loadedArtwork : artwork;
+  const ratio = dimensions.width && dimensions.height ? dimensions.width / dimensions.height : 9 / 16;
   const [backgroundFrame, setBackgroundFrame] = React.useState<{ width: number; height: number } | null>(null);
   const frameWidth = backgroundFrame?.width ?? width;
   const frameHeight = backgroundFrame?.height ?? height;
@@ -193,7 +195,12 @@ export default function GrammarHubScreen() {
           )}
           <View style={[styles.artworkFrame, { width: artWidth, height: artHeight }]}>
             <ExpoImage source={backgroundSource} contentFit="contain" contentPosition="top center"
-              cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill} />
+              cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill}
+              onLoad={({ source }) => {
+                if (source.width > 0 && source.height > 0) {
+                  setLoadedArtwork(previous => previous?.source === backgroundSource && previous.width === source.width && previous.height === source.height ? previous : { source: backgroundSource, width: source.width, height: source.height });
+                }
+              }} />
             <LinearGradient colors={["transparent", "rgba(14,17,37,0.12)", "#0E1125"]}
               locations={[0, 0.65, 1]} style={StyleSheet.absoluteFill} />
           </View>
