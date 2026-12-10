@@ -406,6 +406,18 @@ export const AppTypography = {
     letterSpacing: 0,
     textTransform: 'none',
   },
+  conversationKoreanCompact: {
+    fontRole: 'regular', script: 'korean', fontSize: 15, lineHeight: 26,
+    letterSpacing: 0, textTransform: 'none',
+  },
+  conversationTitleCompact: {
+    fontRole: 'bold', script: 'latin', fontSize: 30, lineHeight: 40,
+    letterSpacing: -0.9, textTransform: 'none',
+  },
+  conversationDescriptionCompact: {
+    fontRole: 'regular', script: 'latin', fontSize: 14, lineHeight: 22,
+    letterSpacing: 0, textTransform: 'none',
+  },
   koreanSecondary: {
     fontRole: 'regular',
     script: 'korean',

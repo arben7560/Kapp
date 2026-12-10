@@ -607,7 +607,7 @@ export default function TransportCity() {
 
               <View style={styles.cardHeader}>
                 <AppText
-                  variant="koreanSecondary"
+                  variant={width <= 360 ? "conversationKoreanCompact" : "koreanSecondary"}
                   script="korean"
                   lineContract="fluid"
                   style={[styles.krLabel, { color: activeScene.accent }]}
@@ -616,14 +616,14 @@ export default function TransportCity() {
                 </AppText>
                 <AppText
                   accessibilityRole="header"
-                  variant={compact ? "featureTitle" : "welcomeTitle"}
+                  variant={width <= 360 ? "conversationTitleCompact" : compact ? "featureTitle" : "welcomeTitle"}
                   style={styles.sceneMainTitle}
                 >
                   {activeScene.title}
                 </AppText>
               </View>
 
-              <AppText variant="body" style={styles.sceneDesc}>
+              <AppText variant={width <= 360 ? "conversationDescriptionCompact" : "body"} style={styles.sceneDesc}>
                 {activeScene.description}
               </AppText>
 
