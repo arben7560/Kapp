@@ -1,9 +1,10 @@
+import { KappHeader } from "../../components/ui/kapp-header";
 import { backOrReplace } from "../../lib/backNavigation";
 import { Image } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
-import { ChevronLeft, ChevronRight, Coffee, Plane, Sparkles, TrainFront, Utensils } from "lucide-react-native";
+import { ChevronRight, Coffee, Plane, Sparkles, TrainFront, Utensils } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -152,21 +153,7 @@ function SpeakScreenContent() {
           >
             <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }, layout.split && styles.contentFrameLandscape]}>
               <View style={[styles.introFrame, { paddingHorizontal: layout.split ? 16 : responsive.horizontalPadding }, layout.split && { width: layout.introWidth, gap: 12, flexShrink: 0 }]}>
-                <View style={styles.header}>
-                  <Pressable accessibilityRole="button"
-                    accessibilityLabel={translate("Retour à l’écran précédent")}
-                    onPress={back} hitSlop={6}
-                    style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                    <ChevronLeft size={24} strokeWidth={2} color={WHITE} />
-                  </Pressable>
-                  <View style={styles.brandGroup}>
-                    <View style={styles.brandIcon}>
-                      <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
-                      <AppText variant="symbol" style={styles.white}>{"K"}</AppText>
-                    </View>
-                    <AppText variant="welcomeBrand" style={styles.white}>{"K-App"}</AppText>
-                  </View>
-                </View>
+                <KappHeader onBack={back} backLabel={translate("Retour à l’écran précédent")} />
                 <SpeakHero compact={compact} landscape={responsive.isLandscape} />
               </View>
               <View style={[styles.carouselSlot, responsive.isLandscape && styles.carouselSlotLandscape, layout.split && styles.carouselSlotSplit]}>
@@ -750,10 +737,6 @@ const styles = StyleSheet.create({
   contentFrame: { flexGrow: 1, width: "100%", alignSelf: "center" },
   contentFrameLandscape: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   introFrame: { gap: 24 },
-  header: { flexDirection: "row", alignItems: "center", gap: 12 },
-  backButton: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
-  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   pressed: { opacity: 0.78 },
   white: { color: WHITE },
   muted: { color: MUTED },

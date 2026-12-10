@@ -1,3 +1,4 @@
+import { KappHeader } from "../components/ui/kapp-header";
 import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-image";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
@@ -5,7 +6,7 @@ import { Image } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
+import { Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -880,27 +881,7 @@ export default function OnboardingScreen() {
       <View style={[styles.spatialTop, compact && styles.spatialTopCompact,
         split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}
         onLayout={(event) => { if (!split) setHeaderHeight(event.nativeEvent.layout.height); }}>
-        <View style={[styles.spatialHeader, split && introWidth < 260 && styles.spatialHeaderNarrow]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("flow.returnWelcome")}
-          onPress={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })}
-          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
-        >
-          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
-        </Pressable>
-        <View style={styles.spatialBrand}>
-          <View style={styles.spatialBrandIcon}>
-            <LinearGradient
-              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
-              style={StyleSheet.absoluteFill}
-            />
-            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
-          </View>
-          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
-        </View>
-        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-        </View>
+        <KappHeader backLabel={t("flow.returnWelcome")} onBack={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })} center={<AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>} />
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
@@ -969,22 +950,10 @@ const styles = StyleSheet.create({
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
   spatialPage: { flexGrow: 1, alignSelf: "center" },
   spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
-  spatialHeaderNarrow: { gap: 6, flexWrap: "wrap" },
   spatialTop: { gap: 16 },
   spatialTopCompact: { gap: 12 },
   spatialTopSplit: { flexShrink: 0, justifyContent: "center" },
   spatialOrbitFrame: { position: "relative", alignSelf: "center" },
-  spatialBack: {
-    width: 48, height: 48, borderRadius: 16, borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)",
-    alignItems: "center", justifyContent: "center",
-  },
-  spatialBrand: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
-  spatialBrandIcon: {
-    width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1,
-    borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center",
-  },
   spatialSeoul: { color: WHITE, flexShrink: 0 },
   spatialWhite: { color: WHITE },
   spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 12 },
