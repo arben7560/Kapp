@@ -53,7 +53,7 @@ export default function HangulBridgeScreen() {
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const l = (key: HangulUiKey) => hangulUiText(i18n, key);
   const { progress } = useStore();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isLandscape = width > height;
   const responsive = useResponsiveLayout({ maxWidth: isLandscape ? 1040 : 820 });
@@ -68,16 +68,18 @@ export default function HangulBridgeScreen() {
         responsive.horizontalPadding * 2,
     ),
   );
-  const useLandscapeLayout = isLandscape && safeContentWidth >= 600;
-  const introWidth = Math.min(300, Math.max(220, safeContentWidth * 0.34));
+  const useLandscapeLayout = isLandscape && safeContentWidth >= 500;
+  const introWidth = Math.min(280, Math.max(170, safeContentWidth * 0.29));
   const readingColumnWidth = Math.max(
     0,
     safeContentWidth - introWidth - landscapeGap,
   );
   const readingColumns =
-    useLandscapeLayout && readingColumnWidth >= 500 ? 2 : 1;
+    useLandscapeLayout && readingColumnWidth >= 290 && fontScale <= 1.3 ? 2 : 1;
   const readingCardWidth =
     readingColumns > 1 ? (readingColumnWidth - 12) / 2 : "100%";
+  const iconOnly = readingColumns > 1 && (readingColumnWidth < 740 || fontScale > 1);
+  const nextCardWidth = Math.min(safeContentWidth, 820);
   const unlocked = !!progress.hangulProgress.assessment?.passed;
   const { playAudio } = useHangulAudio();
 
@@ -117,17 +119,10 @@ export default function HangulBridgeScreen() {
               {unlocked ? <>
               <AppText script={uiScript} variant="sectionLabel" style={[styles.teal, styles.packLabel, useLandscapeLayout && styles.packLabelLandscape]}>{l("bridge.firstPhrases")}</AppText>
               <View style={[styles.readings, useLandscapeLayout && styles.readingsLandscape]}>
-                {READINGS.map((item, index) => <Pressable key={item.text} onPress={() => playAudio(item.audio)} style={readingColumns > 1 ? { width: readingCardWidth } : undefined}><View style={[styles.readingCard, useLandscapeLayout && styles.readingCardLandscape]}>
-                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" /><View style={styles.readingTop}><AppText variant="koreanPrimary" script="korean" style={styles.korean}>{item.text}</AppText><HangulAudioBadge accent={HV.cyan} label={l("bridge.listen")} /></View><AppText script={uiScript} variant="bodyStrong">{l(`bridge.readings.r${index}.guide` as HangulUiKey)}</AppText><AppText script={uiScript} variant="bodySecondary" tone="muted">{l(`bridge.readings.r${index}.meaning` as HangulUiKey)}</AppText></View></Pressable>)}
+                {READINGS.map((item, index) => <Pressable key={item.text} accessibilityRole="button" accessibilityLabel={`${l("bridge.listen")} : ${item.text}`} onPress={() => playAudio(item.audio)} style={{ width: readingCardWidth }}><View style={[styles.readingCard, useLandscapeLayout && styles.readingCardLandscape, readingColumns > 1 && styles.readingCardGrid]}>
+                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" /><View style={[styles.readingTop, iconOnly && styles.readingTopCompact]}><AppText variant="koreanPrimary" script="korean" style={styles.korean}>{item.text}</AppText><HangulAudioBadge accent={HV.cyan} label={iconOnly ? undefined : l("bridge.listen")} /></View><AppText script={uiScript} variant="bodyStrong">{l(`bridge.readings.r${index}.guide` as HangulUiKey)}</AppText><AppText script={uiScript} variant="bodySecondary" tone="muted">{l(`bridge.readings.r${index}.meaning` as HangulUiKey)}</AppText></View></Pressable>)}
               </View>
 
-              <View style={[styles.transitionCard, useLandscapeLayout && styles.transitionCardLandscape]}>
-                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-              <AppText script={uiScript} variant="featureTitle">{l("bridge.nextTitle")}</AppText>
-              <AppText script={uiScript} variant="bodySecondary" tone="muted">{l("bridge.nextDescription")}</AppText>
-              <Pressable onPress={() => router.push("/(tabs)/grammar" as never)} style={styles.primary}><AppText script={uiScript} variant="button" style={styles.primaryText}>{l("bridge.goGrammar")}</AppText></Pressable>
-              <Pressable onPress={() => router.push("/(tabs)" as never)} style={styles.secondary}><AppText script={uiScript} variant="button" style={styles.teal}>{l("bridge.goHome")}</AppText></Pressable>
-              </View>
               </> : (
               <View style={[styles.transitionCard, useLandscapeLayout && styles.transitionCardLandscape]}>
                 <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
@@ -138,6 +133,15 @@ export default function HangulBridgeScreen() {
               )}
             </View>
           </View>
+          {unlocked && (
+            <View style={[styles.transitionCard, useLandscapeLayout && styles.transitionCardLandscape, { width: nextCardWidth, alignSelf: "center" }]}>
+                <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+              <AppText script={uiScript} variant="featureTitle">{l("bridge.nextTitle")}</AppText>
+              <AppText script={uiScript} variant="bodySecondary" tone="muted">{l("bridge.nextDescription")}</AppText>
+              <Pressable onPress={() => router.push("/(tabs)/grammar" as never)} style={styles.primary}><AppText script={uiScript} variant="button" style={styles.primaryText}>{l("bridge.goGrammar")}</AppText></Pressable>
+              <Pressable onPress={() => router.push("/(tabs)" as never)} style={styles.secondary}><AppText script={uiScript} variant="button" style={styles.teal}>{l("bridge.goHome")}</AppText></Pressable>
+              </View>
+          )}
         </ScrollView>
       </SafeAreaView>
     </HangulLessonBackground>
@@ -162,11 +166,13 @@ const styles = StyleSheet.create({
   packLabel: { marginTop: 24 },
   packLabelLandscape: { marginTop: 2 },
   readings: { marginTop: 10, gap: 12 },
-  readingsLandscape: { flexDirection: "row", flexWrap: "wrap" },
+  readingsLandscape: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
   readingCard: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, borderColor: HV.cyanBorder, backgroundColor: HV.surface, padding: 18, gap: 7, overflow: "hidden" },
-  readingCardLandscape: { padding: 15 },
+  readingCardLandscape: { padding: 12 },
+  readingCardGrid: { flex: 1 },
+  readingTopCompact: { flexWrap: "nowrap", gap: 6 },
   readingTop: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  korean: { color: HV.cyan, flexShrink: 1 },
+  korean: { color: HV.cyan, flexShrink: 1, minWidth: 0 },
   transitionCard: { marginTop: 24, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, borderColor: HV.border, backgroundColor: HV.surface, padding: 20, gap: 12, overflow: "hidden" },
   transitionCardLandscape: { marginTop: 16, padding: 18 },
   primary: { borderRadius: 20, backgroundColor: HV.cyan, padding: 15, alignItems: "center" },
