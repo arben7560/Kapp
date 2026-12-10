@@ -82,7 +82,7 @@ function normalizeKoreanTitle(
   variant: AppTextVariant,
   script: AppTextScript,
 ): React.ReactNode {
-  if (variant !== 'koreanSecondary' || script !== 'korean') return children;
+  if ((variant !== 'koreanSecondary' && variant !== 'conversationKoreanCompact') || script !== 'korean') return children;
   if (typeof children !== 'string') return children;
 
   return KOREAN_TITLE_NORMALIZATION[children] ?? children;
