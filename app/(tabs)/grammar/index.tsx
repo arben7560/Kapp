@@ -1,19 +1,20 @@
+import { KappHeader } from "../../../components/ui/kapp-header";
 import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { ResponsiveImmersiveBackground } from "../../../components/ui/responsive-immersive-background";
 import { Image as ExpoImage } from "expo-image";
+import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
   Check,
   ArrowRight,
-  ChevronLeft,
+
   LockKeyhole,
   Sparkles,
 } from "lucide-react-native";
 import React from "react";
 import {
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -111,8 +112,10 @@ export default function GrammarHubScreen() {
     ? GRAMMAR_TABLET_BACKGROUND : GRAMMAR_MOBILE_BACKGROUND;
   // Fit the supplied composition by width on phones in portrait; on wider
   // windows cap the foreground scale so the city and lamp stay in view.
-  const artwork = Image.resolveAssetSource(backgroundSource);
-  const ratio = artwork?.width && artwork.height ? artwork.width / artwork.height : 9 / 16;
+  const artwork = Asset.fromModule(backgroundSource);
+  const [loadedArtwork, setLoadedArtwork] = React.useState<{ source: typeof backgroundSource; width: number; height: number } | null>(null);
+  const dimensions = loadedArtwork && loadedArtwork.source === backgroundSource ? loadedArtwork : artwork;
+  const ratio = dimensions.width && dimensions.height ? dimensions.width / dimensions.height : 9 / 16;
   const [backgroundFrame, setBackgroundFrame] = React.useState<{ width: number; height: number } | null>(null);
   const frameWidth = backgroundFrame?.width ?? width;
   const frameHeight = backgroundFrame?.height ?? height;
@@ -193,7 +196,12 @@ export default function GrammarHubScreen() {
           )}
           <View style={[styles.artworkFrame, { width: artWidth, height: artHeight }]}>
             <ExpoImage source={backgroundSource} contentFit="contain" contentPosition="top center"
-              cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill} />
+              cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill}
+              onLoad={({ source }) => {
+                if (source.width > 0 && source.height > 0) {
+                  setLoadedArtwork(previous => previous?.source === backgroundSource && previous.width === source.width && previous.height === source.height ? previous : { source: backgroundSource, width: source.width, height: source.height });
+                }
+              }} />
             <LinearGradient colors={["transparent", "rgba(14,17,37,0.12)", "#0E1125"]}
               locations={[0, 0.65, 1]} style={StyleSheet.absoluteFill} />
           </View>
@@ -204,21 +212,7 @@ export default function GrammarHubScreen() {
           <ScrollView showsVerticalScrollIndicator={false}
             contentContainerStyle={[styles.scroll, { paddingHorizontal: responsive.horizontalPadding }]}>
             <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
-              <View style={styles.header}>
-                <Pressable accessibilityRole="button"
-                  accessibilityLabel={translate("Retour à l’écran précédent")}
-                  onPress={back} hitSlop={6}
-                  style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                  <ChevronLeft size={24} strokeWidth={2} color={WHITE} />
-                </Pressable>
-                <View style={styles.brandGroup}>
-                  <View style={styles.brandIcon}>
-                    <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
-                    <AppText variant="symbol" style={styles.white}>{"K"}</AppText>
-                  </View>
-                  <AppText variant="welcomeBrand" style={styles.white}>{"K-App"}</AppText>
-                </View>
-              </View>
+              <KappHeader onBack={back} backLabel={translate("Retour à l’écran précédent")} />
               <GrammarHero compact={responsive.isCompact} completedStages={completedStages} />
               <FeaturedGrammarCard stageId={nextStageId} isResume={isResume}
                 premiumLocked={nextStagePremiumLocked} prerequisiteLocked={nextStagePrerequisiteLocked}
@@ -527,10 +521,6 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 24 },
-  header: { flexDirection: "row", alignItems: "center", gap: 12 },
-  backButton: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
-  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   white: { color: WHITE },
   muted: { color: MUTED },
   gold: { color: GOLD },

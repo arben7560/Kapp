@@ -1,3 +1,4 @@
+import { KappHeader } from "../components/ui/kapp-header";
 import { ResponsiveImmersiveImage } from "../components/ui/responsive-immersive-image";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
@@ -5,12 +6,13 @@ import { Image } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
+import { Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
   PanResponder,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
@@ -119,7 +121,7 @@ type SpatialOrbitGeometry = {
 };
 
 function getSpatialOrbitGeometry(width: number, height: number): SpatialOrbitGeometry {
-  const centerY = height * 0.415;
+  const centerY = height * 0.46;
   const maxDy = height * 0.57;
   // Bound the sagitta (horizontal depth of the arc) on narrow phones.
   // A larger radius on tall, narrow screens keeps the circle round, not elliptical.
@@ -129,7 +131,7 @@ function getSpatialOrbitGeometry(width: number, height: number): SpatialOrbitGeo
     radius,
     centerY,
     threadX: width * 0.23,
-    angleUnit: Math.asin(height * 0.30 / radius),
+    angleUnit: Math.asin(height * 0.25 / radius),
     startAngle: Math.asin((height * 0.015 - centerY) / radius),
     endAngle: Math.asin((height * 0.985 - centerY) / radius),
   };
@@ -355,7 +357,7 @@ function SpatialCard({
     const opticalCenterOffset = cardWidth * 0.07;
     const scale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.88, 0.78, 0.60]);
     const verticalScale = interpolate(distance, [0, 1, 2, 2.5], [1, 0.58, 0.58, 0.54]);
-    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.58, 1, 0.58, 0.32, 0]);
+    const opacity = interpolate(d, [-1.5, -1, 0, 1, 2, 2.5], [0, 0.78, 1, 0.78, 0.40, 0]);
     // Follow the circle tangent, but only partially rotate the face for readability.
     const arcFraction = angle / orbit.endAngle;
     const pitch = -5 + 21 * arcFraction;
@@ -480,6 +482,13 @@ function SpatialCard({
           />
         </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, peripheralStyle]}>
+          {Platform.OS === "web" ? (
+            <View style={StyleSheet.absoluteFill}>
+              <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
+                contentPosition="right center" cachePolicy="memory-disk" blurRadius={2.5} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(17,11,30,0.42)" }]} />
+            </View>
+          ) : (
           <PeripheralMaskedView style={StyleSheet.absoluteFill} maskElement={peripheralMask} androidRenderingMode="hardware">
             <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover"
               contentPosition="right center" cachePolicy="memory-disk" blurRadius={5} />
@@ -488,6 +497,7 @@ function SpatialCard({
               locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill}
             />
           </PeripheralMaskedView>
+          )}
         </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, activeStyle]}>
           <SpatialInnerEdge width={cardWidth} height={cardHeight} radius={radius} index={index} />
@@ -604,7 +614,7 @@ function SpatialCarousel({
   const cardWidth = Math.min(width * 0.90, height * 0.88, 470);
   // Reserve enough room for both neighbouring cards and the final orbital card.
   // The added stage space keeps the foreground card generous on tall phones.
-  const cardHeight = Math.min(cardWidth * 0.72, height * 0.39);
+  const cardHeight = Math.min(cardWidth * 0.72, height * 0.35);
   const dragging = useSharedValue(false);
   const gestureConfig = useRef({ step, reduceMotion });
   gestureConfig.current = { step, reduceMotion };
@@ -755,7 +765,7 @@ function getOnboardingLayout(availableWidth: number, viewportHeight: number, fon
   const rightWidth = split ? contentWidth - gap - introWidth : contentWidth;
   const headerEstimate = headerHeight || (compact ? 144 : 168);
   const footerEstimate = footerHeight || 100;
-  const availableStage = viewportHeight - topPadding - bottomPadding - 8 - (split ? 0 : headerEstimate + footerEstimate);
+  const availableStage = viewportHeight - topPadding - bottomPadding - 24 - (split ? 0 : headerEstimate + footerEstimate);
   const minimumStage = split ? 260 + Math.max(0, fontScale - 1.25) * 100 : 260;
   const stageHeight = Math.max(minimumStage, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
   // Cap the width on panoramic windows to keep the circular orbit and its
@@ -871,27 +881,7 @@ export default function OnboardingScreen() {
       <View style={[styles.spatialTop, compact && styles.spatialTopCompact,
         split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}
         onLayout={(event) => { if (!split) setHeaderHeight(event.nativeEvent.layout.height); }}>
-        <View style={[styles.spatialHeader, split && introWidth < 260 && styles.spatialHeaderNarrow]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("flow.returnWelcome")}
-          onPress={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })}
-          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
-        >
-          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
-        </Pressable>
-        <View style={styles.spatialBrand}>
-          <View style={styles.spatialBrandIcon}>
-            <LinearGradient
-              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
-              style={StyleSheet.absoluteFill}
-            />
-            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
-          </View>
-          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
-        </View>
-        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-        </View>
+        <KappHeader backLabel={t("flow.returnWelcome")} onBack={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })} center={<AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>} />
         <View style={styles.spatialIntro}>
           <AppText
             script={uiScript} accessibilityRole="header"
@@ -960,25 +950,13 @@ const styles = StyleSheet.create({
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
   spatialPage: { flexGrow: 1, alignSelf: "center" },
   spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
-  spatialHeaderNarrow: { gap: 6, flexWrap: "wrap" },
   spatialTop: { gap: 16 },
   spatialTopCompact: { gap: 12 },
   spatialTopSplit: { flexShrink: 0, justifyContent: "center" },
   spatialOrbitFrame: { position: "relative", alignSelf: "center" },
-  spatialBack: {
-    width: 48, height: 48, borderRadius: 16, borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)",
-    alignItems: "center", justifyContent: "center",
-  },
-  spatialBrand: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
-  spatialBrandIcon: {
-    width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1,
-    borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center",
-  },
   spatialSeoul: { color: WHITE, flexShrink: 0 },
   spatialWhite: { color: WHITE },
-  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 4 },
+  spatialCarouselSlot: { flexGrow: 1, justifyContent: "center", paddingVertical: 12 },
   spatialCarouselSlotSplit: { flexGrow: 0, flexShrink: 0, alignItems: "center" },
   spatialStage: { position: "relative", alignSelf: "center" },
   spatialCard: { position: "absolute" },

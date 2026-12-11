@@ -32,13 +32,13 @@ export function ApplicationLanguageSettings() {
 
   return (
     <View style={styles.content}>
-      <AppText script={uiScript} variant="sectionTitle" accessibilityRole="header">
+      <AppText script={uiScript} variant="sectionTitle" accessibilityRole="header" style={styles.title}>
         {t('language.title')}
       </AppText>
       <AppText script={uiScript} variant="bodySecondary" tone="muted">
         {t('language.hint')}
       </AppText>
-      <LanguageChoices value={locale} disabled={saving} onSelect={(choice) => void selectLanguage(choice)} />
+      <LanguageChoices appearance="account" value={locale} disabled={saving} onSelect={(choice) => void selectLanguage(choice)} />
       {saving || saveFailed ? (
         <AppText
           script={uiScript} variant="bodySecondary" accessibilityLiveRegion="polite"
@@ -53,6 +53,7 @@ export function ApplicationLanguageSettings() {
 }
 
 const styles = StyleSheet.create({
-  content: { gap: 14 },
+  content: { gap: 9, minWidth: 0 },
+  title: { color: "#F7F6FD" },
   error: { color: '#FB7185' },
 });

@@ -1,3 +1,4 @@
+import { KappBrand } from "../../components/ui/kapp-header";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
@@ -635,7 +636,7 @@ function HomeContent() {
   // Home-only layout: cap tile heights independently of the available width.
   const availableHeight = height - insets.top - insets.bottom;
   const wide = responsive.safeContentWidth >= 500;
-  const dense = availableHeight < 740;
+  const dense = availableHeight < 740 || (!wide && availableHeight < 820);
   const split = isLandscape && responsive.safeContentWidth >= 900 && fontScale <= 1.2;
   const columnGap = 24;
   const leftWidth = split ? Math.round((responsive.safeContentWidth - columnGap) * 0.39) : responsive.safeContentWidth;
@@ -961,13 +962,6 @@ function GlassHeader({ cityTime, isProtected, onOpenProfile }: {
   const translate = useVocabularyText();
   return (
     <View style={styles.header}>
-      <View style={styles.brandGroup}>
-        <View style={styles.brandIcon}>
-          <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} />
-          <AppText variant="symbol" style={styles.white}>K</AppText>
-        </View>
-        <AppText variant="welcomeBrand" style={styles.white}>K-App</AppText>
-      </View>
       <Pressable accessibilityRole="button"
         accessibilityLabel={translate("Ouvrir mon profil")}
         accessibilityHint={translate("Ouvre la page Mon profil")}
@@ -976,6 +970,7 @@ function GlassHeader({ cityTime, isProtected, onOpenProfile }: {
         <UserRound size={23} strokeWidth={1.7} color="#EFF0FA" />
         {isProtected && <View style={styles.profileStatusDot} pointerEvents="none" />}
       </Pressable>
+      <KappBrand />
       {/* Retain local Seoul time as accessible information without adding visual clutter. */}
       <View accessible accessibilityLabel={translate("Heure à Séoul : {{time}}").replace("{{time}}", cityTime)} style={styles.a11yClock} />
     </View>
@@ -1173,7 +1168,7 @@ function SequenceCard({ item, width, wide, dense, onPress }: { item: any; width:
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.tile, { width, minHeight, borderColor: `${accent}66` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.tile, { width, minHeight, borderColor: `${accent}33` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}38`, `${accent}0D`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={[styles.tileIconSlot, { height: iconSlotHeight }]}>
         <HubIcon track={item.trackKey} color="#EDEBF5" size={iconSize} />
@@ -1192,7 +1187,7 @@ function PracticeCard({ item, width, wide, dense, onPress }: { item: any; width:
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`${translate(item.title)}. ${translate(item.narrative)}`}
       accessibilityHint={translate("Ouvre ce parcours")} onPress={onPress}
-      style={({ pressed }) => [styles.practiceTile, dense && styles.practiceTileDense, { width, borderColor: `${accent}55` }, pressed && styles.pressablePressed]}>
+      style={({ pressed }) => [styles.practiceTile, dense && styles.practiceTileDense, { width, borderColor: `${accent}33` }, pressed && styles.pressablePressed]}>
       <LinearGradient colors={[`${accent}30`, `${accent}06`]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View style={styles.practiceIconSlot}>
         <HubIcon track={immersion ? "cafe_ia" : "listen"} color="#EDEBF5" size={29} />
@@ -1212,13 +1207,11 @@ const styles = StyleSheet.create({
   contentFrame: { width: "100%", alignSelf: "center" },
   homeColumns: { flexDirection: "row", alignItems: "flex-start", gap: 24 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 44 },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10 },
-  brandIcon: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   profileButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: "rgba(226,232,248,0.15)", backgroundColor: "rgba(118,116,161,0.13)", alignItems: "center", justifyContent: "center" },
   profileStatusDot: { position: "absolute", bottom: 3, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: "#8BDCC3" },
   a11yClock: { position: "absolute", width: 1, height: 1, opacity: 0 },
   hero: { marginTop: 36, marginBottom: 38, gap: 9, paddingHorizontal: 3 },
-  heroDense: { marginTop: 16, marginBottom: 18, gap: 5 },
+  heroDense: { marginTop: 22, marginBottom: 24, gap: 7 },
   heroWide: { marginTop: 28, marginBottom: 28 },
   heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   heroLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: CYAN },
@@ -1236,7 +1229,7 @@ const styles = StyleSheet.create({
   verticalRule: { width: 1, alignSelf: "stretch", marginVertical: 5, backgroundColor: "rgba(226,232,248,0.11)" },
   flexCopy: { flex: 1, minWidth: 0, gap: 3 },
   sectionHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 26, marginBottom: 12 },
-  sectionHeaderDense: { marginTop: 16, marginBottom: 8 },
+  sectionHeaderDense: { marginTop: 20, marginBottom: 10 },
   sectionHeaderFirst: { marginTop: 0 },
   sectionMarker: { width: 3, height: 18, borderRadius: 2 },
   sectionTitle: { color: "rgba(237,235,247,0.85)" },

@@ -23,7 +23,8 @@ import { AppText } from "../../components/app-text";
 import { AccountActionButton as ActionButton } from "../../components/account/AccountActionButton";
 import { MicrosoftLogo } from "../../components/account/MicrosoftLogo";
 import { authProfileFromUser } from "../../lib/authProfile";
-import { AppBackButton } from "../../components/ui/app-back-button";
+import { KappHeader } from "../../components/ui/kapp-header";
+import { backOrReplace } from "../../lib/backNavigation";
 import { useTranslation } from "react-i18next";
 import { AccountLocalizationProvider } from "../../lib/i18n/AccountLocalizationProvider";
 import { useVocabularyText } from "../../lib/i18n/VocabularyTextContext";
@@ -78,25 +79,25 @@ function StatusPill({
   return (
     <View style={[styles.statusPill, { borderColor: `${color}4D` }]}>
       <Ionicons name={icon} size={14} color={color} />
-      <AppText variant="caption" style={{ color }}>
+      <AppText variant="caption" style={{ color, flexShrink: 1 }}>
         {label}
       </AppText>
     </View>
   );
 }
 
-function GlassCard({ children }: { children: React.ReactNode }) {
+function GlassCard({ children, compact = false }: { children: React.ReactNode; compact?: boolean }) {
   return (
     <View style={styles.glassFrame}>
-      <BlurView intensity={28} tint="dark" style={StyleSheet.absoluteFill} />
+      <BlurView intensity={20} tint="dark" style={StyleSheet.absoluteFill} pointerEvents="none" />
       <LinearGradient
         pointerEvents="none"
-        colors={["rgba(34,211,238,0.10)", "rgba(255,255,255,0.025)", "transparent"]}
+        colors={["rgba(109,132,192,0.16)", "rgba(39,44,77,0.16)", "rgba(14,17,37,0.32)"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <View style={styles.glassContent}>{children}</View>
+      <View style={[styles.glassContent, compact && styles.glassContentCompact]}>{children}</View>
     </View>
   );
 }
@@ -176,6 +177,7 @@ function AccountScreenContent() {
   const sync = useProgressSync();
   const { resetProgress } = useStore();
   const responsive = useResponsiveLayout({ maxWidth: 760 });
+  const compact = responsive.safeContentWidth < 380;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [profileFocused, setProfileFocused] = React.useState(false);
   const clearOAuthOutcome = auth.clearOAuthOutcome;
@@ -369,12 +371,15 @@ function AccountScreenContent() {
 
   return (
     <LinearGradient
-      colors={["#020306", "#070A12", "#090817", "#020306"]}
+      colors={["#17192F", "#14182E", "#101526", "#0E1125"]}
       locations={[0, 0.34, 0.72, 1]}
       style={styles.screen}
     >
-      <View pointerEvents="none" style={styles.ambientTop} />
-      <View pointerEvents="none" style={styles.ambientBottom} />
+      {/* Keep oversized ambient artwork inside its own viewport-sized decorative layer. */}
+      <View pointerEvents="none" style={styles.ambientLayer}>
+        <View style={styles.ambientTop} />
+        <View style={styles.ambientBottom} />
+      </View>
       <SafeAreaView style={styles.safe}>
         <View style={{ width: "100%", maxWidth: responsive.maxWidth, alignSelf: "center", paddingHorizontal: responsive.horizontalPadding }}>
           <PurchaseSuccessNotice />
@@ -394,7 +399,7 @@ function AccountScreenContent() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <AppBackButton fallbackHref="/(tabs)" style={styles.back} />
+            <KappHeader onBack={() => backOrReplace("/(tabs)")} backLabel={translate("Retour à l’écran précédent")} backHint={translate("Revient à l’écran précédent")} style={styles.back} />
             {auth.isHandlingDeepLink && !auth.activeOAuthProvider ? (
               <View style={styles.inlineNotice}>
                 <ActivityIndicator color={COLORS.cyan} size="small" />
@@ -426,10 +431,13 @@ function AccountScreenContent() {
 
             <View style={styles.headingRow}>
               <View style={styles.headingCopy}>
-                <AppText variant="sectionLabel" tone="soft">
-                  COMPTE K-APP
-                </AppText>
-                <AppText accessibilityRole="header" variant={responsive.isCompact ? "featureTitle" : "screenTitle"}>
+                <View style={styles.eyebrow}>
+                  <View style={styles.sectionMarker} />
+                  <AppText variant="sectionLabel" style={styles.eyebrowText}>
+                    COMPTE K-APP
+                  </AppText>
+                </View>
+                <AppText accessibilityRole="header" variant={responsive.isCompact ? "welcomeTitleCompact" : "welcomeTitle"} style={styles.heroTitle}>
                   Mon profil
                 </AppText>
               </View>
@@ -438,12 +446,12 @@ function AccountScreenContent() {
               </View>
             </View>
 
-            <GlassCard>
+            <GlassCard compact={compact}>
               <ApplicationLanguageSettings />
             </GlassCard>
 
             {!auth.isPermanentAccount ? (
-              <GlassCard>
+              <GlassCard compact={compact}>
                 <StatusPill
                   color={auth.isAuthenticated ? COLORS.amber : COLORS.soft}
                   icon={auth.isAuthenticated ? "phone-portrait-outline" : "cloud-offline-outline"}
@@ -498,7 +506,7 @@ function AccountScreenContent() {
               </GlassCard>
             ) : (
               <>
-                <GlassCard>
+                <GlassCard compact={compact}>
                   <AppText accessibilityRole="header" variant="sectionTitle">
                     Mon compte
                   </AppText>
@@ -706,6 +714,11 @@ export default function AccountScreen() {
 }
 
 const styles = StyleSheet.create({
+  glassContentCompact: { padding: 14 },
+  eyebrow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  sectionMarker: { width: 3, height: 18, borderRadius: 2, backgroundColor: COLORS.cyan, flexShrink: 0 },
+  eyebrowText: { color: COLORS.cyan, flexShrink: 1 },
+  heroTitle: { color: COLORS.text },
   cancellationConfirmation: {
     gap: 8,
     marginTop: 16,
@@ -715,8 +728,9 @@ const styles = StyleSheet.create({
     borderColor: "rgba(74,222,128,0.24)",
     backgroundColor: "rgba(74,222,128,0.08)",
   },
-  screen: { flex: 1, backgroundColor: "#020306" },
-  safe: { flex: 1 },
+  screen: { flex: 1, backgroundColor: "#0E1125" },
+  safe: { flex: 1, minWidth: 0 },
+  ambientLayer: { ...StyleSheet.absoluteFillObject, overflow: "hidden" },
   ambientTop: {
     position: "absolute",
     top: -160,
@@ -735,54 +749,16 @@ const styles = StyleSheet.create({
     borderRadius: 180,
     backgroundColor: "rgba(116,91,255,0.07)",
   },
-  content: {
-    width: "100%",
-    alignSelf: "center",
-    paddingTop: 8,
-    paddingBottom: 56,
-  },
-  back: { marginBottom: 24 },
-  headingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 16,
-    marginBottom: 24,
-  },
-  headingCopy: { flex: 1, gap: 5 },
-  profileGlyph: {
-    width: 52,
-    height: 52,
-    borderRadius: 20,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(34,211,238,0.24)",
-    backgroundColor: "rgba(34,211,238,0.09)",
-  },
-  glassFrame: {
-    marginBottom: 14,
-    borderRadius: 30,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(6,8,14,0.72)",
-  },
-  glassContent: { padding: 22 },
-  statusPill: {
-    alignSelf: "flex-start",
-    minHeight: 28,
-    borderRadius: 999,
-    borderWidth: 1,
-    backgroundColor: "rgba(255,255,255,0.045)",
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  cardTitle: { marginTop: 18, maxWidth: 520 },
-  cardBody: { marginTop: 9, maxWidth: 560 },
+  content: { width: "100%", alignSelf: "center", paddingTop: 12, paddingBottom: 40 },
+  back: { marginBottom: 18 },
+  headingRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 20 },
+  headingCopy: { flex: 1, minWidth: 0, gap: 8 },
+  profileGlyph: { width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(134,220,232,0.32)", backgroundColor: "rgba(134,220,232,0.10)", flexShrink: 0 },
+  glassFrame: { marginBottom: 14, borderRadius: 24, overflow: "hidden", borderWidth: 1, borderColor: "rgba(206,198,238,0.20)", backgroundColor: "rgba(24,28,51,0.88)", width: "100%", minWidth: 0 },
+  glassContent: { padding: 18, minWidth: 0 },
+  statusPill: { alignSelf: "flex-start", maxWidth: "100%", minHeight: 28, borderRadius: 14, borderWidth: 1, backgroundColor: "rgba(16,17,31,0.68)", paddingHorizontal: 10, paddingVertical: 5, flexDirection: "row", alignItems: "center", gap: 6 },
+  cardTitle: { marginTop: 12, maxWidth: 520 },
+  cardBody: { marginTop: 8, maxWidth: 560 },
   inlineNotice: {
     marginTop: 18,
     padding: 12,
@@ -794,23 +770,12 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     gap: 9,
   },
-  noticeCopy: { flex: 1, color: COLORS.amber },
-  primaryActions: { gap: 10, marginTop: 24 },
-  providerButton: {
-    minHeight: 54,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.15)",
-    backgroundColor: "rgba(255,255,255,0.075)",
-    paddingHorizontal: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 11,
-  },
-  providerButtonPressed: { backgroundColor: "rgba(255,255,255,0.12)" },
+  noticeCopy: { flex: 1, minWidth: 0, color: COLORS.amber },
+  primaryActions: { gap: 8, marginTop: 16 },
+  providerButton: { minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: "rgba(206,198,238,0.22)", backgroundColor: "rgba(124,126,177,0.13)", paddingHorizontal: 12, paddingVertical: 6, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, minWidth: 0 },
+  providerButtonPressed: { backgroundColor: "rgba(124,126,177,0.23)" },
   providerButtonDisabled: { opacity: 0.48 },
-  providerButtonLabel: { color: COLORS.text },
+  providerButtonLabel: { color: COLORS.text, flexShrink: 1, minWidth: 0 },
   lineProviderButton: { backgroundColor: "#4CC764", borderColor: "#4CC764" },
   lineProviderButtonPressed: { backgroundColor: "#358B46", borderColor: "#358B46" },
   lineProviderButtonDisabled: { backgroundColor: "#FFFFFF", borderColor: "#E5E5E5" },
@@ -819,19 +784,9 @@ const styles = StyleSheet.create({
   linePrivacyNotice: { gap: 4, paddingHorizontal: 2 },
   privacyLink: { alignSelf: "flex-start", paddingVertical: 4 },
   privacyLinkText: { color: COLORS.cyan, textDecorationLine: "underline" },
-  securityNote: {
-    marginTop: 18,
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 8,
-  },
-  securityCopy: { flex: 1 },
-  accountLine: {
-    marginTop: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
+  securityNote: { marginTop: 12, flexDirection: "row", alignItems: "flex-start", gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: "rgba(206,198,238,0.12)" },
+  securityCopy: { flex: 1, minWidth: 0 },
+  accountLine: { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 10 },
   lineIcon: {
     width: 38,
     height: 38,
@@ -853,15 +808,8 @@ const styles = StyleSheet.create({
     borderColor: COLORS.line,
     backgroundColor: "rgba(255,255,255,0.038)",
   },
-  subscriptionManageButton: { marginTop: 14, minHeight: 62 },
-  subscriptionDialogSummary: {
-    marginTop: 18,
-    padding: 17,
-    borderWidth: 1,
-    borderRadius: 20,
-    borderColor: "rgba(103,232,168,0.18)",
-    backgroundColor: "rgba(103,232,168,0.045)",
-  },
+  subscriptionManageButton: { marginTop: 14, minHeight: 52 },
+  subscriptionDialogSummary: { marginTop: 14, padding: 14, borderWidth: 1, borderRadius: 20, borderColor: "rgba(134,220,232,0.22)", backgroundColor: "rgba(24,28,51,0.72)" },
   subscriptionDialogStatusLabel: { marginTop: 14 },
   subscriptionStatusRow: {
     flexDirection: "row",
@@ -890,7 +838,7 @@ const styles = StyleSheet.create({
     marginLeft: 52,
     backgroundColor: SeoulMidnightGlass.colors.lineSoft,
   },
-  secondaryActions: { marginTop: 22, gap: 8 },
+  secondaryActions: { marginTop: 8, gap: 8, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: "rgba(206,198,238,0.16)", backgroundColor: "rgba(24,28,51,0.62)" },
   deleteButton: { minHeight: 48, alignItems: "center", justifyContent: "center" },
   subscriptionWarning: { maxWidth: 460, alignSelf: "center", marginTop: 2 },
   dialogActions: { marginTop: 20 },

@@ -1,10 +1,12 @@
 import React from 'react';
+import { getTypographyScale, getResponsiveTypographyMetrics } from '../constants/responsive-typography.ts';
 import { VocabularyTextContext } from '../lib/i18n/VocabularyTextContext.ts';
 import {
   Animated,
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   type StyleProp,
   type TextInputProps,
   type TextProps,
@@ -35,6 +37,7 @@ import {
  */
 const AppFontsAvailableContext = React.createContext(false);
 const AppJapaneseFontsAvailableContext = React.createContext(false);
+const AppTypographyScaleContext = React.createContext(1);
 
 const KOREAN_CHARACTER_PATTERN =
   /[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]/u;
@@ -82,7 +85,7 @@ function normalizeKoreanTitle(
   variant: AppTextVariant,
   script: AppTextScript,
 ): React.ReactNode {
-  if (variant !== 'koreanSecondary' || script !== 'korean') return children;
+  if ((variant !== 'koreanSecondary' && variant !== 'conversationKoreanCompact') || script !== 'korean') return children;
   if (typeof children !== 'string') return children;
 
   return KOREAN_TITLE_NORMALIZATION[children] ?? children;
@@ -98,12 +101,16 @@ export function AppTextProvider({
   customFontsAvailable,
   japaneseFontsAvailable = false,
 }: AppTextProviderProps) {
+  const { width } = useWindowDimensions();
+  const scale = getTypographyScale(width);
   return (
-    <AppFontsAvailableContext.Provider value={customFontsAvailable}>
-      <AppJapaneseFontsAvailableContext.Provider value={japaneseFontsAvailable}>
-        {children}
-      </AppJapaneseFontsAvailableContext.Provider>
-    </AppFontsAvailableContext.Provider>
+    <AppTypographyScaleContext.Provider value={scale}>
+      <AppFontsAvailableContext.Provider value={customFontsAvailable}>
+        <AppJapaneseFontsAvailableContext.Provider value={japaneseFontsAvailable}>
+          {children}
+        </AppJapaneseFontsAvailableContext.Provider>
+      </AppFontsAvailableContext.Provider>
+    </AppTypographyScaleContext.Provider>
   );
 }
 
@@ -285,6 +292,10 @@ export const AppText = React.forwardRef<
   );
   const hasJapaneseText = containsJapaneseText(localizedChildren);
   const usesJapaneseMetrics = resolvedScript === 'japanese' || hasJapaneseText;
+  const scale = React.useContext(AppTypographyScaleContext);
+  const metrics = getResponsiveTypographyMetrics(token, variant, scale,
+    usesJapaneseMetrics || resolvedScript === 'korean' || React.Children.toArray(localizedChildren).some(child => typeof child === 'string' && KOREAN_CHARACTER_PATTERN.test(child)));
+  // Native Text still applies the OS fontScale; never multiply it here.
   const wrapJapaneseLabel = lineContract === 'localizedLabel' && usesJapaneseMetrics;
   const lineProps = AppTextLineContracts[wrapJapaneseLabel ? 'fluid' : lineContract];
   const baseStyle: TextStyle = {
@@ -294,10 +305,10 @@ export const AppText = React.forwardRef<
       resolvedScript === 'japanese' ? japaneseFontsAvailable : customFontsAvailable,
     ),
     color: AppTextTones[tone],
-    fontSize: token.fontSize,
+    fontSize: metrics.fontSize,
     lineHeight: usesJapaneseMetrics
-      ? getJapaneseLineHeight(token.fontSize, token.lineHeight)
-      : token.lineHeight,
+      ? getJapaneseLineHeight(metrics.fontSize, metrics.lineHeight)
+      : metrics.lineHeight,
     letterSpacing: usesJapaneseMetrics ? (token.japaneseLetterSpacing ?? 0) : token.letterSpacing,
     textAlign: AppTextAlignments[align],
     textTransform: usesJapaneseMetrics ? 'none' : token.textTransform,
@@ -363,6 +374,8 @@ export const AppTextInput = React.forwardRef<
   const vocabularyText = React.useContext(VocabularyTextContext);
   const token = AppTypography[variant];
   const resolvedScript = script ?? token.script;
+  const scale = React.useContext(AppTypographyScaleContext);
+  const metrics = getResponsiveTypographyMetrics(token, variant, scale, resolvedScript !== 'latin');
   const safeStyle = sanitizeTextStyle(style);
   const localizedRest = {
     ...rest,
@@ -393,10 +406,10 @@ export const AppTextInput = React.forwardRef<
         ),
         {
           color: AppTextTones.default,
-          fontSize: token.fontSize,
+          fontSize: metrics.fontSize,
           lineHeight: resolvedScript === 'japanese'
-            ? getJapaneseLineHeight(token.fontSize, token.lineHeight)
-            : token.lineHeight,
+            ? getJapaneseLineHeight(metrics.fontSize, metrics.lineHeight)
+            : metrics.lineHeight,
           letterSpacing: resolvedScript === 'japanese' ? 0 : token.letterSpacing,
           includeFontPadding: false,
         },

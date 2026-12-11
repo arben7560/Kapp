@@ -1,9 +1,10 @@
+import { KappHeader } from "../../../components/ui/kapp-header";
 import { backOrReplace } from "../../../lib/backNavigation";
 import { EntitlementBadge } from "../../../components/ui/entitlement-badge";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronLeft, LockKeyhole, Sparkles } from "lucide-react-native";
+import { ArrowRight, Check, LockKeyhole, Sparkles } from "lucide-react-native";
 import React, { useCallback, useMemo, useState } from "react";
 import {
   type ImageSourcePropType,
@@ -224,22 +225,8 @@ export default function VocabHub() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[styles.scroll, { paddingHorizontal: responsive.horizontalPadding }]}
           >
-            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth }]}>
-              <View style={styles.header}>
-                <Pressable accessibilityRole="button"
-                  accessibilityLabel={translate("Retour à l’écran précédent")}
-                  onPress={back} hitSlop={6}
-                  style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                  <ChevronLeft size={24} strokeWidth={2} color={WHITE} />
-                </Pressable>
-                <View style={styles.brandGroup}>
-                  <View style={styles.brandIcon}>
-                    <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} pointerEvents="none" />
-                    <AppText variant="symbol" style={styles.white}>{"K"}</AppText>
-                  </View>
-                  <AppText variant="welcomeBrand" style={styles.white}>{"K-App"}</AppText>
-                </View>
-              </View>
+            <View style={[styles.contentFrame, { maxWidth: responsive.maxWidth, gap: responsive.safeContentWidth < 380 ? 20 : 24 }]}>
+              <KappHeader onBack={back} backLabel={translate("Retour à l’écran précédent")} />
               <VocabularyHero compact={responsive.isCompact} />
               <FeaturedCollectionCard
                 theme={featuredTheme}
@@ -313,7 +300,7 @@ function FeaturedCollectionCard({ theme, height, isResume, hasPremiumAccess, onP
           <View style={styles.featureTop}>
             <View style={styles.kicker}>
               <View style={[styles.dot, { backgroundColor: PINK }]} />
-              <AppText variant="sectionLabel" style={styles.sectionText}>{isResume ? "À CONTINUER" : "POUR COMMENCER"}</AppText>
+              <AppText variant="sectionLabel" style={[styles.sectionText, { flexShrink: 1 }]}>{isResume ? "À CONTINUER" : "POUR COMMENCER"}</AppText>
             </View>
             <EntitlementBadge requiresPremium={theme.isLocked} hasPremiumAccess={hasPremiumAccess} />
           </View>
@@ -362,7 +349,7 @@ function VocabularyCollectionCard({ theme, height, hasPremiumAccess, isCurrent, 
       accessibilityHint={translate(locked ? "Ouvre l'accès Premium" : "Ouvre cette collection")}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.collectionCard, { height },
+        styles.collectionCard, { minHeight: height },
         theme.isLocked ? styles.premiumCard : styles.includedCard,
         isCurrent && styles.currentCard, pressed && styles.pressed,
       ]}>
@@ -399,10 +386,6 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   scroll: { paddingTop: 12, paddingBottom: 36 },
   contentFrame: { width: "100%", alignSelf: "center", gap: 24 },
-  header: { flexDirection: "row", alignItems: "center", gap: 12 },
-  backButton: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "rgba(226,232,248,0.19)", backgroundColor: "rgba(118,116,161,0.20)", alignItems: "center", justifyContent: "center" },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
-  brandIcon: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: "rgba(198,146,238,0.45)", overflow: "hidden", alignItems: "center", justifyContent: "center" },
   white: { color: WHITE },
   muted: { color: MUTED },
   gold: { color: GOLD },
