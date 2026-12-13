@@ -27,7 +27,7 @@
     "finishedSubtitle": "ハングル学習完了 · ガイド付き読解を復習",
     "resumeSubtitle": "ハングル · {{title}}",
     "assessmentTitle": "ハングル最終テスト",
-    "assessmentSubtitle": "ローマ字なしで、学習した文字を読み取ろう",
+    "assessmentSubtitle": "ローマ字なしで読めるか確認しよう",
     "assessmentRequirement": "ハングル最終テスト",
     "bridgeTitle": "ガイド付き読解",
     "bridgeSubtitle": "短い文章・語彙・ゆっくりした音声で読む練習"
@@ -35,7 +35,7 @@
   "lesson": {
     "gateEyebrow": "順番に学ぼう",
     "gateTitle": "前のステップを先に完了しよう",
-    "gateDescription": "まず「{{title}}」を終えましょう。この先では学習済みの文字だけを使います。",
+    "gateDescription": "必要な文字を学ぶため、まず「{{title}}」を終えましょう。",
     "gateOpen": "「{{title}}」を開く",
     "disableRomanization": "ローマ字の補助をオフにする",
     "enableRomanization": "ローマ字の補助をオンにする",
@@ -71,16 +71,16 @@
     "next": "次へ",
     "finish": "終了",
     "quizSuccess": "読み取り成功",
-    "resultMasteredAfterCorrections": "間違えた音も練習し直せました。次へ進めます。",
+    "resultMasteredAfterCorrections": "間違いを直せました。次へ進みましょう。",
     "resultMastered": "正しく読めました。次へ進めます。",
     "resultTryAgain": "間違えた文字を見直して、もう一度挑戦しましょう。"
   },
   "assessment": {
     "eyebrow": "最終チェック",
     "title": "ローマ字なしで読もう",
-    "description": "全12問の総合テストです。ほとんどが初めて見る問題で、12問中11問正解すると合格です。",
+    "description": "全12問のうち、ほとんどが新しい問題です。11問以上の正解で合格です。",
     "programTitle": "出題範囲",
-    "program": "文字の識別 · 聞き取り · 音節の組み立て · 初見の単語 · パッチム · 連音",
+    "program": "文字の識別 · 聞き取り · 音節の組み立て · 読み取り · パッチム · 連音",
     "best": "自己ベスト：{{score}}/{{total}} · 挑戦回数 {{attempts}}回",
     "completePrerequisite": "まず「{{title}}」を完了してください。",
     "start": "ローマ字なしでスタート",
@@ -101,11 +101,11 @@
   "bridge": {
     "eyebrow": "ガイド付き読解",
     "title": "短い文章を読んでみよう",
-    "description": "まず文章を自分で読んでから、音声を聞きましょう。単語に付く短い要素の意味は、次の文法学習で詳しく扱います。",
+    "description": "文章を自分で読んでから、音声を聞きましょう。単語に付く助詞に注目してください。助詞の役割は文法で学びます。",
     "firstPhrases": "はじめての文章",
     "listen": "音声を聞く",
     "nextTitle": "次の学習へ",
-    "nextDescription": "次は文法がおすすめです。語順や、今見た助詞などの短い要素が文章の中でどんな役割を持つか学べます。",
+    "nextDescription": "次は文法を学び、語順や助詞の役割を理解しましょう。",
     "goGrammar": "文法の学習へ",
     "goHome": "ホームへ戻る",
     "lockedTitle": "先に最終テストを終えよう",
@@ -141,11 +141,11 @@
     },
     "character-to-sound": {
       "correct": "この文字に合う音を選べました。",
-      "incorrect": "文字の形に戻って、お手本の音を確かめましょう。"
+      "incorrect": "文字を確認してから、その音をもう一度聞きましょう。"
     },
     "assemble": {
       "correct": "正しい音節ブロックが作れました。",
-      "incorrect": "初声の子音・母音・終声の順番で、もう一度組み立ててみましょう。"
+      "incorrect": "子音と母音を組み合わせ、パッチムがある場合は最後に加えましょう。"
     },
     "layout": {
       "correct": "文字の位置が正しく分かっています。",
@@ -157,11 +157,11 @@
     },
     "batchim": {
       "correct": "パッチムの音を正しく見分けました。",
-      "incorrect": "語末の子音に耳を向けてから、音節全体を読み直しましょう。"
+      "incorrect": "ブロックの下にある子音を確認し、音節を読み直しましょう。"
     },
     "contrast": {
       "correct": "似た子音の音を聞き分けられました。",
-      "incorrect": "出だしの音、緊張の強さ、息の量をもう一度比べてみましょう。"
+      "incorrect": "音節の始めをもう一度聞き、音の締まりと息の強さを比べましょう。"
     }
   },
   "common": {

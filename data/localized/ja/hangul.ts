@@ -61,15 +61,15 @@ function generatedRecognitionQuestion(
   const isVisual = question.id.endsWith("-visual");
   const prompt = isVisual
     ? consonant
-      ? "子音は ㅏ と組み合わせて再生されます。音声を順に聞き、合う子音を選ぼう。"
-      : "音声を順に聞いて、この文字の音を選ぼう。"
+      ? "ㅏ を付けた音節を聞き比べ、この子音に合う音声を選びましょう。"
+      : "音声を聞き比べ、この文字に合う音を選びましょう。"
     : consonant
-      ? "子音は ㅏ と組み合わせて再生されます。聞こえた子音を選ぼう。"
-      : "音声を聞いて、合う文字を選ぼう。";
+      ? "ㅏ を付けた音節を聞き、最初の子音を選びましょう。"
+      : "音声を聞いて、合う文字を選びましょう。";
   const audioExplanation = question.audio
     ? consonant
-      ? `音声の「${question.audio}」は、子音 ${question.answer} で始まります。`
-      : `音声の「${question.audio}」に含まれる母音は ${question.answer} です。`
+      ? `聞こえたのは ${question.audio}。最初の子音は ${question.answer} です。`
+      : `聞こえたのは ${question.audio}。母音は ${question.answer} です。`
     : `正解は ${question.answer} です。`;
   const explanation = isVisual
     ? `${question.answer}：${cardCopy[1]}`
