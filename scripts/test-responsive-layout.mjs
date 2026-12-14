@@ -211,7 +211,12 @@ test("public pedagogical screens share the same frame without replacing the scro
   ];
   for (const path of routes) {
     const source = readFileSync(new URL("../" + path, import.meta.url), "utf8");
-    assert.match(source, /const pedagogicalFrame = usePedagogicalLayout\(\);/u, path);
+    if (path === "app/(tabs)/listen.tsx") {
+      assert.match(source, /const tabletFrame = usePedagogicalLayout\(\);/u, path);
+      assert.match(source, /const pedagogicalFrame = tabletFrame \?\? \{ paddingHorizontal: responsive.horizontalPadding \};/u, path);
+    } else {
+      assert.match(source, /const pedagogicalFrame = usePedagogicalLayout\(\);/u, path);
+    }
     assert.match(source, /contentContainerStyle=\{\[styles\.(scroll|content), pedagogicalFrame\]\}/u, path);
     assert.match(source, /<SafeAreaView/u, path);
     assert.match(source, /<(?:(?:Animated\.)?ScrollView)\b/u, path);

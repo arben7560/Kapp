@@ -144,7 +144,7 @@ function mountComponent(path, name, dependencies) {
       hooks.useMemo(() => { effects.push(effect); }, deps);
     },
   };
-  const bindings = { ...hooks, styles: {}, ...dependencies };
+  const bindings = { ...hooks, styles: {}, Platform: { OS: 'ios' }, ...dependencies };
   const code = ts.transpileModule(declaration(source(path), name).getText(), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
@@ -284,7 +284,7 @@ function mountWelcome(subject) {
     },
     Easing: { out: (value) => value, inOut: (value) => value },
     router: { replace: (path) => navigations.push(path) },
-    View: 'View', StatusBar: 'StatusBar', HeroBackground: 'HeroBackground', SafeAreaView: 'SafeAreaView',
+    View: 'View', StatusBar: 'StatusBar', HeroBackground: 'HeroBackground', SafeAreaView: 'SafeAreaView', KappBrand: 'KappBrand',
     AnimatedView: 'AnimatedView', ScrollView: 'ScrollView', AppText: 'AppText', BlurView: 'BlurView',
     ExpoLinearGradient: 'ExpoLinearGradient', StyleSheet: {}, Pressable: 'Pressable',
   });
