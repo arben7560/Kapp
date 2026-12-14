@@ -512,11 +512,48 @@ test("onboarding reflows into two columns when the safe landscape viewport permi
       assert.ok(cardWidth > 0 && cardHeight > 0 && cardWidth <= m.stageWidth && cardHeight <= m.stageHeight);
     }
   }
-  assert.match(screen, /\{split && hubAction\}/u);
-  assert.match(screen, /\{!split && hubAction\}/u);
+  assert.match(screen, /\{split && returnAction\}/u);
+  assert.match(screen, /\{!split && returnAction\}/u);
   assert.match(screen, /contentHeight > viewportHeight \+ 1/u);
   assert.match(screen, /safeViewport\?\.width \?\?/u);
   assert.match(screen, /safeViewport\?\.height \?\?/u);
   assert.match(screen, /setSafeViewport\(previous/u);
   assert.match(screen, /scrollEnabled=\{needsScroll && !carouselTouchActive\}/u);
+});
+
+
+test("onboarding path choices share the same adaptive card dimensions", () => {
+  const screen = source("app/onboarding.tsx");
+  const ast = ts.createSourceFile("onboarding.tsx", screen, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declaration = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "getPathChoiceLayout");
+  assert.ok(declaration);
+  const { outputText } = ts.transpileModule(declaration.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2020 } });
+  const layoutFor = new Function(outputText + "\nreturn getPathChoiceLayout;")();
+  for (const [width, height, split] of [[232, 450, false], [296, 650, false], [366, 760, false], [680, 950, false], [732, 268, true], [1000, 620, true]]) {
+    const layout = layoutFor(width, height, 1, 44, split);
+    assert.equal(layout.horizontal, split);
+    assert.ok(layout.cardHeight >= 116);
+    assert.ok(layout.requiredHeight <= height);
+    const large = layoutFor(width, height, 2, 88, split);
+    assert.ok(large.cardHeight >= 158);
+  }
+  // A normal landscape phone must fit after its navigation/safe-area insets.
+  const layoutDeclaration = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "getOnboardingLayout");
+  assert.ok(layoutDeclaration);
+  const layoutSource = ts.transpileModule(layoutDeclaration.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
+  const immersionLayout = new Function(layoutSource + "\nreturn getOnboardingLayout;")();
+  for (const [width, height] of [[748, 336], [780, 336], [800, 360], [320, 540], [360, 720]]) {
+    const layout = immersionLayout(width, height, 1, 48, 52, 40);
+    assert.ok(layout.availableStage >= layout.stageHeight, `${width}x${height}`);
+  }
+  assert.match(screen, /useState<OnboardingStep>\("choice"\)/u);
+  assert.match(screen, /onPress: openHub/u);
+  assert.match(screen, /onPress: \(\) => changeStep\("immersions"\)/u);
+  assert.match(screen, /step === "choice" \? choiceContent : sceneContent/u);
+  assert.match(screen, /minHeight: choiceLayout.cardHeight/u);
+  assert.match(screen, /stepOpacity.value = withTiming\(0/u);
+  assert.match(screen, /stepOpacity.value = withTiming\(1/u);
+  assert.match(screen, /onStart=\{openImmersion\}/u);
+  assert.match(screen, /router\.replace\("\/\(tabs\)" as any\)/u);
+  assert.match(screen, /router\.push\(\{ pathname: ROUTES\[scene\]\.guided/u);
 });

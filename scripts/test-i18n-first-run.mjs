@@ -450,9 +450,10 @@ test('all literal onboarding translation keys resolve in both languages', () => 
   }
   for (const key of [
     'hero.welcome', 'hero.subtitle', 'hero.badge', 'hero.choose', 'hero.chooseHint',
-    'flow.title', 'flow.subtitle', 'flow.returnWelcome',
+    'flow.title', 'flow.returnWelcome',
     'flow.chooseSceneLabel', 'flow.startSceneLabel', 'flow.tapToStart', 'flow.hubHint',
-    'flow.hubButton', 'flow.hubAlternative', 'flow.hubButtonDescription',
+    'flow.pathTitle', 'flow.pathHubTitle', 'flow.pathHubDescription', 'flow.pathImmersionsTitle',
+    'flow.pathImmersionsDescription', 'flow.pathImmersionsHint', 'flow.pathReturn', 'flow.pathBackButton',
   ]) assert.ok(keys.has(key), key);
 });
 

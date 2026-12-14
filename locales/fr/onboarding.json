@@ -6,7 +6,7 @@
     "title": "La ville s’ouvre devant toi",
     "description": "Choisis une scène recommandée pour commencer, ou prépare-toi d’abord avec les bases essentielles.",
     "choose": "Commencer",
-    "chooseHint": "Ouvre le choix de la scène de départ",
+    "chooseHint": "Ouvre le choix du parcours",
     "badge": "SÉOUL IMMERSION"
   },
   "flow": {
@@ -23,7 +23,7 @@
     "start": "Commencer",
     "back": "Retour aux immersions",
     "eyebrow": "TON POINT DE DÉPART",
-    "title": "Choisis ta première immersion",
+    "title": "Choisis ton immersion",
     "subtitle": "Découvre des situations réelles du quotidien en coréen.",
     "alternatives": "AUTRES IMMERSIONS",
     "availableScenes": "Scènes disponibles",
@@ -38,7 +38,15 @@
     "hubButton": "Accéder au Hub",
     "hubAlternative": "ou explore librement",
     "hubButtonDescription": "Hangul, vocabulaire et progression",
-    "immersionTab": "Immersion"
+    "immersionTab": "Immersion",
+    "pathTitle": "Par quoi veux-tu commencer ?",
+    "pathHubTitle": "Accueil",
+    "pathHubDescription": "Hangul, vocabulaire, écoute…",
+    "pathImmersionsTitle": "Immersions",
+    "pathImmersionsDescription": "Café, métro, restaurant, aéroport",
+    "pathImmersionsHint": "Ouvre le choix des situations réelles",
+    "pathReturn": "Retour au choix du parcours",
+    "pathBackButton": "Retour"
   },
   "scenes": {
     "cafe": {

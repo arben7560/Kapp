@@ -4,12 +4,13 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
-import { ChevronLeft, Coffee, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
+import { router, useFocusEffect } from "expo-router";
+import { ChevronLeft, Coffee, Compass, LayoutGrid, MoveRight, Plane, TrainFront, Utensils } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
+  BackHandler,
   PanResponder,
   Pressable,
   ScrollView,
@@ -739,7 +740,7 @@ function SpatialCarousel({
 
 // Structural responsive layout based on the safe viewport, not device names.
 // Narrow windows retain vertical reading order; larger text enables scrolling.
-function getOnboardingLayout(availableWidth: number, viewportHeight: number, fontScale: number, headerHeight: number, footerHeight: number) {
+function getOnboardingLayout(availableWidth: number, viewportHeight: number, fontScale: number, headerHeight: number, footerHeight: number, introHeight = 0) {
   const landscape = availableWidth > viewportHeight;
   const tabletPortrait = !landscape && availableWidth >= 600;
   const largeText = fontScale > 1.25;
@@ -753,10 +754,14 @@ function getOnboardingLayout(availableWidth: number, viewportHeight: number, fon
   const gap = split ? (contentWidth >= 900 ? 40 : contentWidth < 560 ? 12 : 20) : 0;
   const introWidth = split ? Math.min(440, Math.max(contentWidth < 560 ? 180 : 240, (contentWidth - gap) * 0.40)) : contentWidth;
   const rightWidth = split ? contentWidth - gap - introWidth : contentWidth;
-  const headerEstimate = headerHeight || (compact ? 144 : 168);
-  const footerEstimate = footerHeight || 100;
-  const availableStage = viewportHeight - topPadding - bottomPadding - 8 - (split ? 0 : headerEstimate + footerEstimate);
-  const minimumStage = split ? 260 + Math.max(0, fontScale - 1.25) * 100 : 260;
+  const headerEstimate = headerHeight || 48;
+  const footerEstimate = footerHeight || 52;
+  const introEstimate = introHeight || (compact ? 34 : 42);
+  // The shared header stays above both steps, including in landscape.
+  // Reserve the page/body gaps and the carousel slot's vertical padding.
+  const availableStage = viewportHeight - topPadding - bottomPadding - headerEstimate - 16
+    - (split ? 0 : introEstimate + footerEstimate + 16);
+  const minimumStage = split ? 240 + Math.max(0, fontScale - 1.25) * 100 : 260;
   const stageHeight = Math.max(minimumStage, Math.min(split || tabletPortrait ? 680 : 560, availableStage));
   // Cap the width on panoramic windows to keep the circular orbit and its
   // cards proportional to the available height. On phones keep the old width.
@@ -765,11 +770,34 @@ function getOnboardingLayout(availableWidth: number, viewportHeight: number, fon
     introWidth, rightWidth, gap, stageWidth, stageHeight, availableStage };
 }
 
+// Equal-size cards on ordinary screens, with intrinsic growth for large text.
+function getPathChoiceLayout(contentWidth: number, bodyHeight: number, fontScale: number, titleHeight: number, split: boolean) {
+  const horizontal = split && contentWidth >= 392;
+  const gap = bodyHeight < 360 ? 10 : 14;
+  const titleEstimate = titleHeight || (contentWidth < 350 ? 64 : 44);
+  const cardsHeight = Math.max(0, bodyHeight - titleEstimate - gap);
+  const minimum = 116 + Math.max(0, fontScale - 1.25) * 56;
+  const cardHeight = Math.max(minimum, Math.min(horizontal ? 230 : 190,
+    horizontal ? cardsHeight : (cardsHeight - gap) / 2));
+  const requiredHeight = titleEstimate + gap + (horizontal ? cardHeight : 2 * cardHeight + gap);
+  return { horizontal, gap, cardHeight, requiredHeight };
+}
+
+type OnboardingStep = "choice" | "immersions";
+
 export default function OnboardingScreen() {
   const { t, i18n } = useTranslation("onboarding");
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const [step, setStep] = useState<OnboardingStep>("choice");
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const transitionLocked = useRef(false);
+  const pendingFadeIn = useRef(false);
+  const stepOpacity = useSharedValue(1);
+  const scrollRef = useRef<ScrollView>(null);
+  const [introHeight, setIntroHeight] = useState(0);
+  const [choiceTitleHeight, setChoiceTitleHeight] = useState(0);
   const [selectedScene, setSelectedScene] = useState<SceneKey>("cafe");
   const spatialPosition = useSharedValue(1);
   const selectedSceneRef = useRef<SceneKey>("cafe");
@@ -794,11 +822,80 @@ export default function OnboardingScreen() {
   // is the actual usable surface, with no second subtraction of Android insets.
   const availableWidth = safeViewport?.width ?? Math.max(0, width - insets.left - insets.right);
   const viewportHeight = safeViewport?.height ?? Math.max(0, height - insets.top - insets.bottom);
-  const layout = getOnboardingLayout(availableWidth, viewportHeight, fontScale, headerHeight, footerHeight);
+  const layout = getOnboardingLayout(availableWidth, viewportHeight, fontScale, headerHeight, footerHeight, introHeight);
   const { split, tabletPortrait, largeText, compact, contentWidth, topPadding, bottomPadding,
     introWidth, rightWidth, gap, stageWidth, stageHeight, availableStage } = layout;
-  // Actual measured overflow is authoritative, including long localized copy.
-  const needsScroll = availableStage < stageHeight || largeText || contentHeight > viewportHeight + 1;
+  const bodyHeight = Math.max(0, viewportHeight - topPadding - bottomPadding - (headerHeight || 48) - 8);
+  const choiceLayout = getPathChoiceLayout(contentWidth, bodyHeight, fontScale, choiceTitleHeight, split);
+  // Only short viewports or accessibility/translation overflow need scrolling.
+  const needsScroll = (step === "immersions" ? availableStage < stageHeight : choiceLayout.requiredHeight > bodyHeight)
+    || largeText || contentHeight > viewportHeight + 1;
+
+  const stepFadeStyle = useAnimatedStyle(() => ({ opacity: stepOpacity.value }));
+  const finishTransition = useCallback(() => {
+    transitionLocked.current = false;
+    setIsTransitioning(false);
+  }, []);
+
+  const swapStep = useCallback((next: OnboardingStep) => {
+    setCarouselTouchActive(false);
+    if (next === "immersions") {
+      cancelAnimation(spatialPosition);
+      const target = Math.round(spatialPosition.value);
+      spatialPosition.value = target;
+      const scene = SPATIAL_ORDER[wrapIndex(target)].key;
+      selectedSceneRef.current = scene;
+      setSelectedScene(scene);
+    }
+    pendingFadeIn.current = transitionLocked.current;
+    setStep(next);
+  }, [spatialPosition]);
+
+  const changeStep = useCallback((next: OnboardingStep) => {
+    if (next === step || transitionLocked.current || leaving.current) return;
+    void lightTap();
+    if (reduceMotion) {
+      stepOpacity.value = 1;
+      swapStep(next);
+      return;
+    }
+    transitionLocked.current = true;
+    setIsTransitioning(true);
+    stepOpacity.value = withTiming(0, { duration: 150, easing: Easing.inOut(Easing.cubic) }, (finished) => {
+      if (finished) runOnJS(swapStep)(next);
+    });
+  }, [step, reduceMotion, stepOpacity, swapStep]);
+
+  // Fade in only after React has mounted the next step. The header and
+  // background are outside this animated surface and never disappear.
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    if (pendingFadeIn.current) {
+      pendingFadeIn.current = false;
+      stepOpacity.value = withTiming(1, { duration: reduceMotion ? 0 : 210, easing: Easing.out(Easing.cubic) }, (finished) => {
+        if (finished) runOnJS(finishTransition)();
+      });
+    }
+  }, [step, stepOpacity, finishTransition, reduceMotion]);
+  useEffect(() => () => cancelAnimation(stepOpacity), [stepOpacity]);
+
+  useFocusEffect(useCallback(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (transitionLocked.current || leaving.current) return true;
+      if (step === "immersions") {
+        changeStep("choice");
+        return true;
+      }
+      return false;
+    });
+    return () => subscription.remove();
+  }, [step, changeStep]));
+
+  const goBack = () => {
+    if (transitionLocked.current || leaving.current) return;
+    if (step === "immersions") changeStep("choice");
+    else router.replace({ pathname: "/", params: { returnToWelcome: "1" } });
+  };
 
   const selectScene = useCallback((scene: SceneKey) => {
     if (scene !== selectedSceneRef.current) {
@@ -835,88 +932,94 @@ export default function OnboardingScreen() {
     } finally { leaving.current = false; }
   };
 
-  const hubAction = (
-    <View style={[styles.spatialFooter, (split || tabletPortrait) && styles.spatialFooterWide]} onLayout={(event) => { if (!split) setFooterHeight(event.nativeEvent.layout.height); }}>
-        <View style={styles.spatialHubAction}>
-          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
-            {t("flow.hubAlternative")}
-          </AppText>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("flow.hubButton")}
-            accessibilityHint={t("flow.hubHint")}
-            onPress={openHub}
-            style={({ pressed }) => [styles.spatialContinue, split && styles.spatialContinueSplit, pressed && styles.pressed]}
-          >
-            <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
-              {t("flow.hubButton")}
-            </AppText>
-            <View pointerEvents="none" style={[styles.spatialHubArrow, split && styles.spatialHubArrowSplit]}>
-              <MoveRight size={20} color="#0B0B10" strokeWidth={1.8} />
-            </View>
-          </Pressable>
-          <AppText script={uiScript} variant="caption" align="center" style={styles.spatialHubSubtitle}>
-            {t("flow.hubButtonDescription")}
-          </AppText>
+  const returnAction = (
+    <View style={[styles.spatialFooter, (split || tabletPortrait) && styles.spatialFooterWide]}
+      onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("flow.pathReturn")}
+        onPress={() => changeStep("choice")}
+        style={({ pressed }) => [styles.spatialContinue, split && styles.spatialContinueSplit, pressed && styles.pressed]}
+      >
+        <View pointerEvents="none" style={styles.spatialReturnArrow}>
+          <ChevronLeft size={22} color="#0B0B10" strokeWidth={2} />
         </View>
+        <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+          {t("flow.pathBackButton")}
+        </AppText>
+      </Pressable>
+    </View>
+  );
+
+  const titleVariant = compact ? "spatialSelectionTitleCompact" : introWidth > (split ? 380 : 420)
+    ? "spatialSelectionTitleWide" : "spatialSelectionTitle";
+
+  const pathChoices = [
+    { key: "hub", title: t("flow.pathHubTitle"), description: t("flow.pathHubDescription"), icon: LayoutGrid,
+      hint: t("flow.hubHint"), onPress: openHub },
+    { key: "immersions", title: t("flow.pathImmersionsTitle"), description: t("flow.pathImmersionsDescription"), icon: Compass,
+      hint: t("flow.pathImmersionsHint"), onPress: () => changeStep("immersions") },
+  ];
+
+  const choiceContent = (
+    <View style={[styles.pathChoiceBody, { gap: choiceLayout.gap }]}>
+      <View onLayout={(event) => setChoiceTitleHeight(event.nativeEvent.layout.height)}>
+        <AppText script={uiScript} accessibilityRole="header" variant={titleVariant} align="center" style={styles.spatialWhite}>
+          {t("flow.pathTitle")}
+        </AppText>
       </View>
+      <View style={[styles.pathChoiceCards, choiceLayout.horizontal && styles.pathChoiceCardsRow, { gap: choiceLayout.gap }]}>
+        {pathChoices.map(({ key, title, description, icon: Icon, hint, onPress }) => (
+          <Pressable key={key} accessibilityRole="button" accessibilityLabel={title} accessibilityHint={hint}
+            onPress={onPress}
+            style={({ pressed }) => [
+              styles.pathChoiceCard, { minHeight: choiceLayout.cardHeight },
+              choiceLayout.horizontal && styles.pathChoiceCardRow,
+              pressed && styles.pressed,
+            ]}>
+            <LinearGradient pointerEvents="none"
+              colors={["rgba(113,81,158,0.40)", "rgba(20,16,40,0.89)", "rgba(63,40,91,0.52)"]}
+              start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+            <View pointerEvents="none" style={styles.pathChoiceArrow}>
+              <MoveRight size={20} color={WHITE} strokeWidth={1.7} />
+            </View>
+            <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
+              <Icon size={compact ? 20 : 24} color={WHITE} strokeWidth={1.7} />
+            </View>
+            <AppText script={uiScript} variant={compact ? "spatialCardTitleCompact" : "spatialCardTitle"}
+              align="center" style={styles.spatialWhite}>{title}</AppText>
+            <AppText script={uiScript} variant="bodySecondary" align="center" style={styles.spatialSubtitle}>
+              {description}
+            </AppText>
+          </Pressable>
+        ))}
+      </View>
+    </View>
   );
 
   const sceneContent = (
-    <View
-      style={[styles.spatialPage, split && styles.spatialPageSplit,
-        { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding },
-        split && { columnGap: gap }]}
-    >
+    <View style={[styles.pathImmersionBody, split && styles.spatialPageSplit, split && { columnGap: gap }]}>
       <View style={[styles.spatialTop, compact && styles.spatialTopCompact,
-        split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}
-        onLayout={(event) => { if (!split) setHeaderHeight(event.nativeEvent.layout.height); }}>
-        <View style={[styles.spatialHeader, split && introWidth < 260 && styles.spatialHeaderNarrow]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("flow.returnWelcome")}
-          onPress={() => router.replace({ pathname: "/", params: { returnToWelcome: "1" } })}
-          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
-        >
-          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
-        </Pressable>
-        <View style={styles.spatialBrand}>
-          <View style={styles.spatialBrandIcon}>
-            <LinearGradient
-              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
-              style={StyleSheet.absoluteFill}
-            />
-            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
-          </View>
-          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
-        </View>
-        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-        </View>
-        <View style={styles.spatialIntro}>
-          <AppText
-            script={uiScript} accessibilityRole="header"
-            variant={compact ? "spatialSelectionTitleCompact" : introWidth > (split ? 380 : 420) ? "spatialSelectionTitleWide" : "spatialSelectionTitle"}
-            style={styles.spatialWhite}
-          >
+        split && styles.spatialTopSplit, split && { width: introWidth, gap: viewportHeight < 440 ? 14 : 26 }]}>
+        <View style={styles.spatialIntro}
+          onLayout={(event) => { if (!split) setIntroHeight(event.nativeEvent.layout.height); }}>
+          <AppText script={uiScript} accessibilityRole="header" variant={titleVariant} style={styles.spatialWhite}>
             {t("flow.title")}
           </AppText>
-          <AppText script={uiScript} variant="body" style={styles.spatialSubtitle}>
-            {t("flow.subtitle")}
-          </AppText>
         </View>
-        {split && hubAction}
+        {split && returnAction}
       </View>
       <View style={[styles.spatialCarouselSlot, split && styles.spatialCarouselSlotSplit, split && { width: rightWidth }]}>
         <View style={[styles.spatialOrbitFrame, { width: stageWidth, height: stageHeight }]}>
           <SpatialOrbit width={stageWidth} height={stageHeight} />
           <SpatialCarousel
-          selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
-          width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
+            selectedScene={selectedScene} onSelect={selectScene} position={spatialPosition}
+            width={stageWidth} height={stageHeight} reduceMotion={reduceMotion}
             onTouchActiveChange={setCarouselTouchActive} onStart={openImmersion}
           />
         </View>
       </View>
-      {!split && hubAction}
+      {!split && returnAction}
     </View>
   );
 
@@ -934,6 +1037,7 @@ export default function OnboardingScreen() {
       </View>
       <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
         <ScrollView
+          ref={scrollRef}
           style={styles.spatialScroll}
           onLayout={({ nativeEvent: { layout: measured } }) => {
             if (measured.width > 0 && measured.height > 0) setSafeViewport(previous =>
@@ -946,7 +1050,37 @@ export default function OnboardingScreen() {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          {sceneContent}
+          <View style={[styles.spatialPage, { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding }]}>
+            <View onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
+        <View style={[styles.spatialHeader, contentWidth < 260 && styles.spatialHeaderNarrow]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={step === "choice" ? t("flow.returnWelcome") : t("flow.pathReturn")}
+          onPress={goBack}
+          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
+        >
+          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
+        </Pressable>
+        <View style={styles.spatialBrand}>
+          <View style={styles.spatialBrandIcon}>
+            <LinearGradient
+              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
+              style={StyleSheet.absoluteFill}
+            />
+            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
+          </View>
+          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
+        </View>
+        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
+        </View>
+            </View>
+            <Animated.View style={[styles.pathStep, stepFadeStyle]}
+              pointerEvents={isTransitioning ? "none" : "auto"}
+              accessibilityElementsHidden={isTransitioning}
+              importantForAccessibility={isTransitioning ? "no-hide-descendants" : "auto"}>
+              {step === "choice" ? choiceContent : sceneContent}
+            </Animated.View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -958,7 +1092,20 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   spatialScroll: { flex: 1 },
   spatialScrollContent: { flexGrow: 1, alignItems: "center" },
-  spatialPage: { flexGrow: 1, alignSelf: "center" },
+  spatialPage: { flexGrow: 1, alignSelf: "center", gap: 8 },
+  pathStep: { flexGrow: 1 },
+  pathChoiceBody: { flexGrow: 1, justifyContent: "center", alignItems: "center", paddingHorizontal: 2 },
+  pathChoiceCards: { width: "100%", maxWidth: 720, alignSelf: "center" },
+  pathChoiceCardsRow: { flexDirection: "row", alignItems: "stretch" },
+  pathChoiceCard: {
+    width: "100%", position: "relative", overflow: "hidden", borderRadius: 24,
+    borderWidth: 1, borderColor: "rgba(222,198,255,0.42)", backgroundColor: "rgba(24,18,43,0.78)",
+    paddingHorizontal: 14, paddingVertical: 10, gap: 5, alignItems: "center", justifyContent: "center",
+  },
+  pathChoiceCardRow: { flex: 1, width: undefined, minWidth: 0 },
+  pathChoiceArrow: { position: "absolute", right: 12, top: 12 },
+  pathImmersionBody: { flexGrow: 1, gap: 8 },
+  spatialReturnArrow: { position: "absolute", left: 18, top: 0, bottom: 0, justifyContent: "center" },
   spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
   spatialHeaderNarrow: { gap: 6, flexWrap: "wrap" },
@@ -1006,15 +1153,11 @@ const styles = StyleSheet.create({
   spatialFooterWide: { width: "100%", maxWidth: 520, alignSelf: "center" },
   spatialIntro: { paddingHorizontal: 8, gap: 8 },
   spatialSubtitle: { color: "rgba(235,231,247,0.73)" },
-  spatialHubAction: { gap: 8 },
-  spatialHubSubtitle: { color: "rgba(235,231,247,0.63)" },
-  spatialHubArrow: { position: "absolute", right: 24, top: 0, bottom: 0, justifyContent: "center" },
   spatialContinue: {
     minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 48,
     backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
   },
   spatialContinueSplit: { paddingVertical: 12, paddingHorizontal: 32 },
-  spatialHubArrowSplit: { right: 14 },
   spatialContinueText: { color: "#0B0B10" },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
 });
