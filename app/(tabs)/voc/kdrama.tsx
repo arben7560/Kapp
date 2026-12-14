@@ -41,12 +41,12 @@ const ROMANCE_AUDIO = {
   message2: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Dialogue/02 - 진짜 전혀 몰랐어.mp3"),
   message3: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Dialogue/03 - 부담 주고 싶진 않아. 그냥 말하고 싶었어.mp3"),
   message4: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Dialogue/04 - 고마워. 나도 꿈만 같아.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/좋아해.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/꿈만 같아.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/반하다.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/부담 갖지 마.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/나도 그래.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/진심이야.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/좋아해__436204814c95.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/꿈만 같아__d5c9da92e615.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/반하다__c351423460b2.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/부담 갖지 마__85b4cbfa6534.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/나도 그래__0043955a209e.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/La confession/Expressions/진심이야__9388fc2ce132.mp3"),
 };
 
 const TENSION_AUDIO = {
@@ -54,25 +54,25 @@ const TENSION_AUDIO = {
   message2: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Dialogue/02 - 죄송합니다. 다시 하겠습니다.mp3"),
   message3: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Dialogue/03 - 이번엔 실망시키지 마세요.mp3"),
   message4: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Dialogue/04 - 네, 꼭 해내겠습니다.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/정신 차리세요.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/대박.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/실망이야.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/죄송합니다.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/다시 하겠습니다.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/꼭 해내겠습니다.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/정신 차리세요__7dd78f69a569.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/대박__a76fa982c0e6.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/실망이야__00fd0b394e84.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/죄송합니다__8bb2f50def98.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/다시 하겠습니다__fd552b00834d.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/Le duel de regards/Expressions/꼭 해내겠습니다__b6f1ff0cbf2a.mp3"),
 };
 
 const POCHA_AUDIO = {
   message1: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Dialogue/01 - 짠! 오늘 진짜 수고했어.mp3"),
   message2: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Dialogue/02 - 고마워. 오늘 좀 힘들었어.mp3"),
-  message3: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Dialogue/03 - 그래도 잘 버텼어. 대박이야.mp3"),
+  message3: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Dialogue/03 - 그래도 잘 버텼어. 잘했어.mp3"),
   message4: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Dialogue/04 - 내일도 화이팅.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/짠.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/수고했어.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/화이팅.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/잘 버텼어.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/오늘 힘들었어.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/내일도 힘내.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/짠__88642b4c8486.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/수고했어__3c59005917c8.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/화이팅__763b80e153bb.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/잘 버텼어__5a48468abc01.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/오늘 힘들었어__19e992c0e904.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Culture des K-dramas/Le repas au pocha/Expressions/내일도 힘내__d3225e327cf5.mp3"),
 };
 
 const SCENES = [
@@ -283,8 +283,8 @@ const SCENES = [
       },
       {
         char: "Pil-Seung",
-        kr: "그래도 잘 버텼어. 대박이야.",
-        fr: "Mais tu as bien tenu. C'est impressionnant.",
+        kr: "그래도 잘 버텼어. 잘했어.",
+        fr: "Mais tu as bien tenu. Bravo.",
         side: "server",
         audio: POCHA_AUDIO.message3,
       },

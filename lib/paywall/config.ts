@@ -1,4 +1,5 @@
-// No build running release JavaScript can grant development entitlements.
+// The internal-access flag also unlocks locally assembled release APKs.
+// Store profiles explicitly disable it in eas.json and app.config.js.
 const IS_DEVELOPMENT =
   typeof __DEV__ === "boolean"
     ? __DEV__
@@ -10,7 +11,7 @@ export function isDeveloperPremiumUnlockEnabled(
   internalAccessValue: string | undefined,
 ) {
   return (
-    isDevelopment && (devUnlockValue === "1" || internalAccessValue === "1")
+    (isDevelopment && devUnlockValue === "1") || internalAccessValue === "1"
   );
 }
 

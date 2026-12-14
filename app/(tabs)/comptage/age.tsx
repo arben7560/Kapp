@@ -44,12 +44,12 @@ const HIERARCHIE_AUDIO = {
     require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Dialogue/04 - 그럼 편하게 말해도 돼요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/살.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/동갑.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른 살.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/말 편하게 말하다.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/이라고 불러도 돼요.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/살__f27bf80304fc.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른__7e553ce684c1.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/동갑__1fe6de6f70d1.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/서른 살__eee37649febe.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/말 편하게 하다__aacad8fd72ff.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La hiérarchie/Expressions/이라고 불러도 돼요__2782525adfb7.mp3"),
   ],
 };
 
@@ -61,12 +61,12 @@ const SYSTEM_AUDIO = {
     require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Dialogue/04 - 맞아요, 생일이 지나면 서른 살이에요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/만 나이.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/띠.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/연도.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일 전.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일이 지나다.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/스물아홉 살.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/만 나이__0e1727fe16f3.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/띠__6066196a71b7.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/연도__8e0e08377d9e.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일 전__9e10fc37600c.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/생일이 지나다__889dd5669f5d.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/Âge coréen et âge international/Expressions/스물아홉 살__1be4797fd74f.mp3"),
   ],
 };
 
@@ -78,12 +78,12 @@ const MAJORITE_AUDIO = {
     require("../../../assets/audio/comptage/Âge et vie/La majorité/Dialogue/04 - 알겠어. 성년이 되는 날과 술을 살 수 있는 기준은 다르구나.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/스무 살.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/성년의 날.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/미성년자.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/첫날.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/천천히 마시다.mp3"),
-    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/특별한 날.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/스무 살__a27c835d3d95.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/성년의 날__3c5f45aab827.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/미성년자__4e3195caaf95.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/첫날__3c76e1c9855a.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/천천히 마시다__6e287380f444.mp3"),
+    require("../../../assets/audio/comptage/Âge et vie/La majorité/Expressions/특별한 날__7c6fd74af304.mp3"),
   ],
 };
 
@@ -146,8 +146,8 @@ const SCENES = withSceneAudio(
           context: "Dizaine native utilisée avec le classificateur 'sal'.",
         },
         {
-          word: "말 편하게 말하다",
-          rom: "Pyeonhage malhada",
+          word: "말 편하게 하다",
+          rom: "Mal pyeonhage hada",
           mean: "Parler plus librement",
           context: "Souvent proposé quand l'âge ou la relation le permet.",
         },

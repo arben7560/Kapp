@@ -43,16 +43,16 @@ const CLASSEMENT_AUDIO = {
   messages: [
     require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/01 - 누가 일등이에요.mp3"),
     require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/02 - 제가 일등이에요! 정말 기뻐요.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/03 - 일등 참가자도 곧 발표하겠습니다.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/03 - 이등 참가자도 곧 발표하겠습니다.mp3"),
     require("../../../assets/audio/comptage/Ordinaux/Le classement/Dialogue/04 - 마지막까지 긴장했어요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/일등.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/이등.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/마지막.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/우승자.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/참가자.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/발표하다.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/일등__d38aa507a400.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/이등__9d774574c161.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/마지막__33f6e0acf0be.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/우승자__88df2f296568.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/참가자__6fce030cd2be.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/Le classement/Expressions/발표하다__4a0dd35db430.mp3"),
   ],
 };
 
@@ -64,12 +64,12 @@ const FAMILLE_AUDIO = {
     require("../../../assets/audio/comptage/Ordinaux/La fratrie/Dialogue/04 - 셋째 남동생이 막내예요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 - 둘째.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/막내.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/셋째 - 넷째.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 아들.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/여동생.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/남동생.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 - 둘째__a9e1c4455466.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/막내__5268de6eaa15.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/셋째 - 넷째__239d8eabfb89.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/첫째 아들__70d30bfab267.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/여동생__d3e76cb3e931.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La fratrie/Expressions/남동생__e5d4b3994389.mp3"),
   ],
 };
 
@@ -81,12 +81,12 @@ const PREMIERE_FOIS_AUDIO = {
     require("../../../assets/audio/comptage/Ordinaux/La première fois/Dialogue/04 - 마지막 날에는 한옥 마을도 좋아요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/처음.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/이번.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/다음.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/첫 번째 여행.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/두 번째 방문.mp3"),
-    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/마지막 날.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/처음__adfe166bfe45.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/이번__334f1ab65440.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/다음__c256a60d302d.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/첫 번째 여행__2f4498aab8ec.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/두 번째 방문__7b90e8023853.mp3"),
+    require("../../../assets/audio/comptage/Ordinaux/La première fois/Expressions/마지막 날__0ebbcb97e49c.mp3"),
   ],
 };
 
@@ -113,7 +113,7 @@ const SCENES = withSceneAudio(
         },
         {
           char: "Juge",
-          kr: "일등 참가자도 곧 발표하겠습니다.",
+          kr: "이등 참가자도 곧 발표하겠습니다.",
           fr: "Nous allons aussi annoncer le deuxième participant.",
         },
         {

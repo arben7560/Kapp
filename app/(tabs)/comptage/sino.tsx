@@ -47,15 +47,15 @@ const SHOPPING_AUDIO = {
     require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Dialogue/04 - 네, 두 장이면 칠만 원입니다.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/일, 이, 삼.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/사, 오, 육.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/칠, 팔, 구.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/삼만 오천 원.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/십, 백, 천, 만.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/비싸요.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/칠만 원.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/두 장.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/얼마예요.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/일, 이, 삼__8fa264b5e03b.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/사, 오, 육__ee60901025eb.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/칠, 팔, 구__bac179408317.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/삼만 오천 원__c5bfe27f640c.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/십, 백, 천, 만__de821ef3af21.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/비싸요__89d15db49ae2.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/칠만 원__571028af067a.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/두 장__4f1f4070fa6b.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le magasin/Expressions/얼마예요__0078b5e9cfff.mp3"),
   ],
 };
 
@@ -64,15 +64,15 @@ const RDV_AUDIO = {
     require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Dialogue/01 - 언제 만날까요.mp3"),
     require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Dialogue/02 - 오월 사일, 두 시 삼십분에 봐요.mp3"),
     require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Dialogue/03 - 삼십분 늦으면 연락할게요.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Dialogue/04 - 괜찮아요, 사일 오후에 시간 있어요.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Dialogue/04 - 괜찮아요, 사일 오후에 시간 많아요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/사일 - 오월.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/삼십분.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/일주일.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/오후.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/삼십 분 늦다.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/연락할게요.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/사일 - 오월__39dbcb93889a.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/삼십분__fcccb30c5308.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/일주일__36a4cb782d0d.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/오후__bcffbd3a8d8c.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/삼십 분 늦다__f5b9e5a3e382.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Le rendez-vous/Expressions/연락할게요__978b672ccd92.mp3"),
   ],
 };
 
@@ -84,11 +84,11 @@ const COORDONNEE_AUDIO = {
     require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Dialogue/04 - 알겠습니다. 공일공 번호로 연락드릴게요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/팔, 이, 구.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/구 층.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/공 - 영.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/구백일 호.mp3"),
-    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/연락처.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/팔, 이, 구__b0629ae2539e.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/구 층__02c6540decdc.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/공 - 영__2e409e488ea3.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/구백일 호__31077ef79bd1.mp3"),
+    require("../../../assets/audio/comptage/Nombres sino-coréens/Coordonnées/Expressions/연락처__96a61986a106.mp3"),
     undefined,
   ],
 };
@@ -209,15 +209,15 @@ const SCENES = withSceneAudio(
         },
         {
           char: "Moi",
-          kr: "괜찮아요, 사일 오후에 시간 있어요.",
-          fr: "Pas de souci, je suis disponible l'après-midi du 4.",
+          kr: "괜찮아요, 사일 오후에 시간 많아요",
+          fr: "Pas de souci, j'ai beaucoup de temps l'après-midi du 4.",
         },
       ],
       expressions: [
         {
           word: "사일 / 오월",
           rom: "Sa-il / Oh-wol",
-          mean: "4 jour / 5e mois (Mai)",
+          mean: "4ieme jour / 5e mois (Mai)",
           context: "Dates = Toujours en Sino-coréen.",
         },
         {

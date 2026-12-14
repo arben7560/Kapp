@@ -51,10 +51,13 @@ export function useHangulAudio(sceneId?: string) {
   const listenerRef = useRef<AudioSubscription | null>(null);
   const sequenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef(0);
+  // Segments reuse one player, so request identity alone cannot reject old events.
+  const segmentIdRef = useRef(0);
   const leaseRef = useRef<MediaSessionLease | null>(null);
   const onSegmentChangeRef = useRef<((index: number | null) => void) | null>(null);
 
   const stopPlayer = useCallback(() => {
+    segmentIdRef.current += 1;
     onSegmentChangeRef.current?.(null);
     if (sequenceTimerRef.current) {
       clearTimeout(sequenceTimerRef.current);
@@ -68,6 +71,7 @@ export function useHangulAudio(sceneId?: string) {
   }, []);
 
   const discardPlayer = useCallback(() => {
+    segmentIdRef.current += 1;
     onSegmentChangeRef.current?.(null);
     if (sequenceTimerRef.current) {
       clearTimeout(sequenceTimerRef.current);
@@ -121,6 +125,7 @@ export function useHangulAudio(sceneId?: string) {
         }
 
         stopPlayer();
+        const segmentId = segmentIdRef.current;
 
         try {
           const player = playerRef.current
@@ -136,10 +141,10 @@ export function useHangulAudio(sceneId?: string) {
           listenerRef.current = player.addListener(
             "playbackStatusUpdate",
             (status) => {
-              if (requestId !== requestIdRef.current) {
-                stopPlayer();
-                return;
-              }
+              if (
+                requestId !== requestIdRef.current ||
+                segmentId !== segmentIdRef.current
+              ) return;
 
               if (status.error) {
                 requestIdRef.current += 1;

@@ -31,7 +31,7 @@ runInNewContext(
 const paths = (value, sceneId) => {
   const sequence = audio.getHangulAudioSequence(value, sceneId);
   assert.ok(sequence, `Unresolved audio: ${sceneId ?? "global"}/${value}`);
-  return Array.from(sequence, (id) => relative(root, assets[id]).replaceAll("\\", "/"));
+  return Array.from(sequence, (id) => relative(root, assets[id]).replaceAll("\\", "/").replace(/__[a-f0-9]{12}(?=\.mp3$)/u, ""));
 };
 const requests = HANGUL_MODULES.flatMap((module) =>
   module.scenes.flatMap((scene) => [
@@ -62,7 +62,7 @@ test("every supplied Nouveau Hangul recording is used by its lesson or exercise"
   const supplied = listFiles(join(root, "assets/audio/Nouveau Hangul")).filter((file) => file.endsWith(".mp3"));
   assert.ok(supplied.length > 0);
   for (const file of supplied) {
-    const path = relative(root, file).replaceAll("\\", "/");
+    const path = relative(root, file).replaceAll("\\", "/").replace(/__[a-f0-9]{12}(?=\.mp3$)/u, "");
     assert.ok(used.has(path), `Unused new recording: ${path}`);
   }
 });

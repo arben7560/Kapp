@@ -956,7 +956,7 @@ test("speech recognition uses an explicit safe iOS category", () => {
 
   assert.match(
     hook,
-    /currentPhase === "stopping"[\s\S]*?await lifecycle\.waitForTerminal\(stoppingGeneration\)[\s\S]*?lifecycle\.request\(\)/u,
+    /let generation = lifecycle\.request\(\)[\s\S]*?if \(generation === null\) return false/u,
   );
 
   assert.match(hook, /Native events have no session id[\s\S]*?return;/u);

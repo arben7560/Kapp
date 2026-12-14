@@ -41,12 +41,12 @@ const POCHA_AUDIO = {
   message2: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Dialogue/02 - 좋아요! 안주도 더 시킬까요.mp3"),
   message3: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Dialogue/03 - 네, 떡볶이 하나 더 시켜요.mp3"),
   message4: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Dialogue/04 - 좋아요. 그럼 건배할까요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/건배.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/안주.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/원샷.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/한 잔 더 할까요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/제가 따를게요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/계산할게요.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/건배__0dc86f67e7a5.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/안주__8536094c7a60.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/원샷__4a88a9756e30.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/한 잔 더 할까요__3375e1420ebf.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/제가 따를게요__d46b7acc8128.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le pocha/Expressions/계산할게요__db02cb7b6914.mp3"),
 };
 
 const NORAEBANG_AUDIO = {
@@ -54,12 +54,12 @@ const NORAEBANG_AUDIO = {
   message2: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Dialogue/02 - 좋아요. 분위기 진짜 좋네요.mp3"),
   message3: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Dialogue/03 - 다 같이 떼창해요.mp3"),
   message4: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Dialogue/04 - 다음 곡은 제가 부를게요. 점수 대박.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/취향저격.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/떼창.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/서비스.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/다음 곡.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/마이크 주세요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/점수 대박.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/취향저격__ad407271b5e2.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/떼창__f3bbc5b8f401.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/서비스__42e68cace8ba.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/다음 곡__e2ced5d99dc1.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/마이크 주세요__5b7cdeb5177d.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le noraebang/Expressions/점수 대박__37f5976ea8ba.mp3"),
 };
 
 const NUIT_AUDIO = {
@@ -68,11 +68,11 @@ const NUIT_AUDIO = {
   message3: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Dialogue/03 - 근처에 좋은 노래방 있어요.mp3"),
   message4: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Dialogue/04 - 좋아요. 내일 해장국 먹어야겠어요.mp3"),
   toolbox1: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/2차.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/해장국.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/불금.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/근처로 가요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/아직 안 끝났어요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/물 좀 주세요.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/해장국__505afb5ef463.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/불금__ce69bbe7293f.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/근처로 가요__fbf16fd7d84d.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/아직 안 끝났어요__fcf2ea3dc8ad.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Vie nocturne/Le 2-cha/Expressions/물 좀 주세요__6a8954e07124.mp3"),
 };
 
 const SCENES = [
@@ -86,28 +86,28 @@ const SCENES = [
     image: require("../../../assets/images/pocha2.jpg"),
     dialogue: [
       {
-        char: "Oh Na-yeon",
+        char: "Na-yeon",
         kr: "한 잔 더 할까요? 제가 따를게요.",
         fr: "On en reprend un verre ? Je vous sers.",
         side: "server",
         audio: POCHA_AUDIO.message1,
       },
       {
-        char: "Kwon Jae-hyun",
+        char: "Jae-hyun",
         kr: "좋아요! 안주도 더 시킬까요?",
         fr: "D’accord ! On commande aussi plus d’anju ?",
         side: "me",
         audio: POCHA_AUDIO.message2,
       },
       {
-        char: "Oh Na-yeon",
+        char: "Na-yeon",
         kr: "네, 떡볶이 하나 더 시켜요.",
         fr: "Oui, commandons encore un tteokbokki.",
         side: "server",
         audio: POCHA_AUDIO.message3,
       },
       {
-        char: "Kwon Jae-hyun",
+        char: "Jae-hyun",
         kr: "좋아요. 그럼 건배할까요?",
         fr: "Très bien. Alors on trinque ?",
         side: "me",
@@ -169,28 +169,28 @@ const SCENES = [
     image: require("../../../assets/images/noraebang.jpg"),
     dialogue: [
       {
-        char: "Song Da-eun",
+        char: "Da-eun",
         kr: "이 노래 취향저격이에요! 탬버린 줘요.",
         fr: "Cette chanson est pile mon style ! Donne-moi le tambourin.",
         side: "server",
         audio: NORAEBANG_AUDIO.message1,
       },
       {
-        char: "Baek Seung-min",
+        char: "Seung-min",
         kr: "좋아요. 분위기 진짜 좋네요.",
         fr: "D’accord. L’ambiance est vraiment bonne.",
         side: "me",
         audio: NORAEBANG_AUDIO.message2,
       },
       {
-        char: "Song Da-eun",
+        char: "Da-eun",
         kr: "다 같이 떼창해요!",
         fr: "Chantons tous ensemble !",
         side: "server",
         audio: NORAEBANG_AUDIO.message3,
       },
       {
-        char: "Baek Seung-min",
+        char: "Seung-min",
         kr: "다음 곡은 제가 부를게요. 점수 대박!",
         fr: "C’est moi qui chante la suivante. Score de dingue !",
         side: "me",
@@ -253,28 +253,28 @@ const SCENES = [
     image: require("../../../assets/images/2cha.jpg"),
     dialogue: [
       {
-        char: "Hong So-hee",
+        char: "So-hee",
         kr: "벌써 끝이에요? 2차 갑시다!",
         fr: "C'est déjà fini ? Allons au deuxième endroit !",
         side: "server",
         audio: NUIT_AUDIO.message1,
       },
       {
-        char: "Jang Woo-jin",
+        char: "Woo-jin",
         kr: "좋아요. 근처로 가요.",
         fr: "D’accord. Allons dans les environs.",
         side: "me",
         audio: NUIT_AUDIO.message2,
       },
       {
-        char: "Hong So-hee",
+        char: "So-hee",
         kr: "근처에 좋은 노래방 있어요.",
         fr: "Il y a un bon noraebang juste à côté.",
         side: "server",
         audio: NUIT_AUDIO.message3,
       },
       {
-        char: "Jang Woo-jin",
+        char: "Woo-jin",
         kr: "좋아요. 내일 해장국 먹어야겠어요.",
         fr: "D’accord. Demain, il va falloir manger du haejangguk.",
         side: "me",

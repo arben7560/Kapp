@@ -2212,8 +2212,9 @@ test("la modale Café expose ouverture, fermeture et lecture expo-speech", () =>
   assert.match(modalSource, /Phrases utiles/);
   assert.match(modalSource, /item\.recordedTranscripts/);
   assert.match(modalSource, /summary\.canonicalReferencePhrases/);
-  assert.match(modalSource, /Speech\.speak\(phrase/);
-  assert.match(modalSource, /language: "ko-KR"/);
+  assert.match(modalSource, /playKoreanReviewPhrase\(/);
+  const playbackSource = readFileSync(new URL("../lib/speechPlayback.ts", import.meta.url), "utf8");
+  assert.match(playbackSource, /language: "ko-KR"/);
   assert.match(runtimeSource, /setIsSceneEnded\(true\);\s+setIsSummaryOpen\(true\)/);
   assert.match(runtimeSource, /setConversationMemory\(createCafeConversationMemory\(\)\)/);
 });

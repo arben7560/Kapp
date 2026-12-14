@@ -37,16 +37,16 @@ const COLORS = {
 };
 
 const SOGETING_AUDIO = {
-  message1: require("../../../assets/audio/voc/Rencontres/Le sogeting/Dialogue/01 - 사진보다 실물이 더 예쁘시네요.mp3"),
+  message1: require("../../../assets/audio/voc/Rencontres/Le sogeting/Dialogue/01 - 사진보다 실물이 더 잘생기셨네요.mp3"),
   message2: require("../../../assets/audio/voc/Rencontres/Le sogeting/Dialogue/02 - 아니에요. 준수 씨도 인상이 참 좋으세요.mp3"),
   message3: require("../../../assets/audio/voc/Rencontres/Le sogeting/Dialogue/03 - 혹시 이상형이 어떻게 되세요.mp3"),
   message4: require("../../../assets/audio/voc/Rencontres/Le sogeting/Dialogue/04 - 대화가 잘 통하는 사람이 좋아요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/소개팅.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/이상형.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/첫눈에 반하다.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/대화가 잘 통해요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/실물이 더 예쁘시네요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/다음에 또 만날까요.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/소개팅__5d0837e3a7f4.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/이상형__7c39d6b22e33.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/첫눈에 반하다__46e83ccf7d8c.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/대화가 잘 통해요__15b3168fb070.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/실물이 더 예쁘시네요__eac2a98e5c12.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Rencontres/Le sogeting/Expressions/다음에 또 만날까요__efefced667b3.mp3"),
 };
 
 const SOME_AUDIO = {
@@ -54,12 +54,12 @@ const SOME_AUDIO = {
   message2: require("../../../assets/audio/voc/Rencontres/Le sseom/Dialogue/02 - 괜찮아요. 고마워요.mp3"),
   message3: require("../../../assets/audio/voc/Rencontres/Le sseom/Dialogue/03 - 우리 지금... 무슨 사이예요.mp3"),
   message4: require("../../../assets/audio/voc/Rencontres/Le sseom/Dialogue/04 - 나도 잘 모르겠어요. 그런데 보고 싶었어요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/썸.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/밀당.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/보고 싶어.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/우리 무슨 사이예요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/괜찮아요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/더 알고 싶어요.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/썸__8e2f17f957d8.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/밀당__7e368f456057.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/보고 싶어__6de830f5b6c1.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/우리 무슨 사이예요__a50b0c71651a.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/괜찮아요__0ca293b00ce4.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Rencontres/Le sseom/Expressions/더 알고 싶어요__12c07aad1fb6.mp3"),
 };
 
 const COUPLE_AUDIO = {
@@ -67,12 +67,12 @@ const COUPLE_AUDIO = {
   message2: require("../../../assets/audio/voc/Rencontres/Le couple/Dialogue/02 - 응... 나도 같은 마음이야.mp3"),
   message3: require("../../../assets/audio/voc/Rencontres/Le couple/Dialogue/03 - 평생 지켜줄게.mp3"),
   message4: require("../../../assets/audio/voc/Rencontres/Le couple/Dialogue/04 - 우리 절대 헤어지지 말자.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/사귀자.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/고무신.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/영원히.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/나랑 사귈래.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/같은 마음이야.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/헤어지지 말자.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/사귀자__94db863afb71.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/고무신__bdf5095122ad.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/영원히__4b553384faae.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/나랑 사귈래__1d64ec484d9e.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/같은 마음이야__1fade24c891f.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Rencontres/Le couple/Expressions/헤어지지 말자__c43111d18710.mp3"),
 };
 
 const SCENES = [

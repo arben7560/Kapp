@@ -66,13 +66,13 @@ const RENCONTRE_AUDIO = {
   message3: require("../../../assets/audio/voc/Premiers pas/La rencontre/Dialogue/03 - 제 이름은 마크예요. 저는 프랑스 사람이에요.mp3"),
   message4: require("../../../assets/audio/voc/Premiers pas/La rencontre/Dialogue/04 - 반갑습니다. 잘 부탁드립니다.mp3"),
 
-  bonjour: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/안녕하세요.mp3"),
-  enchanteRencontre: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/처음 뵙겠습니다.mp3"),
-  jeMappelle: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/제 이름은 민지예요.mp3"),
-  jeSuisFrancais: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/저는 프랑스 사람이에요.mp3"),
-  raviDeTeRencontrer: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/만나서 반가워요.mp3"),
-  raviDeVousRencontrer: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/반갑습니다.mp3"),
-  jeCompteSurVous: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/잘 부탁드립니다.mp3"),
+  bonjour: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/안녕하세요__492588caa6b5.mp3"),
+  enchanteRencontre: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/처음 뵙겠습니다__a76f56e57349.mp3"),
+  jeMappelle: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/제 이름은 민지예요__6378fe86133e.mp3"),
+  jeSuisFrancais: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/저는 프랑스 사람이에요__7122e768d522.mp3"),
+  raviDeTeRencontrer: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/만나서 반가워요__f7a1c0fe12d5.mp3"),
+  raviDeVousRencontrer: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/반갑습니다__f974537a5b61.mp3"),
+  jeCompteSurVous: require("../../../assets/audio/voc/Premiers pas/La rencontre/Expressions/잘 부탁드립니다__ccb8ef02e239.mp3"),
 };
 
 const POLITESSE_AUDIO = {
@@ -81,13 +81,13 @@ const POLITESSE_AUDIO = {
   message3: require("../../../assets/audio/voc/Premiers pas/Politesse/Dialogue/03 - 감사합니다. 저기요, 이거 얼마예요.mp3"),
   message4: require("../../../assets/audio/voc/Premiers pas/Politesse/Dialogue/04 - 여기 있습니다. 만 원입니다.mp3"),
 
-  excusezMoi: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/죄송해요.mp3"),
-  gomawoyo: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/고마워요.mp3"),
-  jeogiyo: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/저기요.mp3"),
-  merci: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/감사합니다.mp3"),
-  unInstant: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/잠시만요.mp3"),
-  voici: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/여기 있습니다.mp3"),
-  pasGrave: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/괜찮습니다.mp3"),
+  excusezMoi: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/죄송해요__6362614af36b.mp3"),
+  gomawoyo: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/고마워요__ead0688dc3cf.mp3"),
+  jeogiyo: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/저기요__9cf606c56758.mp3"),
+  merci: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/감사합니다__c74886d60fe4.mp3"),
+  unInstant: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/잠시만요__2d9da920e2dd.mp3"),
+  voici: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/여기 있습니다__c3aff6e7f238.mp3"),
+  pasGrave: require("../../../assets/audio/voc/Premiers pas/Politesse/Expressions/괜찮습니다__c0dc53ac3b6d.mp3"),
 };
 const EXCUSER_AUDIO = {
   message1: require("../../../assets/audio/voc/Premiers pas/S'excuser/Dialogue/01 - 늦어서 정말 죄송합니다.mp3"),
@@ -95,13 +95,13 @@ const EXCUSER_AUDIO = {
   message3: require("../../../assets/audio/voc/Premiers pas/S'excuser/Dialogue/03 - 기다리게 해서 미안해요.mp3"),
   message4: require("../../../assets/audio/voc/Premiers pas/S'excuser/Dialogue/04 - 정말 괜찮아요. 그럼 갈까요.mp3"),
 
-  anieyo: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/아니에요.mp3"),
-  desole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/죄송합니다.mp3"),
-  mianhae: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/미안해.mp3"),
-  mianhaeyo: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/미안해요.mp3"),
-  retardDesole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/늦어서 죄송합니다.mp3"),
-  vraimentDesole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/정말 죄송합니다.mp3"),
-  caVa: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/괜찮아요.mp3"),
+  anieyo: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/아니에요__49e494a65729.mp3"),
+  desole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/죄송합니다__fa9d7f91af79.mp3"),
+  mianhae: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/미안해__b14fd80eebc5.mp3"),
+  mianhaeyo: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/미안해요__d84f4443d550.mp3"),
+  retardDesole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/늦어서 죄송합니다__3d02e70fd32e.mp3"),
+  vraimentDesole: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/정말 죄송합니다__b5c8e4b0cec8.mp3"),
+  caVa: require("../../../assets/audio/voc/Premiers pas/S'excuser/Expressions/괜찮아요__3ebef1df9949.mp3"),
 };
 const SCENES: Scene[] = [
   {

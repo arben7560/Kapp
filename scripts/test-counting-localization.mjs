@@ -77,7 +77,7 @@ test("translations follow actual Korean meaning and do not alter canonical data"
     ["phone", "Argot pour 'Vu' mais pas de réponse (très mal vu !).", "既読スルー"],
     ["dates", "Les mois sont simplement le chiffre + 'Wol'. (Janvier = Il-wol, etc.).", "유월"],
     ["age", "Règle générale civile et administrative fondée sur la date de naissance, avec des exceptions prévues par certaines lois.", "満年齢"],
-    ["ordinals", "Nous allons aussi annoncer le deuxième participant.", "1位"],
+    ["ordinals", "Nous allons aussi annoncer le deuxième participant.", "2位"],
   ]) {
     assert.ok(resolveCountingText(module, french, "ja").includes(expected), module);
     assert.equal(resolveCountingText(module, french, "fr"), french);

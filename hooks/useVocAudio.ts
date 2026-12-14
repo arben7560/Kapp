@@ -239,14 +239,17 @@ export function useVocAudio(
           requestId !== requestIdRef.current ||
           playerRef.current !== activePlayer
         ) {
-          stopPlayer(activePlayer, "idle");
+          // A newer request may already be playing on this same native player.
           return;
         }
 
         const subscription = activePlayer.addListener(
           "playbackStatusUpdate",
           (status) => {
-            if (playerRef.current !== activePlayer) return;
+            if (
+              requestId !== requestIdRef.current ||
+              playerRef.current !== activePlayer
+            ) return;
 
             if (status.error) {
               const playbackError = toPlaybackError(status.error);

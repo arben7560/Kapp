@@ -312,8 +312,6 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
 
   "hangul_consonants_basic:cv-reading:cv-ga":
     "ㅏ est verticale : ㄱ se place à sa gauche, et les deux éléments forment le bloc 가.",
-  "hangul_consonants_basic:cv-reading:cv-no":
-    "ㅗ est horizontale : ㄴ se place au-dessus, ce qui construit naturellement 노.",
   "hangul_consonants_basic:cv-reading:cv-cha":
     "ㅊ + ㅏ donnent 차. Comme ㅏ est verticale, ㅊ reste à gauche du bloc.",
   "hangul_consonants_basic:cv-reading:cv-nabi":
@@ -321,7 +319,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_consonants_basic:cv-reading:cv-gicha":
     "기 + 차 forment 기차. Le bon réflexe est de reconnaître chaque bloc avant de les enchaîner.",
   "hangul_consonants_basic:cv-reading:cv-layout":
-    "ㅜ est horizontale. Elle se place sous ㄴ pour former 누.",
+    "Tu as entendu 누, avec la voyelle ㅜ. 노 contient ㅗ, 누 contient ㅜ et 뉴 contient ㅠ : écoute la voyelle pour distinguer ces trois syllabes.",
   "hangul_consonants_basic:cv-reading:cv-haru":
     "하루 se lit 하 + 루. Les deux syllabes utilisent uniquement les consonnes et voyelles déjà étudiées.",
 
@@ -340,7 +338,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_consonants_tense:tense-reading:tr-appa":
     "아빠 contient ㅃ au début de la deuxième syllabe, 빠.",
   "hangul_consonants_tense:tense-reading:tr-kkori":
-    "꼬리 commence par 꼬, donc par ㄲ. Regarde d’abord le premier bloc avant de lire le mot entier.",
+    "Tu as entendu 꼬리, avec ㄲ tendu au début. 고리 commence par ㄱ simple, 꼬리 par ㄲ tendu et 코리 par ㅋ aspiré : écoute la différence de tension et de souffle.",
   "hangul_consonants_tense:tense-reading:tr-jja":
     "ㅉ + ㅏ forment 짜. La consonne tendue reste à gauche de la voyelle verticale ㅏ.",
   "hangul_consonants_tense:tense-reading:tr-ssada":
@@ -373,7 +371,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_vowels_compound:compound-reading:cr-sagwa":
     "사과 contient ㅘ dans le bloc 과. Décompose le mot en 사 + 과 pour retrouver la voyelle composée.",
   "hangul_vowels_compound:compound-reading:cr-uisa":
-    "의사 commence par 의, qui contient ㅢ. Le premier bloc suffit donc à identifier la réponse.",
+    "Tu as entendu 의사, qui se décompose en 의 + 사. 이사 commence par 이, avec ㅣ au lieu de ㅢ ; 의자 finit par 자, avec ㅈ au lieu de ㅅ. Écoute les deux syllabes avant de choisir.",
   "hangul_vowels_compound:compound-reading:cr-oe":
     "외 s’écrit avec ㅚ. Même si plusieurs voyelles peuvent sonner proches, c’est bien cette forme qui apparaît dans le bloc.",
   "hangul_vowels_compound:compound-reading:cr-gwa":

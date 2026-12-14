@@ -44,12 +44,12 @@ const HEURE_RDV_AUDIO = {
     require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Dialogue/04 - 이 번 출구에서 일곱 시 반에 만나요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/시 - 분.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/삼십분 - 반.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시 반.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/몇 번 출구.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/이 번 출구.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/시 - 분__7cf22aea958e.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시__47f44e69189b.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/삼십분 - 반__d14a43f3698f.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/일곱 시 반__54dd9be864dc.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/몇 번 출구__4e2c0209af34.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le rendez-vous/Expressions/이 번 출구__1c8ee844ce9f.mp3"),
   ],
 };
 
@@ -61,12 +61,12 @@ const DERNIER_METRO_AUDIO = {
     require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Dialogue/04 - 네, 십 분 전에 오시면 안전해요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열두 시.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십오 분.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/오전 - 오후.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/막차.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열한 시 오십 분.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십 분 전.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열두 시__74c5686d86f8.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십오 분__c031baed648a.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/오전 - 오후__2a3dedd12120.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/막차__2246930b832d.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/열한 시 오십 분__3691d4752f3f.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/Le dernier métro/Expressions/십 분 전__98e8d4462338.mp3"),
   ],
 };
 
@@ -78,12 +78,12 @@ const AUBE_AUDIO = {
     require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Dialogue/04 - 네, 지금 출발하면 다섯 시 오십오 분쯤 도착해요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/사십오 분.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/새벽.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/여섯 시 전.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시 오십오 분.mp3"),
-    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/도착하다.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시__a538a92eb42b.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/사십오 분__f2b97d440995.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/새벽__b3142f5a78b3.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/여섯 시 전__fd0fbe7d1e9a.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/다섯 시 오십오 분__cf31bd416ba0.mp3"),
+    require("../../../assets/audio/comptage/Heures et minutes/L’aube à Séoul/Expressions/도착하다__c4303b209b4c.mp3"),
   ],
 };
 

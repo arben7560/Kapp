@@ -44,12 +44,12 @@ const ECHANGE_AUDIO = {
     require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Dialogue/04 - 공일공, 이삼사, 오육칠팔이에요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/번호.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/공일공.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/알려주다.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/다시 한번.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/천천히.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/오육칠팔.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/번호__f4d3ef8179f5.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/공일공__33866c260ced.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/알려주다__a0bfaf7b3846.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/다시 한번__3256f6a09857.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/천천히__dad3210eaa38.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/L’échange/Expressions/오육칠팔__d8813d9e38a9.mp3"),
   ],
 };
 
@@ -61,12 +61,12 @@ const TELEPHONE_AUDIO = {
     require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Dialogue/04 - 네, 네 시에 다시 전화드릴게요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/여보세요.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/부재중.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/통화 중.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/누구세요.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/다시 전화드릴게요.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/바뀌었어요.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/여보세요__bb367bda3b9c.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/부재중__23fa3d5edd34.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/통화 중__a48c0ba1b5d0.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/누구세요__015b61135428.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/다시 전화드릴게요__ddabbb31a7ad.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Au téléphone/Expressions/바뀌었어요__75481de52bf0.mp3"),
   ],
 };
 
@@ -78,12 +78,12 @@ const MESSAGERIE_AUDIO = {
     require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Dialogue/04 - 응, 일곱 시 반쯤 보낼게.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/카톡.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/답장.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/읽씹.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/확인해봐.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/이따가.mp3"),
-    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/일곱 시 반.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/카톡__10026f35e2b2.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/답장__560a2dce4af8.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/읽씹__84447d76c1b1.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/확인해봐__4b27260c4587.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/이따가__03b7bbcc3ce6.mp3"),
+    require("../../../assets/audio/comptage/Téléphone et contacts/Messagerie/Expressions/일곱 시 반__a6cee48fb9c0.mp3"),
   ],
 };
 

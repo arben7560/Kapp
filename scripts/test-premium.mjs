@@ -196,9 +196,13 @@ test("les fallbacks tarifaires de référence correspondent à la nouvelle offre
   assert.equal(PREMIUM_PRICE_FALLBACKS.yearly, "69,99 € / an");
 });
 
-test("aucun bypass Premium ne fonctionne dans une build release", () => {
-  assert.equal(isDeveloperPremiumUnlockEnabled(false, "1", "1"), false);
+test("l’accès interne déverrouille la release mais le flag de développement reste limité", () => {
+  assert.equal(isDeveloperPremiumUnlockEnabled(false, "1", "1"), true);
+  assert.equal(isDeveloperPremiumUnlockEnabled(false, "0", "1"), true);
+  assert.equal(isDeveloperPremiumUnlockEnabled(false, undefined, "1"), true);
   assert.equal(isDeveloperPremiumUnlockEnabled(false, "1", "0"), false);
+  assert.equal(isDeveloperPremiumUnlockEnabled(false, "1", undefined), false);
+  assert.equal(isDeveloperPremiumUnlockEnabled(false, "0", "true"), false);
   assert.equal(isDeveloperPremiumUnlockEnabled(true, "1", "0"), true);
   assert.equal(isDeveloperPremiumUnlockEnabled(true, "false", "0"), false);
   assert.equal(isDeveloperPremiumUnlockEnabled(true, undefined, "0"), false);

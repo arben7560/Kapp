@@ -15,13 +15,13 @@ const CAFE_AUDIO = {
   message2: require("../../../assets/audio/comptage/Nombres de base/Au café/Dialogue/02 - 네, 세 잔 확인했습니다.mp3"),
   message3: require("../../../assets/audio/comptage/Nombres de base/Au café/Dialogue/03 - 그리고 케이크 두 조각도 주세요.mp3"),
   message4: require("../../../assets/audio/comptage/Nombres de base/Au café/Dialogue/04 - 네, 음료 세 잔이랑 케이크 두 조각 맞죠.mp3"),
-  toolbox1: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/하나, 둘, 셋.mp3"),
-  toolbox2: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/넷, 다섯, 여섯.mp3"),
-  toolbox3: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/한 잔, 두 잔.mp3"),
-  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/세 잔.mp3"),
-  toolbox5: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/두 조각.mp3"),
-  toolbox6: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/네 잔.mp3"),
-  toolbox7: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/다섯 개.mp3"),
+  toolbox1: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/하나, 둘, 셋__e3e23cd6f502.mp3"),
+  toolbox2: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/넷, 다섯, 여섯__c2b91240ff81.mp3"),
+  toolbox3: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/한 잔, 두 잔__07527a353843.mp3"),
+  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/세 잔__49146ee31c89.mp3"),
+  toolbox5: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/두 조각__7878f0eda305.mp3"),
+  toolbox6: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/네 잔__3499a466d7db.mp3"),
+  toolbox7: require("../../../assets/audio/comptage/Nombres de base/Au café/Expressions/다섯 개__b433e07b2c1f.mp3"),
 };
 
 const ENTRAINEMENT_AUDIO = {
@@ -29,12 +29,12 @@ const ENTRAINEMENT_AUDIO = {
   message2: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Dialogue/02 - 하나... 둘... 너무 힘들어요!.mp3"),
   message3: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Dialogue/03 - 세 번만 더 할게요. 셋, 넷, 다섯!.mp3"),
   message4: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Dialogue/04 - 좋아요, 마지막 하나 더 할게요.mp3"),
-  toolbox1: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/여덟, 아홉, 열.mp3"),
-  toolbox2: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/하나 더.mp3"),
-  toolbox3: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/다섯, 여섯, 일곱.mp3"),
-  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/셋게만 더.mp3"),
-  toolbox5: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/열 번.mp3"),
-  toolbox6: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/마지막.mp3"),
+  toolbox1: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/여덟, 아홉, 열__5583e689e464.mp3"),
+  toolbox2: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/하나 더__fc7ed2c12096.mp3"),
+  toolbox3: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/다섯, 여섯, 일곱__17062cdf632d.mp3"),
+  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/셋게만 더__4406ca5eaecd.mp3"),
+  toolbox5: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/열 번__c9cccdd84e0f.mp3"),
+  toolbox6: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/마지막__c9cd045fe7ff.mp3"),
 };
 
 const ANNIVERSAIRE_AUDIO = {
@@ -42,12 +42,12 @@ const ANNIVERSAIRE_AUDIO = {
   message2: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Dialogue/02 - 스무 살이 됐어요. 아직 어려요!.mp3"),
   message3: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Dialogue/03 - 케이크에 초 스무 개 꽂을까요.mp3"),
   message4: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Dialogue/04 - 네, 스무 개면 충분해요!.mp3"),
-  toolbox1: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/스무 살.mp3"),
-  toolbox2: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/서른, 마흔.mp3"),
-  toolbox3: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/몇 살.mp3"),
-  toolbox4: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/초 스무 개.mp3"),
-  toolbox5: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/어려요.mp3"),
-  toolbox6: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/됐어요.mp3"),
+  toolbox1: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/스무 살__e65078b88c11.mp3"),
+  toolbox2: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/서른, 마흔__1dce5eccdfc6.mp3"),
+  toolbox3: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/몇 살__c79aed0039e7.mp3"),
+  toolbox4: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/초 스무 개__4e1b4786faa8.mp3"),
+  toolbox5: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/어려요__24fdc735f607.mp3"),
+  toolbox6: require("../../../assets/audio/comptage/Nombres de base/L’anniversaire/Expressions/됐어요__02fd3ef1fd0e.mp3"),
 };
 
 const SCENES = [

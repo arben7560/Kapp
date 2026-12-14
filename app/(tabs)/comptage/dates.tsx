@@ -36,20 +36,20 @@ const withSceneAudio = (scenes: any[], audioSets: CountingAudioSet[]) =>
     };
   });
 
-const DATE_ANNIVERSAIRE_AUDIO = {
+const DATE_NAISSANCE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/01 - 생년월일이 언제예요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/02 - 제 생일은 이천육년 사월 이십사일이에요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/03 - 그럼 금요일에 파티해요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/04 - 네, 사월 이십사일 금요일에 만나요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/01 - 생년월일이 어떻게 되세요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/02 - 1995년 5월 12일이에요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/03 - 1995년 5월 12일 맞으세요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Dialogue/04 - 네, 맞아요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/년 - 월 - 일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/언제예요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/사월.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/이십사일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/금요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/만나요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/년 - 월 - 일__6da07f8030c7.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/언제예요__ae1194b42aa7.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/사월__73c1779d6c37.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/이십사일__b34993d04ca3.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/금요일__33610c9f56c4.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/L’anniversaire/Expressions/만나요__a80ba72a6698.mp3"),
   ],
 };
 
@@ -61,33 +61,33 @@ const VOYAGE_AUDIO = {
     require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Dialogue/04 - 네, 수요일 체크인, 금요일 체크아웃이에요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/다음 주.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/~부터 ~까지.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/평일 - 주말.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/체크인.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/체크아웃.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/오전 열한 시.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/다음 주__41315f7bd501.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/~부터 ~까지__746d3a702662.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/평일 - 주말__07b9eb059b6c.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/체크인__c6338945b0c0.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/체크아웃__a38236e8196f.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/Le voyage/Expressions/오전 열한 시__54cd0203b6dc.mp3"),
   ],
 };
 
 const SEMAINE_AUDIO = {
   messages: [
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/01 - 오늘 무슨 요일이에요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/02 - 오늘은 월요일이에요. 회의가 있어요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/03 - 그럼 금요일까지 자료를 보내 주세요.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/04 - 네, 목요일 저녁까지 준비할게요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/01 - 이번 주에 무슨 요일이 편해요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/02 - 수요일이나 목요일은 괜찮아요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/03 - 목요일은 바쁜데 금요일은 어때요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Dialogue/04 - 좋아요! 금요일에 만나요.mp3"),
   ],
   toolbox: [
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/월요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/화요일.mp3"),
-    undefined,
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/목요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/금요일까지.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/토요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/일요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/오늘 - 내일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/무슨 요일.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/자료.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/월요일__dea41e0519a8.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/화요일__72f6cef48c41.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/수요일__46cd8f0100ca.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/목요일__0ed6b96fa02b.mp3"),
+    undefined, // À enregistrer : La semaine/Expressions/금요일.mp3
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/토요일__3acddec3d515.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/일요일__4109c302c666.mp3"),
+    undefined, // À enregistrer : La semaine/Expressions/이번 주.mp3
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/무슨 요일__8bc730d488e4.mp3"),
+    undefined, // À enregistrer : La semaine/Expressions/편해요.mp3
   ],
 };
 
@@ -95,33 +95,33 @@ const SCENES = withSceneAudio(
   [
     {
       id: "birthday",
-      title: "L’anniversaire",
-      koreanTitle: "생일 날짜 (Saeng-il Nal-jja)",
+      title: "La date de naissance",
+      koreanTitle: "생년월일 (Saengnyeonworil)",
       description:
-        "Donner sa date de naissance complète (Année / Mois / Jour).",
+        "À l'accueil d'un hôpital, donner et confirmer sa date de naissance complète (année / mois / jour) pour s'inscrire.",
       accent: COLORS.softLilac,
       image:
         "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80",
       dialogue: [
         {
-          char: "Ami",
-          kr: "생년월일이 언제예요?",
-          fr: "C'est quand ton anniversaire ?",
+          char: "Accueil",
+          kr: "생년월일이 어떻게 되세요?",
+          fr: "Quelle est votre date de naissance ?",
         },
         {
           char: "Moi",
-          kr: "제 생일은 이천육년 사월 이십사일이에요.",
-          fr: "Mon anniversaire est le 24 avril 2026 (I-cheon-yuk-nyeon Sa-wol I-sip-sa-il).",
+          kr: "1995년 5월 12일이에요.",
+          fr: "Le 12 mai 1995.",
         },
         {
-          char: "Ami",
-          kr: "그럼 금요일에 파티해요?",
-          fr: "Alors, on fait la fête vendredi ?",
+          char: "Accueil",
+          kr: "1995년 5월 12일 맞으세요?",
+          fr: "C'est bien le 12 mai 1995 ?",
         },
         {
           char: "Moi",
-          kr: "네, 사월 이십사일 금요일에 만나요.",
-          fr: "Oui, retrouvons-nous le vendredi 24 avril.",
+          kr: "네, 맞아요.",
+          fr: "Oui, c'est exact.",
         },
       ],
       expressions: [
@@ -237,30 +237,30 @@ const SCENES = withSceneAudio(
       id: "weekly",
       title: "La semaine",
       koreanTitle: "요일 (Jours de la semaine)",
-      description: "Maîtriser les 7 jours de la semaine et leurs éléments.",
+      description: "Trouver un jour pour se retrouver en comparant ses disponibilités cette semaine.",
       accent: COLORS.deepIndigo,
       image:
         "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
       dialogue: [
         {
-          char: "Manager",
-          kr: "오늘 무슨 요일이에요?",
-          fr: "On est quel jour de la semaine aujourd'hui ?",
+          char: "Ami",
+          kr: "이번 주에 무슨 요일이 편해요?",
+          fr: "Quel jour vous arrange cette semaine ?",
         },
         {
           char: "Moi",
-          kr: "오늘은 월요일이에요. 회의가 있어요.",
-          fr: "Aujourd'hui, on est lundi. Il y a une réunion.",
+          kr: "수요일이나 목요일은 괜찮아요.",
+          fr: "Mercredi ou jeudi, ça me va.",
         },
         {
-          char: "Manager",
-          kr: "그럼 금요일까지 자료를 보내 주세요.",
-          fr: "Alors envoyez les documents d'ici vendredi.",
+          char: "Ami",
+          kr: "목요일은 바쁜데 금요일은 어때요?",
+          fr: "Je suis occupé jeudi, mais vendredi, ça vous dit ?",
         },
         {
           char: "Moi",
-          kr: "네, 목요일 저녁까지 준비할게요.",
-          fr: "Oui, je préparerai tout d'ici jeudi soir.",
+          kr: "좋아요! 금요일에 만나요.",
+          fr: "D'accord ! Retrouvons-nous vendredi.",
         },
       ],
       expressions: [
@@ -280,7 +280,7 @@ const SCENES = withSceneAudio(
           word: "수요일",
           rom: "Su-yo-il",
           mean: "Mercredi (Eau)",
-          context: "Jour de la semaine associé à l'élément eau. Audio dédié non disponible.",
+          context: "Jour de la semaine associé à l'élément eau.",
         },
         {
           word: "목요일",
@@ -289,10 +289,10 @@ const SCENES = withSceneAudio(
           context: "Jour associé au bois, souvent raccourci à l'oral.",
         },
         {
-          word: "금요일까지",
-          rom: "Geum-yo-il-kkaji",
-          mean: "Jusqu'à vendredi",
-          context: "Kkaji marque une limite temporelle.",
+          word: "금요일",
+          rom: "Geum-yo-il",
+          mean: "Vendredi (Métal)",
+          context: "Jour de la semaine associé à l'élément métal.",
         },
         {
           word: "토요일",
@@ -307,10 +307,10 @@ const SCENES = withSceneAudio(
           context: "Jour de la semaine associé au soleil.",
         },
         {
-          word: "오늘 / 내일",
-          rom: "O-neul / Nae-il",
-          mean: "Aujourd'hui / Demain",
-          context: "Les ancres temporelles quotidiennes.",
+          word: "이번 주",
+          rom: "I-beon ju",
+          mean: "Cette semaine",
+          context: "Pour préciser la semaine pendant laquelle on souhaite se retrouver.",
         },
         {
           word: "무슨 요일?",
@@ -319,15 +319,15 @@ const SCENES = withSceneAudio(
           context: "À ne pas confondre avec 'Myeot il' (Quel jour du mois).",
         },
         {
-          word: "자료",
-          rom: "Jaryo",
-          mean: "Documents / données",
-          context: "Mot pratique pour parler de fichiers à envoyer.",
+          word: "편해요",
+          rom: "Pyeon-hae-yo",
+          mean: "Ça vous arrange / Ça m'arrange",
+          context: "Avec un jour de la semaine, indique une disponibilité qui convient.",
         },
       ],
     },
   ],
-  [DATE_ANNIVERSAIRE_AUDIO, VOYAGE_AUDIO, SEMAINE_AUDIO],
+  [DATE_NAISSANCE_AUDIO, VOYAGE_AUDIO, SEMAINE_AUDIO],
 );
 
 export default function DatesCalendarImmersion() {

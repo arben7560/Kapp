@@ -45,6 +45,13 @@ function config(env = testEnv, isDevelopment = true) {
   return load("lib/paywall/config.ts", {}, { process: { env }, __DEV__: isDevelopment });
 }
 
+test("un APK release local peut ouvrir tout le contenu avec l’accès interne explicite", () => {
+  assert.equal(config({ EXPO_PUBLIC_INTERNAL_PREMIUM_ACCESS: "1" }, false).DEV_UNLOCK_ALL, true);
+  assert.equal(config({ EXPO_PUBLIC_DEV_UNLOCK_ALL: "1" }, false).DEV_UNLOCK_ALL, false);
+  assert.equal(config({}, false).DEV_UNLOCK_ALL, false);
+  assert.equal(config({ ...testEnv, EXPO_PUBLIC_INTERNAL_PREMIUM_ACCESS: "1" }, false).DEV_UNLOCK_ALL, false);
+});
+
 function logic(configuration = config(), globals = {}) {
   return load("lib/paywall/revenueCatLogic.ts", { "./config.ts": configuration }, globals);
 }

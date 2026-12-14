@@ -43,13 +43,25 @@ function queueSpeech(
       // A failed utterance must not poison later stop/speak operations.
     })
     .then(async () => {
+      if (generation !== speechGeneration) return;
+
       const lease = await mediaSession.claim({
         id: SPEECH_OWNER_ID,
         mode: "shortPlayback",
-        onInterrupt: () => NativeSpeech.stop(),
+        onInterrupt: () => {
+          if (generation === speechGeneration) {
+            speechGeneration += 1;
+          }
+          activeLease = null;
+          return NativeSpeech.stop();
+        },
       });
 
-      if (!lease || generation !== speechGeneration) return;
+      if (!lease) return;
+      if (generation !== speechGeneration) {
+        void mediaSession.release(lease);
+        return;
+      }
       activeLease = lease;
 
       await NativeSpeech.stop().catch(() => {});

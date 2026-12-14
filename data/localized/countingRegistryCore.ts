@@ -88,7 +88,7 @@ export const countingCoreCopy = {
     "Voyons-nous le 4 mai (Sa-il) à 2h30 (Sam-sip-bun).": "5月4日の2時30分に会いましょう。",
     "Si j'ai trente minutes de retard, je te contacte.": "30分遅れそうなら連絡します。",
     "Pas de souci, je suis disponible l'après-midi du 4.": "大丈夫です。4日の午後は空いています。",
-    "4 jour / 5e mois (Mai)": "4日／5月",
+    "4ieme jour / 5e mois (Mai)": "4日／5月",
     "Dates = Toujours en Sino-coréen.": "日付の月と日は漢数詞で読みます。「오월」は5月、「사일」は4日です。",
     "30 minutes": "30分",
     "L'heure est mixte, mais les minutes sont Sino.": "時刻は組み合わせが特徴です。時間は固有数詞、分は漢数詞で表します。",

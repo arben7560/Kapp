@@ -95,7 +95,7 @@ test("chaque dialogue et chaque carte Comptage référence son MP3 intégré", (
     .sort();
 
   // Unidentified legacy recordings live in _archives and are never bundled.
-  assert.equal(requiredAssets.length, 246); // 24 scenes: 96 dialogue clips + 150 expression clips.
+  assert.equal(requiredAssets.length, 247); // 24 scenes: 96 dialogue clips + 151 expression clips.
   assert.equal(new Set(requiredAssets).size, requiredAssets.length);
   assert.deepEqual(requiredAssets, assets, "Active assets must exactly match lesson MP3 references");
 });
@@ -123,7 +123,7 @@ test("les 24 scènes associent chaque audio à sa phrase coréenne et au bon dos
           assert.equal(parts[1], scene.title, item.audio);
           assert.equal(parts[2], kind, item.audio);
           const prefix = kind === "Dialogue" ? `${String(index + 1).padStart(2, "0")} - ` : "";
-          assert.equal(parts[3], `${prefix}${phraseFileName(phrase)}.mp3`);
+          assert.equal(parts[3].replace(/__[a-f0-9]{12}(?=\.mp3$)/u, ""), `${prefix}${phraseFileName(phrase)}.mp3`);
           if (kind === "Dialogue") dialogueCount++;
           else expressionCount++;
         });
@@ -132,10 +132,8 @@ test("les 24 scènes associent chaque audio à sa phrase coréenne et au bon dos
   }
 
   assert.equal(dialogueCount, 96);
-  assert.equal(expressionCount, 150);
-  // This pre-existing gap is explicitly documented in the lesson. The new
-  // delivery contains dialogue recordings only; never substitute another word.
-  assert.deepEqual(missing, ["dates.tsx:weekly:수요일"]);
+  assert.equal(expressionCount, 151);
+  assert.deepEqual(missing, []);
 });
 
 test("les chemins audio Comptage sont des fichiers MP3 valides et non vides", () => {

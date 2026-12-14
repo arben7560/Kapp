@@ -47,3 +47,4 @@ app-example
 /keystore.properties
 /artifacts/hangul-audio-audit-*/
 /tmp/hangul-audio-export/
+/tmp/audio-audit/

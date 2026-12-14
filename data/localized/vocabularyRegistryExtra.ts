@@ -64,7 +64,7 @@ const VOCABULARY_COPY_EXTRA_BY_MODULE = {
     "Allez tout droit, puis tournez à droite.": "まっすぐ進んでから、右に曲がってください。",
     "Combien de temps ça prend à pied ?": "歩いてどのくらいかかりますか？",
     "Ça prend environ dix minutes à pied. Vous le verrez tout de suite.": "歩いて10分ほどです。すぐに見つかりますよ。",
-    "Je suis en train de chercher une rue": "道を探しています",
+    "Je suis en train de chercher une rue / adresse": "道／住所を探しています",
     "Expression liée à l’orientation.": "道を尋ねたり、目的地を探したりするときに使います。",
     "Je suis perdu": "道に迷いました",
     "À utiliser pour demander de l’aide.": "迷ったときに周囲の人へ助けを求める表現です。",

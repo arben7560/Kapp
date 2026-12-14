@@ -36,11 +36,11 @@ const PHARMACIE_AUDIO = {
   message2: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Dialogue/02 - 언제부터 아프셨어요.mp3"),
   message3: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Dialogue/03 - 오늘 아침부터 아팠어요.mp3"),
   message4: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Dialogue/04 - 이 약은 식후에 드세요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/감기약.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/소화제.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/진통제.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/식후.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/식전.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/감기약__84b2e7293989.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/소화제__9b927f4a4156.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/진통제__f2ce5b7fceef.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/식후__54852c2483b3.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Urgences et santé/La pharmacie/Expressions/식전__d97d66ba4416.mp3"),
 };
 
 const HOPITAL_AUDIO = {
@@ -48,12 +48,12 @@ const HOPITAL_AUDIO = {
   message2: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Dialogue/02 - 어제부터 배가 너무 아파요.mp3"),
   message3: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Dialogue/03 - 열도 나세요.mp3"),
   message4: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Dialogue/04 - 네, 조금 열이 나요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/진찰.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/처방전.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/보험.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/어디가 아프세요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/배가 아파요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/열이 나요.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/진찰__24ad61632bbb.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/처방전__a01cc5e4cf84.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/보험__9b121c829fa4.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/어디가 아프세요__24a4520adf3c.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/배가 아파요__6587699383b2.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Urgences et santé/L’hôpital/Expressions/열이 나요__3070827aab16.mp3"),
 };
 
 const URGENCE_AUDIO = {
@@ -61,12 +61,12 @@ const URGENCE_AUDIO = {
   message2: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Dialogue/02 - 사고가 났어요! 구급차가 필요해요.mp3"),
   message3: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Dialogue/03 - 환자는 의식이 있습니까.mp3"),
   message4: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Dialogue/04 - 네, 하지만 많이 다쳤어요.mp3"),
-  toolbox1: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/도와주세요.mp3"),
-  toolbox2: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/구급차.mp3"),
-  toolbox3: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/조심하세요.mp3"),
-  toolbox4: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/사고가 났어요.mp3"),
-  toolbox5: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/위치가 어디예요.mp3"),
-  toolbox6: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/의식이 있어요.mp3"),
+  toolbox1: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/도와주세요__9450dccbb888.mp3"),
+  toolbox2: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/구급차__0cff2da3c03f.mp3"),
+  toolbox3: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/조심하세요__f704af3cda7d.mp3"),
+  toolbox4: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/사고가 났어요__db6653adb33e.mp3"),
+  toolbox5: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/위치가 어디예요__1834a5d681ab.mp3"),
+  toolbox6: require("../../../assets/audio/voc/Urgences et santé/Urgence 119/Expressions/의식이 있어요__6311c8e3522b.mp3"),
 };
 
 const SCENES = [
@@ -79,28 +79,28 @@ const SCENES = [
     image: require("../../../assets/images/safety.jpg"),
     dialogue: [
       {
-        char: "Han Chae-won",
+        char: "Seung-ho",
         kr: "머리가 아프고 열이 나요.",
         fr: "J'ai mal à la tête et j'ai de la fièvre.",
         side: "me",
         audio: PHARMACIE_AUDIO.message1,
       },
       {
-        char: "Yoon Seung-ho",
+        char: "Chae-won",
         kr: "언제부터 아프셨어요?",
         fr: "Depuis quand avez-vous mal ?",
         side: "server",
         audio: PHARMACIE_AUDIO.message2,
       },
       {
-        char: "Han Chae-won",
+        char: "Seung-ho",
         kr: "오늘 아침부터 아팠어요.",
         fr: "J'ai mal depuis ce matin.",
         side: "me",
         audio: PHARMACIE_AUDIO.message3,
       },
       {
-        char: "Yoon Seung-ho",
+        char: "Chae-won",
         kr: "이 약은 식후에 드세요.",
         fr: "Prenez ce médicament après le repas.",
         side: "server",
@@ -154,28 +154,28 @@ const SCENES = [
     image: require("../../../assets/images/safety.jpg"),
     dialogue: [
       {
-        char: "Seo Hye-jin",
+        char: "Hye-jin",
         kr: "어디가 아프세요?",
         fr: "Où avez-vous mal ?",
         side: "server",
         audio: HOPITAL_AUDIO.message1,
       },
       {
-        char: "Lim Dong-hyun",
+        char: "Dong-hyun",
         kr: "어제부터 배가 너무 아파요.",
         fr: "J'ai très mal au ventre depuis hier.",
         side: "me",
         audio: HOPITAL_AUDIO.message2,
       },
       {
-        char: "Seo Hye-jin",
+        char: "Hye-jin",
         kr: "열도 나세요?",
         fr: "Vous avez aussi de la fièvre ?",
         side: "server",
         audio: HOPITAL_AUDIO.message3,
       },
       {
-        char: "Lim Dong-hyun",
+        char: "Dong-hyun",
         kr: "네, 조금 열이 나요.",
         fr: "Oui, j'ai un peu de fièvre.",
         side: "me",
@@ -236,28 +236,28 @@ const SCENES = [
     image: require("../../../assets/images/safety.jpg"),
     dialogue: [
       {
-        char: "Shin Ye-jin",
+        char: "Ye-jin",
         kr: "119입니다. 위치가 어디입니까?",
         fr: "Ici le 119. Où êtes-vous ?",
         side: "server",
         audio: URGENCE_AUDIO.message1,
       },
       {
-        char: "Bae Sung-ho",
+        char: "Sung-ho",
         kr: "사고가 났어요! 구급차가 필요해요.",
         fr: "Il y a eu un accident ! J'ai besoin d'une ambulance.",
         side: "me",
         audio: URGENCE_AUDIO.message2,
       },
       {
-        char: "Shin Ye-jin",
+        char: "Ye-jin",
         kr: "환자는 의식이 있습니까?",
         fr: "La personne est-elle consciente ?",
         side: "server",
         audio: URGENCE_AUDIO.message3,
       },
       {
-        char: "Bae Sung-ho",
+        char: "Sung-ho",
         kr: "네, 하지만 많이 다쳤어요.",
         fr: "Oui, mais elle est gravement blessée.",
         side: "me",

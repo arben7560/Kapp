@@ -476,7 +476,7 @@ test("l’écran Aéroport conserve la reconnaissance, l’aide et le bilan uniq
   assert.match(missionsScreenSource, /MissionCollectionCard/u);
   assert.match(missionsScreenSource, /canOpenImmersionMission\(mission, hasPremiumAccess\)/u);
   assert.match(summarySource, /buildAeroportConversationSummary/u);
-  assert.match(summarySource, /Speech\.speak/u);
+  assert.match(summarySource, /playKoreanReviewPhrase\(/u);
 });
 
 test("la liste Aéroport affiche toujours une carte VOCAL et ouvre le mode guidé", () => {
