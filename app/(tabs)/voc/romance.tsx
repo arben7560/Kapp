@@ -86,8 +86,8 @@ const SCENES = [
     dialogue: [
       {
         char: "Mirae",
-        kr: "사진보다 실물이 더 예쁘시네요.",
-        fr: "Vous êtes encore plus jolie qu'en photo.",
+        kr: "사진보다 실물이 더 잘생기셨네요.",
+        fr: "Vous êtes encore plus beau qu'en photo.",
         side: "server",
         audio: SOGETING_AUDIO.message1,
       },

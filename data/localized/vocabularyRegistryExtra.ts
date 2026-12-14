@@ -203,7 +203,7 @@ const VOCABULARY_COPY_EXTRA_BY_MODULE = {
   "romance": {
     "Le sogeting": "紹介デート",
     "Le premier rendez-vous arrangé dans un café chic de Gangnam.": "江南のおしゃれなカフェで、知人の紹介による初デートをする場面です。",
-    "Vous êtes encore plus jolie qu'en photo.": "写真で見るより、ずっときれいですね。",
+    "Vous êtes encore plus beau qu'en photo.": "写真で見るより、実物はさらにかっこいいですね。",
     "Ce n'est rien. Vous avez une très bonne impression aussi, Jun-su.": "そんなことないですよ。ジュンスさんもとても感じがいいです。",
     "Quel est votre type idéal ?": "どんな人が理想のタイプですか？",
     "J'aime les personnes avec qui la conversation passe bien.": "自然に会話が弾む人が好きです。",

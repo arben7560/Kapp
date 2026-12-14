@@ -728,7 +728,7 @@ function HomeContent() {
   const activeSeqNarrative = activeSeq.trackKey === "hangul" && (activeSeqProgress ?? 0) > 0
     ? "Reprends ta session Hangul."
     : activeSeq.narrative;
-  const discoverySequences = ["hangul", "vocab", "grammar", "numbers"]
+  const discoverySequences = ["hangul", "grammar", "vocab", "numbers"]
     .map(track => SEQUENCES.find(sequence => sequence.trackKey === track)!);
   const practiceSequences = ["dialogs", "listen"]
     .map(track => SEQUENCES.find(sequence => sequence.trackKey === track)!);
