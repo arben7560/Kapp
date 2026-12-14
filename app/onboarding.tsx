@@ -44,6 +44,7 @@ const CAFE_IMAGE = require("../assets/images/cafeIA.jpg");
 const METRO_IMAGE = require("../assets/images/metroIA.jpg");
 const RESTAURANT_IMAGE = require("../assets/images/restaurantIA.jpg");
 const AIRPORT_IMAGE = require("../assets/images/airport.jpg");
+const HUB_IMAGE = require("../assets/images/seoulhub.jpg");
 
 const ONBOARDING_KEY = "kapp_onboarding_completed";
 const PINK = "#F472B6";
@@ -953,12 +954,10 @@ export default function OnboardingScreen() {
         accessibilityRole="button"
         accessibilityLabel={t("flow.pathReturn")}
         onPress={() => changeStep("choice")}
-        style={({ pressed }) => [styles.spatialContinue, split && styles.spatialContinueSplit, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.spatialReturnButton, pressed && styles.pressed]}
       >
-        <View pointerEvents="none" style={styles.spatialReturnArrow}>
-          <ChevronLeft size={22} color="#0B0B10" strokeWidth={2} />
-        </View>
-        <AppText script={uiScript} variant="welcomeButton" align="center" style={styles.spatialContinueText}>
+        <ChevronLeft size={20} color={WHITE} strokeWidth={1.8} />
+        <AppText script={uiScript} variant="bodySecondary" align="center" style={styles.spatialReturnText}>
           {t("flow.pathBackButton")}
         </AppText>
       </Pressable>
@@ -991,18 +990,37 @@ export default function OnboardingScreen() {
               choiceLayout.horizontal && styles.pathChoiceCardRow,
               pressed && styles.pressed,
             ]}>
+            <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+              style={[StyleSheet.absoluteFill, styles.pathChoiceArtwork]}>
+              {key === "hub" ? (
+                <Image source={HUB_IMAGE} style={StyleSheet.absoluteFill} contentFit="cover"
+                  contentPosition="center" cachePolicy="memory-disk" />
+              ) : (
+                <View style={StyleSheet.absoluteFill}>
+                  <View style={styles.pathChoiceArtworkRow}>
+                    <Image source={CAFE_IMAGE} style={styles.pathChoiceArtworkTile} contentFit="cover" cachePolicy="memory-disk" />
+                    <Image source={METRO_IMAGE} style={styles.pathChoiceArtworkTile} contentFit="cover" cachePolicy="memory-disk" />
+                  </View>
+                  <View style={styles.pathChoiceArtworkRow}>
+                    <Image source={RESTAURANT_IMAGE} style={styles.pathChoiceArtworkTile} contentFit="cover" cachePolicy="memory-disk" />
+                    <Image source={AIRPORT_IMAGE} style={styles.pathChoiceArtworkTile} contentFit="cover" cachePolicy="memory-disk" />
+                  </View>
+                </View>
+              )}
+            </View>
             <LinearGradient pointerEvents="none"
-              colors={["rgba(113,81,158,0.40)", "rgba(20,16,40,0.89)", "rgba(63,40,91,0.52)"]}
-              start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+              colors={["rgba(38,25,66,0.32)", "rgba(13,11,29,0.76)", "rgba(19,14,39,0.72)"]}
+              locations={[0, 0.52, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill} />
             <View pointerEvents="none" style={styles.pathChoiceArrow}>
               <MoveRight size={20} color={WHITE} strokeWidth={1.7} />
             </View>
-            <View style={[styles.spatialIcon, compact && styles.spatialIconCompact]}>
+            <View style={[styles.spatialIcon, compact && styles.spatialIconCompact, styles.pathChoiceIcon]}>
               <Icon size={compact ? 20 : 24} color={WHITE} strokeWidth={1.7} />
             </View>
             <AppText script={uiScript} variant={compact ? "spatialCardTitleCompact" : "spatialCardTitle"}
-              align="center" style={styles.spatialWhite}>{title}</AppText>
-            <AppText script={uiScript} variant="bodySecondary" align="center" style={styles.spatialSubtitle}>
+              align="center" style={styles.pathChoiceTitle}>{title}</AppText>
+            <AppText script={uiScript} variant="bodySecondary" align="center" style={styles.pathChoiceDescription}>
               {description}
             </AppText>
           </Pressable>
@@ -1066,27 +1084,29 @@ export default function OnboardingScreen() {
         >
           <View style={[styles.spatialPage, { width: contentWidth, paddingTop: topPadding, paddingBottom: bottomPadding }]}>
             <View onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
-        <View style={[styles.spatialHeader, contentWidth < 260 && styles.spatialHeaderNarrow]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={step === "choice" ? t("flow.returnWelcome") : t("flow.pathReturn")}
-          onPress={goBack}
-          style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
-        >
-          <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
-        </Pressable>
-        <View style={styles.spatialBrand}>
-          <View style={styles.spatialBrandIcon}>
-            <LinearGradient
-              colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
-              style={StyleSheet.absoluteFill}
-            />
-            <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
-          </View>
-          <AppText variant="welcomeBrand" style={styles.spatialWhite}>{"K-App"}</AppText>
-        </View>
-        <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
-        </View>
+              <View style={[styles.spatialHeader, contentWidth < 260 && styles.spatialHeaderNarrow]}>
+                <View style={styles.spatialHeaderSide}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={step === "choice" ? t("flow.returnWelcome") : t("flow.pathReturn")}
+                    onPress={goBack}
+                    style={({ pressed }) => [styles.spatialBack, pressed && styles.pressed]}
+                  >
+                    <ChevronLeft size={24} color={WHITE} strokeWidth={2} />
+                  </Pressable>
+                </View>
+                <AppText script="korean" variant="koreanSecondary" style={styles.spatialSeoul}>{"서울"}</AppText>
+                <View style={[styles.spatialHeaderSide, styles.spatialBrand]}>
+                  <AppText variant="welcomeBrand" style={styles.spatialBrandName}>{"K-App"}</AppText>
+                  <View style={styles.spatialBrandIcon}>
+                    <LinearGradient
+                      colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]}
+                      style={StyleSheet.absoluteFill}
+                    />
+                    <AppText variant="symbol" style={styles.spatialWhite}>{"K"}</AppText>
+                  </View>
+                </View>
+              </View>
             </View>
             <Animated.View style={[styles.pathStep, stepFadeStyle]}
               pointerEvents={isTransitioning ? "none" : "auto"}
@@ -1113,16 +1133,22 @@ const styles = StyleSheet.create({
   pathChoiceCardsRow: { flexDirection: "row", alignItems: "stretch" },
   pathChoiceCard: {
     width: "100%", position: "relative", overflow: "hidden", borderRadius: 24,
-    borderWidth: 1, borderColor: "rgba(222,198,255,0.42)", backgroundColor: "rgba(24,18,43,0.78)",
+    borderWidth: 1, borderColor: "rgba(222,198,255,0.44)", backgroundColor: "#18142B",
     paddingHorizontal: 14, paddingVertical: 10, gap: 5, alignItems: "center", justifyContent: "center",
   },
   pathChoiceCardRow: { flex: 1, width: undefined, minWidth: 0 },
+  pathChoiceArtwork: { opacity: 0.74 },
+  pathChoiceArtworkRow: { flex: 1, flexDirection: "row" },
+  pathChoiceArtworkTile: { flex: 1, minWidth: 0 },
+  pathChoiceIcon: { backgroundColor: "rgba(38,29,62,0.76)", borderColor: "rgba(235,220,255,0.40)" },
+  pathChoiceTitle: { color: WHITE, textShadowColor: "rgba(0,0,0,0.78)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
+  pathChoiceDescription: { color: "rgba(250,247,255,0.91)", textShadowColor: "rgba(0,0,0,0.78)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
   pathChoiceArrow: { position: "absolute", right: 12, top: 12 },
   pathImmersionBody: { flexGrow: 1, gap: 8 },
-  spatialReturnArrow: { position: "absolute", left: 18, top: 0, bottom: 0, justifyContent: "center" },
   spatialPageSplit: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  spatialHeader: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },
-  spatialHeaderNarrow: { gap: 6, flexWrap: "wrap" },
+  spatialHeader: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48 },
+  spatialHeaderNarrow: { gap: 4 },
+  spatialHeaderSide: { flex: 1, flexBasis: 0, minWidth: 0 },
   spatialTop: { gap: 16 },
   spatialTopCompact: { gap: 12 },
   spatialTopSplit: { flexShrink: 0, justifyContent: "center" },
@@ -1132,9 +1158,10 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(119,103,166,0.15)",
     alignItems: "center", justifyContent: "center",
   },
-  spatialBrand: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
+  spatialBrand: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 6 },
+  spatialBrandName: { color: WHITE, flexShrink: 1, textAlign: "right" },
   spatialBrandIcon: {
-    width: 32, height: 32, borderRadius: 8, overflow: "hidden", borderWidth: 1,
+    width: 35, height: 35, borderRadius: 10, overflow: "hidden", borderWidth: 1, flexShrink: 0,
     borderColor: "rgba(198,146,238,0.55)", alignItems: "center", justifyContent: "center",
   },
   spatialSeoul: { color: WHITE, flexShrink: 0 },
@@ -1167,11 +1194,13 @@ const styles = StyleSheet.create({
   spatialFooterWide: { width: "100%", maxWidth: 520, alignSelf: "center" },
   spatialIntro: { paddingHorizontal: 8, gap: 8 },
   spatialSubtitle: { color: "rgba(235,231,247,0.73)" },
-  spatialContinue: {
-    minHeight: 52, width: "100%", paddingVertical: 16, paddingHorizontal: 48,
-    backgroundColor: "#FAFAFA", borderRadius: 999, alignItems: "center", justifyContent: "center",
+  spatialReturnButton: {
+    minHeight: 44, minWidth: 136, maxWidth: "100%", alignSelf: "center",
+    paddingVertical: 10, paddingHorizontal: 20, borderRadius: 999,
+    borderWidth: 1, borderColor: "rgba(224,211,255,0.36)",
+    backgroundColor: "rgba(24,19,44,0.72)", flexDirection: "row",
+    alignItems: "center", justifyContent: "center", gap: 8,
   },
-  spatialContinueSplit: { paddingVertical: 12, paddingHorizontal: 32 },
-  spatialContinueText: { color: "#0B0B10" },
+  spatialReturnText: { color: WHITE, flexShrink: 1 },
   pressed: { opacity: 0.88, transform: [{ scale: 0.992 }] },
 });
