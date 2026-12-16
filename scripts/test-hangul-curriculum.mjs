@@ -587,3 +587,56 @@ test("a saved quiz with a revised answer or choice bank restarts the affected sc
   assert.equal(restored.round, 1);
   assert.ok(restored.questions[0].options.some(option => option.value === "new-wrong"));
 });
+
+
+test("first-pass mastery is not inflated by correction rounds", () => {
+  let session = createHangulQuizSession("scene", QUIZ_TEST_QUESTIONS);
+  session = answerAndAdvance(session, "q1-wrong").session;
+  session = answerAndAdvance(session, QUIZ_TEST_QUESTIONS[1].answer).session;
+  session = answerAndAdvance(session, QUIZ_TEST_QUESTIONS[2].answer).session;
+  assert.equal(session.firstPassScore, 2);
+  assert.equal(session.round, 2);
+  const completed = answerAndAdvance(session, QUIZ_TEST_QUESTIONS[0].answer);
+  assert.equal(completed.status, "complete");
+  assert.equal(completed.session.firstPassScore, 2);
+  assert.equal(completed.session.score, 3);
+});
+
+test("first-pass score persists through multiple retries and resume", () => {
+  let session = createHangulQuizSession("scene", QUIZ_TEST_QUESTIONS);
+  for (const q of QUIZ_TEST_QUESTIONS) session = answerAndAdvance(session, q.id + "-wrong").session;
+  session = answerAndAdvance(session, "q1-wrong").session;
+  session = answerAndAdvance(session, QUIZ_TEST_QUESTIONS[1].answer).session;
+  session = answerAndAdvance(session, QUIZ_TEST_QUESTIONS[2].answer).session;
+  assert.equal(session.round, 3);
+  const restored = restoreHangulQuizSession(JSON.parse(JSON.stringify(session)), QUIZ_TEST_QUESTIONS);
+  assert.equal(restored.firstPassScore, 0);
+  const completed = answerAndAdvance(restored, QUIZ_TEST_QUESTIONS[0].answer);
+  assert.equal(completed.session.firstPassScore, 0);
+  assert.equal(completed.session.score, 3);
+});
+
+test("older quiz attempts with unrecoverable first-pass score remain unknown", () => {
+  let session = createHangulQuizSession("scene", [QUIZ_TEST_QUESTIONS[0]]);
+  session = answerAndAdvance(session, "q1-wrong").session;
+  session = answerAndAdvance(session, "q1-wrong").session;
+  delete session.firstPassScore;
+  const restored = restoreHangulQuizSession(session, [QUIZ_TEST_QUESTIONS[0]]);
+  assert.equal(restored.firstPassScore, null);
+  const completed = answerAndAdvance(restored, QUIZ_TEST_QUESTIONS[0].answer);
+  assert.equal(completed.session.firstPassScore, null);
+  assert.equal(completed.session.score, 1);
+});
+
+test("six revised Hangul questions require listening or applying a rule", () => {
+  const questions = HANGUL_MODULES.flatMap(module => module.scenes.flatMap(scene => scene.questions));
+  for (const id of ["read-yeou", "cv-gicha", "tr-ttada", "cvc-l"]) {
+    const question = questions.find(q => q.id === id);
+    assert.ok(question.audio && !question.display, id);
+    assert.ok(!question.prompt.includes(question.answer), id);
+  }
+  for (const id of ["fs-seven", "link-rule"]) {
+    const question = questions.find(q => q.id === id);
+    assert.ok(!question.display && !question.prompt.includes(question.answer), id);
+  }
+});

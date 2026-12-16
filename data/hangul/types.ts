@@ -66,7 +66,10 @@ export type HangulModule = {
 };
 
 export type HangulSceneScore = {
+  /** Best score after completing all corrective rounds (legacy field). */
   bestScore: number;
+  /** Best first-pass score; absent for older, unmeasured attempts. */
+  bestFirstPassScore?: number;
   total: number;
   attempts: number;
 };
@@ -77,6 +80,8 @@ export type HangulQuizSession = {
   questionIndex: number;
   answered: string | null;
   score: number;
+  /** Correct answers on the initial round only; null means historical data is unavailable. */
+  firstPassScore?: number | null;
   correctQuestionIds: Record<string, true>;
   roundIncorrectQuestionIds: string[];
   round: number;

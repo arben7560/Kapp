@@ -201,7 +201,9 @@ function isHangulSceneScore(value: unknown): value is HangulSceneScore {
   return isRecord(value) &&
     isFiniteNonNegativeNumber(value.bestScore) &&
     isNonNegativeInteger(value.total) &&
-    isNonNegativeInteger(value.attempts);
+    isNonNegativeInteger(value.attempts) &&
+    (value.bestFirstPassScore === undefined ||
+      (isNonNegativeInteger(value.bestFirstPassScore) && value.bestFirstPassScore <= value.total));
 }
 
 function isHangulQuestion(value: unknown): value is HangulQuestion {
@@ -245,7 +247,9 @@ function isHangulQuizSession(value: unknown): value is HangulQuizSession {
     isStringArray(value.roundIncorrectQuestionIds) &&
     isNonNegativeInteger(value.round) &&
     isStringArray(value.originalQuestionIds) &&
-    isNonNegativeInteger(value.originalQuestionCount);
+    isNonNegativeInteger(value.originalQuestionCount) &&
+    (value.firstPassScore === undefined || value.firstPassScore === null ||
+      (isNonNegativeInteger(value.firstPassScore) && value.firstPassScore <= value.originalQuestionCount));
 }
 
 function isHangulLessonProgress(value: unknown): value is HangulLessonProgress {

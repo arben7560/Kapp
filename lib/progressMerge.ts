@@ -52,8 +52,13 @@ function mergeHangulScore(
   if (!remote) return local;
   if (!local) return remote;
 
+  const firstPassScores = [remote.bestFirstPassScore, local.bestFirstPassScore]
+    .filter((score): score is number => score !== undefined);
   return {
     bestScore: Math.max(remote.bestScore, local.bestScore),
+    ...(firstPassScores.length > 0
+      ? { bestFirstPassScore: Math.max(...firstPassScores) }
+      : {}),
     total: Math.max(remote.total, local.total),
     attempts: Math.max(remote.attempts, local.attempts),
   };

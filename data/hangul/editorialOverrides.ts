@@ -308,7 +308,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_vowels_basic:y-vowels:read-uyu":
     "우유 se lit 우 + 유. Le deuxième bloc contient ㅠ, la voyelle en y que tu viens de travailler.",
   "hangul_vowels_basic:y-vowels:read-yeou":
-    "여 + 우 s’enchaînent directement pour former 여우. Lis d’abord les deux blocs, puis rapproche-les.",
+    "Tu as entendu 여우. La première syllabe contient ㅕ, et la seconde ㅜ, sans attaque en y.",
 
   "hangul_consonants_basic:cv-reading:cv-ga":
     "ㅏ est verticale : ㄱ se place à sa gauche, et les deux éléments forment le bloc 가.",
@@ -317,7 +317,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_consonants_basic:cv-reading:cv-nabi":
     "Tu as entendu 나비 : 나 + 비.",
   "hangul_consonants_basic:cv-reading:cv-gicha":
-    "기 + 차 forment 기차. Le bon réflexe est de reconnaître chaque bloc avant de les enchaîner.",
+    "Tu as entendu 기차. La deuxième syllabe commence par ㅊ, la consonne aspirée.",
   "hangul_consonants_basic:cv-reading:cv-layout":
     "Tu as entendu 누, avec la voyelle ㅜ. 노 contient ㅗ, 누 contient ㅜ et 뉴 contient ㅠ : écoute la voyelle pour distinguer ces trois syllabes.",
   "hangul_consonants_basic:cv-reading:cv-haru":
@@ -344,7 +344,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_consonants_tense:tense-reading:tr-ssada":
     "싸다 commence par 싸 : le premier bloc contient bien la consonne tendue ㅆ.",
   "hangul_consonants_tense:tense-reading:tr-ttada":
-    "따 + 다 s’enchaînent pour former 따다. Le premier bloc contient ㄸ, puis le second revient à ㄷ.",
+    "Tu as entendu 따다. Le premier bloc commence par ㄸ tendu, le second par ㄷ simple.",
   "hangul_consonants_tense:tense-reading:tr-jjada":
     "La première syllabe de 짜다 est 짜. C’est là que tu entends l’attaque tendue de ㅉ.",
 
@@ -396,7 +396,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:cvc-structure:cvc-p":
     "Dans l’audio 갑, tu entends le son p final, représenté par ㅂ, sans ajouter une nouvelle voyelle.",
   "hangul_batchim:cvc-structure:cvc-l":
-    "갈 se termine par ㄹ, qui ferme le bloc avec une valeur proche de l.",
+    "Tu as entendu 갈, avec un son final proche de l. Compare avec n, m et ng.",
   "hangul_batchim:simple-final-spellings:fs-book":
     "Dans 각, tu entends ㄱ : un k final coupé.",
   "hangul_batchim:simple-final-spellings:fs-clothes":
@@ -410,7 +410,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:simple-final-spellings:fs-end":
     "Dans 끝, ㅌ se prononce comme ㄷ en fin de syllabe : un t coupé.",
   "hangul_batchim:simple-final-spellings:fs-seven":
-    "Seize consonnes finales simples correspondent à sept sons.",
+    "잎 et 밥 se terminent tous les deux par le son de ㅂ : un p final coupé. 옷 et 꽃 se terminent par le son de ㄷ, 밖 par ㄱ et 앞 par ㅂ.",
   "hangul_batchim:batchim-reading:br-bap":
     "밥 se termine par ㅂ. À l’oreille, concentre-toi sur la fermeture finale plutôt que sur le début du mot.",
   "hangul_batchim:batchim-reading:br-mul":
@@ -426,7 +426,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:batchim-reading:br-gang":
     "Dans l’audio 강, tu entends le son ng final, représenté par ㅇ.",
   "hangul_batchim:liaison:link-rule":
-    "Quand ㅇ est muet au début de la syllabe suivante, la consonne finale précédente peut se lier à sa voyelle.",
+    "Dans 밥이, ㅇ est muet au début de 이 : le ㅂ final se rattache à la voyelle, ce qui donne 바비. Dans 밥도 et 밥만, la syllabe suivante commence par une consonne prononcée.",
   "hangul_batchim:liaison:link-jibe":
     "Dans 집에, le ㅂ final se rattache à 에. L’enchaînement se lit alors 지베.",
   "hangul_batchim:liaison:link-meogeo":

@@ -122,6 +122,7 @@ export function createHangulQuizSession(
     questionIndex: 0,
     answered: null,
     score: 0,
+    firstPassScore: 0,
     correctQuestionIds: {},
     roundIncorrectQuestionIds: [],
     round: 1,
@@ -151,6 +152,12 @@ export function answerHangulQuizQuestion(
     ...session,
     answered: value,
     score: countCorrectQuestions(correctQuestionIds),
+    firstPassScore:
+      session.firstPassScore === null
+        ? null
+        : session.round === 1
+          ? countCorrectQuestions(correctQuestionIds)
+          : session.firstPassScore ?? null,
     correctQuestionIds,
     roundIncorrectQuestionIds,
   };
@@ -256,6 +263,13 @@ export function restoreHangulQuizSession(
         Math.max(restoredQuestions.length - 1, 0),
       ),
       score: countCorrectQuestions(session.correctQuestionIds),
+      firstPassScore: session.firstPassScore !== undefined
+        ? session.firstPassScore
+        : session.round === 1
+          ? countCorrectQuestions(session.correctQuestionIds)
+          : session.round === 2
+            ? Math.max(0, session.originalQuestionCount - session.questions.length)
+            : null,
       correctQuestionIds: { ...session.correctQuestionIds },
       roundIncorrectQuestionIds: [...session.roundIncorrectQuestionIds],
     };
@@ -297,6 +311,7 @@ export function restoreHangulQuizSession(
     questionIndex: 0,
     answered: null,
     score: countCorrectQuestions(correctQuestionIds),
+    firstPassScore: null,
     correctQuestionIds,
     roundIncorrectQuestionIds: [],
     round: Object.keys(retrySourceIds).length > 0 ? 2 : 1,

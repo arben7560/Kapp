@@ -24,7 +24,7 @@ import {
 } from "react-native-safe-area-context";
 
 import { useStore } from "../../_store";
-import { getHangulModule, HANGUL_MODULES } from "../../data/hangul/curriculum";
+import { getHangulModule, HANGUL_MODULES, HANGUL_MASTERY_THRESHOLD } from "../../data/hangul/curriculum";
 import {
   createEmptyHangulLessonProgress,
   type HangulLessonProgress,
@@ -169,6 +169,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const [quizComplete, setQuizComplete] = React.useState(false);
   const [result, setResult] = React.useState({
     score: 0,
+    firstPassScore: null as number | null,
     total: 0,
     mastered: false,
     hadCorrections: false,
@@ -211,6 +212,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   ).length;
   const sceneMastered = !!lesson.masteredScenes[activeScene.id];
   const sceneCompleted = !!lesson.completedScenes[activeScene.id];
+  const sceneScore = lesson.scores[activeScene.id];
   const allScenesMastered = module.scenes.every(
     (scene) => !!lesson.masteredScenes[scene.id],
   );
@@ -379,10 +381,13 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const finishQuiz = (completedSession: NonNullable<typeof quizSession>) => {
     const total = completedSession.originalQuestionCount;
     const finalScore = completedSession.score;
+    const firstPassScore = completedSession.firstPassScore ?? null;
+    // Completion unlocks the next scene after correction; mastery is reported separately.
     const mastered = total > 0 && finalScore === total;
 
     setResult({
       score: finalScore,
+      firstPassScore,
       total,
       mastered,
       hadCorrections: completedSession.round > 1,
@@ -410,6 +415,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
           ...currentLesson.scores,
           [activeScene.id]: {
             bestScore: Math.max(previousScore?.bestScore ?? 0, finalScore),
+            ...(firstPassScore === null
+              ? (previousScore?.bestFirstPassScore === undefined
+                ? {}
+                : { bestFirstPassScore: previousScore.bestFirstPassScore })
+              : { bestFirstPassScore: Math.max(previousScore?.bestFirstPassScore ?? 0, firstPassScore) }),
             total,
             attempts: (previousScore?.attempts ?? 0) + 1,
           },
@@ -860,6 +870,13 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                   </AppText>
                 </View>
                 <AnimatedProgressBar progress={discoveryProgress} />
+                {sceneScore ? (
+                  <AppText script={uiScript} variant="caption" tone="muted" style={styles.sceneDescription}>
+                    {sceneScore.bestFirstPassScore === undefined
+                      ? l("lesson.firstPassNotMeasured")
+                      : l("lesson.bestFirstPass", { score: sceneScore.bestFirstPassScore, total: sceneScore.total })}
+                  </AppText>
+                ) : null}
               </View>
             </View>
 
@@ -1491,8 +1508,24 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                       {l(result.mastered ? "lesson.quizSuccess" : "lesson.stageCompleted")}
                     </AppText>
                     <AppText script={uiScript} variant="numericValue" style={styles.resultScore}>
-                      {result.score}/{result.total}
+                      {result.firstPassScore === null ? "—" : `${result.firstPassScore}/${result.total}`}
                     </AppText>
+                    <AppText script={uiScript} variant="bodySecondary" align="center" tone="muted">
+                      {l(result.firstPassScore === null ? "lesson.firstPassNotMeasured" : "lesson.firstPassLabel")}
+                    </AppText>
+                    <AppText script={uiScript} variant="bodyStrong" align="center" style={styles.resultText}>
+                      {l("lesson.afterCorrectionScore", { score: result.score, total: result.total })}
+                    </AppText>
+                    {result.firstPassScore !== null && result.total > 0 ? (
+                      <AppText script={uiScript} variant="bodySecondary" align="center" style={{
+                        color: result.firstPassScore / result.total >= HANGUL_MASTERY_THRESHOLD ? SUCCESS : WARNING,
+                        marginTop: 8,
+                      }}>
+                        {l(result.firstPassScore / result.total >= HANGUL_MASTERY_THRESHOLD
+                          ? "lesson.autonomousMastery"
+                          : "lesson.needsConsolidation")}
+                      </AppText>
+                    ) : null}
                     <AppText script={uiScript}
                       variant="bodySecondary"
                       align="center"
