@@ -26,6 +26,7 @@ import {
   advanceHangulQuiz,
   answerHangulQuizQuestion,
   createHangulQuizSession,
+  getHangulAudioChoiceLabel,
   restoreHangulQuizSession,
   shuffleHangulQuestions,
 } from "../lib/hangulQuiz.ts";
@@ -717,4 +718,62 @@ test("shared phonetic exercises reinforce Japanese high-risk contrasts without n
   for (const id of ["assessment-final-gan", "assessment-final-gam"]) {
     assert.deepEqual(assessment.get(id).options.map(o => o.value).sort(), ["ㄴ", "ㅁ", "ㅇ"].sort());
   }
+});
+
+
+test("audio answer markers are positional, never translated canonical answer identities", () => {
+  const fr = buildHangulFrenchCopy();
+  const ja = japaneseHangulContent;
+  const observed = new Set();
+  const permutations = (items) => items.length === 0 ? [[]] :
+    items.flatMap((item, index) => permutations(items.filter((_, i) => i !== index))
+      .map(rest => [item, ...rest]));
+  const questions = HANGUL_MODULES.flatMap(module => module.scenes.flatMap(scene =>
+    scene.questions.filter(q => q.type === "character-to-sound").map(q => ({ module, scene, q }))));
+  assert.equal(questions.length, 28);
+  for (const { module, scene, q } of questions) {
+    assert.equal(q.options.length, 4);
+    const key = hangulCopyId("question", module.id, scene.id, q.id);
+    for (const option of q.options) assert.equal(needsHangulOptionTranslation(option.label), false);
+    assert.ok(!Object.keys(fr[key]).some(field => field.startsWith("option")));
+    assert.ok(!Object.keys(ja[key]).some(field => field.startsWith("option")));
+    const correctMarkers = new Set();
+    for (const options of permutations(q.options)) {
+      const session = createHangulQuizSession(scene.id, [{ ...q, options }]);
+      const restored = restoreHangulQuizSession(JSON.parse(JSON.stringify(session)), [q]);
+      const current = restored.questions[0];
+      assert.deepEqual(current.options.map(o => o.value), options.map(o => o.value));
+      const markers = current.options.map((_, index) => getHangulAudioChoiceLabel(index));
+      assert.deepEqual(markers, ["A", "B", "C", "D"]);
+      const correctIndex = current.options.findIndex(o => o.value === current.answer);
+      correctMarkers.add(markers[correctIndex]);
+      observed.add(markers[correctIndex]);
+      assert.equal(answerHangulQuizQuestion(restored, current.options[correctIndex].value).score, 1);
+      const wrong = current.options.find(o => o.value !== current.answer);
+      const failed = answerHangulQuizQuestion(restored, wrong.value);
+      const retry = advanceHangulQuiz(failed, () => 0.5).session;
+      assert.equal(retry.firstPassScore, 0);
+      assert.notEqual(retry.questions[0].options.findIndex(o => o.value === q.answer), correctIndex);
+      assert.equal(answerHangulQuizQuestion(retry, q.answer).score, 1);
+    }
+    assert.equal(correctMarkers.size, 4, q.id);
+  }
+  assert.equal(observed.size, 4);
+});
+
+test("audio choice UI uses positional markers and independent listening and selection controls", () => {
+  const source = readFileSync(new URL("../components/hangul/HangulLessonScreen.tsx", import.meta.url), "utf8");
+  const display = source.slice(source.indexOf("const displayedOption"), source.indexOf("const correctAnswerOption"));
+  assert.match(display, /if \(currentQuestion && option\.audio\)[\s\S]*getHangulAudioChoiceLabel\([\s\S]*currentQuestion\.options\.findIndex/u);
+  assert.ok(display.indexOf("getHangulAudioChoiceLabel") < display.indexOf("qc("));
+  assert.match(source, /playAudio\(option\.audio, \(segment\) =>/u);
+  assert.match(source, /segment === null/u);
+  assert.match(source, /hasAudioChoices && !heardAudioChoices\.includes\(value\)/u);
+  assert.match(source, /disabled=\{!canChoose\}/u);
+  assert.match(source, /onPress=\{\(\) => playAudioChoice\(item\)\}/u);
+  assert.match(source, /onPress=\{\(\) => answerQuestion\(item\.value\)\}/u);
+  assert.match(source, /lesson\.audioChoiceListen/u);
+  assert.match(source, /lesson\.audioChoiceSelect/u);
+  assert.match(source, /isPlaying && answered === null && styles\.audioOptionPlaying/u);
+  assert.match(source, /trackHangulExerciseCompleted\(`\$\{module\.id\}_\$\{activeScene\.id\}`\)/u);
 });

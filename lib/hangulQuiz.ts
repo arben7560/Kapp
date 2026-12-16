@@ -1,6 +1,12 @@
 import type { HangulQuestion, HangulQuizSession } from "../data/hangul/types";
 import { shuffleArray, type RandomSource } from "./choiceOrder.ts";
 
+// Audio choices are identified by their visible position, never by the original
+// choice value or its translated label (which would expose the correct answer).
+export function getHangulAudioChoiceLabel(index: number): string {
+  return String.fromCharCode(65 + index);
+}
+
 const correctAnswerIndex = (question: HangulQuestion) =>
   question.options.findIndex((option) => option.value === question.answer);
 

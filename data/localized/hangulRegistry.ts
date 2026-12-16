@@ -10,9 +10,11 @@ export function hangulCopyId(kind: "module" | "scene" | "card" | "question", ...
 }
 
 // Only labels that carry spoken/written French need a translated display value.
-// Korean choices, numeric results and phonetic distractors remain canonical.
+// Audio positions are presentation-only: never translate the original "Son n"
+// labels, as their original order is correlated with the correct answer.
 export function needsHangulOptionTranslation(label: string): boolean {
-  return /[A-Za-zÀ-ÖØ-öø-ÿ]/u.test(label) && !/^(?:ng|g)$/iu.test(label);
+  return !/^Son \d+$/u.test(label) &&
+    /[A-Za-zÀ-ÖØ-öø-ÿ]/u.test(label) && !/^(?:ng|g)$/iu.test(label);
 }
 
 export function buildHangulFrenchCopy(): LocalizedModule {

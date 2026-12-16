@@ -5,6 +5,9 @@ import {
   Check,
   ChevronRight,
   LockKeyhole,
+  Play,
+  Volume2,
+  X,
   Sparkles,
 } from "lucide-react-native";
 import React from "react";
@@ -38,6 +41,7 @@ import {
   advanceHangulQuiz,
   answerHangulQuizQuestion,
   createHangulQuizSession,
+  getHangulAudioChoiceLabel,
   restoreHangulQuizSession,
   shuffleHangulQuestions,
 } from "../../lib/hangulQuiz";
@@ -167,6 +171,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     HangulLessonProgress["activeQuiz"] | null
   >(null);
   const [quizComplete, setQuizComplete] = React.useState(false);
+  const [audioChoiceState, setAudioChoiceState] = React.useState<{
+    questionKey: string;
+    playingValue: string | null;
+    heard: string[];
+  } | null>(null);
   const [result, setResult] = React.useState({
     score: 0,
     firstPassScore: null as number | null,
@@ -185,7 +194,43 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
   const answered = quizSession?.answered ?? null;
   const currentQuestion = questions[questionIndex];
   const originalQuestion = activeScene.questions.find(question => question.id === currentQuestion?.id);
+  const audioQuestionKey = currentQuestion
+    ? `${activeScene.id}:${quizSession?.round}:${questionIndex}:${currentQuestion.id}`
+    : "";
+  const hasAudioChoices = currentQuestion?.options.some(option => !!option.audio) ?? false;
+  const activeAudioChoiceState = audioChoiceState?.questionKey === audioQuestionKey
+    ? audioChoiceState : null;
+  const heardAudioChoices = activeAudioChoiceState?.heard ?? [];
+  const playingAudioChoice = activeAudioChoiceState?.playingValue ?? null;
+
+  const playAudioChoice = (option: HangulQuestionOption) => {
+    if (!option.audio || !currentQuestion) return;
+    const questionKey = audioQuestionKey;
+    // The existing player reports the actual segment start and stop; rapid
+    // taps, failures and interruptions must not leave a stale playing state.
+    playAudio(option.audio, (segment) => {
+      setAudioChoiceState(previous => {
+        if (segment === null) {
+          if (previous?.questionKey !== questionKey ||
+              previous.playingValue !== option.value) return previous;
+          return { ...previous, playingValue: null };
+        }
+        const heard = previous?.questionKey === questionKey ? previous.heard : [];
+        return {
+          questionKey,
+          playingValue: option.value,
+          heard: heard.includes(option.value) ? heard : [...heard, option.value],
+        };
+      });
+    });
+  };
+
   const displayedOption = (option: HangulQuestionOption): string => {
+    if (currentQuestion && option.audio) {
+      return getHangulAudioChoiceLabel(
+        currentQuestion.options.findIndex(item => item.value === option.value),
+      );
+    }
     if (!currentQuestion || !needsHangulOptionTranslation(option.label)) return option.label;
     const originalIndex = originalQuestion?.options.findIndex(item => item.value === option.value) ?? -1;
     if (originalIndex < 0) throw new Error(`Unknown option for Hangul question ${currentQuestion.id}`);
@@ -289,6 +334,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
     setQuizSession(null);
     setQuizComplete(false);
     stopAudio();
+    setAudioChoiceState(null);
     updateLesson((current) => ({ ...current, currentSceneId: sceneId }));
   };
 
@@ -318,6 +364,8 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
 
   const startQuiz = () => {
     if (!canStartQuiz) return;
+    stopAudio();
+    setAudioChoiceState(null);
     const saved = normalizeLesson(progress.hangulProgress.lessons[module.id]);
     const savedSession = saved.activeQuiz;
 
@@ -357,6 +405,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
 
   const answerQuestion = (value: string) => {
     if (!quizSession || !currentQuestion || answered !== null) return;
+    if (hasAudioChoices && !heardAudioChoices.includes(value)) return;
     const isCorrect = value === currentQuestion.answer;
     const nextSession = answerHangulQuizQuestion(quizSession, value);
     setQuizSession(nextSession);
@@ -456,6 +505,8 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
 
   const continueQuiz = () => {
     if (!quizSession || !currentQuestion || answered === null) return;
+    stopAudio();
+    setAudioChoiceState(null);
     const advancement = advanceHangulQuiz(quizSession);
     if (advancement.status === "complete") {
       finishQuiz(advancement.session);
@@ -1331,6 +1382,11 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                           : undefined
                       }
                     >
+                      {hasAudioChoices && answered === null ? (
+                        <AppText script={uiScript} variant="caption" style={styles.audioChoiceHint}>
+                          {l("lesson.audioChoiceHint")}
+                        </AppText>
+                      ) : null}
                       <View
                         style={[
                           styles.options,
@@ -1345,44 +1401,59 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                             item.value === currentQuestion.answer;
 
                           if (item.audio) {
+                            const choice = displayedOption(item);
+                            const isPlaying = playingAudioChoice === item.value;
+                            const canChoose = answered === null && heardAudioChoices.includes(item.value);
+                            const isWrong = isSelected && !isCorrect;
                             return (
                               <View
                                 key={`${currentQuestion.id}-${item.value}-${index}`}
                                 style={[
                                   styles.option,
                                   styles.audioOption,
-                                  isSelected && styles.optionWrong,
+                                  isPlaying && answered === null && styles.audioOptionPlaying,
+                                  isWrong && styles.optionWrong,
                                   isCorrect && styles.optionCorrect,
                                 ]}
                               >
                                 <Pressable
-                                  onPress={() => playAudio(item.audio!)}
-                                  style={styles.audioListen}
+                                  accessibilityRole="button"
+                                  accessibilityLabel={l(isPlaying ? "lesson.audioChoicePlaying" : "lesson.audioChoiceListen", { choice })}
+                                  onPress={() => playAudioChoice(item)}
+                                  style={({ pressed }) => [styles.audioListen, pressed && styles.audioControlPressed]}
                                 >
-                                  <HangulAudioBadge accent={HANGUL_ACCENT} />
-                                  <View style={styles.audioListenCopy}>
-                                    <AppText script={uiScript}
-                                      variant="caption"
-                                      style={styles.audioListenLabel}
-                                    >
-                                      {l("lesson.listen")}
-                                    </AppText>
-                                    <AppText script={uiScript} variant="bodyStrong">
-                                      {displayedOption(item)}
-                                    </AppText>
+                                  <AppText script="latin" variant="caption" style={styles.audioChoiceLetter}>
+                                    {choice}
+                                  </AppText>
+                                  <View style={[styles.audioPlayControl, isPlaying && styles.audioPlayControlActive]}>
+                                    {isPlaying ? (
+                                      <Volume2 size={20} color={HANGUL_ACCENT} />
+                                    ) : (
+                                      <Play size={19} color={HANGUL_ACCENT} fill={HANGUL_ACCENT} />
+                                    )}
                                   </View>
                                 </Pressable>
                                 <Pressable
-                                  disabled={answered !== null}
+                                  accessibilityRole="button"
+                                  accessibilityLabel={l(isCorrect ? "lesson.audioChoiceCorrect" : isWrong ? "lesson.audioChoiceWrong" : "lesson.audioChoiceSelect", { choice })}
+                                  accessibilityState={{ disabled: !canChoose, selected: isSelected }}
+                                  disabled={!canChoose}
                                   onPress={() => answerQuestion(item.value)}
-                                  style={styles.audioChoose}
+                                  style={({ pressed }) => [
+                                    styles.audioChoose,
+                                    answered === null && !canChoose && styles.audioChooseDisabled,
+                                    pressed && styles.audioControlPressed,
+                                  ]}
                                 >
-                                  <AppText script={uiScript}
-                                    variant="caption"
-                                    style={styles.audioChooseText}
-                                  >
-                                    {l("lesson.choose")}
-                                  </AppText>
+                                  {isCorrect ? (
+                                    <Check size={19} color={SUCCESS} />
+                                  ) : isWrong ? (
+                                    <X size={19} color={ERROR} />
+                                  ) : (
+                                    <AppText script={uiScript} variant="caption" style={styles.audioChooseText}>
+                                      {l("lesson.choose")}
+                                    </AppText>
+                                  )}
                                 </Pressable>
                               </View>
                             );
@@ -2196,23 +2267,48 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(15,40,50,0.86)",
     borderColor: "rgba(103,232,249,0.22)",
   },
+  audioChoiceHint: { color: MUTED, marginBottom: 8 },
   audioOption: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 12,
-    paddingVertical: 10,
+    gap: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    minHeight: 56,
+  },
+  audioOptionPlaying: {
+    borderColor: HANGUL_ACCENT,
+    backgroundColor: "rgba(15,40,50,0.86)",
   },
   audioListen: {
     flex: 1,
+    minHeight: 44,
     flexDirection: "row",
     alignItems: "center",
-    gap: 11,
-    paddingVertical: 3,
+    gap: 12,
   },
-  audioListenCopy: { gap: 2 },
-  audioListenLabel: { color: "rgba(103,232,249,0.84)" },
+  audioChoiceLetter: { color: MUTED, minWidth: 18 },
+  audioPlayControl: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: `${HANGUL_ACCENT}52`,
+    backgroundColor: `${HANGUL_ACCENT}19`,
+  },
+  audioPlayControlActive: {
+    borderColor: HANGUL_ACCENT,
+    backgroundColor: `${HANGUL_ACCENT}33`,
+  },
+  audioControlPressed: { opacity: 0.75 },
   audioChoose: {
+    minHeight: 44,
+    minWidth: 76,
+    alignItems: "center",
+    justifyContent: "center",
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 999,
     borderColor: HV.border,
@@ -2220,6 +2316,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
+  audioChooseDisabled: { opacity: 0.48 },
   audioChooseText: { color: "rgba(103,232,249,0.90)" },
   optionWrong: {
     borderColor: "rgba(248,113,113,0.52)",

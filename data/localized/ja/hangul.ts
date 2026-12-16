@@ -58,8 +58,6 @@ const translatedChoiceLabels: Record<string, string> = {
 };
 
 function translateOptionLabel(label: string): string {
-  const number = /^Son (\d+)$/u.exec(label);
-  if (number) return `音声 ${number[1]}`;
   const translation = translatedChoiceLabels[label];
   if (!translation) throw new Error(`Missing Japanese Hangul choice label: ${label}`);
   return translation;
