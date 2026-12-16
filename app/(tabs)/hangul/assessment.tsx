@@ -19,7 +19,7 @@ import { trackHangulExerciseCompleted } from "../../../lib/immersionStreak";
 import { useStore } from "../../../_store";
 import { AppText } from "../../../components/app-text";
 import { HangulReplayButton } from "../../../components/hangul/HangulReplayButton";
-import { HANGUL_ASSESSMENT_QUESTIONS } from "../../../data/hangul/assessment";
+import { HANGUL_ASSESSMENT_QUESTIONS, selectHangulAssessmentQuestions } from "../../../data/hangul/assessment";
 import {
   HANGUL_ASSESSMENT_PASS_SCORE,
   HANGUL_MODULES,
@@ -30,8 +30,8 @@ import { hangulUiText, hangulContentText, type HangulUiKey } from "../../../lib/
 import { needsHangulOptionTranslation, originalHangulOptionIndex } from "../../../data/localized/hangulRegistry";
 import { shuffleHangulQuestions } from "../../../lib/hangulQuiz";
 
-const createAssessmentQuestions = () =>
-  shuffleHangulQuestions(HANGUL_ASSESSMENT_QUESTIONS);
+const createAssessmentQuestions = (previousQuestionIds: readonly string[] = []) =>
+  shuffleHangulQuestions(selectHangulAssessmentQuestions(previousQuestionIds), { shuffleQuestions: true });
 
 export default function HangulAssessmentScreen() {
   const { i18n } = useTranslation("hangul");
@@ -71,7 +71,8 @@ export default function HangulAssessmentScreen() {
   const [score, setScore] = React.useState(0);
   const [answered, setAnswered] = React.useState<string | null>(null);
   const [finished, setFinished] = React.useState(false);
-  const [questions, setQuestions] = React.useState(createAssessmentQuestions);
+  const [questions, setQuestions] = React.useState(() => createAssessmentQuestions());
+  const previousAttemptIdsRef = React.useRef<string[] | null>(null);
   const completionReportedRef = React.useRef(false);
   const current = questions[index];
   const correctAnswerLabel = current?.options.find(
@@ -102,7 +103,11 @@ export default function HangulAssessmentScreen() {
     setScore(0);
     setAnswered(null);
     setFinished(false);
-    setQuestions(createAssessmentQuestions());
+    const nextQuestions = createAssessmentQuestions(
+      previousAttemptIdsRef.current ?? saved?.lastQuestionIds ?? [],
+    );
+    previousAttemptIdsRef.current = nextQuestions.map(question => question.id);
+    setQuestions(nextQuestions);
     completionReportedRef.current = false;
     setStarted(true);
   };
@@ -137,9 +142,9 @@ export default function HangulAssessmentScreen() {
   };
 
   const next = () => {
-    if (!isHydrated) return;
+    if (!isHydrated || answered === null) return;
     const finalScore = score;
-    if (index + 1 < HANGUL_ASSESSMENT_QUESTIONS.length) {
+    if (index + 1 < questions.length) {
       setIndex((value) => value + 1);
       setAnswered(null);
       return;
@@ -152,8 +157,9 @@ export default function HangulAssessmentScreen() {
       assessment: {
         attempts: (state.assessment?.attempts ?? 0) + 1,
         bestScore: Math.max(state.assessment?.bestScore ?? 0, finalScore),
-        total: HANGUL_ASSESSMENT_QUESTIONS.length,
+        total: questions.length,
         passed: state.assessment?.passed || passed,
+        lastQuestionIds: questions.map(question => question.id),
       },
     }));
     void Promise.all([
@@ -223,7 +229,7 @@ export default function HangulAssessmentScreen() {
               >
                 <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
                 <AppText script={uiScript} variant="sectionLabel" style={{ color: score >= HANGUL_ASSESSMENT_PASS_SCORE ? "#4ADE80" : "#FDE047" }}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passed") : l("assessment.failed")}</AppText>
-                <AppText script={uiScript} variant="numericValue">{score}/{HANGUL_ASSESSMENT_QUESTIONS.length}</AppText>
+                <AppText script={uiScript} variant="numericValue">{score}/{questions.length}</AppText>
                 <AppText script={uiScript} variant="bodySecondary" tone="muted" align="center">{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passedDescription") : l("assessment.failedDescription")}</AppText>
                 <Pressable onPress={() => score >= HANGUL_ASSESSMENT_PASS_SCORE ? router.push("/(tabs)/hangul/bridge" as never) : start()} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.openBridge") : l("assessment.restart")}</AppText></Pressable>
               </View>
@@ -232,8 +238,8 @@ export default function HangulAssessmentScreen() {
                 style={[styles.card, useLandscapeLayout && styles.cardLandscape]}
               >
                 <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-                <View style={styles.questionHeader}>
-                  <AppText script={uiScript} variant="sectionLabel" style={styles.gold}>{l("assessment.question", { current: index + 1, total: HANGUL_ASSESSMENT_QUESTIONS.length })}</AppText>
+                <View testID={current.id} style={styles.questionHeader}>
+                  <AppText script={uiScript} variant="sectionLabel" style={styles.gold}>{l("assessment.question", { current: index + 1, total: questions.length })}</AppText>
                   {current.audio ? <HangulReplayButton accent={HV.cyan} onPress={() => playAudio(current.audio!)} /> : null}
                 </View>
                 {current.display ? <AppText variant="koreanHero" script="korean" align="center" style={styles.display}>{current.display}</AppText> : null}
@@ -260,7 +266,7 @@ export default function HangulAssessmentScreen() {
                       <AppText script={uiScript} variant="bodySecondary">{l("assessment.remember", { answer: correctAnswerLabel })}</AppText>
                     ) : null}
                     <AppText script={uiScript} variant="bodySecondary">{q(current.id, "explanation", current.explanation)}</AppText>
-                    <Pressable onPress={next} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{index + 1 < HANGUL_ASSESSMENT_QUESTIONS.length ? l("assessment.next") : l("assessment.finish")}</AppText></Pressable>
+                    <Pressable onPress={next} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{index + 1 < questions.length ? l("assessment.next") : l("assessment.finish")}</AppText></Pressable>
                   </View>
                 ) : null}
               </View>

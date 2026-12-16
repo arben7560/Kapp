@@ -365,3 +365,22 @@ test("grammar: session IDs deduplicate attempts and latest completion retains it
   assert.deepEqual(result.streakSessionIds, ["a", "b", "common"]);
   assert.deepEqual(mergeProgressSnapshots(merged, local).grammarProgress, merged.grammarProgress);
 });
+
+
+test("Hangul assessment history survives migration and cloud merge without changing streak", () => {
+  const ids = Array.from({ length: 12 }, (_, i) => "assessment-" + i);
+  const old = createProgress({
+    hangulProgress: { lessons: {}, masteredCharacters: {}, assessment: { attempts: 1, total: 12, bestScore: 11, passed: true } },
+  });
+  const recent = createProgress({
+    hangulProgress: { lessons: {}, masteredCharacters: {}, assessment: { attempts: 2, total: 12, bestScore: 8, passed: false, lastQuestionIds: ids } },
+  });
+  const merged = mergeProgressSnapshots(old, recent);
+  assert.equal(merged.hangulProgress.assessment.attempts, 2);
+  assert.equal(merged.hangulProgress.assessment.bestScore, 11);
+  assert.equal(merged.hangulProgress.assessment.passed, true);
+  assert.deepEqual(merged.hangulProgress.assessment.lastQuestionIds, ids);
+  assert.deepEqual(mergeProgressSnapshots(recent, old).hangulProgress.assessment.lastQuestionIds, ids);
+  assert.deepEqual(migrateProgressSnapshot(1, merged).pedagogicalProgress.hangulProgress.assessment.lastQuestionIds, ids);
+  assert.equal(merged.streak, old.streak);
+});

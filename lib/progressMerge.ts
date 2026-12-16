@@ -146,6 +146,13 @@ function mergeHangulProgress(
             passed: Boolean(
               remoteAssessment?.passed || localAssessment?.passed,
             ),
+            ...(() => {
+              const newer = (localAssessment?.attempts ?? 0) >= (remoteAssessment?.attempts ?? 0)
+                ? localAssessment : remoteAssessment;
+              const older = newer === localAssessment ? remoteAssessment : localAssessment;
+              const ids = newer?.lastQuestionIds ?? older?.lastQuestionIds;
+              return ids === undefined ? {} : { lastQuestionIds: [...ids] };
+            })(),
           }
         : undefined,
   };

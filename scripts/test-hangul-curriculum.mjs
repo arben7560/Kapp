@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { HANGUL_ASSESSMENT_QUESTIONS } from "../data/hangul/assessment.ts";
+import { HANGUL_ASSESSMENT_QUESTIONS, HANGUL_ASSESSMENT_SIZE, HANGUL_ASSESSMENT_SLOTS, selectHangulAssessmentQuestions } from "../data/hangul/assessment.ts";
 import {
   ALL_HANGUL_CONSONANTS,
   ALL_HANGUL_VOWELS,
@@ -349,7 +349,8 @@ test("every declared Hangul route resolves to an Expo Router screen", () => {
 });
 
 test("the final assessment is substantial and does not expose romanization", () => {
-  assert.equal(HANGUL_ASSESSMENT_QUESTIONS.length, 12);
+  assert.equal(HANGUL_ASSESSMENT_QUESTIONS.length, 36);
+  assert.equal(HANGUL_ASSESSMENT_SIZE, 12);
   const source = JSON.stringify(HANGUL_ASSESSMENT_QUESTIONS);
   assert.doesNotMatch(source, /romanization/i);
   assert.ok(HANGUL_ASSESSMENT_QUESTIONS.some((question) => question.type === "audio-to-character"));
@@ -477,7 +478,8 @@ test("Hangul FR/JA copy covers every module, scene, card, quiz and assessment fi
     assert.ok(translated?.prompt && translated?.explanation);
   }
   assert.equal(HANGUL_MODULES.length, 5);
-  assert.equal(HANGUL_ASSESSMENT_QUESTIONS.length, 12);
+  assert.equal(HANGUL_ASSESSMENT_QUESTIONS.length, 36);
+  assert.equal(HANGUL_ASSESSMENT_SIZE, 12);
   assert.ok(itemCount > 100, "all canonical content has entries");
   assert.ok(exerciseCount > 100, "all canonical quiz questions have entries");
 });
@@ -567,14 +569,47 @@ test("recognition exercises compare newly taught consonants with close known sou
 });
 
 test("the final assessment balances listening, spelling, assembly and phonological rules", () => {
-  const questions = HANGUL_ASSESSMENT_QUESTIONS;
-  assert.equal(questions.filter(question => question.type === "assemble").length, 1);
-  assert.equal(questions.filter(question => question.audio).length, 7);
-  assert.equal(questions.filter(question => question.type === "batchim").length, 2);
-  assert.equal(questions.filter(question => question.type === "read" && question.display).length, 2);
-  for (const question of questions.filter(question => question.audio)) {
-    assert.equal(question.display, undefined, question.id);
+  const seen = new Set();
+  for (let seed = 1; seed <= 120; seed++) {
+    let state = Math.imul(seed, 2654435761) >>> 0;
+    const random = () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+    const questions = selectHangulAssessmentQuestions([], random);
+    assert.equal(questions.length, 12);
+    assert.equal(new Set(questions.map(q => q.id)).size, 12);
+    assert.equal(questions.filter(q => q.type === "assemble").length, 1);
+    assert.equal(questions.filter(q => q.audio).length, 7);
+    assert.equal(questions.filter(q => q.type === "audio-to-character").length, 2);
+    assert.equal(questions.filter(q => q.type === "contrast").length, 2);
+    assert.equal(questions.filter(q => q.type === "layout").length, 1);
+    assert.equal(questions.filter(q => q.type === "batchim").length, 2);
+    assert.equal(questions.filter(q => q.type === "read" && q.display).length, 2);
+    assert.equal(questions.filter(q => q.type === "read" && q.audio).length, 2);
+    for (const slot of HANGUL_ASSESSMENT_SLOTS) {
+      assert.equal(questions.filter(q => slot.includes(q.id)).length, 1);
+    }
+    for (const question of questions) {
+      seen.add(question.id);
+      if (question.audio) assert.equal(question.display, undefined, question.id);
+    }
+    const next = selectHangulAssessmentQuestions(questions.map(q => q.id), random);
+    assert.ok(next.every(q => !questions.some(previous => previous.id === q.id)));
   }
+  assert.equal(seen.size, 36);
+  assert.equal(new Set(HANGUL_ASSESSMENT_SLOTS.flat()).size, 36);
+  assert.deepEqual([...HANGUL_ASSESSMENT_SLOTS.flat()].sort(), HANGUL_ASSESSMENT_QUESTIONS.map(q => q.id).sort());
+});
+
+test("final assessment completion keeps the existing streak and bridge contract", () => {
+  const source = readFileSync(new URL("../app/(tabs)/hangul/assessment.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /HANGUL_ASSESSMENT_QUESTIONS\.length/u);
+  assert.match(source, /if \(completionReportedRef\.current\) return;/u);
+  assert.equal((source.match(/trackHangulExerciseCompleted\("hangul_assessment"\)/gu) ?? []).length, 1);
+  assert.match(source, /passed \? complete\("hangul_assessment"\) : Promise\.resolve\(false\)/u);
+  assert.match(source, /lastQuestionIds: questions\.map/u);
+  assert.match(source, /saved\?\.lastQuestionIds/u);
 });
 
 test("a saved quiz with a revised answer or choice bank restarts the affected scene", () => {

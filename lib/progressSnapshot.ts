@@ -284,7 +284,11 @@ function isHangulDetailedProgress(
       isNonNegativeInteger(assessment.attempts) &&
       isFiniteNonNegativeNumber(assessment.bestScore) &&
       isNonNegativeInteger(assessment.total) &&
-      typeof assessment.passed === "boolean");
+      typeof assessment.passed === "boolean" &&
+      (assessment.lastQuestionIds === undefined ||
+        (isStringArray(assessment.lastQuestionIds) &&
+          assessment.lastQuestionIds.length === assessment.total &&
+          new Set(assessment.lastQuestionIds).size === assessment.lastQuestionIds.length)));
 }
 
 function requireProgressV1Root(data: unknown): Record<string, unknown> {

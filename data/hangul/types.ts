@@ -100,6 +100,8 @@ export type HangulLessonProgress = {
 };
 
 export type HangulAssessmentProgress = {
+  /** IDs of the last completed assessment; optional for legacy progress. */
+  lastQuestionIds?: string[];
   attempts: number;
   bestScore: number;
   total: number;
