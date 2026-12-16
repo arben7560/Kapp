@@ -65,6 +65,14 @@ function translateOptionLabel(label: string): string {
   return translation;
 }
 
+// Preserve the romanization as an optional guide, without French-only sound approximations.
+function japaneseRomanization(value: string): string {
+  if (value === "u = ou") return "u";
+  if (value === "yu = you") return "yu";
+  if (value === "muet") return "無音";
+  return value;
+}
+
 function generatedRecognitionQuestion(
   question: HangulQuestion,
   cardCopy: readonly [string, string],
@@ -114,6 +122,7 @@ function buildJapaneseHangulCopy(): LocalizedModule {
         if (!text) throw new Error(`Missing Japanese Hangul card ${module.id}/${scene.id}/${card.id}`);
         localized[hangulCopyId("card", module.id, scene.id, card.id)] = {
           label: text[0], explanation: text[1],
+          ...(card.romanization ? { romanization: japaneseRomanization(card.romanization) } : {}),
         };
       }
       for (const question of scene.questions) {

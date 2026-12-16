@@ -675,3 +675,46 @@ test("six revised Hangul questions require listening or applying a rule", () => 
     assert.ok(!question.display && !question.prompt.includes(question.answer), id);
   }
 });
+
+
+test("Japanese pronunciation guidance targets native-language interference", () => {
+  const ja = japaneseHangulContent;
+  const card = (module, scene, id) => ja[hangulCopyId("card", module, scene, id)];
+  const question = (module, scene, id) => ja[hangulCopyId("question", module, scene, id)];
+  const scene = (module, id) => ja[hangulCopyId("scene", module, id)];
+  assert.equal(card("hangul_vowels_basic", "core-vowels", "u").romanization, "u");
+  assert.equal(card("hangul_vowels_basic", "y-vowels", "yu").romanization, "yu");
+  assert.equal(card("hangul_vowels_basic", "blocks", "guardian").romanization, "無音");
+  assert.equal(buildHangulFrenchCopy()[hangulCopyId("card", "hangul_vowels_basic", "core-vowels", "u")].romanization, "u = ou");
+  assert.match(scene("hangul_vowels_basic", "core-vowels").instruction, /어・오、오・우、우・으/u);
+  assert.match(card("hangul_vowels_basic", "y-vowels", "yeo").explanation, /여 と 요/u);
+  assert.match(scene("hangul_consonants_basic", "aspirated").description, /母音の高さ/u);
+  assert.match(scene("hangul_consonants_tense", "tense-letters").instruction, /「っ」/u);
+  assert.match(scene("hangul_batchim", "cvc-structure").instruction, /간・감・강/u);
+  assert.match(card("hangul_batchim", "cvc-structure", "l").explanation, /舌の横/u);
+  assert.match(question("hangul_batchim", "cvc-structure", "cvc-layout").explanation, /강 の終声は ㅇ/u);
+  assert.match(card("hangul_vowels_compound", "w-vowels", "ui").explanation, /一音節/u);
+});
+
+test("shared phonetic exercises reinforce Japanese high-risk contrasts without new audio", () => {
+  const byId = new Map(HANGUL_MODULES.flatMap(m => m.scenes.flatMap(s => s.questions)).map(q => [q.id, q]));
+  assert.ok(byId.get("read-yeou").options.some(o => o.value === "요우"));
+  for (const id of ["cvc-layout", "cvc-ng", "br-gang"]) {
+    assert.deepEqual(byId.get(id).options.map(o => o.value).sort(), ["ㄴ", "ㅁ", "ㅇ"].sort());
+  }
+  assert.equal(byId.get("br-gang").audio, "감");
+  assert.equal(byId.get("br-gang").answer, "ㅁ");
+  assert.ok(!byId.get("br-bam").prompt.includes("밤"));
+  assert.ok(byId.get("br-bam").options.some(o => o.value === "방"));
+  const assessment = new Map(HANGUL_ASSESSMENT_QUESTIONS.map(q => [q.id, q]));
+  for (const id of ["assessment-audio-yeo", "assessment-audio-yo"]) {
+    assert.ok(assessment.get(id).options.some(o => o.value === "ㅕ"));
+    assert.ok(assessment.get(id).options.some(o => o.value === "ㅛ"));
+  }
+  assert.equal(assessment.get("assessment-audio-eo").answer, "ㅓ");
+  assert.equal(assessment.get("assessment-audio-ba").answer, "ㅂ");
+  assert.equal(assessment.get("assessment-audio-da").answer, "ㄷ");
+  for (const id of ["assessment-final-gan", "assessment-final-gam"]) {
+    assert.deepEqual(assessment.get(id).options.map(o => o.value).sort(), ["ㄴ", "ㅁ", "ㅇ"].sort());
+  }
+});

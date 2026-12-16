@@ -31,6 +31,7 @@ export function buildHangulFrenchCopy(): LocalizedModule {
       for (const card of scene.cards) {
         items[hangulCopyId("card", module.id, scene.id, card.id)] = {
           label: card.label, explanation: card.explanation,
+          ...(card.romanization ? { romanization: card.romanization } : {}),
         };
       }
       for (const question of scene.questions) {

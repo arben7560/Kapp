@@ -388,11 +388,11 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:cvc-structure:cvc-gan":
     "Construis 가, puis ajoute ㄴ en bas. Ce ㄴ devient la finale du même bloc et forme 간.",
   "hangul_batchim:cvc-structure:cvc-layout":
-    "Le batchim se place toujours en bas du bloc, sous la consonne initiale et la voyelle.",
+    "Dans 강, tu entends la nasale finale ㅇ : le dos de la langue touche le palais, contrairement à ㄴ et ㅁ.",
   "hangul_batchim:cvc-structure:cvc-t":
     "Dans 갇, ㄷ se prononce comme un t final coupé.",
   "hangul_batchim:cvc-structure:cvc-ng":
-    "Dans l’audio 간, tu entends le son n final, représenté par ㄴ.",
+    "Dans 간, tu entends ㄴ, une nasale formée avec la pointe de la langue. Pour ㅁ, ferme les lèvres ; pour ㅇ, utilise le dos de la langue.",
   "hangul_batchim:cvc-structure:cvc-p":
     "Dans l’audio 갑, tu entends le son p final, représenté par ㅂ, sans ajouter une nouvelle voyelle.",
   "hangul_batchim:cvc-structure:cvc-l":
@@ -416,7 +416,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:batchim-reading:br-mul":
     "Le mot entendu est 물, qui se termine par ㄹ. Concentre-toi sur sa fermeture finale.",
   "hangul_batchim:batchim-reading:br-bam":
-    "밤 se ferme sur m avec ㅁ, alors que 밥 se ferme sur p avec ㅂ. C’est la finale qui permet de les distinguer ici.",
+    "밤 se termine par ㅁ, une nasale lèvres fermées. 밥 s’arrête sur ㅂ ; 반 et 방 utilisent d’autres positions de la langue.",
   "hangul_batchim:batchim-reading:br-jip":
     "Dans l’audio 집, tu entends le son p final, représenté par ㅂ.",
   "hangul_batchim:batchim-reading:br-ot":
@@ -424,7 +424,7 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_batchim:batchim-reading:br-mun":
     "문 se termine par ㄴ, donc par un son n. Le batchim est le dernier élément du bloc 문.",
   "hangul_batchim:batchim-reading:br-gang":
-    "Dans l’audio 강, tu entends le son ng final, représenté par ㅇ.",
+    "Dans 감, tu entends ㅁ : les lèvres restent fermées et l’air passe par le nez. Compare avec ㄴ et ㅇ.",
   "hangul_batchim:liaison:link-rule":
     "Dans 밥이, ㅇ est muet au début de 이 : le ㅂ final se rattache à la voyelle, ce qui donne 바비. Dans 밥도 et 밥만, la syllabe suivante commence par une consonne prononcée.",
   "hangul_batchim:liaison:link-jibe":

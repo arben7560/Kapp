@@ -1018,7 +1018,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                               align={isLandscape ? "center" : undefined}
                               style={styles.romanization}
                             >
-                              {item.romanization}
+                              {cc(item, "romanization", item.romanization)}
                             </AppText>
                           ) : null}
                         </View>
