@@ -22,6 +22,18 @@ const japaneseModules: Record<string, JapaneseHangulModule> = {
 };
 
 const translatedChoiceLabels: Record<string, string> = {
+  "Ils peuvent avoir le même son": "同じ音になることがある",
+  "ㅐ est toujours plus ouvert que ㅔ": "ㅐ は必ず ㅔ より口を開いて発音する",
+  "ㅔ ajoute un son y": "ㅔ には y の響きが加わる",
+  "Connaître l’orthographe du mot": "単語のつづりを覚える",
+  "Se fier à la longueur du son": "音の長さを手がかりにする",
+  "Se fier à la consonne précédente": "直前の子音を手がかりにする",
+  "Comme particule de possession": "所有を表す助詞として使う場合",
+  "Au début d’un mot comme 의사": "의사 のような語頭の場合",
+  "Après une consonne comme 희": "희 のように子音の後に来る場合",
+  "Le mot appris et son orthographe": "学んだ単語とそのつづり",
+  "La durée de la voyelle": "母音の長さ",
+  "La position du bloc dans le mot": "単語の中での音節の位置",
   "À gauche": "左側",
   "Au-dessus": "上側",
   "En dessous": "下側",

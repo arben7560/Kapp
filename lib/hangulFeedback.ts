@@ -13,9 +13,9 @@ export function getHangulTeacherFeedback(
       case "assemble":
         return "Le bloc est correctement construit.";
       case "layout":
-        return "Tu as bien placé les éléments du bloc.";
+        return "Tu as bien appliqué la règle.";
       case "read":
-        return "La lecture est correcte.";
+        return "Tu as trouvé la bonne forme.";
       case "batchim":
         return "Tu as bien identifié la finale.";
       case "contrast":
@@ -31,9 +31,9 @@ export function getHangulTeacherFeedback(
     case "assemble":
       return "Reconstruis le bloc dans l’ordre : consonne, voyelle, puis finale.";
     case "layout":
-      return "Regarde d’abord la direction de la voyelle.";
+      return "Relis la règle et compare les propositions.";
     case "read":
-      return "Relis le mot bloc par bloc.";
+      return "Compare la lecture et l’écriture bloc par bloc.";
     case "batchim":
       return "Isole la consonne finale avant de relire la syllabe.";
     case "contrast":

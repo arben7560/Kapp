@@ -148,12 +148,12 @@
       "incorrect": "Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un."
     },
     "layout": {
-      "correct": "Tu as bien placé les éléments du bloc.",
-      "incorrect": "Regarde d’abord la direction de la voyelle."
+      "correct": "Tu as bien appliqué la règle.",
+      "incorrect": "Relis la règle et compare les propositions."
     },
     "read": {
-      "correct": "La lecture est correcte.",
-      "incorrect": "Relis le mot bloc par bloc."
+      "correct": "Tu as trouvé la bonne forme.",
+      "incorrect": "Compare la lecture et l’écriture bloc par bloc."
     },
     "batchim": {
       "correct": "Tu as bien identifié la finale.",

@@ -224,6 +224,26 @@ export function restoreHangulQuizSession(
       questionBank.map((question) => [question.id, question] as const),
     );
 
+    const hasChangedQuestion = session.questions.some((saved) => {
+      const current = questionBankById.get(saved.id);
+      if (!current) return true;
+      return saved.answer !== current.answer ||
+        saved.type !== current.type ||
+        saved.prompt !== current.prompt ||
+        saved.display !== current.display ||
+        saved.audio !== current.audio ||
+        saved.options.length !== current.options.length ||
+        saved.options.some((option) => !current.options.some(
+          (entry) => entry.value === option.value && entry.audio === option.audio,
+        ));
+    });
+    if (hasChangedQuestion) {
+      return createHangulQuizSession(
+        session.sceneId,
+        shuffleHangulQuestions(questionBank, { shuffleQuestions: true }),
+      );
+    }
+
     const restoredQuestions = session.questions
       .map((question) => restoreQuestionFromBank(question, questionBankById))
       .filter((question): question is HangulQuestion => question !== null);

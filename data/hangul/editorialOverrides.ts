@@ -353,35 +353,35 @@ const QUESTION_EXPLANATIONS: Record<string, string> = {
   "hangul_vowels_compound:e-vowels:e-e-shape":
     "ㅔ reprend la forme de ㅓ avec ㅣ. La forme écrite est importante, car ㅐ et ㅔ sont souvent très proches à l’oral.",
   "hangul_vowels_compound:e-vowels:e-yae-shape":
-    "ㅒ correspond à ㅑ + ㅣ. Tu peux aussi le voir comme la version en y de ㅐ.",
+    "얘 commence par un son y suivi d’un son proche de é. ㅐ n’a pas cette attaque en y.",
   "hangul_vowels_compound:e-vowels:e-ye-shape":
-    "ㅖ correspond à ㅕ + ㅣ. Visuellement, c’est la version en y de ㅔ.",
+    "예 contient un son y suivi d’un son proche de é. Ne le confonds pas avec 에 ou 여.",
   "hangul_vowels_compound:w-vowels:w-wa-shape":
-    "ㅘ combine ㅗ et ㅏ.",
+    "와 contient ㅘ : on entend un mouvement proche de wa, différent de 워 ou 오.",
   "hangul_vowels_compound:w-vowels:w-wae-shape":
     "ㅙ réunit ㅗ et ㅐ. Garde surtout cette construction écrite en tête lorsque plusieurs sons te paraissent proches.",
   "hangul_vowels_compound:w-vowels:w-wo-shape":
-    "ㅝ combine ㅜ et ㅓ.",
+    "워 contient ㅝ : le son commence par un mouvement proche de w avant ㅓ.",
   "hangul_vowels_compound:w-vowels:w-we-shape":
     "ㅞ réunit ㅜ et ㅔ. Ici encore, l’orthographe est le repère le plus sûr.",
   "hangul_vowels_compound:w-vowels:w-wi-shape":
-    "ㅟ réunit ㅜ et ㅣ. Observe cette construction avant de t’appuyer sur le son.",
+    "위 contient ㅟ, généralement proche de wi. Compare avec 의, 우 et 이.",
   "hangul_vowels_compound:w-vowels:w-ui-rule":
-    "ㅢ change de prononciation selon sa position et son rôle.",
+    "La particule de possession 의 peut se prononcer 에. En début de mot, 의 se lit autrement ; après une consonne, ㅢ se prononce ㅣ.",
   "hangul_vowels_compound:compound-reading:cr-sagwa":
     "사과 contient ㅘ dans le bloc 과. Décompose le mot en 사 + 과 pour retrouver la voyelle composée.",
   "hangul_vowels_compound:compound-reading:cr-uisa":
-    "Tu as entendu 의사, qui se décompose en 의 + 사. 이사 commence par 이, avec ㅣ au lieu de ㅢ ; 의자 finit par 자, avec ㅈ au lieu de ㅅ. Écoute les deux syllabes avant de choisir.",
+    "Tu as entendu 의사, qui se décompose en 의 + 사. 우사 commence par 우, avec ㅜ au lieu de ㅢ ; 의자 finit par 자, avec ㅈ au lieu de ㅅ. Écoute les deux syllabes avant de choisir.",
   "hangul_vowels_compound:compound-reading:cr-oe":
-    "외 s’écrit avec ㅚ. Même si plusieurs voyelles peuvent sonner proches, c’est bien cette forme qui apparaît dans le bloc.",
+    "Le mot « diplomatie » s’écrit 외교. La première syllabe contient ㅚ. Les trois graphies ne peuvent pas toujours être distinguées à l’oreille.",
   "hangul_vowels_compound:compound-reading:cr-gwa":
-    "ㄱ + ㅘ forment 과. La voyelle composée reste un seul élément à l’intérieur du bloc.",
+    "ㅗ et ㅏ se réunissent en ㅘ. Avec ㄱ, on obtient 과.",
   "hangul_vowels_compound:compound-reading:cr-segye":
-    "세 + 계 s’enchaînent pour former 세계. Le deuxième bloc contient bien ㅖ.",
+    "« Monde » s’écrit 세계. Le deuxième bloc contient ㅖ. Les sons proches ne suffisent pas à déterminer l’orthographe.",
   "hangul_vowels_compound:compound-reading:cr-wae":
-    "왜 s’écrit avec ㅙ. C’est précisément l’orthographe qu’il faut reconnaître ici, plutôt que de se fier uniquement au son.",
+    "« Pourquoi » s’écrit 왜 avec ㅙ. Les trois graphies peuvent se prononcer de façon très proche.",
   "hangul_vowels_compound:compound-reading:cr-ui":
-    "ㅢ ne se prononce pas toujours de la même façon. Sa prononciation dépend du contexte.",
+    "Lorsque ㅢ suit une consonne dans le même bloc, il se prononce ㅣ : 희 se lit 히.",
 
   "hangul_batchim:cvc-structure:cvc-gak":
     "Construis d’abord 가, puis place le dernier ㄱ sous le bloc : il devient le batchim et tu obtiens 각.",

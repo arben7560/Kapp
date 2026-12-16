@@ -518,3 +518,72 @@ test("all seven Hangul screens use localized UI without modifying grading and au
   assert.match(lesson, /restoreHangulQuizSession/u);
   assert.match(lesson, /playAudio\(currentQuestion\.audio!/u);
 });
+
+
+test("Hangul questions have distinct choices and exactly one correct answer", () => {
+  const questions = [
+    ...HANGUL_MODULES.flatMap(module => module.scenes.flatMap(scene => scene.questions)),
+    ...HANGUL_ASSESSMENT_QUESTIONS,
+  ];
+  for (const question of questions) {
+    const values = question.options.map(option => option.value);
+    assert.equal(new Set(values).size, values.length, question.id);
+    assert.equal(values.filter(value => value === question.answer).length, 1, question.id);
+  }
+});
+
+test("compound vowels use auditory contrasts without forcing merged vowel distinctions", () => {
+  const module = HANGUL_MODULES.find(item => item.id === "hangul_vowels_compound");
+  const questions = module.scenes.flatMap(scene => scene.questions);
+  assert.equal(questions.length, 21);
+  const mergedGroups = [["ㅐ", "ㅔ"], ["ㅒ", "ㅖ"], ["ㅙ", "ㅚ", "ㅞ"]];
+  const listening = questions.filter(question => question.type === "audio-to-character");
+  assert.ok(listening.length >= 5);
+  for (const question of listening) {
+    assert.ok(question.audio && !question.display, question.id);
+    for (const group of mergedGroups) {
+      if (group.includes(question.answer)) {
+        assert.equal(question.options.filter(option => group.includes(option.value)).length, 1, question.id);
+      }
+    }
+  }
+  for (const id of ["cr-oe", "cr-segye", "cr-wae"]) {
+    const question = questions.find(item => item.id === id);
+    assert.ok(!question.audio && !question.display && !question.prompt.includes(question.answer), id);
+  }
+});
+
+test("recognition exercises compare newly taught consonants with close known sounds", () => {
+  for (const [moduleId, sceneId, questionId, expected] of [
+    ["hangul_vowels_basic", "y-vowels", "y-vowels-yeo-audio", ["ㅕ", "ㅓ"]],
+    ["hangul_consonants_basic", "aspirated", "aspirated-k-audio", ["ㅋ", "ㄱ"]],
+    ["hangul_consonants_tense", "tense-letters", "tense-letters-kk-audio", ["ㄲ", "ㄱ", "ㅋ"]],
+  ]) {
+    const question = HANGUL_MODULES.find(module => module.id === moduleId)
+      .scenes.find(scene => scene.id === sceneId).questions.find(item => item.id === questionId);
+    assert.ok(question, questionId);
+    for (const value of expected) assert.ok(question.options.some(option => option.value === value), questionId);
+  }
+});
+
+test("the final assessment balances listening, spelling, assembly and phonological rules", () => {
+  const questions = HANGUL_ASSESSMENT_QUESTIONS;
+  assert.equal(questions.filter(question => question.type === "assemble").length, 1);
+  assert.equal(questions.filter(question => question.audio).length, 7);
+  assert.equal(questions.filter(question => question.type === "batchim").length, 2);
+  assert.equal(questions.filter(question => question.type === "read" && question.display).length, 2);
+  for (const question of questions.filter(question => question.audio)) {
+    assert.equal(question.display, undefined, question.id);
+  }
+});
+
+test("a saved quiz with a revised answer or choice bank restarts the affected scene", () => {
+  const old = QUIZ_TEST_QUESTIONS[0];
+  const saved = answerHangulQuizQuestion(createHangulQuizSession("scene", [old]), old.answer);
+  const revised = { ...old, options: [old.options[0], { value: "new-wrong", label: "New" }] };
+  const restored = restoreHangulQuizSession(saved, [revised]);
+  assert.equal(restored.score, 0);
+  assert.equal(restored.answered, null);
+  assert.equal(restored.round, 1);
+  assert.ok(restored.questions[0].options.some(option => option.value === "new-wrong"));
+});
