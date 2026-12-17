@@ -691,7 +691,7 @@ test("Japanese pronunciation guidance targets native-language interference", () 
   assert.match(card("hangul_vowels_basic", "y-vowels", "yeo").explanation, /여 と 요/u);
   assert.match(scene("hangul_consonants_basic", "aspirated").description, /母音の高さ/u);
   assert.match(scene("hangul_consonants_tense", "tense-letters").instruction, /「っ」/u);
-  assert.match(scene("hangul_batchim", "cvc-structure").instruction, /간・감・강/u);
+  assert.match(scene("hangul_batchim", "cvc-structure").instruction, /간 は舌先、감 は唇、강 は舌の奥/u);
   assert.match(card("hangul_batchim", "cvc-structure", "l").explanation, /舌の横/u);
   assert.match(question("hangul_batchim", "cvc-structure", "cvc-layout").explanation, /강 の終声は ㅇ/u);
   assert.match(card("hangul_vowels_compound", "w-vowels", "ui").explanation, /一音節/u);

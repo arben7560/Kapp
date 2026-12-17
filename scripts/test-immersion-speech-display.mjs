@@ -41,7 +41,7 @@ test("New or unmatched French voice feedback gets a neutral Japanese-only displa
   for (const module of modules) {
     assert.equal(resolveImmersionText(module, novel, "ja"), novel);
     const safe = display(module, novel);
-    assert.match(safe, /今の返答の表現/u);
+    assert.equal(safe, "今の返答をもう一度確認してみましょう。");
     assert.doesNotMatch(safe, /J’ai|compr[ei]|mais|Réessaie|convient|inédit/u);
     assert.equal(display(module, novel, "feedback", "fr"), novel);
   }
@@ -51,7 +51,7 @@ test("Mixed Japanese and residual French is never shown as an incomplete transla
   const source = "Ta réponse est ambiguë. Essaie de répondre simplement.";
   const partiallyTranslated = "答えを確認しましょう。 Ici, tu dois répondre à la question.";
   const result = resolveImmersionSpeechDisplay(source, partiallyTranslated, "ja", "feedback");
-  assert.match(result, /今の返答の表現/u);
+  assert.equal(result, "今の返答をもう一度確認してみましょう。");
   assert.doesNotMatch(result, /Ici|tu|répondre|question/u);
   // Japanese text already authored on the native side is not treated as French.
   assert.equal(

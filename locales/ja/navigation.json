@@ -87,7 +87,7 @@
       "PROGRESSION": "進捗",
       "Commencer": "はじめる",
       "REPRENDRE%20L'IMMERSION": "実践会話を再開",
-      "Reprendre%20%7B%7Bkind%7D%7D%20%7B%7Btitle%7D%7D%2E%20%7B%7Bnarrative%7D%7D": "{{kind}}「{{title}}」を再開。{{narrative}}",
+      "Reprendre%20%7B%7Bkind%7D%7D%20%7B%7Btitle%7D%7D%2E%20%7B%7Bnarrative%7D%7D": "{{kind}}「{{title}}」。{{narrative}}",
       "la%20mission": "ミッション",
       "le%20parcours": "学習コース",
       "Ouvre%20le%20parcours%20actif": "現在の学習コースを開きます"
@@ -118,7 +118,7 @@
       "Immersions%20guid%C3%A9es": "ガイド付き実践会話",
       "Activit%C3%A9s%20suivies": "進捗を記録する学習",
       "D%C3%A9tail%20des%20immersions": "実践会話の内訳",
-      "Les%20activit%C3%A9s%20sans%20compteur%20de%20r%C3%A9ussite%20ne%20sont%20pas%20incluses%20dans%20ce%20pourcentage%2E": "達成数を記録しない学習は、この進捗率には含まれません。",
+      "Les%20activit%C3%A9s%20sans%20compteur%20de%20r%C3%A9ussite%20ne%20sont%20pas%20incluses%20dans%20ce%20pourcentage%2E": "進捗率は、ハングル・文法・リスニング・ガイド付き実践会話の達成状況から計算します。",
       "S%C3%A9rie%20quotidienne": "連続学習",
       "Voir%20les%20situations": "場面一覧を見る",
       "Retour": "戻る",

@@ -291,7 +291,7 @@ const STAGE_COPY = {
   },
   "make-suggestion": {
     "title": "「〜しましょうか」と提案する",
-    "goal": "相手に一緒の行動や自分の申し出を提案する",
+    "goal": "相手を誘ったり、自分から何かを申し出たりする",
     "examples": [
       "一緒に行きましょうか？"
     ]
@@ -402,7 +402,7 @@ const SHARED_COPY: Record<string, string> = {
   "AVANT DE COMMENCER": "始める前に",
   "Comprends la logique, puis entraîne-toi": "しくみを理解してから練習しよう",
   "Relis les repères de cette leçon": "このレッスンのポイントを確認しよう",
-  "L’explication s’ouvre dans une mini-leçon dédiée. Tu pourras la consulter à nouveau pendant les exercices sans perdre ta progression.": "解説はミニレッスンで確認できます。練習の途中でも、進み具合を失わずに見直せます。",
+  "L’explication s’ouvre dans une mini-leçon dédiée. Tu pourras la consulter à nouveau pendant les exercices sans perdre ta progression.": "解説はミニレッスンで確認できます。練習の途中で見直しても、続きから再開できます。",
   "COMMENCER LES EXERCICES": "練習を始める",
   "Revoir l’explication": "解説を見直す",
   "Revoir l’explication avant de commencer": "始める前に解説を見直す",
@@ -780,7 +780,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "mark-contrast": {
     "Relier deux idées qui s’opposent.": "二つの事実を対比させて話す。",
-    "Ajoute 지만 au radical du verbe ou de l’adjectif pour opposer deux informations, puis conjugue la proposition finale. La première information reste vraie malgré la seconde, sans annuler aucune des deux : 작지만 편해요.": "動詞・形容詞の語幹に 지만 を直接付け、後ろの述語を文末に合わせて活用します。作った対比は双方とも成立します。작지만 편해요 は「小さいけれど快適です」。",
+    "Ajoute 지만 au radical du verbe ou de l’adjectif pour opposer deux informations, puis conjugue la proposition finale. La première information reste vraie malgré la seconde, sans annuler aucune des deux : 작지만 편해요.": "動詞・形容詞の語幹に 지만 を直接付け、後ろの述語を文末に合わせて活用します。前半と後半の内容は、どちらも成り立っています。작지만 편해요 は「小さいけれど快適です」。",
     "Tu décris une chambre petite, mais confortable.": "小さいけれど快適な部屋について話します。",
     "Cette chambre est petite, mais confortable.": "この部屋は小さいですが快適です。",
     "Ce plat est épicé, mais délicieux.": "この料理は辛いですが、おいしいです。",

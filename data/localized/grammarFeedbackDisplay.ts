@@ -42,7 +42,7 @@ export function getJapaneseGrammarFeedback(
       const chosen = `「${words.join(" ")}.」`;
       const [time, quantity, verb] = expected;
       if (words.indexOf(verb) !== words.length - 1) {
-        return `${chosen} は「あります」の ${verb} が文末にありません。場所や時点 ${time} と数量 ${quantity} の後に置きましょう。`;
+        return `${chosen} では、${verb}（あります）の位置に注目しましょう。時を表す ${time} と数量を表す ${quantity} の後、文の最後に置きます。`;
       }
       if (words.indexOf(quantity) !== 1) {
         return `${chosen} では、限定する数量 ${quantity} の位置に注目しましょう。「今」${time} の後、述語 ${verb} の前に置きます。`;

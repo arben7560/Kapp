@@ -121,7 +121,7 @@ const VOCABULARY_COPY_BY_MODULE = {
     "Désolé de t'avoir fait attendre.": "待たせてごめんね。",
     "Vraiment, ça va. Allons-y ensemble maintenant.": "本当に大丈夫です。さあ、一緒に行きましょう。",
     "Je suis désolé": "申し訳ありません",
-    "Forme polie et standard d'excuse.": "標準的な丁寧な謝罪表現です。日本語の「申し訳ありません」に近い場面で使います。",
+    "Forme polie et standard d'excuse.": "改まった場面で使う丁寧なおわびの言葉で、日本語の「申し訳ありません」に近い表現です。",
     "Je suis vraiment désolé": "本当に申し訳ありません",
     "Plus intense, pour une vraie faute.": "「정말」を加えると謝罪の気持ちが強まります。日本語の「本当に申し訳ありません」に相当します。",
     "Désolé d'être en retard": "遅れてすみません",

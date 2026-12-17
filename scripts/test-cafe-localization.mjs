@@ -66,7 +66,7 @@ test("All existing Café fields in the source catalogue have Japanese display en
 
 test("Dynamic indicators are localized without touching machine-readable values", () => {
   assert.equal(resolveImmersionText("cafe", "3 situations à pratiquer", "ja"), "3つの場面を練習");
-  assert.equal(resolveImmersionText("cafe", "2 réponses validées sans correction", "ja"), "修正なしで2件正しく回答");
+  assert.equal(resolveImmersionText("cafe", "2 réponses validées sans correction", "ja"), "訂正なしで答えられた回数：2回");
   assert.equal(resolveImmersionText("cafe", "1 difficulté résolue pendant la scène", "ja"), "このシーンで1件の課題を解決");
   assert.equal(resolveImmersionText("cafe", "Réécouter 먹고 갈게요.", "ja"), "もう一度聞く：먹고 갈게요.");
   assert.ok(immersionCopyId("cafe", "Sur place.").startsWith("cafe__"));

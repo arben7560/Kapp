@@ -137,7 +137,7 @@ test("Aéroport dynamic speech feedback stays fully Japanese and retains Korean 
     ],
     [
       "La transcription semble avoir déformé un mot (« 카기 » → « 가기 »). L’intention reste suffisamment claire, donc je ne le compte pas comme une faute certaine de ta part. Oui, cette réponse convient naturellement à cette étape.",
-      "音声認識が単語を聞き違えた可能性があります（「카기」 → 「가기」）。意図は十分に伝わっているので、発音ミスと断定しません。はい、この場面に合った自然な返答です。",
+      "言いたいことは伝わりました。音声認識の聞き違いかもしれません（「카기」 → 「가기」）。はい、この場面に合った自然な返答です。",
     ],
   ];
   for (const [source, expected] of messages) {

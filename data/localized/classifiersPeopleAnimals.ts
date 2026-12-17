@@ -32,9 +32,9 @@ export const classifierPeopleAnimalsCopy = {
     "Personne (Honorifique)": "方（敬意を込めた人数表現）",
     "À utiliser pour compter les clients, les professeurs ou les aînés.": "「분」は人を敬って数える助数詞です。日本語では接客時の「〜名様」や「〜人の方」に近い表現です。",
     "Deux personnes (poli)": "2名様",
-    "Dul devient 'Du'. Très utilisé par le personnel de service.": "「둘（2）」は「분」の前で「두」に変わります。「두 분」で敬意を込めた2人の表現です。",
+    "Dul devient 'Du'. Très utilisé par le personnel de service.": "「둘（2）」は「분」の前で「두」に変わります。「두 분」は「お二人」という丁寧な言い方です。",
     "Combien de personnes ? (poli)": "何名様ですか？",
-    "La question polie posée par les hôtes.": "「몇 분?」は人数を敬意を込めて尋ねます。日本語の接客表現「何名様ですか」に近いです。",
+    "La question polie posée par les hôtes.": "お客様に人数を尋ねるときは、「몇 분이세요?」（何名様ですか？）と言います。",
     "Une personne de plus (poli)": "もうお一方",
     "Forme honorifique adaptée aux clients ou aînés.": "「한 분 더」は相手を立てて「もう1人」と言う表現です。人数の敬語と話し方全体の丁寧さは別です。",
     "Trois personnes au total (poli)": "合計3名様",
@@ -58,7 +58,7 @@ export const classifierPeopleAnimalsCopy = {
     "Accompagner / guider": "案内する",
     "Formule honorifique de service.": "「안내해 드리다」は相手のために案内する謙譲的な言い方で、接客によく使います。",
     "Place calme": "静かな席",
-    "Demande naturelle quand on mange seul.": "1人で落ち着いて食事をしたいときの自然な希望です。"
+    "Demande naturelle quand on mange seul.": "静かな席をお願いするときに使います。"
   },
   "animals": {
     "Le Cat Café": "猫カフェ",
@@ -84,7 +84,7 @@ export const classifierPeopleAnimalsCopy = {
     "Combien d'animaux ?": "動物は何匹ですか？",
     "Question standard avec le classificateur Mari.": "「몇 마리예요?」で動物の数を尋ねます。日本語では対象に応じて「何匹・何頭・何羽」と変わります。",
     "Le Tigre": "トラ",
-    "Rencontre avec le protecteur spirituel de la Corée.": "韓国文化の象徴であるトラについて、動物の数を数えます。",
+    "Rencontre avec le protecteur spirituel de la Corée.": "韓国文化を象徴するトラが何頭いるか、韓国語で数えてみましょう。",
     "Là-bas, deux tigres (du-mari) sont en train de dormir.": "あそこではトラが2頭寝ています。",
     "Ils ont l'air vraiment vaillants. C'est le symbole de la Corée, non ?": "本当に勇ましく見えますね。韓国の象徴ですよね？",
     "Exact. Il y a aussi un bébé tigre.": "そうです。子トラも1頭います。",
@@ -116,7 +116,7 @@ export const classifierPeopleAnimalsCopy = {
     "Quatre animaux": "豚4頭",
     "Net devient Ne devant un classificateur.": "「넷（4）」は助数詞の前で「네」に変わります。豚なら日本語では「4頭」です。",
     "Ferme": "農場",
-    "Lieu naturel pour pratiquer les animaux et les quantités.": "農場は家畜の数を練習する場面として適しています。",
+    "Lieu naturel pour pratiquer les animaux et les quantités.": "「마리」を使って、農場の牛や鶏、豚を数えてみましょう。",
     "Il y en a vraiment beaucoup": "本当にたくさんいますね",
     "Réaction naturelle devant une grande quantité.": "「정말 많네요」は数の多さに驚いたときの自然な表現です。"
   }

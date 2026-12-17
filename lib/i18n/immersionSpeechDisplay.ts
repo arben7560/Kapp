@@ -25,7 +25,7 @@ const JAPANESE_RECOGNITION_FALLBACKS: Partial<
 };
 
 const JAPANESE_FEEDBACK_FALLBACK =
-  "今の返答の表現をもう一度確認してみましょう。必要ならヒントを開いて、回答例を確認できます。";
+  "今の返答をもう一度確認してみましょう。";
 
 /**
  * Reject unknown French feedback (including partially translated sentences)

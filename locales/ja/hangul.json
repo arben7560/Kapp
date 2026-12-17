@@ -52,7 +52,7 @@
     "statusActive": "学習中",
     "statusNew": "未開始",
     "discovery": "文字を覚える",
-    "discoveryHint": "音を聞いてカードを開こう",
+    "discoveryHint": "カードをタップして説明を見ましょう",
     "tapReveal": "タップして説明を見る",
     "listenCards": "{{count}}枚のカードをすべて開きましょう",
     "resumeQuiz": "問題の続きから",
@@ -76,14 +76,14 @@
     "remember": "正しくは：{{answer}}",
     "next": "次へ",
     "finish": "終了",
-    "quizSuccess": "読み取り成功",
-    "resultMasteredAfterCorrections": "間違えた音も練習し直せました。次へ進めます。",
-    "resultMastered": "正しく読めました。次へ進めます。",
+    "quizSuccess": "練習完了！",
+    "resultMasteredAfterCorrections": "間違えた問題も解き直せました。次へ進めます。",
+    "resultMastered": "一度で全問正解です。次へ進めます。",
     "resultTryAgain": "間違えた文字を見直して、もう一度挑戦しましょう。",
     "firstPassLabel": "初回の正答数（訂正前）",
     "firstPassNotMeasured": "初回の正答数は未計測",
     "bestFirstPass": "初回の最高得点：{{score}} / {{total}}",
-    "afterCorrectionScore": "復習・訂正後：{{score}} / {{total}}",
+    "afterCorrectionScore": "最終正答数：{{score}} / {{total}}",
     "autonomousMastery": "初回からよく理解できています",
     "needsConsolidation": "もう少し復習しましょう"
   },
@@ -117,7 +117,7 @@
     "firstPhrases": "はじめての文章",
     "listen": "音声を聞く",
     "nextTitle": "次の学習へ",
-    "nextDescription": "次は文法がおすすめです。語順や、今見た助詞などの短い要素が文章の中でどんな役割を持つか学べます。",
+    "nextDescription": "次は文法がおすすめです。ここに出てきた文を例に、語順や助詞の働きを確認してみましょう。",
     "goGrammar": "文法の学習へ",
     "goHome": "ホームへ戻る",
     "lockedTitle": "先に最終テストを終えよう",
@@ -149,18 +149,18 @@
   "feedback": {
     "audio-to-character": {
       "correct": "音を正しく聞き取り、文字を選べました。",
-      "incorrect": "もう一度聞いて、どの文字に対応する音か比べましょう。"
+      "incorrect": "もう一度聞いて、どの文字の音か確かめましょう。"
     },
     "character-to-sound": {
       "correct": "この文字に合う音を選べました。",
-      "incorrect": "文字の形に戻って、お手本の音を確かめましょう。"
+      "incorrect": "文字をもう一度見て、お手本の音を聞きましょう。"
     },
     "assemble": {
       "correct": "正しい組み合わせを選べました。",
       "incorrect": "初声の子音・母音・終声の順番で、もう一度組み立ててみましょう。"
     },
     "layout": {
-      "correct": "ルールを正しく使えました。",
+      "correct": "文字のルールに合う答えを選べました。",
       "incorrect": "選択肢を見比べて、正しいつづりを確認しましょう。"
     },
     "read": {
@@ -168,7 +168,7 @@
       "incorrect": "音節ごとに読み方とつづりを比べましょう。"
     },
     "batchim": {
-      "correct": "パッチムの音を正しく見分けました。",
+      "correct": "パッチムの音を正しく選べました。",
       "incorrect": "最後の音に注目して、母音を足さずに読んでみましょう。"
     },
     "contrast": {

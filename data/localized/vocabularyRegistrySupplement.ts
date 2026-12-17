@@ -13,7 +13,7 @@ const COPY = {
   },
   [vocabularyCopyId("kdrama", "À utiliser quand tu veux exprimer un sentiment sans être trop direct.")]: {
     fr: "À utiliser quand tu veux exprimer un sentiment sans être trop direct.",
-    ja: "気持ちを伝えたいけれど、あまり直接的な言い方を避けたいときに使います。",
+    ja: "相手にプレッシャーをかけずに、自分の気持ちを伝えたいときに使います。",
   },
   [vocabularyCopyId("kdrama", "Bureau • Pression • Silence")]: {
     fr: "Bureau • Pression • Silence",

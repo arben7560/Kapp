@@ -85,8 +85,8 @@ export function resolveImmersionText(module: string, source: string, locale: App
         (_match, candidate: string) => "「" + candidate.trim() + "」",
       );
       return joinJapanese(
-        "音声認識が単語を聞き違えた可能性があります（" + recoveryDetail + "）。",
-        "意図は十分に伝わっているので、発音ミスと断定しません。",
+        "言いたいことは伝わりました。",
+        "音声認識の聞き違いかもしれません（" + recoveryDetail + "）。",
         m[2] ? resolveImmersionText(module, m[2], locale, instance) : "",
       );
     }
@@ -250,7 +250,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
     }
 
     r = m1(/^Je t’ai compris malgré le mélange de langues\. Pour rester en coréen : (.+)\.$/u);
-    if (r) return "複数の言語が混ざっていますが、意図は伝わりました。韓国語だけで言うなら「" + r[1] + "」です。";
+    if (r) return "意味は伝わりました。矢印の右側が韓国語の表現です（" + r[1] + "）。";
 
     r = m1(/^Pour indiquer le moyen utilisé, « \(으\)로 » correspond ici à « avec\/par »\. Dis : « (.+?) 할게요\. »$/u);
     if (r) return "手段を表す助詞は「(으)로」です。「" + r[1] + " 할게요.」と言いましょう。";
@@ -440,7 +440,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
       "」という複数の路線を挙げていますが、この場面で江南へ向かうのは２号線です。";
 
     metroMatch = source.match(/^Tu as cité la ligne (\d+)\. Pour aller vers Gangnam dans cette scène, c’est la ligne 2 : demande où prendre « 2호선 » vers Gangnam\.$/u);
-    if (metroMatch) return metroMatch[1] + "号線と言いましたが、この場面で江南へ向かうのは２号線です。「2호선」でどちらに乗るか尋ねましょう。";
+    if (metroMatch) return metroMatch[1] + "号線と聞こえました。今回は２号線で江南へ向かいます。「강남 가는 2호선 어디서 타요?」と聞いてみましょう。";
 
     metroMatch = source.match(/^Ta demande semble bien concerner un trajet, mais tu as donné (.+?) au lieu de Gangnam\. Ici, l’erreur porte sur la destination, pas sur la structure de ta question\.$/u);
     if (metroMatch) return "移動について尋ねていることは伝わりますが、江南ではなく「" +
@@ -451,11 +451,11 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^(\d+) tentatives avec le même diagnostic$/u);
   if (m) return "同じ指摘が" + m[1] + "回ありました";
   m = source.match(/^(\d+) réponses? validées? sans correction$/u);
-  if (m) return "修正なしで" + m[1] + "件正しく回答";
+  if (m) return "訂正なしで答えられた回数：" + m[1] + "回";
   m = source.match(/^(\d+) difficultés? résolues? pendant la scène$/u);
   if (m) return "このシーンで" + m[1] + "件の課題を解決";
   m = source.match(/^(\d+) missions maîtrisées sur (\d+)$/u);
-  if (m) return m[2] + "件中" + m[1] + "件のミッションを習得";
+  if (m) return "全" + m[2] + "ミッション中、" + m[1] + "ミッションを達成";
   m = source.match(/^Retour depuis les missions (.+)$/u);
   if (m) return (exact(m[1]) ?? m[1]) + "のミッション一覧から戻る";
   m = source.match(/^Lancer la mission (.+)$/u);
@@ -463,7 +463,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^Objectif maîtrisé : (.+)$/u);
   if (m) return "目標達成：" + (exact(m[1]) ?? m[1]);
   m = source.match(/^(\d+) \/ (\d+) maîtrisées$/u);
-  if (m) return m[2] + "件中" + m[1] + "件習得";
+  if (m) return m[2] + "件中" + m[1] + "件達成";
   m = source.match(/^Confirmer (.+)$/u);
   if (m) return "「" + (exact(m[1]) ?? m[1]) + "」と確認する";
   m = source.match(/^(Réécouter|Écouter) (.+)$/u);
@@ -496,7 +496,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^Je pense avoir entendu « (.+?) », mais je ne suis pas assez sûr\. Confirme si c’est bien ça, sinon réessaie\.$/u);
   if (m) return "「" + jaTerm(m[1]) + "」と聞こえましたが、確信が持てません。合っていれば確定し、違えばもう一度話してください。";
   m = source.match(/^Le produit est clair : tu demandes (.+?)\. En revanche, ta phrase en commande plusieurs alors que ce choix de la mission correspond à une seule unité\. Ce n’est pas une faute de coréen : c’est la quantité qui ne correspond pas à cette branche\. Si tu voulais bien une seule unité, confirme ou reformule : « (.+?) »$/u);
-  if (m) return jaTerm(m[1]) + "の注文だと分かります。ただし、この選択肢では１つの注文を想定しているのに、複数の数量を伝えています。韓国語そのものの間違いではありません。１つ注文したい場合は確定するか「" + m[2] + "」と言い直しましょう。";
+  if (m) return jaTerm(m[1]) + "の注文ですね。韓国語は通じていますが、今回は１つだけ注文する練習です。１つでよければ確定するか、「" + m[2] + "」と言ってみましょう。";
   m = source.match(/^Le mot « 영수증 » est bien identifié, mais « 룰 » n’est pas la particule attendue ici\. Avec un objet, utilise « 을\/를 », ou omets simplement la particule : « (.+?) »$/u);
   if (m) return "「영수증」は正しく聞き取れましたが、ここで「룰」は使いません。目的語の助詞「을/를」を使うか、省略して「" + m[1] + "」と答えましょう。";
   m = source.match(/^La demande de répétition est comprise, mais « (.+?) » ne sert pas à compter le nombre de répétitions\. Pour dire « (.+?) fois », utilise « 번 », par exemple : « 다시 한 번 말씀해 주세요\. »$/u);

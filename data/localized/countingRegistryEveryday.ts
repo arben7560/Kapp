@@ -53,7 +53,7 @@ export const countingEverydayCopy = {
     "Aube / Petit matin": "夜明け／明け方",
     "Désigne la période entre minuit et le lever du soleil.": "「새벽」は深夜から日の出前後までの早朝の時間帯を指します。",
     "Avant 6h": "6時前",
-    "Forme utile pour parler d'une limite horaire.": "「〜시 전」で「〜時より前」という時間の期限を表せます。",
+    "Forme utile pour parler d'une limite horaire.": "「여섯 시 전」は「6時より前」という意味です。",
     "5h55": "5時55分",
     "Exemple complet avec heure native et minutes sino.": "「다섯 시（5時）」＋「오십오 분（55分）」で、固有数詞と漢数詞を組み合わせます。",
     "Arriver": "到着する",
