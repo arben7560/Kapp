@@ -887,21 +887,17 @@ export function matchAeroportSpeechIntent(
     );
   }
 
-  const floorMentions = findEffectiveFloorMentions(value);
-  if (
-    floorMentions.length > 1 ||
-    floorMentions.some(({ floor, basement }) => floor !== 1 || !basement)
-  ) {
-    const uniqueLabels = [...new Set(
-      floorMentions.map(({ floor, basement }) =>
-        `${basement ? "지하 " : ""}${floor}층`,
-      ),
-    )];
+  const uniqueLabels = [...new Set(
+    findEffectiveFloorMentions(value).map(({ floor, basement }) =>
+      `${basement ? "지하 " : ""}${floor}층`,
+    ),
+  )];
+  if (uniqueLabels.some((label) => label !== "지하 1층")) {
     return needsHelp(
       "floor-conflict",
-      floorMentions.length > 1
+      uniqueLabels.length > 1
         ? `Tu as cité plusieurs repères d’étage (${uniqueLabels.join(" et ")}). Dans cette scène, l’agent a indiqué « 지하 1층 », le sous-sol 1. Garde un seul repère après une éventuelle auto-correction.`
-        : floorMentions[0]?.floor === 1 && !floorMentions[0]?.basement
+        : uniqueLabels[0] === "1층"
           ? `Attention : « 1층 » et « 지하 1층 » ne désignent pas le même niveau. Ici, l’agent a indiqué « 지하 1층 », le sous-sol 1.`
           : `Tu as indiqué « ${uniqueLabels[0]} », alors que l’agent a donné « 지하 1층 », le sous-sol 1.`,
       choices,

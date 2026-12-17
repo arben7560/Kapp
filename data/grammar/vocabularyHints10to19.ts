@@ -95,6 +95,7 @@ export const GRAMMAR_VOCABULARY_HINTS_10_TO_19: Record<
     { korean: "빵", french: "pain" },
   ],
   "not-study-choice": [
+    { korean: "공부하다", french: "étudier" },
     { korean: "오늘", french: "aujourd’hui" },
     { korean: "한국어", french: "coréen" },
   ],

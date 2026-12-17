@@ -32,7 +32,7 @@ const ENTRAINEMENT_AUDIO = {
   toolbox1: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/여덟, 아홉, 열__5583e689e464.mp3"),
   toolbox2: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/하나 더__fc7ed2c12096.mp3"),
   toolbox3: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/다섯, 여섯, 일곱__17062cdf632d.mp3"),
-  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/셋게만 더__4406ca5eaecd.mp3"),
+  toolbox4: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/세 번만 더.mp3"),
   toolbox5: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/열 번__c9cccdd84e0f.mp3"),
   toolbox6: require("../../../assets/audio/comptage/Nombres de base/Entraînement/Expressions/마지막__c9cd045fe7ff.mp3"),
 };
@@ -196,9 +196,9 @@ const SCENES = [
         audio: ENTRAINEMENT_AUDIO.toolbox3,
       },
       {
-        word: "셋게만 더",
-        rom: "Set-ge-man deo",
-        mean: "Seulement trois de plus",
+        word: "세 번만 더",
+        rom: "Se beonman deo",
+        mean: "Encore trois fois seulement",
         context: "Très utile pour motiver ou négocier un dernier effort.",
         audio: ENTRAINEMENT_AUDIO.toolbox4,
       },

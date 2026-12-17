@@ -162,3 +162,14 @@ test("la nouvelle présentation sépare l’avance du dialogue de la réécoute 
     assert.match(readFileSync(lessonFile, "utf8"), /<CountingImmersionScreen\b/u);
   }
 });
+
+test("la carte de répétition reprend 세 번만 더 et son propre extrait du dialogue", () => {
+  const scene = getLessonScenes(join(comptageAppDirectory, "base.tsx")).find((item) => item.title === "Entraînement");
+  const card = scene.expressions[3];
+  assert.equal(card.word, "세 번만 더");
+  assert.equal(card.rom, "Se beonman deo");
+  assert.match(card.mean, /trois fois/u);
+  assert.ok(scene.dialogue[2].kr.startsWith(card.word + " "));
+  assert.equal(basename(card.audio), card.word + ".mp3");
+  assert.ok(statSync(card.audio).size > 0);
+});

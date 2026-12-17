@@ -35,7 +35,7 @@
   "lesson": {
     "gateEyebrow": "順番に学ぼう",
     "gateTitle": "前のステップを先に完了しよう",
-    "gateDescription": "まず「{{title}}」を終えましょう。この先では学習済みの文字だけを使います。",
+    "gateDescription": "まず「{{title}}」を終えましょう。このステップでは、そこで学んだ文字も使います。",
     "gateOpen": "「{{title}}」を開く",
     "disableRomanization": "ローマ字の補助をオフにする",
     "enableRomanization": "ローマ字の補助をオンにする",
@@ -54,7 +54,7 @@
     "discovery": "文字を覚える",
     "discoveryHint": "音を聞いてカードを開こう",
     "tapReveal": "タップして説明を見る",
-    "listenCards": "まず{{count}}枚のカードを聞こう",
+    "listenCards": "{{count}}枚のカードをすべて開きましょう",
     "resumeQuiz": "問題の続きから",
     "restartStage": "このステップをやり直す",
     "reviewStage": "このステップを復習",
@@ -90,9 +90,9 @@
   "assessment": {
     "eyebrow": "最終チェック",
     "title": "ローマ字なしで読もう",
-    "description": "全12問の総合テストです。ほとんどが初めて見る問題で、12問中11問正解すると合格です。",
+    "description": "全12問の総合テストです。11問以上正解すると合格です。",
     "programTitle": "出題範囲",
-    "program": "文字の識別 · 聞き取り · 音節の組み立て · 初見の単語 · パッチム · 連音",
+    "program": "文字の識別 · 聞き取り · 音節の組み立て · 単語の読みとつづり · パッチム · 連音",
     "best": "自己ベスト：{{score}}/{{total}} · 挑戦回数 {{attempts}}回",
     "completePrerequisite": "まず「{{title}}」を完了してください。",
     "start": "ローマ字なしでスタート",
@@ -100,7 +100,7 @@
     "passed": "合格！",
     "failed": "復習して再挑戦",
     "passedDescription": "ガイド付きの文章読解へ進めます。",
-    "failedDescription": "聞き分けに迷った文字を復習してから、もう一度挑戦しましょう。",
+    "failedDescription": "苦手なところを復習して、もう一度挑戦しましょう。",
     "openBridge": "ガイド付き読解へ",
     "restart": "テストをもう一度",
     "question": "{{total}}問中{{current}}問目",
@@ -156,12 +156,12 @@
       "incorrect": "文字の形に戻って、お手本の音を確かめましょう。"
     },
     "assemble": {
-      "correct": "正しい音節ブロックが作れました。",
+      "correct": "正しい組み合わせを選べました。",
       "incorrect": "初声の子音・母音・終声の順番で、もう一度組み立ててみましょう。"
     },
     "layout": {
       "correct": "ルールを正しく使えました。",
-      "incorrect": "ルールを確認して、選択肢を比べてみましょう。"
+      "incorrect": "選択肢を見比べて、正しいつづりを確認しましょう。"
     },
     "read": {
       "correct": "正しい形を選べました。",

@@ -1598,10 +1598,13 @@ function evaluateDefinition(
     definition.kind === "extra" && !includesAny(value, ["더", "추가"])
       ? `Tu demandes bien l’accompagnement. Ajoute « 더 » pour dire que tu en veux davantage : « ${definition.canonical} »`
       : null;
+  const targetClassifier = definition.coherentClassifiers[0];
   const classifierFeedback = incoherentClassifier
     ? definition.kind === "meat-order"
       ? `Ta demande est claire. Pour des portions de viande au restaurant, « 인분 » est le compteur naturel ; « ${incoherentClassifier} » ne convient pas ici.`
-      : `Ta demande est claire. Pour ce plat, « ${definition.coherentClassifiers[0] ?? "le compteur du menu"} » est plus naturel que « ${incoherentClassifier} ».`
+      : targetClassifier
+        ? `Ta demande est claire. Pour ce plat, « ${targetClassifier} » est plus naturel que « ${incoherentClassifier} ».`
+        : `Ton intention est claire. Ici, essaie de répondre sans « ${incoherentClassifier} ».`
     : missingClassifier
       ? `La quantité est comprise, mais il manque le compteur. Pour des portions au restaurant, ajoute « 인분 » : « ${definition.canonical} »`
       : null;

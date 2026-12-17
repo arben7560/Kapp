@@ -433,7 +433,7 @@ const SHARED_COPY: Record<string, string> = {
   "BILAN A1 VALIDÉ": "A1総復習クリア",
   "RÉVISION À REPRENDRE": "もう一度復習しましょう",
   "REFAIRE UN BILAN VARIÉ": "別の問題でもう一度挑戦",
-  "Tu as validé un échantillon de {{count}} questions de grammaire A1. Une nouvelle tentative proposera d’autres notions : ce bilan ne remplace pas un test de compréhension orale.": "A1文法の{{count}}問に合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。",
+  "Tu as validé un échantillon de {{count}} questions de grammaire A1. Une nouvelle tentative proposera d’autres notions : ce bilan ne remplace pas un test de compréhension orale.": "全{{count}}問のA1文法テストに合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。",
   // Ces libellés restent en français dans les données et les filtres de score.
   "FONDATIONS": "基礎",
   "CONSTRUIRE LA PHRASE": "文の組み立て",
@@ -682,7 +682,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "express-ability": {
     "Dire ce qu’on peut faire ou ce qui est faisable dans une situation.": "能力や、その場で実行できる可能性を伝える。",
-    "Ajoute ㄹ 수 있어요 après une voyelle et 을 수 있어요 après une consonne pour exprimer une capacité ou une possibilité. La forme vérifie si l’action est réalisable, jamais si elle est autorisée. Remplace 있어요 par 없어요 quand elle est impossible.": "語幹が母音で終われば ㄹ 수 있어요、パッチムで終われば 을 수 있어요。能力・状況上の可能性を表し、없어요 にすると不可能です。この練習では許可を求める -아／어도 돼요? と区別します。",
+    "Ajoute ㄹ 수 있어요 après une voyelle et 을 수 있어요 après une consonne pour exprimer une capacité ou une possibilité. La forme vérifie si l’action est réalisable, jamais si elle est autorisée. Remplace 있어요 par 없어요 quand elle est impossible.": "母音で終わる語幹には -ㄹ 수 있어요、ㄹ以外のパッチムで終わる語幹には -을 수 있어요 を付けます。ㄹのときはそのまま 수 있어요 を続けます（만들다→만들 수 있어요）。能力・状況上の可能性を表し、없어요 にすると不可能です。この練習では許可を求める -아／어도 돼요? と区別します。",
     "À la caisse, tu demandes si le paiement par carte est possible ici.": "レジでカード決済が利用できるかを確認します。",
     "Le paiement par carte est-il possible ici ?": "ここでカード決済できますか？",
     "Est-il possible de recharger ma carte ici ?": "ここでカードをチャージできますか？",
@@ -751,7 +751,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "decision-and-promise": {
     "Annoncer une décision ou une promesse.": "自分が引き受けることや約束を伝える。",
-    "Ajoute ㄹ게요 après une voyelle et 을게요 après une consonne pour annoncer une décision prise par le locuteur, souvent en réaction à l’interlocuteur. Pour un simple projet déjà prévu, utilise plutôt -(으)ㄹ 거예요.": "相手への返事として決意・約束を伝えるには、母音終わりの語幹に ㄹ게요、それ以外のパッチムに 을게요 を付けます。予定の報告は -(으)ㄹ 거예요 と区別します。",
+    "Ajoute ㄹ게요 après une voyelle et 을게요 après une consonne pour annoncer une décision prise par le locuteur, souvent en réaction à l’interlocuteur. Pour un simple projet déjà prévu, utilise plutôt -(으)ㄹ 거예요.": "相手に意志や約束を伝えるときは、語幹が母音で終われば ㄹ게요、ㄹ以外のパッチムで終われば 을게요 を付けます。ㄹで終わる語幹には 게요 を続けます（열다→열게요）。予定を伝える -(으)ㄹ 거예요 と区別しましょう。",
     "Quelqu’un doit ouvrir la porte ; tu proposes de t’en charger.": "ドアを開ける人が必要なので、自分が引き受けると申し出ます。",
     "Je vais ouvrir la porte.": "私がドアを開けますね。",
     "Je vais régler par carte.": "カードで払いますね。",

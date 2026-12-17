@@ -500,7 +500,7 @@ test("stage 11–15 guides prepare the actual grammar concepts and wrong-answer 
       conceptIds: ["negation-an", "copula-negation-anieyo"],
       drillCount: 10,
       essential: /안.*이\/가 아니에요/u,
-      contrasts: ["안 가요", "안 마셔요", "안 매워요", "안 공부해요", "학생이 아니에요", "의사가 아니에요", "못 가요", "가지 않아요", "없어요"],
+      contrasts: ["안 가요", "안 마셔요", "안 매워요", "공부 안 해요", "학생이 아니에요", "의사가 아니에요", "못 가요", "가지 않아요", "없어요"],
     },
   ];
 

@@ -299,24 +299,29 @@ export function completeDailyStreakState(
   const distance = lastCompletedDate
     ? getDayDistance(lastCompletedDate, todayDate)
     : undefined;
-  const canUseFreeze =
-    distance === 2 && state.freezesAvailable > 0 && !!lastCompletedDate;
-  const missedDate = canUseFreeze ? addDays(lastCompletedDate, 1) : undefined;
+  // Only a single missed day can bridge two learning days. A manual
+  // protection has already been paid for, even when the balance is now zero.
+  const missedDate = distance === 2 && lastCompletedDate
+    ? addDays(lastCompletedDate, 1)
+    : undefined;
+  const alreadyProtected = !!missedDate && state.freezeDates[missedDate] === true;
+  const consumeFreeze = !!missedDate && !alreadyProtected && state.freezesAvailable > 0;
+  const covered = alreadyProtected || consumeFreeze;
   const nextCurrentStreak =
     !lastCompletedDate || !distance
       ? 1
       : distance === 1
         ? state.currentStreak + 1
-        : canUseFreeze
+        : covered
           ? state.currentStreak + 2
           : 1;
   const result: DailyStreakCompletionResult =
     !lastCompletedDate || !distance || distance === 1
       ? "completed"
-      : canUseFreeze
+      : covered
         ? "completed_with_freeze"
         : "restarted";
-  const nextFreezeDates = missedDate
+  const nextFreezeDates = consumeFreeze && missedDate
     ? { ...state.freezeDates, [missedDate]: true as const }
     : state.freezeDates;
 
@@ -333,10 +338,10 @@ export function completeDailyStreakState(
     },
     currentStreak: nextCurrentStreak,
     freezeDates: nextFreezeDates,
-    freezesAvailable: canUseFreeze
+    freezesAvailable: consumeFreeze
       ? state.freezesAvailable - 1
       : state.freezesAvailable,
-    freezesUsed: canUseFreeze ? state.freezesUsed + 1 : state.freezesUsed,
+    freezesUsed: consumeFreeze ? state.freezesUsed + 1 : state.freezesUsed,
     isTodayCompleted: true,
     lastCompletedDate: todayDate,
     lastCompletionResult: result,

@@ -1021,9 +1021,9 @@ const STAGE_FIFTEEN_DISTRACTOR_FEEDBACK: Readonly<
     "아니에요": "아니에요 nie un nom, pas le verbe acheter. Dans cette phrase, dis 안 사요.",
   },
   "not-study-choice": {
-    "못 공부해요": "못 공부해요 évoque un empêchement. Ici, tu as le temps mais décides de ne pas étudier : 안 공부해요.",
-    "공부하지 않아요": "공부하지 않아요 est correct, mais sous la forme longue. L’exercice attend 안 공부해요.",
-    "아니에요": "아니에요 nie une identité. Pour nier l’action d’étudier, place 안 devant 공부해요.",
+    "공부 못 해요": "공부 못 해요 signifie « je ne peux pas étudier ». Ici, tu décides de ne pas étudier. On dit 공부 안 해요.",
+    "공부하지 않아요": "공부하지 않아요 est une négation longue correcte. La forme courte demandée est 공부 안 해요.",
+    "아니에요": "아니에요 sert à nier une identité. Pour dire « je n’étudie pas », place 안 entre 공부 et 해요 dans 공부 안 해요.",
   },
   "not-student": {
     "가 아니에요": "가 marque la négation de la copule après une voyelle. 학생 se termine par le 받침 ㅇ : 학생이 아니에요.",

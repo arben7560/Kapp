@@ -176,3 +176,30 @@ test("Restaurant progressive feedback translates models, word hints and choices"
   assert.match(combined, /単語のヒント：삼겹살・갈비/u);
   assert.match(combined, /選べる返答：「サムギョプサルを２人前注文する」／「おすすめを尋ねる」/u);
 });
+
+test("Restaurant traduit le compteur réel ou invite à omettre le compteur superflu", async () => {
+  const { matchRestaurantSpeechIntent } = await import("../lib/restaurantSpeechIntents.ts");
+  const { restaurantDialogueData } = await import("../data/lesson/restaurant/restaurant.ts");
+  const match = (node, text) => matchRestaurantSpeechIntent(
+    text, restaurantDialogueData.pedagogical.nodes["ped_" + node + "_choice"].choices,
+  );
+  for (const [node, transcript, expected] of [
+    ["side", "된장찌개 한 잔 주세요", /「잔」より「그릇」/u],
+    ["extra", "상추 한 잔 주세요", /더.*「잔」を使わずに/u],
+    ["extra", "상추 한 잔 더 줘", /丁寧.*「잔」を使わずに/u],
+    ["extra", "상추 한 잔 더 주세요", /「잔」を使わずに/u],
+    ["payment", "카드 한 개로 할게요", /「개」を使わずに/u],
+    ["payment", "현금으로 한 잔 할게요", /「잔」を使わずに/u],
+  ]) {
+    const result = match(node, transcript);
+    assert.equal(result.reason, "matched");
+    assert.doesNotMatch(result.feedback, /compteur du menu/u);
+    const ja = resolveImmersionText("restaurant", result.feedback, "ja");
+    assert.match(ja, expected);
+    assert.doesNotMatch(ja, /料理に合う助数詞|[a-z]/iu);
+    assert.equal(resolveImmersionText("restaurant", result.feedback, "fr"), result.feedback);
+  }
+  assert.equal(match("payment", "카드로 할게요").feedback, null);
+  const legacy = "Ta demande est claire. Pour ce plat, « le compteur du menu » est plus naturel que « 개 ».";
+  assert.match(resolveImmersionText("restaurant", legacy, "ja"), /「개」を使わずに/u);
+});

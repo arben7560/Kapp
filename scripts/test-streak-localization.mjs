@@ -41,8 +41,8 @@ test("Natural Japanese display for streaks, validation, records and earned badge
     ["HABITUDE QUOTIDIENNE", "毎日の学習習慣"],
     ["jour de suite", "日連続"],
     ["jours de suite", "日連続"],
-    ["Jour valide. Ta série est conservée.", "今日の学習は完了。連続記録は維持されています。"],
-    ["Une petite activité suffit pour conserver ta série.", "今日、学習を１つ完了すれば連続記録を維持できます。"],
+    ["Jour valide. Ta série est conservée.", "今日の学習を記録しました。"],
+    ["Une petite activité suffit pour conserver ta série.", "練習を一つ終えて、今日の学習を記録しましょう。"],
     ["Record", "最長記録"],
     ["Aujourd'hui", "今日"],
     ["Valide", "達成"],
@@ -97,7 +97,7 @@ test("Badges, statistics and protection controls give accurate accessible names"
   );
   assert.equal(
     translate("Utilise une protection pour conserver la série après une journée manquée."),
-    "学習を休んだ１日を補い、連続記録を維持します。",
+    "学習を休んだ日を1日分、保護アイテムで補います。",
   );
 });
 

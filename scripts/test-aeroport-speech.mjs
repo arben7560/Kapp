@@ -497,3 +497,26 @@ test("la liste Aéroport affiche toujours une carte VOCAL et ouvre le mode guid�
   );
   assert.match(missionsSource, /mission: mission\.id/u);
 });
+
+test("les répétitions d’un étage normalisé après autocorrection conservent l’intention", () => {
+  for (const transcript of [
+    "지하 1층 지하 1층 플랫폼은 어디예요?",
+    "지하 일층 지하 1층 플렛폼은 어디예요?",
+    "2층 아니, 지하 1층 지하 일층 플랫폼은 어디예요?",
+  ]) {
+    const result = matchAeroportSpeechIntent(transcript, [platform, repeat]);
+    assert.equal(result.reason, "matched", transcript);
+    assert.equal(result.choice?.id, platform.id);
+  }
+});
+
+test("des étages distincts restent contradictoires, une erreur répétée reste unique", () => {
+  const match = (floors) => matchAeroportSpeechIntent(floors + " 플랫폼은 어디예요?", [platform, repeat]);
+  const conflict = match("지하 1층 지하 일층 1층");
+  assert.equal(conflict.category, "floor-conflict");
+  assert.match(conflict.feedback, /\(지하 1층 et 1층\)/u);
+  const wrong = match("지하 이층 지하 2층");
+  assert.equal(wrong.category, "floor-conflict");
+  assert.match(wrong.feedback, /Tu as indiqué « 지하 2층 »/u);
+  assert.doesNotMatch(wrong.feedback, /plusieurs/u);
+});

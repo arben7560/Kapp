@@ -10,8 +10,8 @@
       "HABITUDE%20QUOTIDIENNE": "毎日の学習習慣",
       "jour%20de%20suite": "日連続",
       "jours%20de%20suite": "日連続",
-      "Jour%20valide%2E%20Ta%20s%C3%A9rie%20est%20conserv%C3%A9e%2E": "今日の学習は完了。連続記録は維持されています。",
-      "Une%20petite%20activit%C3%A9%20suffit%20pour%20conserver%20ta%20s%C3%A9rie%2E": "今日、学習を１つ完了すれば連続記録を維持できます。"
+      "Jour%20valide%2E%20Ta%20s%C3%A9rie%20est%20conserv%C3%A9e%2E": "今日の学習を記録しました。",
+      "Une%20petite%20activit%C3%A9%20suffit%20pour%20conserver%20ta%20s%C3%A9rie%2E": "練習を一つ終えて、今日の学習を記録しましょう。"
     },
     "stats": {
       "Record": "最長記録",
@@ -30,7 +30,7 @@
     },
     "protection": {
       "Protection%20douce": "休んだ日も記録を守る",
-      "Une%20protection%20de%20s%C3%A9rie%20couvre%20une%20journ%C3%A9e%20manqu%C3%A9e%2E%20Si%20tu%20rates%20une%20seule%20journ%C3%A9e%2C%20elle%20peut%20conserver%20ta%20s%C3%A9rie%2E": "学習を休んだ１日を、保護アイテムで補えます。使うと連続学習の記録を維持できます。",
+      "Une%20protection%20de%20s%C3%A9rie%20couvre%20une%20journ%C3%A9e%20manqu%C3%A9e%2E%20Si%20tu%20rates%20une%20seule%20journ%C3%A9e%2C%20elle%20peut%20conserver%20ta%20s%C3%A9rie%2E": "休んだ日が1日だけで、保護アイテムが残っていれば、次の学習時に自動で使われ、連続記録が続きます。",
       "Utiliser%20une%20protection": "保護アイテムを使う"
     },
     "badges": {
@@ -45,7 +45,7 @@
       "%7B%7Bdate%7D%7D%20%3A%20%7B%7Bstatus%7D%7D%2E": "{{date}}：{{status}}。",
       "Aujourd'hui%20(%7B%7Bdate%7D%7D)%20%3A%20%7B%7Bstatus%7D%7D%2E": "今日（{{date}}）：{{status}}。",
       "Badge%20%7B%7Bcount%7D%7D%20jours%20%3A%20%7B%7Bstatus%7D%7D%2E": "{{count}}日連続のバッジ：{{status}}。",
-      "Utilise%20une%20protection%20pour%20conserver%20la%20s%C3%A9rie%20apr%C3%A8s%20une%20journ%C3%A9e%20manqu%C3%A9e%2E": "学習を休んだ１日を補い、連続記録を維持します。"
+      "Utilise%20une%20protection%20pour%20conserver%20la%20s%C3%A9rie%20apr%C3%A8s%20une%20journ%C3%A9e%20manqu%C3%A9e%2E": "学習を休んだ日を1日分、保護アイテムで補います。"
     }
   }
 }

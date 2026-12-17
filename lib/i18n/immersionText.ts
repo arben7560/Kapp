@@ -127,7 +127,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
     }
 
     m = source.match(/^Tu as cité plusieurs repères d’étage \((.+?)\)\. Dans cette scène, l’agent a indiqué « 지하 1층 », le sous-sol 1\. Garde un seul repère après une éventuelle auto-correction\.$/u);
-    if (m) return "「" + m[1].replaceAll(" et ", "」「") + "」という複数の階数を挙げています。ここでは地下１階「지하 1층」と案内されています。言い直す場合も、階数を一つに絞りましょう。";
+    if (m) return "階を表す言葉が何度か聞こえました（「" + m[1].replaceAll(" et ", "」「") + "」）。ここでは「지하 1층」（地下１階）だけを言ってみましょう。";
 
     m = source.match(/^Tu as indiqué « (.+?) », alors que l’agent a donné « 지하 1층 », le sous-sol 1\.$/u);
     if (m) return "「" + m[1] + "」と言いましたが、係員が案内したのは地下１階「지하 1층」です。";
@@ -241,6 +241,14 @@ export function resolveImmersionText(module: string, source: string, locale: App
       }
     }
 
+    // A classifier correction may follow a second hint (register, missing 더, etc.).
+    r = m1(/^(.+?) ((?:Ton intention est claire\. Ici, essaie de répondre sans|Ta demande est claire\. Pour ce plat,) « .+? »\.)$/u);
+    if (r) {
+      const prefix = resolveImmersionText(module, r[1], locale, instance);
+      const correction = resolveImmersionText(module, r[2], locale, instance);
+      if (correction !== r[2]) return joinJapanese(prefix === r[1] ? "" : prefix, correction);
+    }
+
     r = m1(/^Je t’ai compris malgré le mélange de langues\. Pour rester en coréen : (.+)\.$/u);
     if (r) return "複数の言語が混ざっていますが、意図は伝わりました。韓国語だけで言うなら「" + r[1] + "」です。";
 
@@ -266,13 +274,16 @@ export function resolveImmersionText(module: string, source: string, locale: App
     if (r) return "注文の意図は伝わりますが、肉を人数分で注文するときは助数詞「인분」を使います。ここでは「" + r[1] + "」は適切ではありません。";
 
     r = m1(/^Ta demande est claire\. Pour ce plat, « (.+?) » est plus naturel que « (.+?) »\.$/u);
-    if (r) return "注文の意図は伝わります。この料理には「" + r[2] + "」より「" + ja(r[1]) + "」が自然です。";
+    if (r && /^[가-힣]+$/u.test(r[1])) return "注文の意図は伝わります。この料理には「" + r[2] + "」より「" + r[1] + "」が自然です。";
+    // Older feedback may contain a placeholder instead of a Korean classifier.
+    const extraClassifier = r?.[2] ?? m1(/^Ton intention est claire\. Ici, essaie de répondre sans « (.+?) »\.$/u)?.[1];
+    if (extraClassifier) return "言いたいことは伝わりました。ここでは「" + extraClassifier + "」を使わずに答えてみましょう。";
 
     r = m1(/^La quantité est comprise, mais il manque le compteur\. Pour des portions au restaurant, ajoute « 인분 » : « (.+?) »$/u);
     if (r) return "数量は伝わっていますが、助数詞が抜けています。人数分を注文するときは「인분」を付けて、「" + r[1] + "」と言いましょう。";
 
     r = m1(/^Ta phrase est correcte en coréen, mais la quantité ne correspond pas à la commande de cette scène\. Ici, il faut (\d+) portions? : « (.+?) »$/u);
-    if (r) return "韓国語としては正しいですが、今回の注文で必要な数量と違います。ここでは" + r[1] + "人前なので「" + r[2] + "」と言いましょう。";
+    if (r) return "今回の注文とは数が違います。注文する数は" + r[1] + "です。「" + r[2] + "」のように注文しましょう。";
 
     r = m1(/^Ta phrase peut correspondre à plusieurs réponses\. (.+?) Garde une seule intention\.$/u);
     if (r) return joinJapanese("返答が複数の選択肢に当てはまる可能性があります。", ja(r[1]), "伝えたいことを一つに絞りましょう。");
@@ -489,13 +500,13 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^Le mot « 영수증 » est bien identifié, mais « 룰 » n’est pas la particule attendue ici\. Avec un objet, utilise « 을\/를 », ou omets simplement la particule : « (.+?) »$/u);
   if (m) return "「영수증」は正しく聞き取れましたが、ここで「룰」は使いません。目的語の助詞「을/를」を使うか、省略して「" + m[1] + "」と答えましょう。";
   m = source.match(/^La demande de répétition est comprise, mais « (.+?) » ne sert pas à compter le nombre de répétitions\. Pour dire « (.+?) fois », utilise « 번 », par exemple : « 다시 한 번 말씀해 주세요\. »$/u);
-  if (m) return "もう一度言ってほしい意図は伝わりますが、回数を数えるのに「" + m[1] + "」は使いません。「" + m[2] + "回」と言うには「번」を使います。例えば「다시 한 번 말씀해 주세요.」です。";
+  if (m) return "回数を数えるときは「" + m[1] + "」ではなく「번」を使います。聞き取った数は「" + m[2] + "」です。１回なら「한 번」、２回なら「두 번」です。";
   m = source.match(/^Le moyen de paiement est clair, mais « (.+?)번 » signifie que l’action est répétée (.+?) fois\. Ce nombre n’est pas utile pour répondre à la question du paiement\. Dis simplement : « (.+?) »$/u);
-  if (m) return "支払い方法は伝わりますが、「" + m[1] + "번」は行為を" + m[2] + "回行うという意味になります。支払い方法を答えるのに回数は不要です。「" + m[3] + "」と言いましょう。";
+  if (m) return "「" + m[1] + "」は数を表します。支払い方法を伝えるときは「" + m[2] + "」と「번」を省いて「" + m[3] + "」と言いましょう。";
   m = source.match(/^L’option à emporter est claire, mais « (.+?)번 » compte le nombre de fois où l’action est répétée\. Ici, ce nombre n’est pas nécessaire : « (.+?) »$/u);
   if (m) return "持ち帰りの意図は伝わっていますが、「" + m[1] + "번」は行為の回数を表します。ここでは回数は不要なので「" + m[2] + "」と言いましょう。";
   m = source.match(/^Ta décision concernant le reçu est comprise, mais « (.+?)번 » ajoute l’idée de répéter l’action plusieurs fois\. Pour répondre simplement au serveur : « (.+?) »$/u);
-  if (m) return "レシートの要否は伝わりますが、「" + m[1] + "번」を付けると何回も行う意味になります。店員には「" + m[2] + "」と答えましょう。";
+  if (m) return "レシートが必要かどうかは伝わりました。ここでは数を表す「" + m[1] + "」と「번」を省いて「" + m[2] + "」と答えましょう。";
   m = source.match(/^L’intention « à emporter » est comprise, mais « (.+?) » sert à compter un objet ou une personne, pas l’option à emporter\. Dis simplement : « (.+?) »$/u);
   if (m) return "持ち帰りたい意図は伝わりますが、「" + m[1] + "」は物や人を数える助数詞で、持ち帰りの選択には使いません。「" + m[2] + "」と答えましょう。";
   m = source.match(/^Le moyen de paiement est bien compris, mais le compteur « (.+?) » n’a pas de rôle dans cette réponse\. Dis simplement : « (.+?) »$/u);

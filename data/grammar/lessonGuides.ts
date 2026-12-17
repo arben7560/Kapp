@@ -885,7 +885,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     introduction:
       "Ces exercices opposent deux cas : 안 nie une action ou une qualité (안 가요, 안 매워요), tandis que nom + 이/가 아니에요 nie une identité (« je ne suis pas… », « ce n’est pas… »).",
     mainRule:
-      "Pour une action ou une qualité, choisis la négation courte 안 devant le prédicat : 안 가요, 안 마셔요, 안 공부해요, 안 매워요. Pour une identité, utilise nom + 이/가 아니에요 : 학생이 아니에요, 의사가 아니에요.",
+      "Pour nier une action ou une qualité, utilise 안 가요, 안 마셔요 ou 안 매워요. Avec 공부하다, place 안 devant 해요 pour former 공부 안 해요. Pour une identité, utilise nom + 이/가 아니에요 : 학생이 아니에요, 의사가 아니에요.",
     formula: {
       pattern: "action / adjectif : 안 + prédicat  ·  identité : nom + 이/가 아니에요",
       explanation:
@@ -900,7 +900,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Place la négation",
         explanation:
-          "Mets 안 devant le verbe ou l’adjectif conjugué : 안 가요, 안 사요, 안 공부해요, 안 매워요. 가지 않아요 / 마시지 않아요 sont aussi grammaticaux, mais les exercices demandent précisément la négation courte. 못 가요 indique plutôt une impossibilité.",
+          "Place 안 devant le verbe ou l’adjectif conjugué, comme dans 안 가요, 안 사요 et 안 매워요. Dans 공부 안 해요, 안 se place entre 공부 et 해요. 가지 않아요 / 마시지 않아요 sont aussi grammaticaux, mais les exercices demandent précisément la négation courte. 못 가요 indique plutôt une impossibilité.",
       },
       {
         title: "Forme la négation nominale",

@@ -324,7 +324,11 @@ test("stage 11–15 Japanese teaching copy covers all guide parts without French
 
 test("stage-15 duplicate French prompts use one faithful Japanese instruction per source string", () => {
   const stage = JAPANESE_GRAMMAR_DRILLS["simple-negation"];
-  const shortNegation = ["not-go-choice", "not-drink-choice", "not-buy-choice", "not-study-choice"];
+  const shortNegation = ["not-go-choice", "not-drink-choice", "not-buy-choice"];
+  const study = GRAMMAR_PRACTICE_DRILLS["negation-an"].find((item) => item.id === "not-study-choice");
+  assert.match(study.prompt, /négation courte de 공부하다 avec 안/u);
+  assert.match(stage[study.id].prompt, /안 .*공부하다 .*短い否定形/u);
+  assert.equal(resolveGrammarText("simple-negation", study.prompt, "ja"), stage[study.id].prompt);
   const nominalNegation = ["not-student", "not-doctor", "not-coffee", "not-book"];
   assert.equal(new Set(shortNegation.map((id) => stage[id].prompt)).size, 1);
   assert.equal(new Set(nominalNegation.map((id) => stage[id].prompt)).size, 1);
@@ -1248,7 +1252,7 @@ test("A1 success result localizes varying question counts and keeps French sourc
   const suffix = " questions de grammaire A1. Une nouvelle tentative proposera d’autres notions : ce bilan ne remplace pas un test de compréhension orale.";
   for (const count of [5, 10, 25, 30]) {
     const source = prefix + count + suffix;
-    const expected = "A1文法の" + count + "問に合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。";
+    const expected = "全" + count + "問のA1文法テストに合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。";
     assert.equal(resolveGrammarText(A1_STAGE, source, "ja"), expected, "Untranslated success: " + count);
     assert.equal(resolveGrammarText(A1_STAGE, source, "fr"), source);
   }
@@ -1257,7 +1261,7 @@ test("A1 success result localizes varying question counts and keeps French sourc
   assert.equal(localizedContent.fr.grammar[key]?.text, template);
   assert.equal(
     localizedContent.ja.grammar[key]?.text,
-    "A1文法の{{count}}問に合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。",
+    "全{{count}}問のA1文法テストに合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。",
   );
   for (const [source, ja] of [
     ["0 réponses correctes sur 25.", "25問中0問正解"],
@@ -1340,4 +1344,26 @@ test("reloaded 25-question A1 session retains canonical family scores and Korean
   assert.deepEqual(restored.questions.map((question) => question.answer), questions.map((question) => question.answer));
   assert.equal(restored.score, 0);
   assert.equal(JSON.stringify(restored), saved);
+});
+
+test("공부하다 has one short negative answer and distinct feedback in both languages", async () => {
+  const { getGrammarIncorrectFeedback } = await import("../lib/grammar/feedback.ts");
+  const stage = "simple-negation";
+  const id = "not-study-choice";
+  const q = Array.from({ length: 5 }, (_, i) => buildGrammarPracticeQuestions(stage, i + 1, () => 0.42))
+    .flat().find((item) => item.id.includes(id));
+  assert.equal(q.answer, "공부 안 해요");
+  assert.deepEqual(q.options.filter((answer) => areGrammarAnswersEqual(answer, q.answer)), ["공부 안 해요"]);
+  assert.match(q.explanation, /공부 안 해요/u);
+  assert.match(JAPANESE_GRAMMAR_CORRECT_FEEDBACK[stage][id], /공부 안 해요/u);
+  assert.match(JAPANESE_GRAMMAR_DRILLS[stage][id].explanation, /공부 と 해요 の間/u);
+  for (const [choice, fr, ja] of [
+    ["공부 못 해요", /ne peux pas/u, /できません/u],
+    ["공부하지 않아요", /longue/u, /長い否定形/u],
+    ["아니에요", /identité/u, /名詞/u],
+  ]) {
+    assert.ok(q.options.includes(choice));
+    assert.match(getGrammarIncorrectFeedback(q, choice), fr);
+    assert.match(JAPANESE_GRAMMAR_WRONG_FEEDBACK[stage][id][choice], ja);
+  }
 });

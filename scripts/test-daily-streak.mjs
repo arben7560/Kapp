@@ -16,6 +16,8 @@ Object.assign(AsyncStorageModule, {
 
 const {
   completeDailyActivity,
+  applyStreakFreeze,
+  grantStreakFreeze,
   getDailyStreakState,
   getStreakDateKey,
   resetDailyStreak,
@@ -171,4 +173,52 @@ test("les mutations streak et Home Resume déclenchent l’auto-sync cloud", asy
 
   assert.ok(areas.includes("streak"));
   assert.ok(areas.includes("resume"));
+});
+
+for (const balance of [1, 2]) {
+  test(`une journée protégée manuellement avec un solde de ${balance} ne coûte qu’un jeton`, async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: JULY_21 });
+    await completeDailyActivity("grammar_exercise");
+    if (balance === 2) await grantStreakFreeze();
+    t.mock.timers.setTime(new Date(2026, 6, 23, 12).getTime());
+    await applyStreakFreeze();
+    await applyStreakFreeze("2026-07-22");
+    const saved = await getDailyStreakState();
+    assert.equal(saved.freezesAvailable, balance - 1);
+    assert.deepEqual(saved.freezeDates, { "2026-07-22": true });
+    const resumed = await completeDailyActivity("listen_exercise");
+    assert.equal(resumed.lastCompletionResult, "completed_with_freeze");
+    assert.equal(resumed.currentStreak, 3);
+    assert.equal(resumed.longestStreak, 3);
+    assert.equal(resumed.totalCompletedDays, 2);
+    const repeated = await completeDailyActivity("grammar_exercise");
+    assert.equal(repeated.currentStreak, 3);
+    assert.equal(repeated.freezesUsed, 1);
+    assert.equal(repeated.freezesAvailable, balance - 1);
+  });
+}
+
+test("une protection manuelle ne couvre pas deux jours manqués", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: JULY_21 });
+  await completeDailyActivity();
+  await grantStreakFreeze();
+  t.mock.timers.setTime(new Date(2026, 6, 24, 12).getTime());
+  await applyStreakFreeze("2026-07-22");
+  const resumed = await completeDailyActivity();
+  assert.equal(resumed.lastCompletionResult, "restarted");
+  assert.equal(resumed.currentStreak, 1);
+  assert.equal(resumed.freezesUsed, 1);
+  assert.equal(resumed.freezesAvailable, 1);
+});
+
+test("une nouvelle absence sans jeton ne réutilise pas la protection passée", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: JULY_21 });
+  await completeDailyActivity();
+  t.mock.timers.setTime(new Date(2026, 6, 23, 12).getTime());
+  await completeDailyActivity();
+  t.mock.timers.setTime(new Date(2026, 6, 25, 12).getTime());
+  const state = await completeDailyActivity();
+  assert.equal(state.currentStreak, 1);
+  assert.equal(state.freezesUsed, 1);
+  assert.equal(state.lastCompletionResult, "restarted");
 });

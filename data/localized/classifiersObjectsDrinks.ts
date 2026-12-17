@@ -13,7 +13,7 @@ export const classifierObjectsDrinksCopy = {
     "Unité / Objet": "個／物の数",
     "Le classificateur universel pour les choses sans catégorie spécifique.": "「개」は物を数える汎用的な助数詞です。日本語の「個」「つ」に近いですが、対象に応じた専用の助数詞もあります。",
     "5 objets": "5個",
-    "Utilise toujours les nombres natifs (Hana, Dul, Set...).": "この「다섯 개（5個）」では固有数詞を使います。「개」に続く数え方と値段の漢数詞は区別しましょう。",
+    "Utilise toujours les nombres natifs (Hana, Dul, Set...).": "「다섯 개（5個）」では「개」の前に固有数詞を置きます。値段には漢数詞を使います。",
     "Un de plus": "もう1個",
     "Pratique pour ajouter un article à la dernière minute.": "購入する品物を1個追加するときの表現です。「하나」は「개」の前で「한」になります。",
     "Six objets": "6個",
