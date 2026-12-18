@@ -57,6 +57,7 @@
       "V%C3%A9rification%20de%20l%E2%80%99acc%C3%A8s%20Premium": "Premiumの利用権を確認しています"
     },
     "errors": {
+      "Cet%20abonnement%20est%20d%C3%A9j%C3%A0%20d%C3%A9tenu%20par%20ton%20compte%20Google%20Play%2E%20V%C3%A9rifie%20tes%20abonnements%20dans%20Google%20Play%2E%20Si%20tu%20l%E2%80%99as%20achet%C3%A9%20avec%20un%20autre%20compte%20K-App%2C%20reconnecte-toi%20%C3%A0%20ce%20compte%2E": "このサブスクリプションはお使いのGoogle Playアカウントで購入済みです。Google Playの「定期購入」をご確認ください。別のK-Appアカウントで購入した場合は、そのアカウントでログインし直してください。",
       "Le%20syst%C3%A8me%20d%E2%80%99abonnement%20est%20indisponible%20dans%20cet%20environnement%2E": "この環境ではサブスクリプション機能を利用できません。",
       "Aucune%20offre%20RevenueCat%20active%20n%E2%80%99est%20disponible%2E": "現在、有効なサブスクリプションプランが見つかりません。",
       "Aucune%20formule%20Premium%20compatible%20n%E2%80%99est%20disponible%20sur%20le%20Store%2E": "ストアで利用できるPremiumプランがありません。",

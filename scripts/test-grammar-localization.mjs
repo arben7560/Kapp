@@ -1024,6 +1024,7 @@ const GRAMMAR_HUB_STATIC_LABELS = [
   "Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne.",
   "Inclus avec K-App Premium",
   "Retour à l’accueil",
+  "Retour à l’écran précédent",
   "Pont après le Hangul",
 ];
 
@@ -1055,7 +1056,8 @@ test("Grammar hub final: static visual labels, CTAs, statuses and accessibility 
   const text=read("../components/app-text.tsx");
   assert.match(layout, /ContentLocalizationProvider pathname=\{pathname\}/u);
   assert.match(screen, /useVocabularyText\(\)/u);
-  assert.match(screen, /accessibilityLabel=\{translate\("Retour à l’accueil"\)\}/u);
+  assert.match(screen, /<KappHeader onBack=\{back\} backLabel=\{translate\("Retour à l’écran précédent"\)\}/u);
+  assert.match(read("../components/ui/kapp-header.tsx"), /accessibilityLabel=\{backLabel\}/u);
   assert.match(screen, /accessibilityLabel=\{translate\("Commencer par une phrase simple"\)\}/u);
   assert.match(text, /typeof child === "string" && vocabularyText \? vocabularyText\(child\)/u);
   assert.match(screen, /\.map\(\(form\) => translate\(form\)\)/u,

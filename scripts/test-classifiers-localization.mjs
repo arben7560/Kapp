@@ -67,7 +67,14 @@ test("classifier hub copy, premium labels, statuses and accessibility are transl
   const card = read("../components/ModuleCard.tsx");
   assert.match(card, /useVocabularyText\(\)/u);
   assert.match(card, /translate\(title\)/u);
-  assert.match(card, /label=\{translate\(isLocked/u);
+  assert.match(card, /<EntitlementBadge requiresPremium=\{requiresPremium\} hasPremiumAccess=\{hasPremiumAccess\}/u);
+  const badge = read("../components/ui/entitlement-badge.tsx");
+  assert.match(badge, /useTranslation\("common"\)/u);
+  assert.match(badge, /label = t\(premium \? "accessBadge\.unlimited" : locked \? "accessBadge\.premium" : "accessBadge\.free"\)/u);
+  assert.match(badge, /<AppText[^>]*>\{label\}<\/AppText>/u);
+  assert.deepEqual(JSON.parse(read("../locales/ja/common.json")).accessBadge, {
+    free: "無料アクセス", premium: "プレミアム", unlimited: "無制限アクセス",
+  });
   assert.match(card, /translate\(isLocked\s*\?\s*"Accès Premium verrouillé"/u);
   assert.match(card, /translate\(isLocked\s*\?\s*"Découvrir Premium"/u);
   assert.match(source, /badgeLabel=\{translate\("IMMERSION NIVEAU 1"\)\}/u);

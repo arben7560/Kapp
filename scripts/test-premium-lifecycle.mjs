@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import { createHookHarness } from "./helpers/hook-harness.mjs";
+import { authProfileFromUser } from "../lib/authProfile.ts";
 import { subscriptionDetails } from "../lib/paywall/subscriptionDetails.ts";
 import { hasActivePremiumEntitlement, mapSubscriptionPackages, subscriptionManagementURL, calculateAnnualOfferMetrics, decideSubscriptionPurchase } from "../lib/paywall/revenueCatLogic.ts";
 import * as config from "../lib/paywall/config.ts";
@@ -333,15 +334,17 @@ test("Account : actions actives, confirmation native, résiliation vérifiée et
     "react-native": { Platform: { OS: "android" }, View: "View", ScrollView: "Scroll", Pressable: "Pressable", KeyboardAvoidingView: "Keyboard", StyleSheet: { create: (s) => s } },
     "react-native-safe-area-context": { SafeAreaView: "Safe" },
     "../../_store": { useStore: () => ({}) },
-    "../../components/application-language-settings": {}, "../../components/language-selection-screen": {},
+    "../../components/application-language-settings": { ApplicationLanguageSettings: "LanguageSettings" },
     "../../components/app-text": { AppText: "Text", AppTextInput: "Input" },
     "../../components/account/AccountActionButton": { AccountActionButton: "Button" },
     "../../components/account/MicrosoftLogo": { MicrosoftLogo: "MicrosoftLogo" },
-    "../../components/ui/app-back-button": { AppBackButton: "Back" },
+    "../../lib/authProfile": { authProfileFromUser },
+    "../../components/ui/kapp-header": { KappHeader: "Header" },
+    "../../lib/backNavigation": { backOrReplace: () => {} },
     "../../components/ui/app-dialog": { AppDialog: "Dialog", DialogActions: "Actions" },
     "../../components/premium/SubscriptionDetails": { SubscriptionDetails: "Details" },
     "../../components/premium/PurchaseSuccessNotice": { PurchaseSuccessNotice: "Notice" },
-    "react-i18next": { useTranslation: () => ({ i18n: { language: "fr", t } }) },
+    "react-i18next": { useTranslation: () => ({ t, i18n: { language: "fr", t } }) },
     "../../lib/i18n/AccountLocalizationProvider": {},
     "../../lib/i18n/VocabularyTextContext": { useVocabularyText: () => (s) => s },
     "../../lib/i18n/accountText": { resolveAccountError: (s) => s },

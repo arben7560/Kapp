@@ -477,6 +477,24 @@ test("Hangul lesson screens use the shared responsive K-App chrome and lightweig
   assert.match(lesson, /answerQuestion\(item.value\)/u);
 });
 
+test("Hangul tiles keep a finite height when large text makes the width 100%", () => {
+  const hub = source("app/(tabs)/hangul/index.tsx");
+  const metrics = hub.match(/const gap = responsive\.safeContentWidth[^;]+;[\s\S]*?const tileHeight =[^;]+;/u);
+  assert.ok(metrics);
+  const measure = new Function("responsive", "fontScale", metrics[0] + "\nreturn { tileWidth, tileHeight };");
+  for (const safeContentWidth of [280, 360, 768, 1120]) {
+    const responsive = {
+      safeContentWidth,
+      getGridItemWidth: (columns, gap) => getGridItemWidth(safeContentWidth, columns, gap),
+    };
+    for (const scale of [1, 1.3, 1.6, 1.61, 2.5]) {
+      const { tileWidth, tileHeight } = measure(responsive, scale);
+      assert.equal(tileWidth === "100%", scale > 1.6);
+      assert.ok(Number.isFinite(tileHeight) && tileHeight >= 76 * scale);
+    }
+  }
+});
+
 test("Hangul artwork fits both viewport dimensions with an ambient extension", () => {
   const chrome = source("components/hangul/HangulLessonChrome.tsx");
   assert.match(chrome, /const artWidth = Math.min\(width, height \* ratio\);/u);

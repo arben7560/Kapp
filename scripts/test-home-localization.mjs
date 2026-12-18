@@ -181,9 +181,13 @@ test("redesigned Home preserves every published destination and uses measured pr
   assert.match(progress, /getMissionMasteryProgress\(/u);
   assert.match(progress, /getGrammarJourneyCompletion\(/u);
   assert.match(detail, /router\.push\(\{ pathname: scene\.route, params: \{ mode: "guided" \}/u);
-  assert.match(home, /const discoverySequences = \["hangul", "vocab", "grammar", "numbers"\]/u);
+  assert.match(home, /const discoverySequences = \["hangul", "grammar", "vocab", "numbers"\]/u);
   assert.match(home, /const practiceSequences = \["dialogs", "listen"\]/u);
-  assert.match(home, /aspectRatio: 1/u);
+  assert.match(home, /tileColumns = fontScale > 1\.2 \|\| moduleWidth < 304 \? 2 : 4/u);
+  assert.match(home, /<SequenceCard[^>]*width=\{tileWidth\}/u);
+  assert.match(home, /minHeight = Math\.max\([^;]*iconSlotHeight[^;]*Math\.max\(1, fontScale\)/u);
+  assert.match(home, /styles\.tile, \{ width, minHeight,/u);
+  assert.match(home, /styles\.progressRing, \{ width: ringSize, height: ringSize \}/u);
   assert.match(home, /<Svg width=\{ringSize\} height=\{ringSize\}/u);
   assert.doesNotMatch(home, /<DailyMomentumCard/u);
   for (const source of ["Ta progression", "CONTINUER", "DÉCOUVRE LA LANGUE", "PRATIQUE LA LANGUE", "Vis des situations réelles", "Améliore ta compréhension", "Activités suivies"]) {

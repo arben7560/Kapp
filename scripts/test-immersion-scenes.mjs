@@ -22,9 +22,19 @@ function assertRenderedGridGap(screen, styleName, gapPattern, path) {
 }
 
 function assertHubGridGap(screen, path) {
-  // Phase 1 delegates column and width calculations to one shared helper.
+  // Hangul has its own tile layout. All four hubs use the shared width helper.
+  if (path.endsWith("/hangul/index.tsx")) {
+    assert.match(screen, /const gap\s*=/u, path);
+    assert.match(screen, /const columns\s*=/u, path);
+    assert.match(screen, /const tileWidth = responsive\.getGridItemWidth\(columns, gap\)/u, path);
+    assertRenderedGridGap(screen, "grid", /\{\s*gap\s*\}/u, path);
+    assert.match(screen, /width:\s*tileWidth\b/u, path);
+    return;
+  }
   assert.match(screen, /const effectiveGap\s*=/u, path);
-  assert.match(screen, /const \{ columns: gridColumns, itemWidth: gridItemWidth \}\s*=\s*responsive\.getHubGrid\(effectiveGap\)/u, path);
+  assert.match(screen, /const gridColumns\s*=/u, path);
+  assert.match(screen, /const gridItemWidth = responsive\.getGridItemWidth\(gridColumns, effectiveGap\)/u, path);
+  assert.match(screen, /\(responsive\.safeContentWidth - effectiveGap\) \/ gridColumns/u, path);
   assertRenderedGridGap(screen, "grid", /\{\s*gap:\s*effectiveGap\s*,?\s*\}/u, path);
   assert.match(screen, /width:\s*gridItemWidth\b/u, path);
 }
@@ -206,18 +216,26 @@ test("les huit hubs utilisent le même gap pour le calcul et le rendu des grille
 });
 
 test("le contrôle des grilles refuse un gap différent dans les calculs ou le rendu", () => {
-  const path = "app/(tabs)/hangul/index.tsx";
-  const screen = source(path);
-  for (const [before, after, fromEnd = false] of [
-    ["getHubGrid(effectiveGap)", "getHubGrid(responsive.gridGap)"],
-    ["getHubGrid(effectiveGap)", "getHubGrid(99)"],
-    ["gap: effectiveGap", "gap: 99", true],
-  ]) {
-    // Mutate calculations and rendering separately, entirely in memory.
-    const index = fromEnd ? screen.lastIndexOf(before) : screen.indexOf(before);
-    assert.ok(index >= 0, before);
-    const mutated = screen.slice(0, index) + after + screen.slice(index + before.length);
-    assert.throws(() => assertHubGridGap(mutated, path), assert.AssertionError);
+  for (const hub of ["hangul", "voc", "grammar", "comptage"]) {
+    const path = `app/(tabs)/${hub}/index.tsx`;
+    const screen = source(path);
+    const hangul = hub === "hangul";
+    const columns = hangul ? "columns" : "gridColumns";
+    const call = hangul ? "getGridItemWidth(columns, gap)" : "getGridItemWidth(gridColumns, effectiveGap)";
+    assertHubGridGap(screen, path);
+    for (const [before, after] of [
+      [call, `getGridItemWidth(${columns}, responsive.gridGap)`],
+      [call, `getGridItemWidth(${columns}, 99)`],
+      [hangul ? "{ gap }" : "{ gap: effectiveGap }", "{ gap: 99 }"],
+      ...hangul ? [] : [["safeContentWidth - effectiveGap", "safeContentWidth - 99"]],
+    ]) {
+      // Mutate each occurrence separately, including the second grid on dual-section hubs.
+      assert.ok(screen.includes(before), path + " " + before);
+      for (let i = screen.indexOf(before); i >= 0; i = screen.indexOf(before, i + before.length)) {
+        const mutated = screen.slice(0, i) + after + screen.slice(i + before.length);
+        assert.throws(() => assertHubGridGap(mutated, path), assert.AssertionError, path + " " + before);
+      }
+    }
   }
   const missionPath = "app/lesson/metroMissions.tsx";
   const mission = source(missionPath);

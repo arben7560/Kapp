@@ -110,6 +110,10 @@ test("les 24 scènes associent chaque audio à sa phrase coréenne et au bon dos
     assert.equal(scenes.length, 3, basename(lessonFile));
 
     for (const scene of scenes) {
+      // The date-of-birth lesson kept its original recording directory.
+      const birthday = basename(lessonFile) === "dates.tsx" && scene.id === "birthday";
+      if (birthday) assert.equal(scene.title, "La date de naissance");
+      const recordingFolder = birthday ? "L’anniversaire" : scene.title;
       assert.equal(scene.dialogue.length, 4, scene.title);
       for (const [kind, items] of [["Dialogue", scene.dialogue], ["Expressions", scene.expressions]]) {
         items.forEach((item, index) => {
@@ -120,7 +124,7 @@ test("les 24 scènes associent chaque audio à sa phrase coréenne et au bon dos
           }
           const parts = relative(audioDirectory, item.audio).split(/[\\/]/u);
           assert.equal(parts.length, 4, item.audio);
-          assert.equal(parts[1], scene.title, item.audio);
+          assert.equal(parts[1], recordingFolder, item.audio);
           assert.equal(parts[2], kind, item.audio);
           const prefix = kind === "Dialogue" ? `${String(index + 1).padStart(2, "0")} - ` : "";
           assert.equal(parts[3].replace(/__[a-f0-9]{12}(?=\.mp3$)/u, ""), `${prefix}${phraseFileName(phrase)}.mp3`);

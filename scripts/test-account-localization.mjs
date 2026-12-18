@@ -45,7 +45,15 @@ test("Account page, callback and auth prompt are attached to Japanese display lo
   assert.match(account, /canRetrySync = !isProgressSaved && sync\.status !== "syncing"/u);
   assert.match(account, /\{canRetrySync \? \(/u);
   assert.match(account, /accessibilityLabel=\{subscriptionText\(cancellationVisible \? "cancel" : "manage"\)\}/u);
-  assert.match(account, /accessibilityLabel=\{translate\("Tester l'écran de sélection de langue"\)\}/u);
+  assert.match(account, /<ApplicationLanguageSettings \/>/u);
+  const settings = read("../components/application-language-settings.tsx");
+  assert.match(settings, /useTranslation\('account'\)/u);
+  assert.match(settings, /accessibilityRole="header"[^>]*>\s*\{t\('language\.title'\)\}/u);
+  assert.match(settings, /<LanguageChoices appearance="account" value=\{locale\}/u);
+  const choices = read("../components/language-choices.tsx");
+  assert.match(choices, /label = appI18n\.t\(locale === 'fr' \? 'language\.french' : 'language\.japanese'/u);
+  assert.match(choices, /accessibilityRole="radio"\s*accessibilityLabel=\{label\}/u);
+  assert.equal(JSON.parse(read("../locales/ja/account.json")).language.title, "アプリの言語");
   assert.match(home, /translate\("Ton aventure ne fait que commencer\."\)/u);
   assert.match(home, /translate\("Se connecter et sauvegarder"\)/u);
   assert.match(home, /translate\("Plus tard"\)/u);

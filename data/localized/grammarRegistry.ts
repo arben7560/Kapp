@@ -346,6 +346,7 @@ const SHARED_COPY: Record<string, string> = {
   "Révision générale A1": "A1総復習",
   "Inclus avec K-App Premium": "K-App Premiumで利用できます",
   "Retour à l’accueil": "ホームに戻る",
+  "Retour à l’écran précédent": "前の画面に戻る",
   "Retour au parcours Grammaire": "文法コースに戻る",
   "Cette leçon n’existe pas.": "このレッスンは見つかりません。",
   "RETOUR AU PARCOURS": "コースに戻る",
