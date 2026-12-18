@@ -309,6 +309,9 @@ const STAGE_COPY = {
 }
 } as const;
 
+// Both apostrophe variants occur in the A1 results copy.
+const LEGACY_A1_NOTICE_JA = "以前のA1復習結果です。もう一度受けると25問と分野別の結果を確認できます。";
+
 /** Shared UI wording and display-only labels for the first localized block.
  * The same catalogue can be extended to later stages without changing routing. */
 const SHARED_COPY: Record<string, string> = {
@@ -462,7 +465,8 @@ const SHARED_COPY: Record<string, string> = {
   "Applique ces repères dans une série d’exercices guidés.": "学んだポイントを、練習問題で使ってみましょう。",
   "RÉSULTATS PAR FAMILLE": "分野別の結果",
   "Chaque tentative évalue cinq familles de compétences. Les variantes changent pour approfondir les notions non encore rencontrées.": "毎回5つの分野を確認します。繰り返すと別の問題にも取り組めます。",
-  "Cette session date de l'ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": "以前のA1復習結果です。もう一度受けると25問と分野別の結果を確認できます。",
+  "Cette session date de l'ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": LEGACY_A1_NOTICE_JA,
+  "Cette session date de l’ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": LEGACY_A1_NOTICE_JA,
   "VERBE FINAL": "動詞は最後",
   "CHOIX GUIDÉ": "選択問題",
   "MISE EN SITUATION": "場面に合う表現",

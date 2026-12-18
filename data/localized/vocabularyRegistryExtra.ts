@@ -129,7 +129,7 @@ const VOCABULARY_COPY_EXTRA_BY_MODULE = {
     "Boire du soju après une longue journée.": "長い一日のあと、ポチャでソジュを飲みながら食事をする場面です。",
     "Tchin ! Tu as vraiment bien travaillé aujourd'hui.": "乾杯！今日は本当によく頑張ったね。",
     "Merci. Aujourd'hui, c'était un peu difficile.": "ありがとう。今日は少し大変だったよ。",
-    "Mais tu as bien tenu. C'est impressionnant.": "それでもよく乗り切ったね。すごいよ。",
+    "Mais tu as bien tenu. Bravo.": "それでもよく乗り切ったね。よく頑張ったよ。",
     "Demain aussi, Fighting !": "明日もファイティン！",
     "Tchin ! / Santé !": "乾杯！",
     "Le son des verres qui s'entrechoquent.": "グラスを合わせるときの掛け声です。",

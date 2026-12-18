@@ -6,7 +6,7 @@ import test from "node:test";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const { localizedContent } = await import("../data/localized/index.ts");
 const { validateCataloguePair } = await import("../lib/i18n/catalogValidation.ts");
-const { resolveGrammarText } = await import("../lib/i18n/grammarText.ts");
+const { resolveGrammarPrompt, resolveGrammarText } = await import("../lib/i18n/grammarText.ts");
 const { getContentLocalizationScope } = await import("../lib/i18n/contentLocalizationScope.ts");
 const { GRAMMAR_COPY_BY_MODULE } = await import("../data/localized/grammarRegistry.ts");
 const { JAPANESE_GRAMMAR_GUIDES } = await import("../data/localized/grammarGuidesJapanese.ts");
@@ -1366,4 +1366,76 @@ test("공부하다 has one short negative answer and distinct feedback in both l
     assert.match(getGrammarIncorrectFeedback(q, choice), fr);
     assert.match(JAPANESE_GRAMMAR_WRONG_FEEDBACK[stage][id][choice], ja);
   }
+});
+
+test("25 repeated French prompts keep the specific lesson or A1 cue, including restored questions", () => {
+  assert.match(read("../app/(tabs)/grammar/[stageId].tsx"), /resolveGrammarPrompt\(question,/);
+  // Source lesson, attempt, one-based question, drill, answer, expected Japanese cue.
+  const cases = [
+    ["coordinate-items", 1, 3, "friend-with-context", "랑", "友達と一緒に"],
+    ["coordinate-items", 3, 13, "student-with-context", "이랑", "学生と一緒に"],
+    ["ask-permission", 5, 17, "use-permission", "사용해도 돼요", "許可"],
+    ["necessity-and-obligation", 6, 17, "passport-need", "필요해요", "必要性"],
+    ["ask-permission", 7, 17, "charge-permission", "충전해도 돼요", "許可"],
+    ["necessity-and-obligation", 8, 17, "show-passport-obligation", "보여 줘야 해요", "必要性"],
+    ["express-inability", 2, 18, "cannot-eat", "못 먹어요", "できない"],
+    ["express-inability", 4, 18, "cannot-hear", "잘 못 들어요", "できない"],
+    ["express-inability", 6, 18, "cannot-understand", "못 알아들어요", "できない"],
+    ["express-inability", 8, 18, "cannot-go", "못 가요", "できない"],
+    ["express-inability", 10, 18, "cannot-drive", "못 해요", "できない"],
+    ["add-item", 1, 19, "coffee-too", "커피도 마셔요.", "追加"],
+    ["add-item", 3, 19, "too-vs-only", "빵도 주세요.", "追加"],
+    ["add-item", 9, 19, "kimchi-too", "김치도 주세요.", "追加"],
+    ["make-suggestion", 10, 21, "suggestion-vs-plan", "갈까요", "提案"],
+    ["mark-contrast", 1, 23, "expensive-good", "비싸지만", "逆接"],
+    ["simple-condition", 2, 23, "cheap-condition", "싸면", "条件"],
+    ["mark-contrast", 3, 23, "far-go", "멀지만", "逆接"],
+    ["simple-condition", 4, 23, "get-off-suffices", "내리면 돼요", "条件"],
+    ["mark-contrast", 5, 23, "busy-meet", "바쁘지만", "逆接"],
+    ["simple-condition", 6, 23, "show-ticket-suffices", "보여 주면 돼요", "条件"],
+    ["mark-contrast", 7, 23, "small-comfortable", "작지만", "逆接"],
+    ["simple-condition", 8, 23, "rain-condition", "오면", "条件"],
+    ["mark-contrast", 9, 23, "spicy-delicious", "맵지만", "逆接"],
+    ["simple-condition", 10, 23, "time-condition", "있으면", "条件"],
+  ];
+  assert.equal(new Set(cases.map((row) => row[3])).size, 25);
+  for (const [source, attempt, number, drill, answer, cue] of cases) {
+    const stage = drill === "friend-with-context" ? source : A1_STAGE;
+    const q = buildGrammarPracticeQuestions(stage, attempt, () => 0.27)[number - 1];
+    assert.ok(q.id.endsWith(`-${drill}-${number}`), q.id);
+    assert.equal(q.answer, answer, drill);
+    assert.deepEqual(q.options.filter((option) => areGrammarAnswersEqual(option, answer)), [answer], drill);
+    const copy = JAPANESE_GRAMMAR_DRILLS[source][drill];
+    const heading = stage === A1_STAGE ? `A1総復習・${A1_REVIEW_SLOTS_JAPANESE[number - 1].japaneseFamily}\n` : "";
+    assert.equal(resolveGrammarText(stage, q.display.split("\n")[1], "ja"), copy.context, drill);
+    assert.equal(resolveGrammarPrompt(q, "ja"), heading + copy.prompt, drill);
+    assert.ok(copy.prompt.includes(cue), drill);
+    assert.equal(resolveGrammarPrompt(q, "fr"), q.prompt);
+    const restored = JSON.parse(JSON.stringify(q));
+    restored.prompt = "Ancien libellé";
+    assert.equal(resolveGrammarPrompt(restored, "ja"), heading + copy.prompt, drill);
+    assert.equal(resolveGrammarPrompt(restored, "fr"), restored.prompt);
+    const feedback = q.options.map((option) => getJapaneseGrammarFeedback(q, option, option === answer));
+    assert.equal(new Set(feedback).size, 4, drill);
+    for (const text of feedback) assert.match(text, /[ぁ-ん]/u, drill);
+  }
+});
+
+test("one-only-order and repeat-respectfully use Japanese guidance and retain French and legacy prompts", () => {
+  const order = buildGrammarPracticeQuestions("limit-request", 1, () => 0.27)[2];
+  assert.ok(order.id.includes("one-only-order"));
+  assert.deepEqual(order.answer, ["지금", "한 잔만", "있어요."]);
+  const prompt = "「한 잔만」をひとまとまりとして、述語の「있어요」の前に置きましょう。";
+  assert.equal(resolveGrammarPrompt(order, "ja"), prompt);
+  assert.equal(resolveGrammarPrompt({ ...order, id: "legacy" }, "ja"), prompt);
+  assert.equal(resolveGrammarPrompt({ ...order, id: undefined }, "ja"), prompt);
+  assert.equal(resolveGrammarPrompt({ ...order, conceptIds: undefined }, "ja"), prompt);
+  assert.equal(resolveGrammarPrompt(order, "fr"), order.prompt);
+  const request = buildGrammarPracticeQuestions(A1_STAGE, 2, () => 0.27)[23];
+  assert.ok(request.id.includes("repeat-respectfully"));
+  assert.equal(request.answer, "말씀해 주시겠어요");
+  const context = request.display.split("\n")[1];
+  assert.equal(resolveGrammarText(A1_STAGE, context, "ja"), "年上の方や上司に、もう一度言ってほしいと丁寧に頼みます。");
+  assert.equal(resolveGrammarText(A1_STAGE, context, "fr"), context);
+  assert.equal(resolveGrammarPrompt(request, "ja"), resolveGrammarText(A1_STAGE, request.prompt, "ja"));
 });

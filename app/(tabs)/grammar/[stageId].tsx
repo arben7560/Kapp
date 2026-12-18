@@ -24,6 +24,7 @@ import { QuestionDisplay } from "../../../components/grammar/QuestionDisplay";
 
 import { useStore } from "../../../_store";
 import { AppText } from "../../../components/app-text";
+import { resolveGrammarPrompt } from "../../../lib/i18n/grammarText";
 import { useVocabularyText } from "../../../lib/i18n/VocabularyTextContext";
 import { GrammarLessonGuideModal } from "../../../components/grammar/GrammarLessonGuideModal";
 import { isGrammarQuickGuideStage } from "../../../data/grammar/lessonGuides";
@@ -1147,7 +1148,9 @@ function PracticePanel({
         <AppText variant="sectionLabel" tone="soft">
           {exerciseKindLabel(question)}
         </AppText>
-        <AppText variant="sectionTitle">{question.prompt}</AppText>
+        <AppText variant="sectionTitle">
+          {resolveGrammarPrompt(question, japanese ? "ja" : "fr")}
+        </AppText>
         {question.display ? (
           <QuestionDisplay
             value={question.display}

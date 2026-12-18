@@ -1,4 +1,5 @@
 import type { GrammarPracticeQuestion } from "../grammar/types.ts";
+import { getGrammarDrillId } from "./grammarReviewJapanese.ts";
 
 /**
  * Some reused drill IDs carry French vocabulary glosses in the canonical
@@ -6,11 +7,19 @@ import type { GrammarPracticeQuestion } from "../grammar/types.ts";
  * Korean examples, answers and exercise scoring are never changed.
  */
 const JAPANESE_GLOSSES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "polite-register": { 괜찮다: "大丈夫だ・問題ない" },
+  "nominal-questions": { 표: "チケット" },
+  possession: { 표: "チケット" },
+  "request-quantity": { 표: "チケット" },
+  "simple-condition": { 여기: "ここで" },
+  "simple-comparison": { 식당: "レストラン" },
+  "action-location": { 식당: "レストラン", 밥: "食事" },
   existence: {
     버스: "バス",
     지하철: "地下鉄",
   },
   "object-actions": {
+    밥: "食事",
     커피: "コーヒー",
     차: "お茶",
   },
@@ -105,8 +114,9 @@ const JAPANESE_GLOSSES: Readonly<Record<string, Readonly<Record<string, string>>
 
 };
 
-/** Japanese equivalents for canonical vocabulary hints reused in the mixed A1 exam. */
-const A1_REVIEW_GLOSSES: Readonly<Record<string, string>> = {
+/** The same drills are playable both in individual lessons and in the A1 exam. */
+const SHARED_GLOSSES: Readonly<Record<string, string>> = {
+  "김치": "キムチ",
   "커피": "コーヒー",
   "차": "お茶",
   "빵": "パン",
@@ -216,15 +226,17 @@ const A1_REVIEW_GLOSSES: Readonly<Record<string, string>> = {
 export function getJapaneseGrammarVocabulary(
   question: GrammarPracticeQuestion,
 ): GrammarPracticeQuestion["vocabulary"] {
-  // A1 final review reuses drills from all 40 lessons. Their French
-  // vocabulary hints must still appear in Japanese for every attempt.
-  // This changes display glosses only, never Korean text or evaluation.
-  const lexicon = question.stageId === "a1-validation"
-    ? Object.assign({}, ...Object.values(JAPANESE_GLOSSES), A1_REVIEW_GLOSSES)
-    : JAPANESE_GLOSSES[question.stageId];
-  if (!lexicon || !question.vocabulary) return question.vocabulary;
-  return question.vocabulary.map((hint) => ({
-    ...hint,
-    french: lexicon[hint.korean] ?? hint.french,
-  }));
+  const stageGlosses = JAPANESE_GLOSSES[question.stageId];
+  const drill = question.id && question.conceptIds?.[0] ? getGrammarDrillId(question) : undefined;
+  return question.vocabulary?.map((hint) => {
+    // The two friend-vowel drills share a hint for 한국. In 한국어 the
+    // translation belongs under the whole word, including in the A1 exam.
+    const korean = hint.korean === "한국" && drill === "friend-vowel" && question.display?.includes("한국어")
+      ? "한국어"
+      : hint.korean;
+    const french = korean === "차" && drill === "coffee-tea"
+      ? "紅茶"
+      : stageGlosses?.[korean] ?? SHARED_GLOSSES[korean] ?? hint.french;
+    return { ...hint, korean, french };
+  });
 }

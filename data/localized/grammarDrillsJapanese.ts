@@ -876,7 +876,7 @@ export const JAPANESE_GRAMMAR_DRILLS = {
     "one-only-order": {
       "stimulus": "今、飲み物は1杯分だけ用意できます。",
       "context": "「今」「1杯だけ」「あります」の順で、限定を表す肯定文を作ります。",
-      "prompt": "한 잔만 を 하나のまとまりとして述語 있어요 の前に置きましょう。",
+      "prompt": "「한 잔만」をひとまとまりとして、述語の「있어요」の前に置きましょう。",
       "explanation": "지금 한 잔만 있어요. は「今は1杯分だけあります」。한 잔 の数量全体に 만 を付け、있어요 で文を結びます。"
     },
     "meaning-bread-only": {
