@@ -31,7 +31,7 @@ export const countingCoreCopy = {
     "Fin de la série numérique de base.": "固有数詞の8・9・10。運動の回数を数えるときにも使います。",
     "Un de plus": "あと1回／もう1つ",
     "La phrase redoutée (ou motivante) du coach.": "「もう1つ」「あと1回」の意味。コーチの励ましでよく使います。",
-    "le 't' final ne doit pas être prononcé, il est à peine perceptible": "「다섯」「여섯」の語末のㅅは、単独では強く「ス」と発音せず、閉鎖音として発音します。",
+    "le 't' final ne doit pas être prononcé, il est à peine perceptible": "「다섯」「여섯」を一語ずつ言うときは、最後の ㅅ で舌先を上の歯ぐきにつけたまま息を止めます。「ス」とは発音しません。",
     "Encore trois fois seulement": "あと3回だけ",
     "Très utile pour motiver ou négocier un dernier effort.": "運動で「あと3回だけ」と言うときは、会話に出てくる「세 번만 더」を使います。",
     "Dix fois": "10回",

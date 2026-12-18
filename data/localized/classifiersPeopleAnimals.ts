@@ -1,7 +1,7 @@
 export const classifierPeopleAnimalsCopy = {
   "people": {
     "Au Restaurant": "レストランで",
-    "Annoncer le nombre de convives à l'arrivée.": "来店時に人数を伝え、席の希望を伝えます。",
+    "Annoncer le nombre de convives à l'arrivée.": "お店に入ったら、人数と希望の席を伝えます。",
     "Serveur": "店員",
     "Moi": "私",
     "Réception": "受付係",
@@ -80,7 +80,7 @@ export const classifierPeopleAnimalsCopy = {
     "Dix animaux": "猫10匹",
     "Nombre courant dans un café à thème.": "「열 마리」は動物が10匹。猫の場合、日本語なら「10匹」と数えます。",
     "Seulement deux animaux": "犬は2匹しか",
-    "Bakke souligne que la quantité est faible.": "「밖에」は否定形「없어요」と組み合わせて「〜しかない」という少なさを表します。",
+    "Bakke souligne que la quantité est faible.": "「두 마리밖에 없어요」は「2匹しかいません」という意味で、数が少ないことを強調します。",
     "Combien d'animaux ?": "動物は何匹ですか？",
     "Question standard avec le classificateur Mari.": "「몇 마리예요?」で動物の数を尋ねます。日本語では対象に応じて「何匹・何頭・何羽」と変わります。",
     "Le Tigre": "トラ",

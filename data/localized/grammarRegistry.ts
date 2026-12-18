@@ -652,7 +652,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "polite-instructions": {
     "Parler à l’impératif de façon polie.": "相手に丁寧に指示したり案内したりする。",
-    "Ajoute 으세요 après une consonne et 세요 après une voyelle pour parler à l’impératif de façon polie. En coréen courant, la forme peut aussi servir à inviter respectueusement quelqu’un à agir : 앉으세요 signifie « asseyez-vous ».": "語幹が母音で終われば 세요、パッチムで終われば 으세요（ㄹは脱落）。앉으세요 は丁寧な指示だけでなく、席を勧める言い方にもなります。",
+    "Ajoute 으세요 après une consonne et 세요 après une voyelle pour parler à l’impératif de façon polie. En coréen courant, la forme peut aussi servir à inviter respectueusement quelqu’un à agir : 앉으세요 signifie « asseyez-vous ».": "語幹が母音で終わるときは 세요、ㄹ 以外のパッチムで終わるときは 으세요 を付けます。ㄹ で終わるときは、ㄹ を取って 세요 を付けます。앉으세요 は丁寧な指示だけでなく、席を勧める言い方にもなります。",
     "Tu demandes poliment à une personne de s’asseoir ici.": "来客にこの席へ座るよう丁寧に案内します。",
     "Asseyez-vous ici.": "ここにお座りください。",
     "Descendez ici.": "ここで降りてください。",

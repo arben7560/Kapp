@@ -64,7 +64,7 @@ test("Recognizer and platform failures retain Japanese guidance without inventin
   for (const module of modules) {
     for (const [status, original, expected] of [
       ["permission-denied", "Permission to record was blocked by the operating system.", "マイクへのアクセス"],
-      ["unavailable", "Speech API unavailable on this device.", "音声認識を利用"],
+      ["unavailable", "Speech API unavailable on this device.", "返答の例から選んでください。例が表示されていない場合は「ヒントを見る」をタップしてください。"],
       ["empty", "No speech heard. Réessaie.", "音声を聞き取れませんでした"],
       ["error", "Unknown error while starting microphone.", "音声認識で問題"],
     ]) {

@@ -133,6 +133,6 @@ export const countingContactsCopy = {
     "Dimanche (Soleil)": "日曜日（日）",
     "Jour de la semaine associé au soleil.": "「일요일」は日曜日。「일（日）」は日本語の曜日名と同じ由来です。",
     "Ça vous arrange / Ça m'arrange": "ご都合がいいです／都合がいいです",
-    "Avec un jour de la semaine, indique une disponibilité qui convient.": "曜日と一緒に使うと、その曜日が都合いいことを表します。"
+    "Avec un jour de la semaine, indique une disponibilité qui convient.": "例えば、「금요일이 편해요」は「金曜日なら都合がいいです」という意味です。"
   }
 } as const;

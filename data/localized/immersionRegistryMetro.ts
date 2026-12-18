@@ -52,7 +52,7 @@ export const METRO_IMMERSION_COPY: Readonly<Record<string, string>> = {
   "MINI-MISSIONS CIBLÉES": "目的別ミニミッション",
   "Des scènes courtes centrées sur une compétence.": "一つのスキルを集中して練習できる短いシーンです。",
   "IMMERSION RÉELLE": "実践会話モード",
-  "L'agent te répondra de manière naturel, comme un vrai coréen le ferait. Tu n'as pas besoin de tout comprendre et de réussir du premier coup: reviens autant de fois que nécessaire pour te familiariser progressivement avec le scénario.": "相手は実際の韓国人のように自然に答えます。最初からすべて聞き取れなくても、うまく答えられなくても大丈夫。何度でも挑戦しながら、少しずつ場面に慣れていきましょう。",
+  "L'agent te répondra de manière naturel, comme un vrai coréen le ferait. Tu n'as pas besoin de tout comprendre et de réussir du premier coup: reviens autant de fois que nécessaire pour te familiariser progressivement avec le scénario.": "地下鉄での実際のやり取りを練習できます。最初からすべて聞き取れなくても、うまく答えられなくても大丈夫です。何度でも挑戦しながら、少しずつ場面に慣れていきましょう。",
   "Simulation réelle": "実践シミュレーション",
   "Simulation guidée": "ガイド付きシミュレーション",
   "Hongik → Gangnam": "弘大入口 → 江南",

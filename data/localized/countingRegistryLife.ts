@@ -22,7 +22,7 @@ export const countingLifeCopy = {
     "Parler plus librement": "気楽な話し方をする",
     "Souvent proposé quand l'âge ou la relation le permet.": "「말 편하게 하다」は気楽に話すこと。年齢や関係性に応じて、敬語からくだけた話し方への切り替えを相談するときに使います。",
     "Je peux vous appeler... ?": "…と呼んでもいいですか？",
-    "Forme pratique pour demander un titre relationnel.": "相手をどう呼べばよいか確認するときに使います。「〜이라고 불러도 돼요?」は「〜と呼んでもいいですか？」。",
+    "Forme pratique pour demander un titre relationnel.": "「〜と呼んでもいいですか？」と聞くときは、呼び名の最後にパッチムがあれば「이라고」、なければ「라고」を付けて、「불러도 돼요?」と続けます。",
     "Âge coréen et âge international": "韓国の年齢と満年齢",
     "Comprendre la règle civile et administrative généralisée en 2023.": "2023年から原則として公的な年齢表示に使われる「満年齢」を理解します。",
     "Maintenant, la Corée utilise l'âge international, n'est-ce pas ?": "今は韓国でも「満年齢（만 나이）」を使うんですよね？",
