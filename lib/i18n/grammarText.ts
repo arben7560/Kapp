@@ -1,7 +1,46 @@
 import type { i18n } from "i18next";
+import type { GrammarPracticeQuestion } from "../../data/grammar/types.ts";
+import { JAPANESE_GRAMMAR_DRILLS } from "../../data/localized/grammarDrillsJapanese.ts";
+import {
+  A1_REVIEW_SLOTS_JAPANESE,
+  getA1ReviewSourceStage,
+  getGrammarDrillId,
+} from "../../data/localized/grammarReviewJapanese.ts";
 import { grammarCopyId } from "../../data/localized/grammarRegistry.ts";
 import type { AppLocale } from "./config.ts";
 import { appI18n } from "./instance.ts";
+
+/**
+ * Several drills share a French prompt but require different Japanese cues.
+ * Resolve the saved drill identity first. Composed and legacy questions without
+ * a lesson prompt keep the existing catalogue lookup.
+ */
+export function resolveGrammarPrompt(
+  question: GrammarPracticeQuestion,
+  locale: AppLocale,
+): string {
+  if (locale === "fr") return question.prompt;
+  const review = question.stageId === "a1-validation";
+  const concept = question.conceptIds?.[0];
+  if (!concept || typeof question.id !== "string") {
+    return resolveGrammarText(question.stageId, question.prompt, locale);
+  }
+  const stage = review ? getA1ReviewSourceStage(concept) : question.stageId;
+  const drillId = getGrammarDrillId(question);
+  if (stage && drillId) {
+    const drills: Readonly<Record<string, { prompt?: string; explanation: string }>> =
+      JAPANESE_GRAMMAR_DRILLS[stage as keyof typeof JAPANESE_GRAMMAR_DRILLS];
+    const prompt = drills?.[drillId]?.prompt;
+    if (prompt) {
+      if (!review) return prompt;
+      const slot = A1_REVIEW_SLOTS_JAPANESE.find(({ conceptIds }) =>
+        conceptIds.some((id) => id === concept),
+      );
+      if (slot) return `A1総復習・${slot.japaneseFamily}\n${prompt}`;
+    }
+  }
+  return resolveGrammarText(question.stageId, question.prompt, locale);
+}
 
 /**
  * Same route-scoped, source-string, display-only resolution as Counting and

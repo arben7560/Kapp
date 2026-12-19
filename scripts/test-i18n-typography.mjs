@@ -157,7 +157,8 @@ test('Japanese metrics apply after translation and preserve compact Latin and Ha
     const [style] = decodedStyles(html);
     assert.equal(style.fontSize, token.fontSize);
     assert.equal(style.lineHeight, Math.max(token.lineHeight, Math.ceil(token.fontSize * 1.4)));
-    assert.equal(style.letterSpacing, 0);
+    const spacing = { spatialCardTitle: 0.45, spatialCardTitleCompact: 0.35 };
+    assert.equal(style.letterSpacing, spacing[variant] ?? 0, variant);
     assert.equal(style.textTransform, 'none');
     assert.equal(style.includeFontPadding, false);
   }
@@ -190,7 +191,18 @@ test('Japanese gradient hero uses the registered bold font and a system fallback
   assert.equal(loaded.lineHeight, getJapaneseLineHeight(42, 44));
   assert.equal(loaded.letterSpacing, 0);
   const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
-  assert.equal([...home.matchAll(/styles\.heroTitle, heroTypography/g)].length, 3);
+  const hero = home.slice(home.indexOf('function SeoulHero('), home.indexOf('function HomeContent('));
+  assert.match(hero, /variant = compact \? "welcomeTitleCompact" : wide \? "welcomeTitleWide" : "welcomeTitle"/u);
+  assert.match(hero, /<AppText variant=\{variant\}[^>]*>\{translate\("Tu es à"\)\}/u);
+  assert.match(hero, /<MaskedView maskElement=\{<AppText variant=\{variant\}>\{translate\("Séoul\."\)\}/u);
+  assert.match(hero, /<LinearGradient[^>]*>\s*<AppText variant=\{variant\} style=\{\{ opacity: 0 \}\}>\{translate\("Séoul\."\)\}/u);
+  for (const variant of ['welcomeTitleCompact', 'welcomeTitle', 'welcomeTitleWide']) {
+    const props = { variant, children: 'ソウル' };
+    const [parent, glyph] = decodedStyles(render(AppText, props));
+    assert.equal(glyph.fontFamily, 'NotoSansJP_700Bold');
+    assert.equal(decodedStyles(render(AppText, props, { japaneseFonts: false }))[1].fontFamily, 'Hiragino Sans');
+    assert.equal(parent.lineHeight, getJapaneseLineHeight(parent.fontSize, AppTypography[variant].lineHeight));
+  }
 });
 
 test('native permissions have matching French defaults and Japanese iOS localizations', () => {

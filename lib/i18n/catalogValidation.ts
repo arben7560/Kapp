@@ -37,11 +37,32 @@ function koreanSegments(value: string) {
   return (value.match(KOREAN_RUNS) ?? []).sort().join('|');
 }
 
+// Only the final field is commentary. A pronunciation cue can quote a
+// morpheme (우유) or recombine the parts of one word (집 + 에 → 집에).
+function matchesReadingGuide(source: string, translation: string) {
+  const groups = source.split(' · ');
+  const note = groups.pop() ?? '';
+  const prefix = groups.join(' · ') + ' · ';
+  if (!groups.length || koreanSegments(note) || !translation.startsWith(prefix)) return false;
+  const explanation = translation.slice(prefix.length);
+  if (!explanation.trim() || explanation.includes(' · ')) return false;
+  const words = new Set<string>();
+  for (const group of groups) {
+    const parts = group.split(' + ');
+    for (const part of parts) words.add(part);
+    words.add(parts.join(''));
+  }
+  for (const quote of explanation.match(KOREAN_RUNS) ?? []) {
+    if (!words.delete(quote)) return false;
+  }
+  return true;
+}
+
 /** Direct catalogue inspection: never follows i18next fallbacks. */
 export function validateCataloguePair(
   french: unknown,
   japanese: unknown,
-  options: { koreanSegments?: "exact" | "display-adaptation" } = {},
+  options: { koreanSegments?: "exact" | "display-adaptation" | "hangul" } = {},
 ): string[] {
   const errors: string[] = [];
   const flat = { fr: new Map<string, string>(), ja: new Map<string, string>() };
@@ -82,7 +103,9 @@ export function validateCataloguePair(
       // Canonical Korean glyphs, answers and audio remain in the source curriculum.
       // Japanese display explanations in Hangul/vocabulary may repeat or expand
       // Korean examples; canonical exercise invariants are checked separately.
-      if (options.koreanSegments !== "display-adaptation" && koreanSegments(text) !== expectedKorean) {
+      const reading = options.koreanSegments === "hangul" && /^bridge\.readings\.r\d+\.guide$/u.test(family);
+      if (reading ? !matchesReadingGuide(texts[0], text)
+        : options.koreanSegments !== "display-adaptation" && koreanSegments(text) !== expectedKorean) {
         errors.push(`${family}: Korean segments differ`);
       }
     }

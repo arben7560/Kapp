@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { COMPLETION_XP } from "../lib/progressCompletion.ts";
 
 import {
   authProvidersFromUser,
@@ -99,7 +100,9 @@ test("4. all providers use the existing PKCE callback and verify Supabase identi
   assert.match(authSource, /auth\.getUser\(\)/u);
   assert.match(authSource, /authProvidersFromUser\(userResult\.user\)\.includes\(supabaseOAuthProvider\(provider\)\)/u);
   assert.match(authSource, /synchronizeProgressNow\(\)[\s\S]*?auth\.signInWithOAuth\(credentials\)/u);
-  assert.match(accountSource, /if \(provider === "azure"\) return "Microsoft"/u);
+  assert.match(accountSource, /provider === "azure" \? "Se connecter avec Microsoft"/u);
+  assert.match(accountSource, /auth\.oauthOutcome\.provider === "azure" \? "Microsoft"/u);
+  assert.match(accountSource, /provider="azure"[^]*?continueWithProvider\("azure"\)/u);
   assert.doesNotMatch(authSource, /EXPO_PUBLIC_.*SECRET|client_secret/u);
 });
 
@@ -178,7 +181,17 @@ test("15. local/cloud conflict merge never silently loses further progress", asy
     USER_ID,
     local,
   );
-  assert.equal(result.snapshot.pedagogicalProgress.xp, 500);
+  // Each distinct completion earns XP once, including the local-only Hangul ID.
+  assert.equal(result.snapshot.pedagogicalProgress.xp, 500 + COMPLETION_XP);
+  const retry = await synchronizeProgressSnapshotWithRepository(
+    {
+      async read() { return row(result.snapshot); },
+      async upsert(payload) { return row(payload.progress_data); },
+    },
+    USER_ID,
+    local,
+  );
+  assert.equal(retry.snapshot.pedagogicalProgress.xp, 500 + COMPLETION_XP);
   assert.equal(result.snapshot.pedagogicalProgress.hangulLevel, 4);
   assert.deepEqual(result.snapshot.pedagogicalProgress.completed, { grammar_a: true, hangul_a: true });
 });

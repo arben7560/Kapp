@@ -3210,14 +3210,17 @@ test("grammar screens guard premium navigation at the hub and lesson route", () 
   assert.match(hub, /hasPremiumAccess:\s*isPremium/u);
   assert.match(hub, /canAccessGrammarStage\(GRAMMAR_STAGE_BY_ID\[stageId\], isPremium\)/u);
   assert.match(hub, /router\.push\(premiumRoute\(`/u);
-  assert.match(hub, /isPremiumStage \? \(/u);
-  assert.match(hub, /styles\.premiumMicro/u);
+  assert.match(hub, /const isPremiumStage = stage\.access === "premium"/u);
+  assert.match(hub, /isPremiumStage \? styles\.premiumCard : styles\.includedCard/u);
+  assert.match(hub, /<EntitlementBadge requiresPremium=\{isPremiumStage\}/u);
+  assert.match(hub, /<EntitlementBadge requiresPremium=\{stage\.access === "premium"\}/u);
   assert.match(hub, /const premiumLocked = !canAccessGrammarStage\(/u);
 
   assert.match(lesson, /const premiumLocked = !canAccessGrammarStage\(stage, isPremium\)/u);
   assert.match(lesson, /router\.replace\(premiumRoute\(`/u);
   assert.match(lesson, /canRepeatGrammarPractice/u);
-  assert.match(lesson, /label=\{stage\.access === "premium" \? "PREMIUM" : "GRATUIT"\}/u);
+  assert.match(lesson, /<EntitlementBadge requiresPremium=\{stage\.access === "premium"\} hasPremiumAccess=\{isPremium\}/u);
+  assert.match(lesson, /<EntitlementBadge requiresPremium hasPremiumAccess=\{false\}/u);
 });
 
 test("capacity and permission stay adjacent and distinct in the journey", () => {
@@ -3245,8 +3248,11 @@ test("the public screens keep explicit compact and tablet layouts", () => {
   const hub = readFileSync(join(projectRoot, "app/(tabs)/grammar/index.tsx"), "utf8");
   const lesson = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(hub, /useResponsiveLayout\(\{\s*maxWidth: isLandscape \? 1120 : 920/u);
-  assert.match(hub, /responsive\.getHubGrid\(effectiveGap\)/u);
-  assert.match(hub, /gridItemWidth/u);
+  assert.match(hub, /compact=\{responsive\.isCompact\}/u);
+  assert.match(hub, /gridColumns = \(responsive\.isTablet \|\| responsive\.isDesktop \|\| isLandscape\) &&\s*responsive\.safeContentWidth >= 680 && fontScale <= 1\.3 \? 2 : 1/u);
+  assert.match(hub, /gridItemWidth = responsive\.getGridItemWidth\(gridColumns, effectiveGap\)/u);
+  assert.match(hub, /gap: effectiveGap/u);
+  assert.match(hub, /width: gridItemWidth/u);
   assert.match(lesson, /useResponsiveLayout\(\{ maxWidth: 900 \}\)/u);
   assert.match(lesson, /responsive\.isCompact/u);
   assert.match(lesson, /responsive\.safeContentWidth >= 700/u);

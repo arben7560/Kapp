@@ -15,9 +15,9 @@ const JAPANESE_RECOGNITION_FALLBACKS: Partial<
   Record<SpeechRecognitionStatus, string>
 > = {
   "permission-denied":
-    "マイクへのアクセスが許可されていません。端末の設定で許可するか、「ヒント」を使って進めてください。",
+    "端末の設定でマイクへのアクセスを許可するか、返答の例から選んでください。",
   unavailable:
-    "この端末では音声認識を利用できません。「ヒント」から回答例を確認してください。",
+    "返答の例から選んでください。例が表示されていない場合は「ヒントを見る」をタップしてください。",
   empty:
     "音声を聞き取れませんでした。もう一度話すか、回答例を表示してください。",
   error:

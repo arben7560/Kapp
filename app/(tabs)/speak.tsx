@@ -1,6 +1,6 @@
 import { KappHeader } from "../../components/ui/kapp-header";
 import { backOrReplace } from "../../lib/backNavigation";
-import { Image } from "expo-image";
+import { Image, type ImageProps } from "expo-image";
 import NativeMaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, 
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo, PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View,
-  type ImageSourcePropType, type ViewProps,
+  type ViewProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Animated, {
@@ -47,7 +47,7 @@ type ThemeConfig = {
   title: string;
   korean: string;
   sub: string;
-  image: ImageSourcePropType;
+  image: NonNullable<ImageProps["source"]>;
   accent: string;
   guidedRoute: GuidedLessonRoute;
   guidedParams: { mode: "guided" };
@@ -346,14 +346,18 @@ function SpatialPeripheralMask({ width, height, radius, index }: {
       <Defs>
         {sides.map(({ name, x1, y1, x2, y2 }) => (
           <SvgLinearGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
-            {profile.map(([offset, opacity]) => <Stop key={offset} offset={offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
-            <Stop offset={1} stopColor="#FFFFFF" />
+            {[
+              ...profile.map(([offset, opacity]) => <Stop key={offset} offset={offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />),
+              <Stop key="end" offset={1} stopColor="#FFFFFF" />,
+            ]}
           </SvgLinearGradient>
         ))}
         {corners.map(({ name, cx, cy }) => (
           <RadialGradient key={name} id={edge(name)} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} rx={r} ry={r}>
-            <Stop offset={0} stopColor="#FFFFFF" />
-            {[...profile].reverse().map(([offset, opacity]) => <Stop key={offset} offset={1 - offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />)}
+            {[
+              <Stop key="start" offset={0} stopColor="#FFFFFF" />,
+              ...[...profile].reverse().map(([offset, opacity]) => <Stop key={offset} offset={1 - offset * fraction} stopColor="#FFFFFF" stopOpacity={opacity} />),
+            ]}
           </RadialGradient>
         ))}
       </Defs>

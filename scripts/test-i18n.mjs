@@ -198,6 +198,30 @@ test('parity validates parameters and protected Korean independently of word ord
   assert.match(validateCataloguePair({ a: '가' }, { a: '나' }).join('|'), /Korean/u);
 });
 
+test('Hangul reading notes quote only the original units without changing the exercise', async () => {
+  const { resources } = await import('../locales/index.ts');
+  const options = { koreanSegments: 'hangul' };
+  for (const [id, sentence, quotes] of [
+    ['r2', '아이가 집에 가요', ['집에']],
+    ['r3', '사과와 우유를 먹어요', ['우유', '먹어요']],
+  ]) {
+    const pair = (guide) => ({ bridge: { readings: { [id]: { guide } } } });
+    const fr = resources.fr.hangul.bridge.readings[id].guide;
+    const ja = resources.ja.hangul.bridge.readings[id].guide;
+    const groups = ja.split(' · ');
+    assert.deepEqual(groups.pop().match(/[가-힣]+/gu), quotes);
+    assert.equal(groups.join(' ').replaceAll(' + ', ''), sentence);
+    assert.deepEqual(validateCataloguePair(pair(fr), pair(ja), options), []);
+    assert.match(validateCataloguePair(pair(fr), pair(ja)).join(), /Korean/u);
+    for (const invalid of [ja.replace(' + ', ''), ja.replace(quotes[0], '학교'),
+      ja + quotes[0], ja.replace(' · ', ' + '), ja.replace(/^[^·]+· /u, '')]) {
+      assert.match(validateCataloguePair(pair(fr), pair(invalid), options).join(), /Korean/u);
+    }
+    assert.match(validateCataloguePair({ other: fr }, { other: ja }, options).join(), /Korean/u);
+    assert.match(validateCataloguePair(pair(fr), pair(ja + '{{extra}}'), options).join(), /parameters/u);
+  }
+});
+
 test('plural parity uses each language rules rather than requiring identical suffixes', () => {
   const french = { items_one: '{{count}} item', items_many: '{{count}} items', items_other: '{{count}} items' };
   assert.deepEqual(validateCataloguePair(french, { items_other: '{{count}} item' }), []);

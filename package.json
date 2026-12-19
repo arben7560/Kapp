@@ -54,6 +54,7 @@
     "test:counting-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-counting-localization.mjs",
     "test:classifiers-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-classifiers-localization.mjs",
     "test:grammar-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-grammar-localization.mjs",
+    "test:localization-paths": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-grammar-vocabulary-ja.mjs ./scripts/test-localization-paths-ja.mjs",
     "test:account-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-account-localization.mjs",
     "test:premium-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-premium-localization.mjs",
     "test:home-localization": "node --test --test-isolation=none --experimental-strip-types ./scripts/test-home-localization.mjs",

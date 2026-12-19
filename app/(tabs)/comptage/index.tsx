@@ -247,7 +247,6 @@ export default function ComptageHub() {
           ]}
           locations={[0, 0.43, 1]}
           style={StyleSheet.absoluteFill}
-          imageStyle={{ opacity: 0.65 }}
           pointerEvents="none"
         />
         <SafeAreaView style={styles.safeArea}>

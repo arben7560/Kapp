@@ -28,7 +28,7 @@
     },
     "situation": {
       "correct": "いいですね。場面の内容をしっかり理解できています。",
-      "incorrect": "この返答は、聞こえた言葉とは少し合いません。質問やアナウンスの内容をもう一度確認しましょう。"
+      "incorrect": "相手の言葉やアナウンスをもう一度聞いて、場面に合う返答を選びましょう。"
     },
     "gap": {
       "correct": "抜けていた語を聞き取れましたね。",
@@ -36,7 +36,7 @@
     },
     "order": {
       "correct": "音声どおりの語順になっています。",
-      "incorrect": "語はそろっていますが、順番が違います。文のリズムを聞き直してから並べてみましょう。"
+      "incorrect": "音声をもう一度聞いて、聞こえた順に語を並べましょう。「?」があるときは文末に置きます。"
     },
     "reaction": {
       "correct": "いいですね。相手の言葉に自然につながる返答です。",
@@ -59,7 +59,7 @@
     "playing": "再生中",
     "interrupted": "再生が途中で止まりました · もう一度お試しください",
     "unavailable": "音声を利用できません",
-    "audioError": "音声を再生できません。音量を確認して、もう一度お試しください。",
+    "audioError": "音声を再生できませんでした。もう一度お試しください。",
     "retryAudioLabel": "音声をもう一度再生する",
     "retry": "再試行",
     "good": "正解！",
@@ -81,18 +81,18 @@
     "objectiveDescription": "まず耳で理解してから文字を確認しましょう。意味の説明は正解後に表示されます。",
     "accessibilityCorrect": "正解です。{{feedback}} {{explanation}}",
     "accessibilityIncorrect": "もう一度確認しましょう。{{feedback}}",
-    "accessibilityCorrectDetail": "正解です。{{feedback}} {{source}}覚えておこう：{{answer}}。{{explanation}}",
-    "accessibilitySource": "聞こえたフレーズ：{{phrase}}。 ",
+    "accessibilityCorrectDetail": "正解です。{{feedback}} {{source}}答えは「{{answer}}」です。{{explanation}}",
+    "accessibilitySource": "聞こえたフレーズは「{{phrase}}」です。 ",
     "choiceCorrect": "正解",
     "choiceWrong": "選んだ回答は不正解",
     "choiceSelected": "選択中",
     "choiceUnselected": "未選択",
-    "streakFreeze": "連続学習の保護を使いました。記録は継続しています。",
+    "streakFreeze": "保護アイテムで連続記録を維持しました。",
     "streakRestart": "新しい連続学習記録が始まりました。",
     "streakDone": "今日の学習を記録しました。"
   },
   "summary": {
-    "header": "聞き取り · {{title}}",
+    "header": "リスニング · {{title}}",
     "heading": "トレーニング完了",
     "close": "{{title}}の結果を閉じる",
     "congratulations": "よくできました！",
@@ -132,7 +132,7 @@
       },
       "reaction": {
         "title": "応答",
-        "achievement": "5つの発話に合う自然な返答を選べました。",
+        "achievement": "5問とも、相手の言葉に合う自然な返答を選べました。",
         "learning": "相手の意図を理解し、日常会話で自然に返す練習をしました。"
       }
     }
@@ -244,7 +244,7 @@
       "theme": "ショップ",
       "title": "語を並べ替えよう",
       "instruction": "音声を聞いて、語を正しい順に並べよう。",
-      "explanation": "聞こえた質問は 이거 얼마예요?。「これはいくらですか？」という意味です。"
+      "explanation": "「이거 얼마예요?」は「これはいくらですか？」という意味です。"
     },
     "restaurant-order-04": {
       "theme": "レストラン",

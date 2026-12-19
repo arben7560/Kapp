@@ -199,7 +199,7 @@ export default function GrammarHubScreen() {
               cachePolicy="memory-disk" transition={0} style={StyleSheet.absoluteFill}
               onLoad={({ source }) => {
                 if (source.width > 0 && source.height > 0) {
-                  setLoadedArtwork(previous => previous?.source === backgroundSource && previous.width === source.width && previous.height === source.height ? previous : { source: backgroundSource, width: source.width, height: source.height });
+                  setLoadedArtwork(previous => previous && previous.source === backgroundSource && previous.width === source.width && previous.height === source.height ? previous : { source: backgroundSource, width: source.width, height: source.height });
                 }
               }} />
             <LinearGradient colors={["transparent", "rgba(14,17,37,0.12)", "#0E1125"]}

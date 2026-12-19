@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import {
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -217,13 +218,14 @@ export default function HangulHub() {
         ? 2
         : responsive.safeContentWidth < 300 ? 3 : 4;
   const tileWidth = responsive.getGridItemWidth(columns, gap);
+  const tileWidthDp = typeof tileWidth === "number" ? tileWidth : responsive.safeContentWidth;
   // Near-square tiles on phones; grow only when accessibility text requires it.
   const tileHeight =
     columns === 4
-      ? Math.max(tileWidth * 0.96, 96 * fontScale)
-      : Math.max(100, Math.min(154, tileWidth * 0.96), 76 * fontScale);
+      ? Math.max(tileWidthDp * 0.96, 96 * fontScale)
+      : Math.max(100, Math.min(154, tileWidthDp * 0.96), 76 * fontScale);
   const stacked = fontScale > 1.3 || responsive.safeContentWidth < 285;
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const journeyOffset = useRef(0);
 
   const assessmentPassed = !!progress.hangulProgress?.assessment?.passed;

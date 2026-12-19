@@ -381,7 +381,7 @@ export const A1_REVIEW_HONORIFIC_JAPANESE = {
   },
   "repeat-respectfully": {
     "prompt": "目上の人にもう一度言っていただく、丁寧な依頼を選びましょう。",
-    "context": "年上の方や上司に、言った内容をもう一度お願いしたい場面です。",
+    "context": "年上の方や上司に、もう一度言ってほしいと丁寧に頼みます。",
     "explanation": "다시 한번 말씀해 주시겠어요? は「もう一度おっしゃっていただけますか」。말씀 と -주시겠어요 が丁寧な依頼になります。",
     "correct": "다시 한번 말씀해 주시겠어요? ですね。相手に配慮した丁寧な聞き返しができています。",
     "wrong": {
@@ -395,7 +395,7 @@ export const A1_REVIEW_HONORIFIC_JAPANESE = {
 type ComposedId = keyof typeof A1_REVIEW_COMPOSED_JAPANESE;
 type HonorificId = keyof typeof A1_REVIEW_HONORIFIC_JAPANESE;
 
-function findReviewDrillId(question: GrammarPracticeQuestion): string | undefined {
+export function getGrammarDrillId(question: GrammarPracticeQuestion): string | undefined {
   const conceptId = question.conceptIds[0];
   const marker = `:drill-${conceptId}-`;
   const pos = question.id.indexOf(marker);
@@ -422,7 +422,7 @@ export function getJapaneseA1ReviewFeedback(
   correct: boolean,
 ): string | undefined {
   if (question.stageId !== "a1-validation") return undefined;
-  const drillId = findReviewDrillId(question);
+  const drillId = getGrammarDrillId(question);
   if (!drillId) return undefined;
 
   if (drillId in A1_REVIEW_COMPOSED_JAPANESE || Array.isArray(question.answer)) {

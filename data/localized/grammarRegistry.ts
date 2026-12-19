@@ -309,6 +309,9 @@ const STAGE_COPY = {
 }
 } as const;
 
+// Both apostrophe variants occur in the A1 results copy.
+const LEGACY_A1_NOTICE_JA = "以前のA1復習結果です。もう一度受けると25問と分野別の結果を確認できます。";
+
 /** Shared UI wording and display-only labels for the first localized block.
  * The same catalogue can be extended to later stages without changing routing. */
 const SHARED_COPY: Record<string, string> = {
@@ -343,6 +346,7 @@ const SHARED_COPY: Record<string, string> = {
   "Révision générale A1": "A1総復習",
   "Inclus avec K-App Premium": "K-App Premiumで利用できます",
   "Retour à l’accueil": "ホームに戻る",
+  "Retour à l’écran précédent": "前の画面に戻る",
   "Retour au parcours Grammaire": "文法コースに戻る",
   "Cette leçon n’existe pas.": "このレッスンは見つかりません。",
   "RETOUR AU PARCOURS": "コースに戻る",
@@ -462,7 +466,8 @@ const SHARED_COPY: Record<string, string> = {
   "Applique ces repères dans une série d’exercices guidés.": "学んだポイントを、練習問題で使ってみましょう。",
   "RÉSULTATS PAR FAMILLE": "分野別の結果",
   "Chaque tentative évalue cinq familles de compétences. Les variantes changent pour approfondir les notions non encore rencontrées.": "毎回5つの分野を確認します。繰り返すと別の問題にも取り組めます。",
-  "Cette session date de l'ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": "以前のA1復習結果です。もう一度受けると25問と分野別の結果を確認できます。",
+  "Cette session date de l'ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": LEGACY_A1_NOTICE_JA,
+  "Cette session date de l’ancienne révision A1. Refais le bilan pour retrouver les 25 questions et les résultats par famille.": LEGACY_A1_NOTICE_JA,
   "VERBE FINAL": "動詞は最後",
   "CHOIX GUIDÉ": "選択問題",
   "MISE EN SITUATION": "場面に合う表現",
@@ -652,7 +657,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "polite-instructions": {
     "Parler à l’impératif de façon polie.": "相手に丁寧に指示したり案内したりする。",
-    "Ajoute 으세요 après une consonne et 세요 après une voyelle pour parler à l’impératif de façon polie. En coréen courant, la forme peut aussi servir à inviter respectueusement quelqu’un à agir : 앉으세요 signifie « asseyez-vous ».": "語幹が母音で終われば 세요、パッチムで終われば 으세요（ㄹは脱落）。앉으세요 は丁寧な指示だけでなく、席を勧める言い方にもなります。",
+    "Ajoute 으세요 après une consonne et 세요 après une voyelle pour parler à l’impératif de façon polie. En coréen courant, la forme peut aussi servir à inviter respectueusement quelqu’un à agir : 앉으세요 signifie « asseyez-vous ».": "語幹が母音で終わるときは 세요、ㄹ 以外のパッチムで終わるときは 으세요 を付けます。ㄹ で終わるときは、ㄹ を取って 세요 を付けます。앉으세요 は丁寧な指示だけでなく、席を勧める言い方にもなります。",
     "Tu demandes poliment à une personne de s’asseoir ici.": "来客にこの席へ座るよう丁寧に案内します。",
     "Asseyez-vous ici.": "ここにお座りください。",
     "Descendez ici.": "ここで降りてください。",

@@ -37,7 +37,7 @@ for (const namespace of manifest.namespaces) {
   errors.push(...validateCataloguePair(resources.fr[namespace], resources.ja[namespace],
     ["vocabulary", "counting", "classifiers", "grammar", "immersion"].includes(namespace)
       ? { koreanSegments: "display-adaptation" }
-      : {},
+      : namespace === "hangul" ? { koreanSegments: "hangul" } : {},
   )
     .map((error) => `${namespace}/${error}`));
 }
@@ -57,9 +57,10 @@ if (ENABLED_UI_LOCALES.includes('ja')) {
   }
 }
 if (process.argv.includes('--release-ja')) {
-  if (!manifest.japaneseReleaseReady || manifest.deferredNamespaces.length) {
-    errors.push('Japanese release blocked: full UI/pedagogical coverage is deferred.');
-  }
+  const blockers = [];
+  if (manifest.japaneseReleaseReady !== true) blockers.push('japaneseReleaseReady is not true');
+  if (manifest.deferredNamespaces.length) blockers.push('deferred namespaces: ' + manifest.deferredNamespaces.join(', '));
+  if (blockers.length) errors.push('Japanese release blocked: ' + blockers.join('; '));
 }
 if (errors.length) {
   console.error(errors.join('\n'));

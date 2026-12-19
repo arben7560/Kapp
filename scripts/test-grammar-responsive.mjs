@@ -112,18 +112,22 @@ test("the grammar modal keeps controls fixed around one scroll region", () => {
   assert.ok(exerciseButton > scrollEnd);
 });
 
-test("lesson wallpaper and overlay follow the scrolling content", () => {
+test("lesson wallpaper and overlay stay fixed behind the scrolling content", () => {
   const lesson = readFileSync(
     join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"),
     "utf8",
   );
   const scrollStart = lesson.search(/<ScrollView\s+ref=\{scrollRef\}/u);
-  const backgroundStart = lesson.indexOf("<ResponsiveImmersiveBackground", scrollStart);
-  const backgroundEnd = lesson.indexOf("</ResponsiveImmersiveBackground>", backgroundStart);
-  const scrollEnd = lesson.indexOf("</ScrollView>", backgroundEnd);
-  assert.ok(scrollStart >= 0 && scrollStart < backgroundStart);
-  assert.ok(backgroundStart < backgroundEnd && backgroundEnd < scrollEnd);
-  assert.match(lesson.slice(backgroundStart, backgroundEnd), /styles\.backgroundBlur[\s\S]*?style=\{ABSOLUTE_FILL\}/u);
+  const backgroundStart = lesson.indexOf('<View pointerEvents="none" style={StyleSheet.absoluteFill}>');
+  const scrollEnd = lesson.indexOf("</ScrollView>", scrollStart);
+  assert.ok(backgroundStart >= 0 && backgroundStart < scrollStart && scrollStart < scrollEnd);
+  const wallpaper = lesson.slice(backgroundStart, scrollStart);
+  assert.match(wallpaper, /artworkWidth < width - 1 && <ResponsiveImmersiveBackground[^>]*blurRadius=\{18\}/u);
+  assert.match(wallpaper, /styles\.artworkFrame[\s\S]*<ExpoImage source=\{backgroundSource\} contentFit="contain"/u);
+  assert.match(wallpaper, /<LinearGradient[^>]*style=\{StyleSheet\.absoluteFill\} \/>\s*<\/View>\s*<SafeAreaView/u);
+  const scroll = lesson.slice(scrollStart, scrollEnd);
+  assert.doesNotMatch(scroll, /<ResponsiveImmersiveBackground|styles\.artworkFrame/u);
+  assert.match(scroll, /contentContainerStyle=\{\[styles\.scroll, styles\.backgroundContent/u);
   assert.match(lesson, /scroll: \{ flexGrow: 1 \}/u);
   assert.match(lesson, /backgroundContent: \{[\s\S]*?flexGrow: 1,[\s\S]*?paddingBottom: 32/u);
 });
@@ -134,7 +138,16 @@ test("grammar animations use the native driver only on native platforms", () => 
     "components/grammar/GrammarLessonGuideModal.tsx",
   ]) {
     const source = readFileSync(join(projectRoot, path), "utf8");
-    assert.doesNotMatch(source, /useNativeDriver: true/u, path);
-    assert.match(source, /useNativeDriver: Platform\.OS !== "web"/u, path);
+    // The hub is static. Check every driver flag, including both modal animations.
+    const drivers = source.match(/useNativeDriver\s*:[^,}\n]+/gu) ?? [];
+    if (path.endsWith("index.tsx")) {
+      assert.doesNotMatch(source, /\bAnimated\b/u, path);
+      assert.equal(drivers.length, 0, path);
+    } else {
+      assert.ok(drivers.length >= 2, path);
+      assert.match(source, /Animated\.spring\(entrance,/u, path);
+      assert.match(source, /Animated\.event\(/u, path);
+    }
+    for (const driver of drivers) assert.match(driver, /^useNativeDriver:\s*Platform\.OS !== "web"\s*$/u, path);
   }
 });

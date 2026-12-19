@@ -10,6 +10,19 @@ const { resolveImmersionText } = await import("../lib/i18n/immersionText.ts");
 const { immersionCopyId } = await import("../data/localized/immersionRegistryCafe.ts");
 const { AEROPORT_IMMERSION_COPY } = await import("../data/localized/immersionRegistryAeroport.ts");
 const { resources } = await import("../locales/index.ts");
+const { aeroportMissions } = await import("../data/lesson/aeroport/aeroportMissions.ts");
+
+test("Aéroport mission launch details resolve in Japanese without changing French", () => {
+  for (const mission of aeroportMissions) {
+    const highlights = mission.goals?.length ? mission.goals : mission.skills;
+    for (const source of [mission.title, mission.subtitle, mission.objective, ...highlights]) {
+      assert.equal(resolveImmersionText("aeroport", source, "fr"), source);
+      const ja = resolveImmersionText("aeroport", source, "ja");
+      if (source === "AREX") assert.equal(ja, source);
+      else assert.match(ja, /[ぁ-んァ-ン一-龠]/u, mission.id + ": " + source);
+    }
+  }
+});
 
 test("Aéroport localizes its expression, mission and spoken dialogue screens", () => {
   for (const [route, filename] of [

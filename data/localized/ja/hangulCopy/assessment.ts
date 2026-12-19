@@ -24,7 +24,7 @@ export const assessmentQuestionsJa: Record<string, readonly [prompt: string, exp
   "assessment-assemble-gang": ["ㄱ・ㅏ・ㅇ をこの順番で一つの音節に組み立てよう。", "ㄱ を ㅏ の左に、ㅇ を音節の下に置くと 강 になります。"],
   "assessment-read-haru": ["音声を聞いて、合う単語を選ぼう。", "聞こえたのは 하루。二番目の音節は ㄹ と ㅜ です。"],
   "assessment-read-nabi": ["音声を聞いて、合う単語を選ぼう。", "聞こえたのは 나비。二番目の音節は ㅂ で始まります。"],
-  "assessment-read-appa": ["音声を聞いて、合う単語を選ぼう。", "아빠 の二番目は濃音 ㅃ です。唇をしっかり閉じて、息を抑えて発音します。"],
+  "assessment-read-appa": ["音声を聞いて、合う単語を選ぼう。", "「아빠」の二つ目の音節「빠」は、濃音の ㅃ で始まります。唇をしっかり閉じて、息を抑えて発音します。"],
   "assessment-read-kkori": ["音声を聞いて、合う単語を選ぼう。", "聞こえたのは 꼬리。最初の音節には濃音 ㄲ が入ります。"],
   "assessment-spelling-oegyo": ["学んだ「外交」という単語の正しいつづりはどれ？", "「外交」は 외교 と書きます。最初の音節は ㅚ を含みます。"],
   "assessment-spelling-segye": ["学んだ「世界」という単語の正しいつづりはどれ？", "「世界」は 세계 と書きます。母音は ㅔ と ㅖ です。"],
