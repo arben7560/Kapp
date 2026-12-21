@@ -5,7 +5,7 @@ import test from "node:test";
 
 const { localizedContent } = await import("../data/localized/index.ts");
 const { validateCataloguePair } = await import("../lib/i18n/catalogValidation.ts");
-const { resolveVocabularyText } = await import("../lib/i18n/vocabularyText.ts");
+const { resolveVocabularyExpressionContext, resolveVocabularyText } = await import("../lib/i18n/vocabularyText.ts");
 
 
 const manifest = JSON.parse(
@@ -17,6 +17,28 @@ const REQUIRED_MODULES = [
   "romance", "sante", "work", "emotion", "famille", "health",
   "lieux", "meteo", "objets", "voyage",
 ];
+
+test("pharmacy cards have separate Japanese descriptions while preserving canonical card data", () => {
+  const source = readFileSync(new URL("../app/(tabs)/voc/sante.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes('resolveVocabularyExpressionContext("sante", exp.word, exp.context, locale)'));
+  for (const [word, rom, mean, audio, japanese, description] of [
+    ["감기약", "Gamgi-yak", "Médicament contre le rhume", "toolbox1", "風邪薬", "風邪の症状を和らげる薬です。"],
+    ["소화제", "Sohwa-jae", "Médicament pour la digestion", "toolbox2", "消化薬", "消化を助ける薬です。"],
+  ]) {
+    const card = source.match(new RegExp(`word: "${word}",[\\s\\S]*?audio: PHARMACIE_AUDIO\\.${audio}`))?.[0];
+    assert.ok(card);
+    assert.ok(card.includes(`rom: "${rom}"`));
+    assert.ok(card.includes(`mean: "${mean}"`));
+    const context = card.match(/context: "([^"]+)"/u)[1];
+    assert.equal(context, "Utile pour demander un traitement simple.");
+    assert.equal(resolveVocabularyText("sante", mean, "ja"), japanese);
+    assert.equal(resolveVocabularyText("sante", mean, "fr"), mean);
+    assert.equal(resolveVocabularyExpressionContext("sante", word, context, "ja"), description);
+    assert.equal(resolveVocabularyExpressionContext("sante", word, context, "fr"), context);
+    assert.equal(resolveVocabularyExpressionContext("sante", word, description, "ja"), description);
+  }
+  assert.equal(resolveVocabularyExpressionContext("sante", "진통제", "Pour les maux de tête ou de dents.", "ja"), "頭痛や歯痛などの痛みを抑える薬です。");
+});
 
 test("Japanese vocabulary catalogue covers the existing vocabulary routes", () => {
   const french = localizedContent.fr.vocabulary;

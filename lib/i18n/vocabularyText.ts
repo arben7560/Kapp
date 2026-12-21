@@ -23,3 +23,14 @@ export function resolveVocabularyText(
   );
   return typeof shared === "string" && shared.trim() ? shared : sourceText;
 }
+
+/** Expression identity disambiguates descriptions sharing the same French copy. */
+export function resolveVocabularyExpressionContext(
+  module: string,
+  word: string,
+  sourceText: string,
+  locale: AppLocale,
+): string {
+  const specific = resolveVocabularyText(`${module}__${encodeURIComponent(word)}`, sourceText, locale);
+  return specific !== sourceText ? specific : resolveVocabularyText(module, sourceText, locale);
+}

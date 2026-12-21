@@ -24,7 +24,7 @@ import { QuestionDisplay } from "../../../components/grammar/QuestionDisplay";
 
 import { useStore } from "../../../_store";
 import { AppText } from "../../../components/app-text";
-import { resolveGrammarPrompt } from "../../../lib/i18n/grammarText";
+import { resolveGrammarDisplay, resolveGrammarPrompt } from "../../../lib/i18n/grammarText";
 import { useVocabularyText } from "../../../lib/i18n/VocabularyTextContext";
 import { GrammarLessonGuideModal } from "../../../components/grammar/GrammarLessonGuideModal";
 import { isGrammarQuickGuideStage } from "../../../data/grammar/lessonGuides";
@@ -1153,7 +1153,7 @@ function PracticePanel({
         </AppText>
         {question.display ? (
           <QuestionDisplay
-            value={question.display}
+            value={resolveGrammarDisplay(question, japanese ? "ja" : "fr")}
             vocabulary={japanese ? getJapaneseGrammarVocabulary(question) : question.vocabulary}
             compactFrench={
               question.stageId === "sentence-structure" ||

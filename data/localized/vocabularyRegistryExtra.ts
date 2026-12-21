@@ -255,6 +255,12 @@ const VOCABULARY_COPY_EXTRA_BY_MODULE = {
     "Ne nous séparons pas": "別れないでいよう",
     "Promesse romantique très drama.": "韓国ドラマらしい、強い愛情を込めた約束です。"
   },
+  "sante__%EA%B0%90%EA%B8%B0%EC%95%BD": {
+    "Utile pour demander un traitement simple.": "風邪の症状を和らげる薬です。"
+  },
+  "sante__%EC%86%8C%ED%99%94%EC%A0%9C": {
+    "Utile pour demander un traitement simple.": "消化を助ける薬です。"
+  },
   "sante": {
     "La pharmacie": "薬局",
     "Demander conseil pour des symptômes courants.": "よくある症状を伝えて、薬剤師に相談する場面です。",
@@ -264,7 +270,7 @@ const VOCABULARY_COPY_EXTRA_BY_MODULE = {
     "Prenez ce médicament après le repas.": "この薬は食後に飲んでください。",
     "Médicament contre le rhume": "風邪薬",
     "Utile pour demander un traitement simple.": "「감기약」は風邪薬、「소화제」は消化を助ける薬です。",
-    "Médicament pour la digestion": "胃腸薬",
+    "Médicament pour la digestion": "消化薬",
     "Antidouleur": "鎮痛薬",
     "Pour les maux de tête ou de dents.": "頭痛や歯痛などの痛みを抑える薬です。",
     "Après le repas": "食後",

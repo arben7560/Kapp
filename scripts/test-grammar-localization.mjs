@@ -6,7 +6,7 @@ import test from "node:test";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const { localizedContent } = await import("../data/localized/index.ts");
 const { validateCataloguePair } = await import("../lib/i18n/catalogValidation.ts");
-const { resolveGrammarPrompt, resolveGrammarText } = await import("../lib/i18n/grammarText.ts");
+const { resolveGrammarDisplay, resolveGrammarPrompt, resolveGrammarText } = await import("../lib/i18n/grammarText.ts");
 const { getContentLocalizationScope } = await import("../lib/i18n/contentLocalizationScope.ts");
 const { GRAMMAR_COPY_BY_MODULE } = await import("../data/localized/grammarRegistry.ts");
 const { JAPANESE_GRAMMAR_GUIDES } = await import("../data/localized/grammarGuidesJapanese.ts");
@@ -1439,5 +1439,49 @@ test("one-only-order and repeat-respectfully use Japanese guidance and retain Fr
   const context = request.display.split("\n")[1];
   assert.equal(resolveGrammarText(A1_STAGE, context, "ja"), "年上の方や上司に、もう一度言ってほしいと丁寧に頼みます。");
   assert.equal(resolveGrammarText(A1_STAGE, context, "fr"), context);
-  assert.equal(resolveGrammarPrompt(request, "ja"), resolveGrammarText(A1_STAGE, request.prompt, "ja"));
+  assert.equal(resolveGrammarPrompt(request, "ja"), "A1総復習・時・接続・ニュアンス\n相手に丁寧に聞き返す表現を選びましょう。");
+});
+
+test("smartphone regressions: bread stimulus and honorific prompt resolve in new and restored sessions", async () => {
+  const { normalizeGrammarLearningProgress } = await import("../lib/grammar/learning.ts");
+  const screen = read("../app/(tabs)/grammar/[stageId].tsx");
+  assert.ok(screen.includes('value={resolveGrammarDisplay(question, japanese ? "ja" : "fr")}'));
+  for (const stage of ["limit-request", A1_STAGE]) {
+    const questions = Array.from({ length: 10 }, (_, index) =>
+      buildGrammarPracticeQuestions(stage, index + 1, () => 0.27)).flat();
+    const targets = questions.filter((q) => /meaning-bread-only|repeat-respectfully/u.test(q.id));
+    assert.ok(targets.some((q) => q.id.includes("meaning-bread-only")));
+    if (stage === A1_STAGE) assert.ok(targets.some((q) => q.id.includes("repeat-respectfully")));
+    for (const original of targets) {
+      const session = { id: "saved-smartphone", stageId: stage, attemptNumber: 2,
+        questions: [original], questionIndex: 0, responses: [], score: 0,
+        startedAt: "2026-12-18T10:00:00.000Z" };
+      const restored = normalizeGrammarLearningProgress(JSON.parse(JSON.stringify({
+        stages: { [stage]: { activeSession: session } },
+      }))).stages[stage].activeSession.questions[0];
+      for (const q of [original, restored]) {
+        const before = structuredClone(q);
+        assert.equal(resolveGrammarDisplay(q, "fr"), q.display);
+        assert.equal(resolveGrammarPrompt(q, "fr"), q.prompt);
+        const feedback = q.options.map((answer) => getJapaneseGrammarFeedback(q, answer, areGrammarAnswersEqual(answer, q.answer)));
+        assert.ok(feedback.every((value) => typeof value === "string" && value.length > 0));
+        if (q.id.includes("meaning-bread-only")) {
+          const value = resolveGrammarDisplay(q, "ja");
+          assert.equal(value, "INDICE\n「빵만 있어요.」\nこの文はどんな意味ですか？");
+          assert.doesNotMatch(value, /[«»]|Quel sens/u);
+          assert.ok(getJapaneseGrammarVocabulary(q).some((hint) => hint.korean === "빵" && hint.french === "パン"));
+          assert.equal(q.answer, "Il n’y a que du pain.");
+        } else {
+          const expected = "A1総復習・時・接続・ニュアンス\n相手に丁寧に聞き返す表現を選びましょう。";
+          assert.equal(q.answer, "말씀해 주시겠어요");
+          assert.equal(resolveGrammarPrompt(q, "ja"), expected);
+          // Deliberately use the colliding promise prompt: the drill ID must win.
+          assert.equal(resolveGrammarPrompt({ ...q, prompt: "Ancienne consigne ambiguë" }, "ja"), expected);
+          assert.equal(getJapaneseGrammarFeedback(q, q.answer, true), A1_REVIEW_HONORIFIC_JAPANESE["repeat-respectfully"].correct);
+        }
+        assert.deepEqual(q, before);
+        assert.deepEqual(feedback, q.options.map((answer) => getJapaneseGrammarFeedback(q, answer, areGrammarAnswersEqual(answer, q.answer))));
+      }
+    }
+  }
 });

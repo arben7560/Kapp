@@ -3,6 +3,7 @@ import type { GrammarPracticeQuestion } from "../../data/grammar/types.ts";
 import { JAPANESE_GRAMMAR_DRILLS } from "../../data/localized/grammarDrillsJapanese.ts";
 import {
   A1_REVIEW_SLOTS_JAPANESE,
+  A1_REVIEW_HONORIFIC_JAPANESE,
   getA1ReviewSourceStage,
   getGrammarDrillId,
 } from "../../data/localized/grammarReviewJapanese.ts";
@@ -27,6 +28,15 @@ export function resolveGrammarPrompt(
   }
   const stage = review ? getA1ReviewSourceStage(concept) : question.stageId;
   const drillId = getGrammarDrillId(question);
+  if (review && concept === "honorific-si" && drillId) {
+    const entry = A1_REVIEW_HONORIFIC_JAPANESE[
+      drillId as keyof typeof A1_REVIEW_HONORIFIC_JAPANESE
+    ];
+    const slot = A1_REVIEW_SLOTS_JAPANESE.find(({ conceptIds }) =>
+      conceptIds.some((id) => id === concept),
+    );
+    if (entry && slot) return `A1総復習・${slot.japaneseFamily}\n${entry.prompt}`;
+  }
   if (stage && drillId) {
     const drills: Readonly<Record<string, { prompt?: string; explanation: string }>> =
       JAPANESE_GRAMMAR_DRILLS[stage as keyof typeof JAPANESE_GRAMMAR_DRILLS];
@@ -40,6 +50,21 @@ export function resolveGrammarPrompt(
     }
   }
   return resolveGrammarText(question.stageId, question.prompt, locale);
+}
+
+/** Localize the stimulus before QuestionDisplay splits it into gloss tokens.
+ * Saved sessions retain the canonical French display and stable drill ID. */
+export function resolveGrammarDisplay(question: GrammarPracticeQuestion, locale: AppLocale): string {
+  if (!question.display) return "";
+  if (locale === "fr") return question.display;
+  const stage = question.stageId === "a1-validation"
+    ? getA1ReviewSourceStage(question.conceptIds?.[0])
+    : question.stageId;
+  if (stage === "limit-request" && getGrammarDrillId(question) === "meaning-bread-only") {
+    const stimulus = JAPANESE_GRAMMAR_DRILLS[stage]["meaning-bread-only"].stimulus;
+    return question.display.split("\n")[0] + "\n" + stimulus;
+  }
+  return question.display;
 }
 
 /**

@@ -3,6 +3,8 @@ import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { Volume2, AudioLines, ChevronRight } from "lucide-react-native";
 import { useVocabularyText } from "../../../lib/i18n/VocabularyTextContext";
+import { useAppLanguage } from "../../../lib/i18n/LanguageProvider";
+import { resolveVocabularyExpressionContext } from "../../../lib/i18n/vocabularyText";
 import { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -315,6 +317,7 @@ export default function HealthEmergency() {
   const pedagogicalFrame = usePedagogicalLayout();
   const { width, height, fontScale } = useWindowDimensions();
   const translate = useVocabularyText();
+  const { locale } = useAppLanguage();
   const compact = width < 360;
   const stackedTabs = fontScale > 1.4 || width < 300;
   const twoColumns = Math.min(width, height) >= 600 && width >= 720 && fontScale <= 1.2;
@@ -759,7 +762,7 @@ export default function HealthEmergency() {
                           tone="muted"
                           style={styles.vocabCtx}
                         >
-                          {exp.context}
+                          {resolveVocabularyExpressionContext("sante", exp.word, exp.context, locale)}
                         </AppText>
                       </View>
                     </BlurView>
