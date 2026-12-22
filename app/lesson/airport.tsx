@@ -1,25 +1,24 @@
+import { LinearGradient } from "expo-linear-gradient";
+import { ImmersionExpressions, IMMERSION_EXPRESSIONS_OVERLAY } from "../../components/immersion/ImmersionExpressions";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
-import { BlurView } from "expo-blur";
 import React, { useState } from "react";
 import {
   Animated,
   Easing,
     ImageSourcePropType,
-  Pressable,
   ScrollView,
   StyleSheet,
   Vibration,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useTranslation } from "react-i18next";
 import { usePedagogicalLayout } from "../../hooks/usePedagogicalLayout";
 import { AppText } from "../../components/app-text";
 import { AppBackButton } from "../../components/ui/app-back-button";
 import { useVocAudio } from "../../hooks/useVocAudio";
 
-import { ABSOLUTE_FILL, RESPONSIVE_AUDIO_COPY_MIN_WIDTH } from "../../constants/layout";
+import { ABSOLUTE_FILL } from "../../constants/layout";
 
 const COLORS = {
   bg: "#020306",
@@ -243,8 +242,6 @@ const SCENES: Scene[] = [
 
 function AirportLessonContent({ embedded = false }: { embedded?: boolean }) {
   const pedagogicalFrame = usePedagogicalLayout();
-  const { i18n } = useTranslation();
-  const isJapanese = (i18n.resolvedLanguage ?? i18n.language) === "ja";
   const [activeScene, setActiveScene] = useState<Scene>(SCENES[0]);
   const [previousBackground, setPreviousBackground] =
     useState<ImageSourcePropType | null>(null);
@@ -277,141 +274,18 @@ function AirportLessonContent({ embedded = false }: { embedded?: boolean }) {
   };
 
   const expressionContent = (
-    <>
-          <View style={[styles.selectorRow, isJapanese && styles.selectorRowJapanese]}>
-            {SCENES.map((scene) => (
-              <Pressable
-                key={scene.id}
-                onPress={() => handleSceneChange(scene)}
-                style={[
-                  styles.selectorItem,
-                  activeScene.id === scene.id && {
-                    borderColor: scene.accent,
-                    backgroundColor: "rgba(255,255,255,0.1)",
-                  },
-                ]}
-              >
-                <AppText variant="label" lineContract="localizedLabel"
-                  style={[
-                    styles.selectorText,
-                    activeScene.id === scene.id && { color: scene.accent },
-                  ]}
-                >
-                  {scene.tab}
-                </AppText>
-              </Pressable>
-            ))}
-          </View>
-
-          <View style={styles.toolbox}>
-            <View style={styles.toolboxHeader}>
-              <AppText variant="sectionLabel" style={styles.toolboxTitle}>Expressions clés</AppText>
-              <View
-                style={[
-                  styles.toolboxLine,
-                  { backgroundColor: activeScene.accent },
-                ]}
-              />
-            </View>
-
-            <View style={styles.expressionGrid}>
-              {activeScene.expressions.map((exp, i) => {
-                const cardId = `${activeScene.id}-${i}`;
-                const audioSource = AIRPORT_EXPRESSION_AUDIO[activeScene.id][i];
-                const isActive = selectedWord === cardId;
-                const hasAudio = typeof audioSource === "number";
-
-                return (
-                  <Pressable
-                    key={cardId}
-                    disabled={!hasAudio}
-                    onPress={() => {
-                      if (hasAudio) playExpression(audioSource, cardId);
-                    }}
-                    style={({ pressed }) => [
-                      styles.expPressable,
-                      pressed && hasAudio && { transform: [{ scale: 0.985 }] },
-                    ]}
-                  >
-                    <BlurView
-                      intensity={25}
-                      tint="dark"
-                      style={[
-                        styles.expCard,
-                        isActive && {
-                          borderColor: activeScene.accent,
-                        },
-                      ]}
-                    >
-                      <View
-                        style={[
-                          styles.expAccent,
-                          {
-                            backgroundColor: activeScene.accent,
-                            opacity: isActive ? 1 : 0.75,
-                          },
-                        ]}
-                      />
-                      <View style={styles.expContent}>
-                        <View style={styles.expTopRow}>
-                          <View style={{ flex: 1, minWidth: RESPONSIVE_AUDIO_COPY_MIN_WIDTH }}>
-                            <AppText variant="koreanPrimary" script="korean" style={styles.expWord}>{exp.word}</AppText>
-                            <AppText variant="caption"
-                              style={[
-                                styles.expRom,
-                                { color: activeScene.accent },
-                              ]}
-                            >
-                              {exp.rom}
-                            </AppText>
-                            {exp.pronunciationNote ? (
-                              <AppText
-                                variant="caption"
-                                tone="muted"
-                                style={styles.expPronunciation}
-                              >
-                                {exp.pronunciationNote}
-                              </AppText>
-                            ) : null}
-                          </View>
-
-                          {hasAudio ? (
-                            <View
-                              style={[
-                                styles.listenPill,
-                                {
-                                  backgroundColor: `${activeScene.accent}20`,
-                                  borderColor: `${activeScene.accent}55`,
-                                },
-                              ]}
-                            >
-                              <AppText variant="caption" lineContract="singleLine"
-                                style={[
-                                  styles.listenIcon,
-                                  { color: activeScene.accent },
-                                ]}
-                              >
-                                {isActive ? "●" : "▶"}
-                              </AppText>
-                              <AppText variant="label" lineContract="singleLine" style={styles.listenText}>ÉCOUTER</AppText>
-                            </View>
-                          ) : null}
-                        </View>
-
-                        <AppText variant="bodyStrong" style={styles.expMean}>{exp.mean}</AppText>
-                        <AppText variant="bodySecondary" tone="muted" style={styles.expContext}>{exp.context}</AppText>
-                      </View>
-                    </BlurView>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-    </>
+    <ImmersionExpressions
+      scenes={SCENES}
+      activeScene={activeScene}
+      onSceneChange={handleSceneChange}
+      audioSources={AIRPORT_EXPRESSION_AUDIO[activeScene.id]}
+      selectedWord={selectedWord}
+      onPlay={playExpression}
+    />
   );
 
   // Embedded mode shares the missions screen's outer scroll and background.
-  if (embedded) return <View style={styles.embeddedExpressions}>{expressionContent}</View>;
+  if (embedded) return expressionContent;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -435,7 +309,7 @@ function AirportLessonContent({ embedded = false }: { embedded?: boolean }) {
             />
           </Animated.View>
         ) : null}
-        <View style={styles.overlay} />
+        <LinearGradient colors={IMMERSION_EXPRESSIONS_OVERLAY} locations={[0, 0.48, 1]} style={styles.overlay} pointerEvents="none" />
 
         <ScrollView contentContainerStyle={[styles.scroll, pedagogicalFrame]}>
           <View style={styles.header}>
@@ -470,7 +344,6 @@ export default function AirportLessonScreen() {
 }
 
 const styles = StyleSheet.create({
-  embeddedExpressions: { width: "100%", paddingTop: 8, paddingBottom: 16 },
   container: { flex: 1, backgroundColor: COLORS.bg },
   bg: { flex: 1, position: "relative" },
   bgLayer: {
@@ -478,7 +351,6 @@ const styles = StyleSheet.create({
   },
   overlay: {
     ...ABSOLUTE_FILL,
-    backgroundColor: "rgba(2,3,6,0.56)",
   },
   scroll: { paddingHorizontal: 20, paddingBottom: 50 },
 
@@ -497,90 +369,4 @@ const styles = StyleSheet.create({
     color: COLORS.pink,
   },
 
-  selectorRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 10,
-    marginBottom: 20,
-  },
-  selectorRowJapanese: { flexWrap: "wrap", alignItems: "stretch" },
-  selectorItem: {
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-  },
-  selectorText: {
-    color: COLORS.muted,
-  },
-
-  toolbox: { marginTop: 40 },
-
-  toolboxHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 15,
-    marginBottom: 20,
-  },
-  toolboxTitle: {
-    color: COLORS.muted,
-  },
-  toolboxLine: { flex: 1, height: 1, opacity: 0.2 },
-
-  expressionGrid: { gap: 14 },
-  expPressable: { width: "100%" },
-  expCard: {
-    borderRadius: 24,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-  },
-  expAccent: {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: 4,
-  },
-  expContent: { padding: 20 },
-  expTopRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "flex-start",
-    gap: 14,
-    marginBottom: 10,
-  },
-  expWord: {
-    color: COLORS.txt,
-    marginBottom: 2,
-  },
-  expRom: {
-  },
-  expPronunciation: {
-    color: COLORS.muted,
-    marginTop: 5,
-    maxWidth: 420,
-  },
-  expMean: {
-    color: COLORS.txt,
-    marginBottom: 4,
-  },
-  expContext: {
-    color: COLORS.muted,
-  },
-  listenPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  listenIcon: {
-  },
-  listenText: {
-    color: "rgba(255,255,255,0.78)",
-  },
 });

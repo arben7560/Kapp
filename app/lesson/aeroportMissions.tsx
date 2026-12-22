@@ -2,6 +2,7 @@ import { backOrReplace } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
 import { LinearGradient } from "expo-linear-gradient";
+import { IMMERSION_EXPRESSIONS_OVERLAY } from "../../components/immersion/ImmersionExpressions";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import {
@@ -133,10 +134,10 @@ function AeroportMissionsContent() {
   const isVocalMission = selectedMission?.id === AEROPORT_VOCAL_MISSION_ID;
 
   return (
-    <ResponsiveImmersiveBackground source={airportBackground} style={styles.background} blurRadius={12}>
+    <ResponsiveImmersiveBackground source={airportBackground} style={styles.background} blurRadius={section === "expressions" ? 0 : 12}>
       <StatusBar hidden />
       <LinearGradient
-        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
+        colors={section === "expressions" ? IMMERSION_EXPRESSIONS_OVERLAY : ["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
