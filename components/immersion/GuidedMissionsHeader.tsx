@@ -62,7 +62,6 @@ export function GuidedMissionsHeader({
 }: GuidedMissionsHeaderProps) {
   const { t, i18n } = useTranslation("onboarding");
   const uiScript = i18n.resolvedLanguage === "ja" ? "japanese" : "latin";
-  const expressions = section === "expressions";
   const translate = useVocabularyText();
   const params = useLocalSearchParams();
   const { progress, isHydrated } = useStore();
@@ -97,18 +96,16 @@ export function GuidedMissionsHeader({
           styles.root,
           compact && styles.rootCompact,
           landscape && styles.rootLandscape,
-          expressions && styles.expressionsRoot,
-          expressions && landscape && styles.rootLandscape,
         ]}
       >
-        <View style={[styles.brandHeader, expressions && styles.expressionsBrandHeader]}>
+        <View style={styles.brandHeader}>
           <Pressable accessibilityRole="button"
             accessibilityLabel={translate(`Retour depuis les missions ${title}`)}
-            onPress={onBack} style={({ pressed }) => [styles.brandBack, expressions && styles.expressionsBack, pressed && { opacity: 0.75 }]}>
+            onPress={onBack} style={({ pressed }) => [styles.brandBack, pressed && { opacity: 0.75 }]}>
             <ChevronLeft size={24} color="#FFFFFF" strokeWidth={2} />
           </Pressable>
           <View style={styles.brandIdentity}>
-            <View style={[styles.brandIcon, expressions && styles.expressionsBrandIcon]}>
+            <View style={styles.brandIcon}>
               <LinearGradient colors={["rgba(244,114,182,0.26)", "rgba(116,91,255,0.14)", "#141024"]} style={StyleSheet.absoluteFill} />
               <AppText variant="symbol" style={styles.brandWhite}>{"K"}</AppText>
             </View>
@@ -151,22 +148,15 @@ export function GuidedMissionsHeader({
           </AppText>
 
           {onSectionChange ? (
-            <View style={[styles.sectionSwitch, expressions && styles.expressionsSwitch]} accessibilityRole="tablist">
+            <View style={styles.sectionSwitch} accessibilityRole="tablist">
               {(["missions", "expressions"] as const).map((value) => {
                 const active = section === value;
                 const label = value === "missions" ? t("flow.immersionTab") : t("flow.textTitle");
                 return (
                   <Pressable key={value} accessibilityRole="tab" accessibilityState={{ selected: active }}
                     accessibilityLabel={label} onPress={() => onSectionChange(value)}
-                    style={[
-                      styles.sectionTab,
-                      expressions && styles.expressionsTab,
-                      active && (expressions
-                        ? { backgroundColor: `${accent}24`, borderColor: `${accent}B0` }
-                        : styles.sectionTabActive),
-                    ]}>
-                    <AppText script={uiScript} variant={expressions ? "caption" : "bodyStrong"} align="center" lineContract="fluid"
-                      style={{ color: active ? (expressions ? accent : "#11101B") : "#D0C9DE" }}>
+                    style={[styles.sectionTab, active && styles.sectionTabActive]}>
+                    <AppText script={uiScript} variant="bodyStrong" align="center" style={{ color: active ? "#11101B" : "#D0C9DE" }}>
                       {label}
                     </AppText>
                   </Pressable>
@@ -501,14 +491,6 @@ const styles = StyleSheet.create({
   sectionSwitch: { marginTop: 24, borderRadius: 20, borderWidth: 1, borderColor: "rgba(211,199,244,0.20)", backgroundColor: "rgba(19,13,35,0.46)", flexDirection: "row", padding: 4, gap: 4 },
   sectionTab: { flex: 1, minWidth: 0, minHeight: 44, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   sectionTabActive: { backgroundColor: "#FAFAFA" },
-
-  // Only the glossary tab adopts the vocabulary lesson's visual language.
-  expressionsRoot: { paddingTop: 12, marginBottom: 18 },
-  expressionsBrandHeader: { gap: 8, marginBottom: 22 },
-  expressionsBack: { width: 44, height: 44, borderRadius: 22 },
-  expressionsBrandIcon: { width: 38, height: 38, borderRadius: 12, borderColor: "rgba(198,146,238,0.45)" },
-  expressionsSwitch: { marginTop: 18, borderWidth: 0, borderRadius: 0, backgroundColor: "transparent", padding: 0, gap: 8 },
-  expressionsTab: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(185,183,227,0.35)", backgroundColor: "rgba(25,27,51,0.78)" },
 
   root: {
     paddingTop: 24,

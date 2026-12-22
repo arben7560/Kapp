@@ -2,7 +2,6 @@ import { backOrReplace } from "../../lib/backNavigation";
 import { ResponsiveImmersiveBackground } from "../../components/ui/responsive-immersive-background";
 import { ContentLocalizationProvider } from "../../lib/i18n/ContentLocalizationProvider";
 import { LinearGradient } from "expo-linear-gradient";
-import { IMMERSION_EXPRESSIONS_OVERLAY } from "../../components/immersion/ImmersionExpressions";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import { StatusBar, StyleSheet, View } from "react-native";
@@ -166,10 +165,10 @@ function MetroMissionsContent() {
   const isVocalMission = selectedMission?.id === METRO_VOCAL_MISSION_ID;
 
   return (
-    <ResponsiveImmersiveBackground source={metroBackground} style={styles.background} blurRadius={section === "expressions" ? 0 : 12}>
+    <ResponsiveImmersiveBackground source={metroBackground} style={styles.background} blurRadius={12}>
       <StatusBar hidden />
       <LinearGradient
-        colors={section === "expressions" ? IMMERSION_EXPRESSIONS_OVERLAY : ["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
+        colors={["rgba(12,7,28,0.72)", "rgba(19,10,37,0.82)", "rgba(9,6,22,0.96)"]}
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
