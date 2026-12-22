@@ -228,7 +228,7 @@ export default function HangulAssessmentScreen() {
                 style={[styles.card, useLandscapeLayout && styles.cardLandscape]}
               >
                 <LinearGradient colors={HV.sceneGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-                <AppText script={uiScript} variant="sectionLabel" style={{ color: score >= HANGUL_ASSESSMENT_PASS_SCORE ? HV.success : "#FDE047" }}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passed") : l("assessment.failed")}</AppText>
+                <AppText script={uiScript} variant="sectionLabel" style={{ color: score >= HANGUL_ASSESSMENT_PASS_SCORE ? "#4ADE80" : "#FDE047" }}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passed") : l("assessment.failed")}</AppText>
                 <AppText script={uiScript} variant="numericValue">{score}/{questions.length}</AppText>
                 <AppText script={uiScript} variant="bodySecondary" tone="muted" align="center">{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.passedDescription") : l("assessment.failedDescription")}</AppText>
                 <Pressable onPress={() => score >= HANGUL_ASSESSMENT_PASS_SCORE ? router.push("/(tabs)/hangul/bridge" as never) : start()} style={styles.button}><AppText script={uiScript} variant="button" style={styles.buttonText}>{score >= HANGUL_ASSESSMENT_PASS_SCORE ? l("assessment.openBridge") : l("assessment.restart")}</AppText></Pressable>

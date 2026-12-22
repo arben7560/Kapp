@@ -56,8 +56,7 @@ const MUTED = HV.muted;
 const SOFT = HV.soft;
 const HAIRLINE = HV.border;
 const HANGUL_ACCENT = HV.cyan;
-const SUCCESS = HV.success;
-const CORRECT_ANSWER = "#4ADE80";
+const SUCCESS = "#4ADE80";
 const WARNING = "#FDE047";
 const ERROR = "#F87171";
 const FUTURE = "rgba(148,163,184,0.42)";
@@ -757,17 +756,17 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                     style={({ pressed }) => [
                       styles.tab,
                       isLandscape && styles.tabLandscape,
-                      mastered && styles.tabMastered,
                       selected && styles.tabActive,
+                      mastered && styles.tabMastered,
                       !unlocked && styles.tabLocked,
-                      pressed && unlocked && (selected ? styles.tabActivePressed : styles.tabPressed),
+                      pressed && unlocked && styles.tabPressed,
                     ]}
                   >
                     <View
                       style={[
                         styles.tabIndex,
-                        mastered && styles.tabIndexMastered,
                         selected && styles.tabIndexActive,
+                        mastered && styles.tabIndexMastered,
                       ]}
                     >
                       {mastered ? (
@@ -1240,7 +1239,9 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               >
                 <View style={styles.nextCard}>
                   <LinearGradient
-                    colors={HV.successGradient}
+                    colors={[
+                      "#263B40", "#1C2937", "#181B30"
+                    ]}
                     style={StyleSheet.absoluteFillObject}
                   />
                   <View style={styles.nextCardIcon}>
@@ -1445,7 +1446,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                                   ]}
                                 >
                                   {isCorrect ? (
-                                    <Check size={19} color={CORRECT_ANSWER} />
+                                    <Check size={19} color={SUCCESS} />
                                   ) : isWrong ? (
                                     <X size={19} color={ERROR} />
                                   ) : (
@@ -1495,7 +1496,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                           <AppText script={uiScript}
                             variant="bodyStrong"
                             style={{
-                              color: isCurrentAnswerCorrect ? CORRECT_ANSWER : ERROR,
+                              color: isCurrentAnswerCorrect ? SUCCESS : ERROR,
                             }}
                           >
                             {l(isCurrentAnswerCorrect ? "lesson.correct" : "lesson.incorrect")}
@@ -1801,14 +1802,12 @@ const styles = StyleSheet.create({
   },
   tabLandscape: { minHeight: 36, paddingHorizontal: 10 },
   tabActive: {
-    borderColor: "#FDBA74",
-    backgroundColor: "#B45309",
-    borderWidth: 1,
+    borderColor: HV.cyanBorder,
+    backgroundColor: "rgba(36,55,68,0.92)",
   },
-  tabActivePressed: { backgroundColor: "#9A4609" },
   tabMastered: {
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurface,
+    borderColor: "rgba(74,222,128,0.18)",
+    backgroundColor: "rgba(5,20,18,0.74)",
   },
   tabLocked: { opacity: 0.48 },
   tabPressed: { opacity: 0.74 },
@@ -1824,17 +1823,17 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(2,5,9,0.72)",
   },
   tabIndexActive: {
-    borderColor: "rgba(255,255,255,0.38)",
-    backgroundColor: "rgba(0,0,0,0.22)",
+    borderColor: HV.cyanBorder,
+    backgroundColor: "rgba(103,232,249,0.10)",
   },
   tabIndexMastered: {
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurfaceSoft,
+    borderColor: "rgba(74,222,128,0.22)",
+    backgroundColor: "rgba(74,222,128,0.07)",
   },
   tabNumber: { color: "rgba(241,245,249,0.64)" },
-  tabNumberActive: { color: "#FFFFFF" },
+  tabNumberActive: { color: HANGUL_ACCENT },
   tabText: { color: "rgba(241,245,249,0.70)" },
-  tabTextActive: { color: "#FFFFFF", opacity: 1 },
+  tabTextActive: { color: "rgba(241,245,249,0.95)" },
   tabTextLocked: { color: "rgba(148,163,184,0.60)" },
   tabReviewDot: {
     width: 4,
@@ -1899,13 +1898,13 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(31,28,8,0.72)",
   },
   stateBadgeSuccess: {
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurface,
+    borderColor: "rgba(74,222,128,0.22)",
+    backgroundColor: "rgba(5,27,17,0.72)",
   },
   stateBadgeText: { marginLeft: 5 },
   stateBadgeTextActive: { color: "rgba(103,232,249,0.90)" },
   stateBadgeTextReview: { color: "rgba(253,224,71,0.84)" },
-  stateBadgeTextSuccess: { color: HV.successMuted },
+  stateBadgeTextSuccess: { color: "rgba(74,222,128,0.88)" },
   sceneTitleBlock: { maxWidth: 620 },
   sceneTitle: { color: TXT },
   sceneKorean: {
@@ -2091,7 +2090,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: "hidden",
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: HV.successBorder,
+    borderColor: "rgba(74,222,128,0.17)",
     backgroundColor: HV.surface,
   },
   nextCard: {
@@ -2110,13 +2109,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 13,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurfaceSoft,
+    borderColor: "rgba(74,222,128,0.20)",
+    backgroundColor: "rgba(5,25,17,0.70)",
   },
   nextCardCopy: { flex: 1, minWidth: 0 },
-  nextCardEyebrow: { color: HV.successMuted },
+  nextCardEyebrow: { color: "rgba(74,222,128,0.80)" },
   nextCardTitle: { marginTop: 3, color: TXT },
-  nextCardAction: { marginTop: 6, color: HV.successMuted },
+  nextCardAction: { marginTop: 6, color: "rgba(74,222,128,0.80)" },
   nextCardArrow: {
     width: 34,
     height: 34,
@@ -2125,8 +2124,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginLeft: 12,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurfaceSoft,
+    borderColor: "rgba(74,222,128,0.20)",
+    backgroundColor: "rgba(5,25,17,0.70)",
   },
   gateScroll: { flexGrow: 1, paddingVertical: 12 },
   gateHeader: { marginBottom: 20 },
@@ -2373,8 +2372,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   resultIconSuccess: {
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurface,
+    borderColor: "rgba(74,222,128,0.24)",
+    backgroundColor: "rgba(6,30,18,0.78)",
   },
   resultIconReview: {
     borderColor: "rgba(253,224,71,0.24)",
