@@ -56,7 +56,7 @@ const MUTED = HV.muted;
 const SOFT = HV.soft;
 const HAIRLINE = HV.border;
 const HANGUL_ACCENT = HV.cyan;
-const SUCCESS = "#4ADE80";
+const SUCCESS = HV.success;
 const WARNING = "#FDE047";
 const ERROR = "#F87171";
 const FUTURE = "rgba(148,163,184,0.42)";
@@ -1239,9 +1239,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
               >
                 <View style={styles.nextCard}>
                   <LinearGradient
-                    colors={[
-                      "#263B40", "#1C2937", "#181B30"
-                    ]}
+                    colors={HV.successGradient}
                     style={StyleSheet.absoluteFillObject}
                   />
                   <View style={styles.nextCardIcon}>
@@ -1806,8 +1804,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(36,55,68,0.92)",
   },
   tabMastered: {
-    borderColor: "rgba(74,222,128,0.18)",
-    backgroundColor: "rgba(5,20,18,0.74)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurface,
   },
   tabLocked: { opacity: 0.48 },
   tabPressed: { opacity: 0.74 },
@@ -1827,8 +1825,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(103,232,249,0.10)",
   },
   tabIndexMastered: {
-    borderColor: "rgba(74,222,128,0.22)",
-    backgroundColor: "rgba(74,222,128,0.07)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurfaceSoft,
   },
   tabNumber: { color: "rgba(241,245,249,0.64)" },
   tabNumberActive: { color: HANGUL_ACCENT },
@@ -1898,13 +1896,13 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(31,28,8,0.72)",
   },
   stateBadgeSuccess: {
-    borderColor: "rgba(74,222,128,0.22)",
-    backgroundColor: "rgba(5,27,17,0.72)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurface,
   },
   stateBadgeText: { marginLeft: 5 },
   stateBadgeTextActive: { color: "rgba(103,232,249,0.90)" },
   stateBadgeTextReview: { color: "rgba(253,224,71,0.84)" },
-  stateBadgeTextSuccess: { color: "rgba(74,222,128,0.88)" },
+  stateBadgeTextSuccess: { color: HV.successMuted },
   sceneTitleBlock: { maxWidth: 620 },
   sceneTitle: { color: TXT },
   sceneKorean: {
@@ -2090,7 +2088,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: "hidden",
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "rgba(74,222,128,0.17)",
+    borderColor: HV.successBorder,
     backgroundColor: HV.surface,
   },
   nextCard: {
@@ -2109,13 +2107,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 13,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "rgba(74,222,128,0.20)",
-    backgroundColor: "rgba(5,25,17,0.70)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurfaceSoft,
   },
   nextCardCopy: { flex: 1, minWidth: 0 },
-  nextCardEyebrow: { color: "rgba(74,222,128,0.80)" },
+  nextCardEyebrow: { color: HV.successMuted },
   nextCardTitle: { marginTop: 3, color: TXT },
-  nextCardAction: { marginTop: 6, color: "rgba(74,222,128,0.80)" },
+  nextCardAction: { marginTop: 6, color: HV.successMuted },
   nextCardArrow: {
     width: 34,
     height: 34,
@@ -2124,8 +2122,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginLeft: 12,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "rgba(74,222,128,0.20)",
-    backgroundColor: "rgba(5,25,17,0.70)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurfaceSoft,
   },
   gateScroll: { flexGrow: 1, paddingVertical: 12 },
   gateHeader: { marginBottom: 20 },
@@ -2323,8 +2321,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(78,20,25,0.76)",
   },
   optionCorrect: {
-    borderColor: "rgba(74,222,128,0.52)",
-    backgroundColor: "rgba(9,57,34,0.72)",
+    borderColor: HV.successBorderStrong,
+    backgroundColor: HV.successSurfaceStrong,
   },
   feedback: {
     marginTop: 20,
@@ -2335,8 +2333,8 @@ const styles = StyleSheet.create({
   },
   feedbackLandscape: { marginTop: 14, padding: 15 },
   feedbackCorrect: {
-    borderColor: "rgba(74,222,128,0.26)",
-    backgroundColor: "rgba(7,30,19,0.78)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurface,
   },
   feedbackWrong: {
     borderColor: "rgba(248,113,113,0.26)",
@@ -2372,8 +2370,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   resultIconSuccess: {
-    borderColor: "rgba(74,222,128,0.24)",
-    backgroundColor: "rgba(6,30,18,0.78)",
+    borderColor: HV.successBorder,
+    backgroundColor: HV.successSurface,
   },
   resultIconReview: {
     borderColor: "rgba(253,224,71,0.24)",

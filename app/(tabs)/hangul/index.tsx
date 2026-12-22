@@ -1,3 +1,4 @@
+import { HangulLessonVisual as HV } from "../../../components/hangul/HangulLessonChrome";
 import { KappHeader } from "../../../components/ui/kapp-header";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -44,7 +45,7 @@ const TABLET_BACKGROUND_SOURCE = require("../../../assets/images/hangul-tablette
 const CYAN = "#74DDEE";
 const PINK = "#E69CCF";
 const LAVENDER = "#B8A0F4";
-const SUCCESS = "#4BE5AE";
+const SUCCESS = HV.success;
 const WHITE = "#F7F6FD";
 const MUTED = "rgba(232,232,246,0.78)";
 
@@ -690,7 +691,7 @@ export default function HangulHub() {
                             <View style={[styles.badge, styles.badgeDone]}>
                               <Check
                                 size={12}
-                                color="#07372C"
+                                color={HV.successInk}
                                 strokeWidth={3}
                               />
                             </View>
@@ -899,7 +900,7 @@ const styles = StyleSheet.create({
   badgeDone: {
     backgroundColor: SUCCESS,
     borderWidth: 1,
-    borderColor: "#183A42",
+    borderColor: HV.successSolidBorder,
   },
   badgeActive: { backgroundColor: "#FFC0B4" },
   badgeLocked: { backgroundColor: "rgba(14,17,37,0.75)" },
