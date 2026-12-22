@@ -48,3 +48,4 @@ app-example
 /artifacts/hangul-audio-audit-*/
 /tmp/hangul-audio-export/
 /tmp/audio-audit/
+/tmp/android-release/

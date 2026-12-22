@@ -52,6 +52,9 @@ jobs:
       - name: Counting audio contract
         run: npm run test:counting-audio
 
+      - name: Android media paths, resource collisions and audio associations
+        run: npm run audit:audio
+
       - name: Hangul learning and localization
         run: npm run test:hangul
 

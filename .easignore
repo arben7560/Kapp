@@ -11,6 +11,7 @@ node_modules/
 # Builds, audits et fichiers générés
 .expo-qa-dist/
 artifacts/
+/tmp/android-release/
 dist/
 web-build/
 coverage/

@@ -1,0 +1,40 @@
+// Applied by the Expo config plugin and by the current local Android project.
+// React Native's bundle task otherwise does not track EXPO_PUBLIC environment
+// changes. An incremental build must not reuse a bundle from another profile.
+subprojects { targetProject ->
+    if (targetProject.path == ':react-native-reanimated') {
+        targetProject.tasks.configureEach { prefabTask ->
+            if (prefabTask.name == 'prefabReleaseConfigurePackage') {
+                // AGP can keep a header-only publication after clean, while a
+                // consumer's cached CMake model expects the full prefab path.
+                // Match Worklets' upstream fix: publish after native libraries
+                // exist, and recalculate the publication rather than reusing
+                // the earlier header-only configuration.
+                prefabTask.dependsOn('externalNativeBuildRelease')
+                prefabTask.outputs.upToDateWhen { false }
+            }
+        }
+    }
+    if (targetProject.path == ':app') {
+        targetProject.tasks.configureEach { bundleTask ->
+            if (bundleTask.name.startsWith('createBundle') && bundleTask.name.endsWith('JsAndAssets')) {
+                // RN's default source tree contains JS/TS, but not changed MP3s
+                // or images at an unchanged require() path.
+                bundleTask.inputs.files(targetProject.fileTree(new File(rootDir.parentFile, 'assets')))
+                    .withPropertyName('kapp.assets')
+                    .withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
+                [
+                    'EAS_BUILD_PROFILE',
+                    'KAPP_BUILD_PROFILE',
+                    'EXPO_PUBLIC_DEV_UNLOCK_ALL',
+                    'EXPO_PUBLIC_INTERNAL_PREMIUM_ACCESS',
+                    'EXPO_PUBLIC_ENABLE_NATIVE_IAP',
+                    'EXPO_PUBLIC_REVENUECAT_STORE',
+                ].each { variableName ->
+                    bundleTask.inputs.property("kapp.environment.${variableName}",
+                        targetProject.providers.environmentVariable(variableName).orElse('<unset>'))
+                }
+            }
+        }
+    }
+}

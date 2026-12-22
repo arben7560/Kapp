@@ -82,12 +82,12 @@ const SEMAINE_AUDIO = {
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/화요일__72f6cef48c41.mp3"),
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/수요일__46cd8f0100ca.mp3"),
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/목요일__0ed6b96fa02b.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/금요일.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/금요일__5072edc14477.mp3"),
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/토요일__3acddec3d515.mp3"),
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/일요일__4109c302c666.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/이번 주.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/이번 주__0c40d579126c.mp3"),
     require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/무슨 요일__8bc730d488e4.mp3"),
-    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/편해요.mp3"),
+    require("../../../assets/audio/comptage/Dates et calendrier/La semaine/Expressions/편해요__bd80a0c74aec.mp3"),
   ],
 };
 
