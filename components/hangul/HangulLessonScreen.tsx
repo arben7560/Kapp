@@ -57,6 +57,7 @@ const SOFT = HV.soft;
 const HAIRLINE = HV.border;
 const HANGUL_ACCENT = HV.cyan;
 const SUCCESS = HV.success;
+const CORRECT_ANSWER = "#4ADE80";
 const WARNING = "#FDE047";
 const ERROR = "#F87171";
 const FUTURE = "rgba(148,163,184,0.42)";
@@ -1444,7 +1445,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                                   ]}
                                 >
                                   {isCorrect ? (
-                                    <Check size={19} color={SUCCESS} />
+                                    <Check size={19} color={CORRECT_ANSWER} />
                                   ) : isWrong ? (
                                     <X size={19} color={ERROR} />
                                   ) : (
@@ -1494,7 +1495,7 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                           <AppText script={uiScript}
                             variant="bodyStrong"
                             style={{
-                              color: isCurrentAnswerCorrect ? SUCCESS : ERROR,
+                              color: isCurrentAnswerCorrect ? CORRECT_ANSWER : ERROR,
                             }}
                           >
                             {l(isCurrentAnswerCorrect ? "lesson.correct" : "lesson.incorrect")}
@@ -2323,8 +2324,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(78,20,25,0.76)",
   },
   optionCorrect: {
-    borderColor: HV.successBorderStrong,
-    backgroundColor: HV.successSurfaceStrong,
+    borderColor: "rgba(74,222,128,0.52)",
+    backgroundColor: "rgba(9,57,34,0.72)",
   },
   feedback: {
     marginTop: 20,
@@ -2335,8 +2336,8 @@ const styles = StyleSheet.create({
   },
   feedbackLandscape: { marginTop: 14, padding: 15 },
   feedbackCorrect: {
-    borderColor: HV.successBorder,
-    backgroundColor: HV.successSurface,
+    borderColor: "rgba(74,222,128,0.26)",
+    backgroundColor: "rgba(7,30,19,0.78)",
   },
   feedbackWrong: {
     borderColor: "rgba(248,113,113,0.26)",

@@ -258,7 +258,7 @@ export default function HangulAssessmentScreen() {
                 </View>
                 {answered !== null ? (
                   <View style={styles.feedback}>
-                    <AppText script={uiScript} variant="bodyStrong" style={{ color: isCurrentAnswerCorrect ? HV.success : "#F87171" }}>
+                    <AppText script={uiScript} variant="bodyStrong" style={{ color: isCurrentAnswerCorrect ? "#4ADE80" : "#F87171" }}>
                       {isCurrentAnswerCorrect ? l("assessment.correct") : l("assessment.incorrect")}
                     </AppText>
                     <AppText script={uiScript} variant="bodyStrong">{teacherFeedback}</AppText>
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   options: { gap: 10 },
   optionsLandscape: { flexDirection: "row", flexWrap: "wrap" },
   option: { borderWidth: StyleSheet.hairlineWidth, borderColor: HV.cyanBorder, backgroundColor: HV.surface, borderRadius: 20, padding: 15 },
-  correct: { borderColor: HV.success, backgroundColor: HV.successSurface },
+  correct: { borderColor: "#4ADE80", backgroundColor: "rgba(74,222,128,0.14)" },
   wrong: { borderColor: "#F87171", backgroundColor: "rgba(248,113,113,0.14)" },
   feedback: { gap: 8, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.12)", paddingTop: 15 },
   warning: { color: "#FDE047" },
