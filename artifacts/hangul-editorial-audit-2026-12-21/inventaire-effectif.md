@@ -2,6 +2,8 @@
 
 Extraction après applyHangulEditorialOverrides(). Les identifiants sont stables ; les choix sont présentés avant mélange. Les choix audio sont affichés A/B/C/D dans le cours, jamais « Son n ».
 
+Rendu du cours : réussite = Bonne réponse + feedback.TYPE.correct ; erreur = Mauvaise réponse + À retenir : réponse + explication spécifique. Le feedback.TYPE.incorrect est calculé mais non affiché dans le cours. L’explication spécifique n’est pas affichée après une réussite du cours. Rendu du bilan : Bien vu/À revoir + feedback correct/incorrect + À retenir si erreur + explication dans les deux états. Aucun état de réponse partielle.
+
 ## Blocs et voyelles — hangul_vowels_basic
 
 - subtitle : Principe des blocs et 10 voyelles
@@ -24,28 +26,28 @@ Exercices :
 
 - **block-vertical** · layout · Où va la consonne devant une voyelle verticale ?
   - Affiché : ㅇ + ㅏ ; audio : —. Choix : À gauche / Au-dessus / En dessous. Réponse : À gauche.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : Avec une voyelle verticale, la consonne se place à gauche, comme dans 아.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [À gauche]. Avec une voyelle verticale, la consonne se place à gauche, comme dans 아.
 - **block-horizontal** · layout · Où va la consonne devant une voyelle horizontale ?
   - Affiché : ㅇ + ㅗ ; audio : —. Choix : Au-dessus / À gauche / En dessous. Réponse : Au-dessus.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : Avec une voyelle horizontale, la consonne se place au-dessus, comme dans 오.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Au-dessus]. Avec une voyelle horizontale, la consonne se place au-dessus, comme dans 오.
 - **block-a** · assemble · Assemble ㅇ + ㅏ.
   - Affiché : ㅇ + ㅏ ; audio : —. Choix : 아 / 오. Réponse : 아.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅏ est verticale : ㅇ se place à gauche.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [아]. ㅏ est verticale : ㅇ se place à gauche.
 - **block-o** · assemble · Assemble ㅇ + ㅗ.
   - Affiché : ㅇ + ㅗ ; audio : —. Choix : 오 / 아. Réponse : 오.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅗ est horizontale : ㅇ se place au-dessus.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [오]. ㅗ est horizontale : ㅇ se place au-dessus.
 - **guardian-role** · layout · Quel son produit ㅇ au début de 아 ?
   - Affiché : 아 ; audio : —. Choix : Aucun / ng / g. Réponse : Aucun.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : Au début de 아, ㅇ est muet. Seule la voyelle ㅏ se prononce.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Aucun]. Au début de 아, ㅇ est muet. Seule la voyelle ㅏ se prononce.
 - **block-audio** · audio-to-character · Écoute et choisis le bloc.
   - Affiché : — ; audio : 오. Choix : 아 / 오. Réponse : 오.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu 오. Avec ㅗ, une voyelle horizontale, ㅇ se place au-dessus : 오.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [오]. Tu as entendu 오. Avec ㅗ, une voyelle horizontale, ㅇ se place au-dessus : 오.
 
 ### Six voyelles repères — core-vowels
 
@@ -65,53 +67,53 @@ Cartes :
 Exercices :
 
 - **core-vowels-a-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅏ ; audio : —. Choix : ㅏ [audio 아, repère de position] / ㅓ [audio 어, repère de position] / ㅗ [audio 오, repère de position] / ㅣ [audio 이, repère de position]. Réponse : ㅏ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅏ : C’est un a bien ouvert, très proche du a de « ami ».
+  - Affiché : ㅏ ; audio : —. Choix : Audio 아 (valeur interne ㅏ, repère visible A–D selon le mélange) / Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange) / Audio 오 (valeur interne ㅗ, repère visible A–D selon le mélange) / Audio 이 (valeur interne ㅣ, repère visible A–D selon le mélange). Réponse : ㅏ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅏ : C’est un a bien ouvert, très proche du a de « ami ».
 - **core-vowels-a-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 아. Choix : ㅏ / ㅓ / ㅗ / ㅣ. Réponse : ㅏ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅏ. C’est un a bien ouvert, très proche du a de « ami ».
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅏ]. Tu as entendu ㅏ. C’est un a bien ouvert, très proche du a de « ami ».
 - **core-vowels-eo-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅓ ; audio : —. Choix : ㅓ [audio 어, repère de position] / ㅏ [audio 아, repère de position] / ㅗ [audio 오, repère de position] / ㅡ [audio 으, repère de position]. Réponse : ㅓ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅓ : ㅓ se rapproche du o de « porte », mais n’a pas d’équivalent exact en français. Garde la mâchoire détendue et imite l’audio.
+  - Affiché : ㅓ ; audio : —. Choix : Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange) / Audio 아 (valeur interne ㅏ, repère visible A–D selon le mélange) / Audio 오 (valeur interne ㅗ, repère visible A–D selon le mélange) / Audio 으 (valeur interne ㅡ, repère visible A–D selon le mélange). Réponse : ㅓ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅓ : ㅓ se rapproche du o de « porte », mais n’a pas d’équivalent exact en français. Garde la mâchoire détendue et imite l’audio.
 - **core-vowels-eo-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 어. Choix : ㅓ / ㅏ / ㅗ / ㅡ. Réponse : ㅓ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅓ. ㅓ se rapproche du o de « porte », mais n’a pas d’équivalent exact en français. Garde la mâchoire détendue et imite l’audio.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅓ]. Tu as entendu ㅓ. ㅓ se rapproche du o de « porte », mais n’a pas d’équivalent exact en français. Garde la mâchoire détendue et imite l’audio.
 - **core-vowels-o-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅗ ; audio : —. Choix : ㅗ [audio 오, repère de position] / ㅓ [audio 어, repère de position] / ㅜ [audio 우, repère de position] / ㅡ [audio 으, repère de position]. Réponse : ㅗ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅗ : Arrondis les lèvres pour produire ce o. Visuellement, le petit trait placé au-dessus te permet aussi de le distinguer rapidement.
+  - Affiché : ㅗ ; audio : —. Choix : Audio 오 (valeur interne ㅗ, repère visible A–D selon le mélange) / Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange) / Audio 우 (valeur interne ㅜ, repère visible A–D selon le mélange) / Audio 으 (valeur interne ㅡ, repère visible A–D selon le mélange). Réponse : ㅗ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅗ : Arrondis les lèvres pour produire ce o. Visuellement, le petit trait placé au-dessus te permet aussi de le distinguer rapidement.
 - **core-vowels-o-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 오. Choix : ㅗ / ㅓ / ㅜ / ㅡ. Réponse : ㅗ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅗ. Arrondis les lèvres pour produire ce o. Visuellement, le petit trait placé au-dessus te permet aussi de le distinguer rapidement.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅗ]. Tu as entendu ㅗ. Arrondis les lèvres pour produire ce o. Visuellement, le petit trait placé au-dessus te permet aussi de le distinguer rapidement.
 - **core-vowels-u-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅜ ; audio : —. Choix : ㅜ [audio 우, repère de position] / ㅗ [audio 오, repère de position] / ㅡ [audio 으, repère de position] / ㅓ [audio 어, repère de position]. Réponse : ㅜ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅜ : Le u de la romanisation se prononce « ou », comme dans « roue », et non comme le u français.
+  - Affiché : ㅜ ; audio : —. Choix : Audio 우 (valeur interne ㅜ, repère visible A–D selon le mélange) / Audio 오 (valeur interne ㅗ, repère visible A–D selon le mélange) / Audio 으 (valeur interne ㅡ, repère visible A–D selon le mélange) / Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange). Réponse : ㅜ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅜ : Le u de la romanisation se prononce « ou », comme dans « roue », et non comme le u français.
 - **core-vowels-u-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 우. Choix : ㅜ / ㅗ / ㅡ / ㅓ. Réponse : ㅜ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅜ. Le u de la romanisation se prononce « ou », comme dans « roue », et non comme le u français.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅜ]. Tu as entendu ㅜ. Le u de la romanisation se prononce « ou », comme dans « roue », et non comme le u français.
 - **core-vowels-eu-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅡ ; audio : —. Choix : ㅡ [audio 으, repère de position] / ㅜ [audio 우, repère de position] / ㅣ [audio 이, repère de position] / ㅓ [audio 어, repère de position]. Réponse : ㅡ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅡ : Prononce ㅡ avec la langue reculée et les lèvres non arrondies. Ce n’est pas le « eu » français : écoute et imite le son.
+  - Affiché : ㅡ ; audio : —. Choix : Audio 으 (valeur interne ㅡ, repère visible A–D selon le mélange) / Audio 우 (valeur interne ㅜ, repère visible A–D selon le mélange) / Audio 이 (valeur interne ㅣ, repère visible A–D selon le mélange) / Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange). Réponse : ㅡ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅡ : Prononce ㅡ avec la langue reculée et les lèvres non arrondies. Ce n’est pas le « eu » français : écoute et imite le son.
 - **core-vowels-eu-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 으. Choix : ㅡ / ㅜ / ㅣ / ㅓ. Réponse : ㅡ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅡ. Prononce ㅡ avec la langue reculée et les lèvres non arrondies. Ce n’est pas le « eu » français : écoute et imite le son.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅡ]. Tu as entendu ㅡ. Prononce ㅡ avec la langue reculée et les lèvres non arrondies. Ce n’est pas le « eu » français : écoute et imite le son.
 - **core-vowels-i-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅣ ; audio : —. Choix : ㅣ [audio 이, repère de position] / ㅡ [audio 으, repère de position] / ㅏ [audio 아, repère de position] / ㅜ [audio 우, repère de position]. Réponse : ㅣ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅣ : C’est le repère le plus simple : un i clair, comme dans « idée ».
+  - Affiché : ㅣ ; audio : —. Choix : Audio 이 (valeur interne ㅣ, repère visible A–D selon le mélange) / Audio 으 (valeur interne ㅡ, repère visible A–D selon le mélange) / Audio 아 (valeur interne ㅏ, repère visible A–D selon le mélange) / Audio 우 (valeur interne ㅜ, repère visible A–D selon le mélange). Réponse : ㅣ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅣ : C’est le repère le plus simple : un i clair, comme dans « idée ».
 - **core-vowels-i-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 이. Choix : ㅣ / ㅡ / ㅏ / ㅜ. Réponse : ㅣ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅣ. C’est le repère le plus simple : un i clair, comme dans « idée ».
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅣ]. Tu as entendu ㅣ. C’est le repère le plus simple : un i clair, comme dans « idée ».
 
 ### Les voyelles en Y — y-vowels
 
@@ -133,45 +135,45 @@ Cartes :
 Exercices :
 
 - **y-vowels-ya-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅑ ; audio : —. Choix : ㅑ [audio 야, repère de position] / ㅏ [audio 아, repère de position] / ㅕ [audio 여, repère de position] / ㅛ [audio 요, repère de position]. Réponse : ㅑ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅑ : Pars de ㅏ et remarque le deuxième petit trait : il ajoute un départ en y. ㅑ se lit donc ya.
+  - Affiché : ㅑ ; audio : —. Choix : Audio 야 (valeur interne ㅑ, repère visible A–D selon le mélange) / Audio 아 (valeur interne ㅏ, repère visible A–D selon le mélange) / Audio 여 (valeur interne ㅕ, repère visible A–D selon le mélange) / Audio 요 (valeur interne ㅛ, repère visible A–D selon le mélange). Réponse : ㅑ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅑ : Pars de ㅏ et remarque le deuxième petit trait : il ajoute un départ en y. ㅑ se lit donc ya.
 - **y-vowels-ya-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 야. Choix : ㅑ / ㅏ / ㅕ / ㅛ. Réponse : ㅑ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅑ. Pars de ㅏ et remarque le deuxième petit trait : il ajoute un départ en y. ㅑ se lit donc ya.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅑ]. Tu as entendu ㅑ. Pars de ㅏ et remarque le deuxième petit trait : il ajoute un départ en y. ㅑ se lit donc ya.
 - **y-vowels-yeo-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅕ ; audio : —. Choix : ㅕ [audio 여, repère de position] / ㅓ [audio 어, repère de position] / ㅑ [audio 야, repère de position] / ㅛ [audio 요, repère de position]. Réponse : ㅕ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅕ : ㅕ reprend le son de ㅓ en ajoutant un y au début.
+  - Affiché : ㅕ ; audio : —. Choix : Audio 여 (valeur interne ㅕ, repère visible A–D selon le mélange) / Audio 어 (valeur interne ㅓ, repère visible A–D selon le mélange) / Audio 야 (valeur interne ㅑ, repère visible A–D selon le mélange) / Audio 요 (valeur interne ㅛ, repère visible A–D selon le mélange). Réponse : ㅕ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅕ : ㅕ reprend le son de ㅓ en ajoutant un y au début.
 - **y-vowels-yeo-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 여. Choix : ㅕ / ㅓ / ㅑ / ㅛ. Réponse : ㅕ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅕ. ㅕ reprend le son de ㅓ en ajoutant un y au début.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅕ]. Tu as entendu ㅕ. ㅕ reprend le son de ㅓ en ajoutant un y au début.
 - **y-vowels-yo-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅛ ; audio : —. Choix : ㅛ [audio 요, repère de position] / ㅗ [audio 오, repère de position] / ㅠ [audio 유, repère de position] / ㅕ [audio 여, repère de position]. Réponse : ㅛ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅛ : Même logique avec ㅗ : le deuxième trait ajoute le départ en y. ㅛ se lit donc yo.
+  - Affiché : ㅛ ; audio : —. Choix : Audio 요 (valeur interne ㅛ, repère visible A–D selon le mélange) / Audio 오 (valeur interne ㅗ, repère visible A–D selon le mélange) / Audio 유 (valeur interne ㅠ, repère visible A–D selon le mélange) / Audio 여 (valeur interne ㅕ, repère visible A–D selon le mélange). Réponse : ㅛ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅛ : Même logique avec ㅗ : le deuxième trait ajoute le départ en y. ㅛ se lit donc yo.
 - **y-vowels-yo-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 요. Choix : ㅛ / ㅗ / ㅠ / ㅕ. Réponse : ㅛ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅛ. Même logique avec ㅗ : le deuxième trait ajoute le départ en y. ㅛ se lit donc yo.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅛ]. Tu as entendu ㅛ. Même logique avec ㅗ : le deuxième trait ajoute le départ en y. ㅛ se lit donc yo.
 - **y-vowels-yu-visual** · character-to-sound · Écoute les propositions, puis choisis le son de ce caractère.
-  - Affiché : ㅠ ; audio : —. Choix : ㅠ [audio 유, repère de position] / ㅜ [audio 우, repère de position] / ㅛ [audio 요, repère de position] / ㅕ [audio 여, repère de position]. Réponse : ㅠ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅠ : ㅜ devient ㅠ en ajoutant un y au début du son. Écoute 유, proche de « you » en anglais.
+  - Affiché : ㅠ ; audio : —. Choix : Audio 유 (valeur interne ㅠ, repère visible A–D selon le mélange) / Audio 우 (valeur interne ㅜ, repère visible A–D selon le mélange) / Audio 요 (valeur interne ㅛ, repère visible A–D selon le mélange) / Audio 여 (valeur interne ㅕ, repère visible A–D selon le mélange). Réponse : ㅠ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅠ : ㅜ devient ㅠ en ajoutant un y au début du son. Écoute 유, proche de « you » en anglais.
 - **y-vowels-yu-audio** · audio-to-character · Écoute, puis choisis le caractère entendu.
   - Affiché : — ; audio : 유. Choix : ㅠ / ㅜ / ㅛ / ㅕ. Réponse : ㅠ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅠ. ㅜ devient ㅠ en ajoutant un y au début du son. Écoute 유, proche de « you » en anglais.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅠ]. Tu as entendu ㅠ. ㅜ devient ㅠ en ajoutant un y au début du son. Écoute 유, proche de « you » en anglais.
 - **read-uyu** · read · Écoute et choisis le mot.
   - Affiché : — ; audio : 우유. Choix : 우유 / 우우 / 유유. Réponse : 우유.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 우유 se lit 우 + 유. Le deuxième bloc contient ㅠ, la voyelle en y que tu viens de travailler.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [우유]. 우유 se lit 우 + 유. Le deuxième bloc contient ㅠ, la voyelle en y que tu viens de travailler.
 - **read-yeou** · read · Écoute et choisis le mot entendu.
   - Affiché : — ; audio : 여우. Choix : 여우 / 어우 / 여유 / 요우. Réponse : 여우.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 여우. La première syllabe contient ㅕ, et la seconde ㅜ, sans attaque en y.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [여우]. Tu as entendu 여우. La première syllabe contient ㅕ, et la seconde ㅜ, sans attaque en y.
 
 ## Consonnes et syllabes — hangul_consonants_basic
 
@@ -196,45 +198,45 @@ Cartes :
 Exercices :
 
 - **simple-a-g-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄱ ; audio : —. Choix : ㄱ [audio 가, repère de position] / ㄴ [audio 나, repère de position] / ㄷ [audio 다, repère de position] / ㅁ [audio 마, repère de position]. Réponse : ㄱ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄱ : Pour prononcer ㄱ, le dos de la langue touche le palais. Écoute 가 pour repérer son son.
+  - Affiché : ㄱ ; audio : —. Choix : Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange) / Audio 나 (valeur interne ㄴ, repère visible A–D selon le mélange) / Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange) / Audio 마 (valeur interne ㅁ, repère visible A–D selon le mélange). Réponse : ㄱ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄱ : Pour prononcer ㄱ, le dos de la langue touche le palais. Écoute 가 pour repérer son son.
 - **simple-a-g-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 가. Choix : ㄱ / ㄴ / ㄷ / ㅁ. Réponse : ㄱ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄱ. Pour prononcer ㄱ, le dos de la langue touche le palais. Écoute 가 pour repérer son son.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄱ]. Tu as entendu ㄱ. Pour prononcer ㄱ, le dos de la langue touche le palais. Écoute 가 pour repérer son son.
 - **simple-a-n-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄴ ; audio : —. Choix : ㄴ [audio 나, repère de position] / ㄷ [audio 다, repère de position] / ㅁ [audio 마, repère de position] / ㅂ [audio 바, repère de position]. Réponse : ㄴ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄴ : Place la pointe de la langue derrière les dents du haut pour produire le son n.
+  - Affiché : ㄴ ; audio : —. Choix : Audio 나 (valeur interne ㄴ, repère visible A–D selon le mélange) / Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange) / Audio 마 (valeur interne ㅁ, repère visible A–D selon le mélange) / Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange). Réponse : ㄴ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄴ : Place la pointe de la langue derrière les dents du haut pour produire le son n.
 - **simple-a-n-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 나. Choix : ㄴ / ㄷ / ㅁ / ㅂ. Réponse : ㄴ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄴ. Place la pointe de la langue derrière les dents du haut pour produire le son n.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄴ]. Tu as entendu ㄴ. Place la pointe de la langue derrière les dents du haut pour produire le son n.
 - **simple-a-d-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄷ ; audio : —. Choix : ㄷ [audio 다, repère de position] / ㅁ [audio 마, repère de position] / ㅂ [audio 바, repère de position] / ㄱ [audio 가, repère de position]. Réponse : ㄷ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄷ : La langue bloque brièvement l’air, puis le laisse passer. ㄷ se rapproche de d ou de t selon sa position.
+  - Affiché : ㄷ ; audio : —. Choix : Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange) / Audio 마 (valeur interne ㅁ, repère visible A–D selon le mélange) / Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange) / Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange). Réponse : ㄷ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄷ : La langue bloque brièvement l’air, puis le laisse passer. ㄷ se rapproche de d ou de t selon sa position.
 - **simple-a-d-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 다. Choix : ㄷ / ㅁ / ㅂ / ㄱ. Réponse : ㄷ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄷ. La langue bloque brièvement l’air, puis le laisse passer. ㄷ se rapproche de d ou de t selon sa position.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Tu as entendu ㄷ. La langue bloque brièvement l’air, puis le laisse passer. ㄷ se rapproche de d ou de t selon sa position.
 - **simple-a-m-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅁ ; audio : —. Choix : ㅁ [audio 마, repère de position] / ㅂ [audio 바, repère de position] / ㄱ [audio 가, repère de position] / ㄴ [audio 나, repère de position]. Réponse : ㅁ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅁ : Ferme les lèvres pour produire le son m, comme en français.
+  - Affiché : ㅁ ; audio : —. Choix : Audio 마 (valeur interne ㅁ, repère visible A–D selon le mélange) / Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange) / Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange) / Audio 나 (valeur interne ㄴ, repère visible A–D selon le mélange). Réponse : ㅁ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅁ : Ferme les lèvres pour produire le son m, comme en français.
 - **simple-a-m-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 마. Choix : ㅁ / ㅂ / ㄱ / ㄴ. Réponse : ㅁ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅁ. Ferme les lèvres pour produire le son m, comme en français.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅁ]. Tu as entendu ㅁ. Ferme les lèvres pour produire le son m, comme en français.
 - **simple-a-b-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅂ ; audio : —. Choix : ㅂ [audio 바, repère de position] / ㄱ [audio 가, repère de position] / ㄴ [audio 나, repère de position] / ㄷ [audio 다, repère de position]. Réponse : ㅂ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅂ : Ferme puis ouvre les lèvres avec peu de souffle. Écoute 바.
+  - Affiché : ㅂ ; audio : —. Choix : Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange) / Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange) / Audio 나 (valeur interne ㄴ, repère visible A–D selon le mélange) / Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange). Réponse : ㅂ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅂ : Ferme puis ouvre les lèvres avec peu de souffle. Écoute 바.
 - **simple-a-b-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 바. Choix : ㅂ / ㄱ / ㄴ / ㄷ. Réponse : ㅂ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅂ. Ferme puis ouvre les lèvres avec peu de souffle. Écoute 바.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅂ]. Tu as entendu ㅂ. Ferme puis ouvre les lèvres avec peu de souffle. Écoute 바.
 
 ### Consonnes simples II — simple-b
 
@@ -252,37 +254,37 @@ Cartes :
 Exercices :
 
 - **simple-b-r-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄹ ; audio : —. Choix : ㄹ [audio 라, repère de position] / ㅅ [audio 사, repère de position] / ㅈ [audio 자, repère de position] / ㅎ [audio 하, repère de position]. Réponse : ㄹ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄹ : Entre deux voyelles, ㄹ se rapproche d’un r très bref, avec un léger contact de la langue. En fin de syllabe, il ressemble plutôt à un l.
+  - Affiché : ㄹ ; audio : —. Choix : Audio 라 (valeur interne ㄹ, repère visible A–D selon le mélange) / Audio 사 (valeur interne ㅅ, repère visible A–D selon le mélange) / Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange) / Audio 하 (valeur interne ㅎ, repère visible A–D selon le mélange). Réponse : ㄹ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄹ : Entre deux voyelles, ㄹ se rapproche d’un r très bref, avec un léger contact de la langue. En fin de syllabe, il ressemble plutôt à un l.
 - **simple-b-r-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 라. Choix : ㄹ / ㅅ / ㅈ / ㅎ. Réponse : ㄹ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄹ. Entre deux voyelles, ㄹ se rapproche d’un r très bref, avec un léger contact de la langue. En fin de syllabe, il ressemble plutôt à un l.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄹ]. Tu as entendu ㄹ. Entre deux voyelles, ㄹ se rapproche d’un r très bref, avec un léger contact de la langue. En fin de syllabe, il ressemble plutôt à un l.
 - **simple-b-s-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅅ ; audio : —. Choix : ㅅ [audio 사, repère de position] / ㅈ [audio 자, repère de position] / ㅎ [audio 하, repère de position] / ㄹ [audio 라, repère de position]. Réponse : ㅅ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅅ : ㅅ se prononce comme un s. Devant ㅣ ou une voyelle qui commence par y, son son se rapproche du « ch » français.
+  - Affiché : ㅅ ; audio : —. Choix : Audio 사 (valeur interne ㅅ, repère visible A–D selon le mélange) / Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange) / Audio 하 (valeur interne ㅎ, repère visible A–D selon le mélange) / Audio 라 (valeur interne ㄹ, repère visible A–D selon le mélange). Réponse : ㅅ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅅ : ㅅ se prononce comme un s. Devant ㅣ ou une voyelle qui commence par y, son son se rapproche du « ch » français.
 - **simple-b-s-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 사. Choix : ㅅ / ㅈ / ㅎ / ㄹ. Réponse : ㅅ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅅ. ㅅ se prononce comme un s. Devant ㅣ ou une voyelle qui commence par y, son son se rapproche du « ch » français.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅅ]. Tu as entendu ㅅ. ㅅ se prononce comme un s. Devant ㅣ ou une voyelle qui commence par y, son son se rapproche du « ch » français.
 - **simple-b-j-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅈ ; audio : —. Choix : ㅈ [audio 자, repère de position] / ㅎ [audio 하, repère de position] / ㄹ [audio 라, repère de position] / ㅅ [audio 사, repère de position]. Réponse : ㅈ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅈ : Pour prononcer ㅈ, bloque brièvement l’air, puis relâche-le avec peu de souffle. Écoute 자.
+  - Affiché : ㅈ ; audio : —. Choix : Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange) / Audio 하 (valeur interne ㅎ, repère visible A–D selon le mélange) / Audio 라 (valeur interne ㄹ, repère visible A–D selon le mélange) / Audio 사 (valeur interne ㅅ, repère visible A–D selon le mélange). Réponse : ㅈ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅈ : Pour prononcer ㅈ, bloque brièvement l’air, puis relâche-le avec peu de souffle. Écoute 자.
 - **simple-b-j-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 자. Choix : ㅈ / ㅎ / ㄹ / ㅅ. Réponse : ㅈ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅈ. Pour prononcer ㅈ, bloque brièvement l’air, puis relâche-le avec peu de souffle. Écoute 자.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅈ]. Tu as entendu ㅈ. Pour prononcer ㅈ, bloque brièvement l’air, puis relâche-le avec peu de souffle. Écoute 자.
 - **simple-b-h-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅎ ; audio : —. Choix : ㅎ [audio 하, repère de position] / ㄹ [audio 라, repère de position] / ㅅ [audio 사, repère de position] / ㅈ [audio 자, repère de position]. Réponse : ㅎ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅎ : Laisse passer l’air pour produire le souffle de ㅎ. Écoute 하, puis répète.
+  - Affiché : ㅎ ; audio : —. Choix : Audio 하 (valeur interne ㅎ, repère visible A–D selon le mélange) / Audio 라 (valeur interne ㄹ, repère visible A–D selon le mélange) / Audio 사 (valeur interne ㅅ, repère visible A–D selon le mélange) / Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange). Réponse : ㅎ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅎ : Laisse passer l’air pour produire le souffle de ㅎ. Écoute 하, puis répète.
 - **simple-b-h-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 하. Choix : ㅎ / ㄹ / ㅅ / ㅈ. Réponse : ㅎ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅎ. Laisse passer l’air pour produire le souffle de ㅎ. Écoute 하, puis répète.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅎ]. Tu as entendu ㅎ. Laisse passer l’air pour produire le souffle de ㅎ. Écoute 하, puis répète.
 
 ### Consonnes aspirées — aspirated
 
@@ -300,37 +302,37 @@ Cartes :
 Exercices :
 
 - **aspirated-k-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅋ ; audio : —. Choix : ㅋ [audio 카, repère de position] / ㄱ [audio 가, repère de position] / ㅌ [audio 타, repère de position] / ㅍ [audio 파, repère de position]. Réponse : ㅋ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅋ : ㅋ ressemble à ㄱ, avec plus de souffle. Compare les deux sons.
+  - Affiché : ㅋ ; audio : —. Choix : Audio 카 (valeur interne ㅋ, repère visible A–D selon le mélange) / Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange) / Audio 타 (valeur interne ㅌ, repère visible A–D selon le mélange) / Audio 파 (valeur interne ㅍ, repère visible A–D selon le mélange). Réponse : ㅋ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅋ : ㅋ ressemble à ㄱ, avec plus de souffle. Compare les deux sons.
 - **aspirated-k-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 카. Choix : ㅋ / ㄱ / ㅌ / ㅍ. Réponse : ㅋ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅋ. ㅋ ressemble à ㄱ, avec plus de souffle. Compare les deux sons.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅋ]. Tu as entendu ㅋ. ㅋ ressemble à ㄱ, avec plus de souffle. Compare les deux sons.
 - **aspirated-t-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅌ ; audio : —. Choix : ㅌ [audio 타, repère de position] / ㄷ [audio 다, repère de position] / ㅋ [audio 카, repère de position] / ㅊ [audio 차, repère de position]. Réponse : ㅌ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅌ : ㅌ ressemble à ㄷ, avec plus de souffle au début de la syllabe.
+  - Affiché : ㅌ ; audio : —. Choix : Audio 타 (valeur interne ㅌ, repère visible A–D selon le mélange) / Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange) / Audio 카 (valeur interne ㅋ, repère visible A–D selon le mélange) / Audio 차 (valeur interne ㅊ, repère visible A–D selon le mélange). Réponse : ㅌ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅌ : ㅌ ressemble à ㄷ, avec plus de souffle au début de la syllabe.
 - **aspirated-t-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 타. Choix : ㅌ / ㄷ / ㅋ / ㅊ. Réponse : ㅌ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅌ. ㅌ ressemble à ㄷ, avec plus de souffle au début de la syllabe.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅌ]. Tu as entendu ㅌ. ㅌ ressemble à ㄷ, avec plus de souffle au début de la syllabe.
 - **aspirated-p-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅍ ; audio : —. Choix : ㅍ [audio 파, repère de position] / ㅂ [audio 바, repère de position] / ㅌ [audio 타, repère de position] / ㅋ [audio 카, repère de position]. Réponse : ㅍ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅍ : ㅍ ressemble à ㅂ. À l’ouverture des lèvres, laisse passer davantage d’air.
+  - Affiché : ㅍ ; audio : —. Choix : Audio 파 (valeur interne ㅍ, repère visible A–D selon le mélange) / Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange) / Audio 타 (valeur interne ㅌ, repère visible A–D selon le mélange) / Audio 카 (valeur interne ㅋ, repère visible A–D selon le mélange). Réponse : ㅍ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅍ : ㅍ ressemble à ㅂ. À l’ouverture des lèvres, laisse passer davantage d’air.
 - **aspirated-p-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 파. Choix : ㅍ / ㅂ / ㅌ / ㅋ. Réponse : ㅍ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅍ. ㅍ ressemble à ㅂ. À l’ouverture des lèvres, laisse passer davantage d’air.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅍ]. Tu as entendu ㅍ. ㅍ ressemble à ㅂ. À l’ouverture des lèvres, laisse passer davantage d’air.
 - **aspirated-ch-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅊ ; audio : —. Choix : ㅊ [audio 차, repère de position] / ㅈ [audio 자, repère de position] / ㅌ [audio 타, repère de position] / ㅋ [audio 카, repère de position]. Réponse : ㅊ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅊ : ㅊ ressemble à ㅈ, avec un souffle plus marqué. Compare 자 et 차.
+  - Affiché : ㅊ ; audio : —. Choix : Audio 차 (valeur interne ㅊ, repère visible A–D selon le mélange) / Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange) / Audio 타 (valeur interne ㅌ, repère visible A–D selon le mélange) / Audio 카 (valeur interne ㅋ, repère visible A–D selon le mélange). Réponse : ㅊ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅊ : ㅊ ressemble à ㅈ, avec un souffle plus marqué. Compare 자 et 차.
 - **aspirated-ch-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 차. Choix : ㅊ / ㅈ / ㅌ / ㅋ. Réponse : ㅊ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅊ. ㅊ ressemble à ㅈ, avec un souffle plus marqué. Compare 자 et 차.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅊ]. Tu as entendu ㅊ. ㅊ ressemble à ㅈ, avec un souffle plus marqué. Compare 자 et 차.
 
 ### Assembler et lire des syllabes — cv-reading
 
@@ -350,28 +352,28 @@ Exercices :
 
 - **cv-ga** · assemble · Assemble ㄱ + ㅏ.
   - Affiché : ㄱ + ㅏ ; audio : —. Choix : 가 / 거 / 고. Réponse : 가.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅏ est verticale : ㄱ se place à sa gauche, et les deux éléments forment le bloc 가.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [가]. ㅏ est verticale : ㄱ se place à sa gauche, et les deux éléments forment le bloc 가.
 - **cv-cha** · assemble · Assemble ㅊ + ㅏ.
   - Affiché : ㅊ + ㅏ ; audio : —. Choix : 차 / 자 / 카. Réponse : 차.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅊ + ㅏ donnent 차. Comme ㅏ est verticale, ㅊ reste à gauche du bloc.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [차]. ㅊ + ㅏ donnent 차. Comme ㅏ est verticale, ㅊ reste à gauche du bloc.
 - **cv-nabi** · read · Écoute et choisis le mot.
   - Affiché : — ; audio : 나비. Choix : 나비 / 나미 / 나피. Réponse : 나비.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 나비 : 나 + 비.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [나비]. Tu as entendu 나비 : 나 + 비.
 - **cv-gicha** · read · Écoute et choisis le mot entendu.
   - Affiché : — ; audio : 기차. Choix : 기차 / 기자 / 기카. Réponse : 기차.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 기차. La deuxième syllabe commence par ㅊ, la consonne aspirée.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [기차]. Tu as entendu 기차. La deuxième syllabe commence par ㅊ, la consonne aspirée.
 - **cv-layout** · read · Écoute puis choisis la syllabe que tu entends.
   - Affiché : — ; audio : 누. Choix : 노 / 누 / 뉴. Réponse : 누.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 누, avec la voyelle ㅜ. 노 contient ㅗ, 누 contient ㅜ et 뉴 contient ㅠ : écoute la voyelle pour distinguer ces trois syllabes.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [누]. Tu as entendu 누, avec la voyelle ㅜ. 노 contient ㅗ, 누 contient ㅜ et 뉴 contient ㅠ : écoute la voyelle pour distinguer ces trois syllabes.
 - **cv-haru** · read · Écoute et choisis l’écriture.
   - Affiché : — ; audio : 하루. Choix : 하루 / 하로 / 하누. Réponse : 하루.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 하루 se lit 하 + 루. Les deux syllabes utilisent uniquement les consonnes et voyelles déjà étudiées.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [하루]. 하루 se lit 하 + 루. Les deux syllabes utilisent uniquement les consonnes et voyelles déjà étudiées.
 
 ## Consonnes tendues — hangul_consonants_tense
 
@@ -396,45 +398,45 @@ Cartes :
 Exercices :
 
 - **tense-letters-kk-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄲ ; audio : —. Choix : ㄲ [audio 까, repère de position] / ㄱ [audio 가, repère de position] / ㅋ [audio 카, repère de position] / ㄸ [audio 따, repère de position]. Réponse : ㄲ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄲ : ㄲ se prononce avec plus de tension que ㄱ et peu de souffle. Écoute le début de 까.
+  - Affiché : ㄲ ; audio : —. Choix : Audio 까 (valeur interne ㄲ, repère visible A–D selon le mélange) / Audio 가 (valeur interne ㄱ, repère visible A–D selon le mélange) / Audio 카 (valeur interne ㅋ, repère visible A–D selon le mélange) / Audio 따 (valeur interne ㄸ, repère visible A–D selon le mélange). Réponse : ㄲ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄲ : ㄲ se prononce avec plus de tension que ㄱ et peu de souffle. Écoute le début de 까.
 - **tense-letters-kk-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 까. Choix : ㄲ / ㄱ / ㅋ / ㄸ. Réponse : ㄲ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄲ. ㄲ se prononce avec plus de tension que ㄱ et peu de souffle. Écoute le début de 까.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄲ]. Tu as entendu ㄲ. ㄲ se prononce avec plus de tension que ㄱ et peu de souffle. Écoute le début de 까.
 - **tense-letters-tt-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㄸ ; audio : —. Choix : ㄸ [audio 따, repère de position] / ㄷ [audio 다, repère de position] / ㅌ [audio 타, repère de position] / ㄲ [audio 까, repère de position]. Réponse : ㄸ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㄸ : ㄸ se prononce avec plus de tension que ㄷ, sans le souffle marqué de ㅌ.
+  - Affiché : ㄸ ; audio : —. Choix : Audio 따 (valeur interne ㄸ, repère visible A–D selon le mélange) / Audio 다 (valeur interne ㄷ, repère visible A–D selon le mélange) / Audio 타 (valeur interne ㅌ, repère visible A–D selon le mélange) / Audio 까 (valeur interne ㄲ, repère visible A–D selon le mélange). Réponse : ㄸ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㄸ : ㄸ se prononce avec plus de tension que ㄷ, sans le souffle marqué de ㅌ.
 - **tense-letters-tt-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 따. Choix : ㄸ / ㄷ / ㅌ / ㄲ. Réponse : ㄸ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㄸ. ㄸ se prononce avec plus de tension que ㄷ, sans le souffle marqué de ㅌ.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㄸ]. Tu as entendu ㄸ. ㄸ se prononce avec plus de tension que ㄷ, sans le souffle marqué de ㅌ.
 - **tense-letters-pp-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅃ ; audio : —. Choix : ㅃ [audio 빠, repère de position] / ㅂ [audio 바, repère de position] / ㅍ [audio 파, repère de position] / ㅉ [audio 짜, repère de position]. Réponse : ㅃ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅃ : ㅃ se prononce avec les lèvres plus tendues que pour ㅂ et sans le souffle marqué de ㅍ.
+  - Affiché : ㅃ ; audio : —. Choix : Audio 빠 (valeur interne ㅃ, repère visible A–D selon le mélange) / Audio 바 (valeur interne ㅂ, repère visible A–D selon le mélange) / Audio 파 (valeur interne ㅍ, repère visible A–D selon le mélange) / Audio 짜 (valeur interne ㅉ, repère visible A–D selon le mélange). Réponse : ㅃ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅃ : ㅃ se prononce avec les lèvres plus tendues que pour ㅂ et sans le souffle marqué de ㅍ.
 - **tense-letters-pp-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 빠. Choix : ㅃ / ㅂ / ㅍ / ㅉ. Réponse : ㅃ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅃ. ㅃ se prononce avec les lèvres plus tendues que pour ㅂ et sans le souffle marqué de ㅍ.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅃ]. Tu as entendu ㅃ. ㅃ se prononce avec les lèvres plus tendues que pour ㅂ et sans le souffle marqué de ㅍ.
 - **tense-letters-ss-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅆ ; audio : —. Choix : ㅆ [audio 싸, repère de position] / ㅅ [audio 사, repère de position] / ㅉ [audio 짜, repère de position] / ㅃ [audio 빠, repère de position]. Réponse : ㅆ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅆ : ㅆ se prononce avec plus de tension que ㅅ. Ce n’est pas seulement un s plus fort : compare 싸 et 사.
+  - Affiché : ㅆ ; audio : —. Choix : Audio 싸 (valeur interne ㅆ, repère visible A–D selon le mélange) / Audio 사 (valeur interne ㅅ, repère visible A–D selon le mélange) / Audio 짜 (valeur interne ㅉ, repère visible A–D selon le mélange) / Audio 빠 (valeur interne ㅃ, repère visible A–D selon le mélange). Réponse : ㅆ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅆ : ㅆ se prononce avec plus de tension que ㅅ. Ce n’est pas seulement un s plus fort : compare 싸 et 사.
 - **tense-letters-ss-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 싸. Choix : ㅆ / ㅅ / ㅉ / ㅃ. Réponse : ㅆ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅆ. ㅆ se prononce avec plus de tension que ㅅ. Ce n’est pas seulement un s plus fort : compare 싸 et 사.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅆ]. Tu as entendu ㅆ. ㅆ se prononce avec plus de tension que ㅅ. Ce n’est pas seulement un s plus fort : compare 싸 et 사.
 - **tense-letters-jj-visual** · character-to-sound · Écoute les syllabes avec ㅏ, puis choisis le son de la consonne.
-  - Affiché : ㅉ ; audio : —. Choix : ㅉ [audio 짜, repère de position] / ㅈ [audio 자, repère de position] / ㅊ [audio 차, repère de position] / ㅆ [audio 싸, repère de position]. Réponse : ㅉ.
-  - Réussite : Tu as associé le caractère au bon son. Erreur : Regarde le caractère, puis réécoute son son.
-  - Explication (dans les deux états) : ㅉ : ㅉ se prononce avec plus de tension que ㅈ et moins de souffle que ㅊ.
+  - Affiché : ㅉ ; audio : —. Choix : Audio 짜 (valeur interne ㅉ, repère visible A–D selon le mélange) / Audio 자 (valeur interne ㅈ, repère visible A–D selon le mélange) / Audio 차 (valeur interne ㅊ, repère visible A–D selon le mélange) / Audio 싸 (valeur interne ㅆ, repère visible A–D selon le mélange). Réponse : ㅉ.
+  - Réussite : Bonne réponse. Tu as associé le caractère au bon son.
+  - Erreur : Mauvaise réponse. À retenir : [repère de position de la bonne proposition]. ㅉ : ㅉ se prononce avec plus de tension que ㅈ et moins de souffle que ㅊ.
 - **tense-letters-jj-audio** · audio-to-character · Écoute la syllabe avec ㅏ, puis choisis la consonne entendue.
   - Affiché : — ; audio : 짜. Choix : ㅉ / ㅈ / ㅊ / ㅆ. Réponse : ㅉ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : Tu as entendu ㅉ. ㅉ se prononce avec plus de tension que ㅈ et moins de souffle que ㅊ.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅉ]. Tu as entendu ㅉ. ㅉ se prononce avec plus de tension que ㅈ et moins de souffle que ㅊ.
 
 ### Simple, tendue ou aspirée — three-way
 
@@ -453,28 +455,28 @@ Exercices :
 
 - **three-kka** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 까. Choix : ㄱ / ㄲ / ㅋ. Réponse : ㄲ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 까. La consonne ㄲ est tendue.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㄲ]. Tu as entendu 까. La consonne ㄲ est tendue.
 - **three-ka** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 카. Choix : ㄱ / ㄲ / ㅋ. Réponse : ㅋ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 카. Le souffle marqué correspond à ㅋ, la consonne aspirée.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㅋ]. Tu as entendu 카. Le souffle marqué correspond à ㅋ, la consonne aspirée.
 - **three-da** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 다. Choix : ㄷ / ㄸ / ㅌ. Réponse : ㄷ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 다, qui commence par ㄷ, la consonne simple.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Tu as entendu 다, qui commence par ㄷ, la consonne simple.
 - **three-ppa** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 빠. Choix : ㅂ / ㅃ / ㅍ. Réponse : ㅃ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 빠. La consonne ㅃ est tendue.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㅃ]. Tu as entendu 빠. La consonne ㅃ est tendue.
 - **three-cha** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 차. Choix : ㅈ / ㅉ / ㅊ. Réponse : ㅊ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 차. Le souffle marqué correspond à ㅊ, la consonne aspirée.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㅊ]. Tu as entendu 차. Le souffle marqué correspond à ㅊ, la consonne aspirée.
 - **three-ssa** · contrast · Écoute la syllabe avec ㅏ. Quelle consonne entends-tu au début ?
   - Affiché : — ; audio : 싸. Choix : ㅅ / ㅆ / ㅈ. Réponse : ㅆ.
-  - Réussite : Tu as bien distingué les sons. Erreur : Réécoute le début de la syllabe : repère la tension et le souffle.
-  - Explication (dans les deux états) : Tu as entendu 싸. Le son plus tendu correspond à ㅆ.
+  - Réussite : Bonne réponse. Tu as bien distingué les sons.
+  - Erreur : Mauvaise réponse. À retenir : [ㅆ]. Tu as entendu 싸. Le son plus tendu correspond à ㅆ.
 
 ### Lire les sons tendus — tense-reading
 
@@ -494,28 +496,28 @@ Exercices :
 
 - **tr-appa** · read · Écoute et choisis le mot.
   - Affiché : — ; audio : 아빠. Choix : 아바 / 아빠 / 아파. Réponse : 아빠.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 아빠 contient ㅃ au début de la deuxième syllabe, 빠.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [아빠]. 아빠 contient ㅃ au début de la deuxième syllabe, 빠.
 - **tr-kkori** · read · Écoute puis choisis le mot que tu entends.
   - Affiché : — ; audio : 꼬리. Choix : 고리 / 꼬리 / 코리. Réponse : 꼬리.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 꼬리, avec ㄲ tendu au début. 고리 commence par ㄱ simple, 꼬리 par ㄲ tendu et 코리 par ㅋ aspiré : écoute la différence de tension et de souffle.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [꼬리]. Tu as entendu 꼬리, avec ㄲ tendu au début. 고리 commence par ㄱ simple, 꼬리 par ㄲ tendu et 코리 par ㅋ aspiré : écoute la différence de tension et de souffle.
 - **tr-jja** · assemble · Assemble ㅉ + ㅏ.
   - Affiché : ㅉ + ㅏ ; audio : —. Choix : 자 / 짜 / 차. Réponse : 짜.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅉ + ㅏ forment 짜. La consonne tendue reste à gauche de la voyelle verticale ㅏ.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [짜]. ㅉ + ㅏ forment 짜. La consonne tendue reste à gauche de la voyelle verticale ㅏ.
 - **tr-ssada** · read · Écoute et choisis l’écriture.
   - Affiché : — ; audio : 싸다. Choix : 사다 / 싸다 / 짜다. Réponse : 싸다.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 싸다 commence par 싸 : le premier bloc contient bien la consonne tendue ㅆ.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [싸다]. 싸다 commence par 싸 : le premier bloc contient bien la consonne tendue ㅆ.
 - **tr-ttada** · read · Écoute et choisis le mot entendu.
   - Affiché : — ; audio : 따다. Choix : 다다 / 따다 / 타다. Réponse : 따다.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 따다. Le premier bloc commence par ㄸ tendu, le second par ㄷ simple.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [따다]. Tu as entendu 따다. Le premier bloc commence par ㄸ tendu, le second par ㄷ simple.
 - **tr-jjada** · read · Quelle première syllabe entends-tu ?
   - Affiché : — ; audio : 짜다. Choix : 자 / 짜 / 차. Réponse : 짜.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : La première syllabe de 짜다 est 짜. C’est là que tu entends l’attaque tendue de ㅉ.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [짜]. La première syllabe de 짜다 est 짜. C’est là que tu entends l’attaque tendue de ㅉ.
 
 ## Voyelles composées — hangul_vowels_compound
 
@@ -541,32 +543,32 @@ Exercices :
 
 - **e-ae-shape** · assemble · Quelle voyelle s’écrit ㅏ + ㅣ ?
   - Affiché : ㅏ + ㅣ ; audio : —. Choix : ㅐ / ㅔ / ㅚ. Réponse : ㅐ.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅐ s’écrit comme ㅏ + ㅣ.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [ㅐ]. ㅐ s’écrit comme ㅏ + ㅣ.
 - **e-e-shape** · assemble · Quelle voyelle s’écrit ㅓ + ㅣ ?
   - Affiché : ㅓ + ㅣ ; audio : —. Choix : ㅔ / ㅐ / ㅖ. Réponse : ㅔ.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅔ reprend la forme de ㅓ avec ㅣ. La forme écrite est importante, car ㅐ et ㅔ sont souvent très proches à l’oral.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [ㅔ]. ㅔ reprend la forme de ㅓ avec ㅣ. La forme écrite est importante, car ㅐ et ㅔ sont souvent très proches à l’oral.
 - **e-yae-shape** · audio-to-character · Écoute et choisis la voyelle entendue.
   - Affiché : — ; audio : 얘. Choix : ㅒ / ㅐ / ㅑ / ㅕ. Réponse : ㅒ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : 얘 commence par un son y suivi d’un son proche de é. ㅐ n’a pas cette attaque en y.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅒ]. 얘 commence par un son y suivi d’un son proche de é. ㅐ n’a pas cette attaque en y.
 - **e-ye-shape** · audio-to-character · Écoute et choisis la voyelle entendue.
   - Affiché : — ; audio : 예. Choix : ㅖ / ㅔ / ㅕ / ㅛ. Réponse : ㅖ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : 예 contient un son y suivi d’un son proche de é. Ne le confonds pas avec 에 ou 여.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅖ]. 예 contient un son y suivi d’un son proche de é. Ne le confonds pas avec 에 ou 여.
 - **e-modern-ae-e** · layout · Deux mots contiennent ㅐ et ㅔ. Que peut-on conclure de leur prononciation ?
   - Affiché : — ; audio : —. Choix : Ils peuvent avoir le même son / ㅐ est toujours plus ouvert que ㅔ / ㅔ ajoute un son y. Réponse : Ils peuvent avoir le même son.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : En coréen moderne, de nombreux locuteurs prononcent ㅐ et ㅔ de la même façon. La distinction écrite reste nécessaire.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Ils peuvent avoir le même son]. En coréen moderne, de nombreux locuteurs prononcent ㅐ et ㅔ de la même façon. La distinction écrite reste nécessaire.
 - **e-modern-yae-ye** · layout · Tu entends un son proche de « yé ». Comment choisir entre ㅒ et ㅖ ?
   - Affiché : — ; audio : —. Choix : Connaître l’orthographe du mot / Se fier à la longueur du son / Se fier à la consonne précédente. Réponse : Connaître l’orthographe du mot.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : ㅒ et ㅖ peuvent avoir le même son. Ni sa durée ni la consonne précédente ne permettent de retrouver systématiquement la bonne graphie.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Connaître l’orthographe du mot]. ㅒ et ㅖ peuvent avoir le même son. Ni sa durée ni la consonne précédente ne permettent de retrouver systématiquement la bonne graphie.
 - **e-oe-spelling** · assemble · Quelle voyelle réunit ㅗ et ㅣ ?
   - Affiché : — ; audio : —. Choix : ㅚ / ㅐ / ㅔ / ㅖ. Réponse : ㅚ.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅚ réunit ㅗ et ㅣ. Sa forme écrite permet de la reconnaître.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [ㅚ]. ㅚ réunit ㅗ et ㅣ. Sa forme écrite permet de la reconnaître.
 
 ### Les autres voyelles composées — w-vowels
 
@@ -587,32 +589,32 @@ Exercices :
 
 - **w-wa-shape** · audio-to-character · Écoute et choisis la voyelle entendue.
   - Affiché : — ; audio : 와. Choix : ㅘ / ㅝ / ㅗ / ㅏ. Réponse : ㅘ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : 와 contient ㅘ : on entend un mouvement proche de wa, différent de 워 ou 오.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅘ]. 와 contient ㅘ : on entend un mouvement proche de wa, différent de 워 ou 오.
 - **w-wae-shape** · assemble · Quelle voyelle s’écrit ㅗ + ㅐ ?
   - Affiché : ㅗ + ㅐ ; audio : —. Choix : ㅙ / ㅚ / ㅞ. Réponse : ㅙ.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅙ réunit ㅗ et ㅐ. Garde surtout cette construction écrite en tête lorsque plusieurs sons te paraissent proches.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [ㅙ]. ㅙ réunit ㅗ et ㅐ. Garde surtout cette construction écrite en tête lorsque plusieurs sons te paraissent proches.
 - **w-wo-shape** · audio-to-character · Écoute et choisis la voyelle entendue.
   - Affiché : — ; audio : 워. Choix : ㅝ / ㅘ / ㅜ / ㅓ. Réponse : ㅝ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : 워 contient ㅝ : le son commence par un mouvement proche de w avant ㅓ.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅝ]. 워 contient ㅝ : le son commence par un mouvement proche de w avant ㅓ.
 - **w-we-shape** · assemble · Quelle voyelle s’écrit ㅜ + ㅔ ?
   - Affiché : ㅜ + ㅔ ; audio : —. Choix : ㅞ / ㅙ / ㅚ. Réponse : ㅞ.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅞ réunit ㅜ et ㅔ. Ici encore, l’orthographe est le repère le plus sûr.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [ㅞ]. ㅞ réunit ㅜ et ㅔ. Ici encore, l’orthographe est le repère le plus sûr.
 - **w-wi-shape** · audio-to-character · Écoute et choisis la voyelle entendue.
   - Affiché : — ; audio : 위. Choix : ㅟ / ㅢ / ㅜ / ㅣ. Réponse : ㅟ.
-  - Réussite : Tu as bien reconnu le caractère à l’oreille. Erreur : Réécoute le son et compare-le au caractère attendu.
-  - Explication (dans les deux états) : 위 contient ㅟ, généralement proche de wi. Compare avec 의, 우 et 이.
+  - Réussite : Bonne réponse. Tu as bien reconnu le caractère à l’oreille.
+  - Erreur : Mauvaise réponse. À retenir : [ㅟ]. 위 contient ㅟ, généralement proche de wi. Compare avec 의, 우 et 이.
 - **w-ui-rule** · layout · Dans quel rôle 의 peut-il se prononcer comme 에 ?
   - Affiché : — ; audio : —. Choix : Comme particule de possession / Au début d’un mot comme 의사 / Après une consonne comme 희. Réponse : Comme particule de possession.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : La particule de possession 의 peut se prononcer 에. En début de mot, 의 se lit autrement ; après une consonne, ㅢ se prononce ㅣ.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Comme particule de possession]. La particule de possession 의 peut se prononcer 에. En début de mot, 의 se lit autrement ; après une consonne, ㅢ se prononce ㅣ.
 - **w-modern-we** · layout · 왜, 외 et 웨 peuvent se prononcer de façon très proche. Quel indice permet de choisir la bonne écriture ?
   - Affiché : — ; audio : —. Choix : Le mot appris et son orthographe / La durée de la voyelle / La position du bloc dans le mot. Réponse : Le mot appris et son orthographe.
-  - Réussite : Tu as bien appliqué la règle. Erreur : Relis la règle et compare les propositions.
-  - Explication (dans les deux états) : ㅙ, ㅚ et ㅞ peuvent avoir des réalisations très proches. Le mot et son orthographe permettent de choisir sans imposer une distinction artificielle à l’oreille.
+  - Réussite : Bonne réponse. Tu as bien appliqué la règle.
+  - Erreur : Mauvaise réponse. À retenir : [Le mot appris et son orthographe]. ㅙ, ㅚ et ㅞ peuvent avoir des réalisations très proches. Le mot et son orthographe permettent de choisir sans imposer une distinction artificielle à l’oreille.
 
 ### Lire avec les voyelles composées — compound-reading
 
@@ -633,32 +635,32 @@ Exercices :
 
 - **cr-sagwa** · read · Écoute puis choisis le mot.
   - Affiché : — ; audio : 사과. Choix : 사과 / 사궈 / 사고. Réponse : 사과.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 사과 contient ㅘ dans le bloc 과. Décompose le mot en 사 + 과 pour retrouver la voyelle composée.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [사과]. 사과 contient ㅘ dans le bloc 과. Décompose le mot en 사 + 과 pour retrouver la voyelle composée.
 - **cr-uisa** · read · Écoute puis choisis le mot que tu entends.
   - Affiché : — ; audio : 의사. Choix : 우사 / 의사 / 의자. Réponse : 의사.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Tu as entendu 의사, qui se décompose en 의 + 사. 우사 commence par 우, avec ㅜ au lieu de ㅢ ; 의자 finit par 자, avec ㅈ au lieu de ㅅ. Écoute les deux syllabes avant de choisir.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [의사]. Tu as entendu 의사, qui se décompose en 의 + 사. 우사 commence par 우, avec ㅜ au lieu de ㅢ ; 의자 finit par 자, avec ㅈ au lieu de ㅅ. Écoute les deux syllabes avant de choisir.
 - **cr-oe** · read · Quelle est l’orthographe du mot appris qui signifie « diplomatie » ?
   - Affiché : — ; audio : —. Choix : 외교 / 왜교 / 웨교. Réponse : 외교.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Le mot « diplomatie » s’écrit 외교. La première syllabe contient ㅚ. Les trois graphies ne peuvent pas toujours être distinguées à l’oreille.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [외교]. Le mot « diplomatie » s’écrit 외교. La première syllabe contient ㅚ. Les trois graphies ne peuvent pas toujours être distinguées à l’oreille.
 - **cr-gwa** · assemble · Assemble une syllabe avec ㄱ, puis ㅗ et ㅏ réunis.
   - Affiché : — ; audio : —. Choix : 과 / 괘 / 궈 / 고. Réponse : 과.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : ㅗ et ㅏ se réunissent en ㅘ. Avec ㄱ, on obtient 과.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [과]. ㅗ et ㅏ se réunissent en ㅘ. Avec ㄱ, on obtient 과.
 - **cr-segye** · read · Quelle est l’orthographe du mot appris qui signifie « monde » ?
   - Affiché : — ; audio : —. Choix : 세계 / 세게 / 새계. Réponse : 세계.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : « Monde » s’écrit 세계. Le deuxième bloc contient ㅖ. Les sons proches ne suffisent pas à déterminer l’orthographe.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [세계]. « Monde » s’écrit 세계. Le deuxième bloc contient ㅖ. Les sons proches ne suffisent pas à déterminer l’orthographe.
 - **cr-wae** · read · Quelle est l’orthographe du mot appris qui signifie « pourquoi » ?
   - Affiché : — ; audio : —. Choix : 왜 / 외 / 웨. Réponse : 왜.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : « Pourquoi » s’écrit 왜 avec ㅙ. Les trois graphies peuvent se prononcer de façon très proche.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [왜]. « Pourquoi » s’écrit 왜 avec ㅙ. Les trois graphies peuvent se prononcer de façon très proche.
 - **cr-ui** · read · Quelle lecture correspond à 희 ?
   - Affiché : 희 ; audio : —. Choix : 히 / 희 / 헤. Réponse : 히.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Lorsque ㅢ suit une consonne dans le même bloc, il se prononce ㅣ : 희 se lit 히.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [히]. Lorsque ㅢ suit une consonne dans le même bloc, il se prononce ㅣ : 희 se lit 히.
 
 ## Batchim essentiels — hangul_batchim
 
@@ -686,32 +688,32 @@ Exercices :
 
 - **cvc-gak** · assemble · Assemble ㄱ + ㅏ + ㄱ.
   - Affiché : ㄱ + ㅏ + ㄱ ; audio : —. Choix : 각 / 간 / 가. Réponse : 각.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : Construis d’abord 가, puis place le dernier ㄱ sous le bloc : il devient le batchim et tu obtiens 각.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [각]. Construis d’abord 가, puis place le dernier ㄱ sous le bloc : il devient le batchim et tu obtiens 각.
 - **cvc-gan** · assemble · Assemble ㄱ + ㅏ + ㄴ.
   - Affiché : ㄱ + ㅏ + ㄴ ; audio : —. Choix : 간 / 강 / 감. Réponse : 간.
-  - Réussite : Le bloc est correctement construit. Erreur : Assemble la consonne et la voyelle, puis ajoute le batchim s’il y en a un.
-  - Explication (dans les deux états) : Construis 가, puis ajoute ㄴ en bas. Ce ㄴ devient la finale du même bloc et forme 간.
+  - Réussite : Bonne réponse. Le bloc est correctement construit.
+  - Erreur : Mauvaise réponse. À retenir : [간]. Construis 가, puis ajoute ㄴ en bas. Ce ㄴ devient la finale du même bloc et forme 간.
 - **cvc-layout** · batchim · Quel batchim entends-tu ?
   - Affiché : — ; audio : 강. Choix : ㄴ / ㅁ / ㅇ. Réponse : ㅇ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 강, tu entends la nasale finale ㅇ : le dos de la langue touche le palais, contrairement à ㄴ et ㅁ.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㅇ]. Dans 강, tu entends la nasale finale ㅇ : le dos de la langue touche le palais, contrairement à ㄴ et ㅁ.
 - **cvc-t** · batchim · Quel son final entends-tu ?
   - Affiché : — ; audio : 갇. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄷ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 갇, ㄷ se prononce comme un t final coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Dans 갇, ㄷ se prononce comme un t final coupé.
 - **cvc-ng** · batchim · Quel batchim entends-tu ?
   - Affiché : — ; audio : 간. Choix : ㅇ / ㄴ / ㅁ. Réponse : ㄴ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 간, tu entends ㄴ, une nasale formée avec la pointe de la langue. Pour ㅁ, ferme les lèvres ; pour ㅇ, utilise le dos de la langue.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄴ]. Dans 간, tu entends ㄴ, une nasale formée avec la pointe de la langue. Pour ㅁ, ferme les lèvres ; pour ㅇ, utilise le dos de la langue.
 - **cvc-p** · batchim · Quel batchim entends-tu ?
   - Affiché : — ; audio : 갑. Choix : ㄱ / ㅂ / ㅁ. Réponse : ㅂ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans l’audio 갑, tu entends le son p final, représenté par ㅂ, sans ajouter une nouvelle voyelle.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㅂ]. Dans l’audio 갑, tu entends le son p final, représenté par ㅂ, sans ajouter une nouvelle voyelle.
 - **cvc-l** · batchim · Écoute et choisis la syllabe entendue.
   - Affiché : — ; audio : 갈. Choix : 간 / 갈 / 감 / 강. Réponse : 갈.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Tu as entendu 갈, avec un son final proche de l. Compare avec n, m et ng.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [갈]. Tu as entendu 갈, avec un son final proche de l. Compare avec n, m et ng.
 
 ### 16 consonnes finales, 7 sons — simple-final-spellings
 
@@ -759,32 +761,32 @@ Exercices :
 
 - **fs-book** · batchim · Quel son final entends-tu ?
   - Affiché : — ; audio : 각. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄱ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 각, tu entends ㄱ : un k final coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄱ]. Dans 각, tu entends ㄱ : un k final coupé.
 - **fs-clothes** · batchim · Quel son final produit ㅅ dans 옷 ?
   - Affiché : 옷 ; audio : —. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄷ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 옷, ㅅ se prononce comme ㄷ en fin de syllabe : un t coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Dans 옷, ㅅ se prononce comme ㄷ en fin de syllabe : un t coupé.
 - **fs-flower** · batchim · Quel son final produit ㅊ dans 꽃 ?
   - Affiché : 꽃 ; audio : —. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄷ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 꽃, ㅊ se prononce comme ㄷ en fin de syllabe : un t coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Dans 꽃, ㅊ se prononce comme ㄷ en fin de syllabe : un t coupé.
 - **fs-outside** · batchim · Quel son final produit ㄲ dans 밖 ?
   - Affiché : 밖 ; audio : —. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄱ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 밖, ㄲ se prononce comme ㄱ en fin de syllabe : un k coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄱ]. Dans 밖, ㄲ se prononce comme ㄱ en fin de syllabe : un k coupé.
 - **fs-front** · batchim · Quel son final produit ㅍ dans 앞 ?
   - Affiché : 앞 ; audio : —. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㅂ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 앞, ㅍ se prononce comme ㅂ en fin de syllabe : un p coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㅂ]. Dans 앞, ㅍ se prononce comme ㅂ en fin de syllabe : un p coupé.
 - **fs-end** · batchim · Quel son final produit ㅌ dans 끝 ?
   - Affiché : 끝 ; audio : —. Choix : ㄱ / ㄴ / ㄷ / ㄹ / ㅁ / ㅂ / ㅇ. Réponse : ㄷ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 끝, ㅌ se prononce comme ㄷ en fin de syllabe : un t coupé.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. Dans 끝, ㅌ se prononce comme ㄷ en fin de syllabe : un t coupé.
 - **fs-seven** · batchim · Quels deux mots, prononcés seuls, se terminent par le même son ?
   - Affiché : — ; audio : —. Choix : 잎 · 밥 / 옷 · 밖 / 꽃 · 앞. Réponse : 잎 · 밥.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : 잎 et 밥 se terminent tous les deux par le son de ㅂ : un p final coupé. 옷 et 꽃 se terminent par le son de ㄷ, 밖 par ㄱ et 앞 par ㅂ.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [잎 · 밥]. 잎 et 밥 se terminent tous les deux par le son de ㅂ : un p final coupé. 옷 et 꽃 se terminent par le son de ㄷ, 밖 par ㄱ et 앞 par ㅂ.
 
 ### Lire des mots avec un batchim — batchim-reading
 
@@ -806,32 +808,32 @@ Exercices :
 
 - **br-bap** · read · Écoute puis choisis le mot.
   - Affiché : — ; audio : 밥. Choix : 밥 / 밤 / 반. Réponse : 밥.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 밥 se termine par ㅂ. À l’oreille, concentre-toi sur la fermeture finale plutôt que sur le début du mot.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [밥]. 밥 se termine par ㅂ. À l’oreille, concentre-toi sur la fermeture finale plutôt que sur le début du mot.
 - **br-mul** · read · Écoute puis choisis le mot.
   - Affiché : — ; audio : 물. Choix : 문 / 물 / 뭄. Réponse : 물.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Le mot entendu est 물, qui se termine par ㄹ. Concentre-toi sur sa fermeture finale.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [물]. Le mot entendu est 물, qui se termine par ㄹ. Concentre-toi sur sa fermeture finale.
 - **br-bam** · read · Écoute puis choisis le mot entendu.
   - Affiché : — ; audio : 밤. Choix : 밤 / 밥 / 반 / 방. Réponse : 밤.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 밤 se termine par ㅁ, une nasale lèvres fermées. 밥 s’arrête sur ㅂ ; 반 et 방 utilisent d’autres positions de la langue.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [밤]. 밤 se termine par ㅁ, une nasale lèvres fermées. 밥 s’arrête sur ㅂ ; 반 et 방 utilisent d’autres positions de la langue.
 - **br-jip** · batchim · Quel batchim entends-tu ?
   - Affiché : — ; audio : 집. Choix : ㅂ / ㅁ / ㄹ. Réponse : ㅂ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans l’audio 집, tu entends le son p final, représenté par ㅂ.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㅂ]. Dans l’audio 집, tu entends le son p final, représenté par ㅂ.
 - **br-ot** · batchim · Quel son final produit 옷 ?
   - Affiché : 옷 ; audio : —. Choix : ㅅ / ㄷ / ㅈ. Réponse : ㄷ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : 옷 s’écrit avec ㅅ, mais se termine par le son de ㄷ. La question porte sur le son, pas sur la lettre écrite.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄷ]. 옷 s’écrit avec ㅅ, mais se termine par le son de ㄷ. La question porte sur le son, pas sur la lettre écrite.
 - **br-mun** · read · Choisis le mot entendu.
   - Affiché : — ; audio : 문. Choix : 문 / 물 / 뭄 / 뭉. Réponse : 문.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : 문 se termine par ㄴ, donc par un son n. Le batchim est le dernier élément du bloc 문.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [문]. 문 se termine par ㄴ, donc par un son n. Le batchim est le dernier élément du bloc 문.
 - **br-gang** · batchim · Quel son final entends-tu ?
   - Affiché : — ; audio : 감. Choix : ㄴ / ㅇ / ㅁ. Réponse : ㅁ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : Dans 감, tu entends ㅁ : les lèvres restent fermées et l’air passe par le nez. Compare avec ㄴ et ㅇ.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㅁ]. Dans 감, tu entends ㅁ : les lèvres restent fermées et l’air passe par le nez. Compare avec ㄴ et ㅇ.
 
 ### Première liaison — liaison
 
@@ -850,28 +852,28 @@ Exercices :
 
 - **link-rule** · read · Dans quel groupe le batchim de la première syllabe se rattache-t-il à la voyelle suivante ?
   - Affiché : — ; audio : —. Choix : 밥이 / 밥도 / 밥만. Réponse : 밥이.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Dans 밥이, ㅇ est muet au début de 이 : le ㅂ final se rattache à la voyelle, ce qui donne 바비. Dans 밥도 et 밥만, la syllabe suivante commence par une consonne prononcée.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [밥이]. Dans 밥이, ㅇ est muet au début de 이 : le ㅂ final se rattache à la voyelle, ce qui donne 바비. Dans 밥도 et 밥만, la syllabe suivante commence par une consonne prononcée.
 - **link-jibe** · read · Choisis la lecture liée de 집에.
   - Affiché : — ; audio : 집에. Choix : 지베 / 지페 / 지메. Réponse : 지베.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Dans 집에, le ㅂ final se rattache à 에. L’enchaînement se lit alors 지베.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [지베]. Dans 집에, le ㅂ final se rattache à 에. L’enchaînement se lit alors 지베.
 - **link-meogeo** · read · Quel enchaînement correspond à 먹어 ?
   - Affiché : 먹어 ; audio : —. Choix : 머거 / 머커 / 먼어. Réponse : 머거.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Dans 먹어, le ㄱ final se rattache à 어. La lecture liée devient 머거.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [머거]. Dans 먹어, le ㄱ final se rattache à 어. La lecture liée devient 머거.
 - **link-osi** · read · Choisis la forme entendue pour 옷이.
   - Affiché : — ; audio : 옷이. Choix : 오시 / 오디 / 오치. Réponse : 오시.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Dans 옷이, le ㅅ final se rattache à 이. Cette liaison produit la lecture 오시.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [오시]. Dans 옷이, le ㅅ final se rattache à 이. Cette liaison produit la lecture 오시.
 - **link-hangugeo** · read · Choisis la lecture liée de 한국어.
   - Affiché : 한국어 ; audio : —. Choix : 한구거 / 한구어 / 한국오. Réponse : 한구거.
-  - Réussite : Tu as trouvé la bonne forme. Erreur : Compare la lecture et l’écriture bloc par bloc.
-  - Explication (dans les deux états) : Dans 한국어, le ㄱ de 국 se rattache à 어. C’est ce qui donne la lecture liée 한구거.
+  - Réussite : Bonne réponse. Tu as trouvé la bonne forme.
+  - Erreur : Mauvaise réponse. À retenir : [한구거]. Dans 한국어, le ㄱ de 국 se rattache à 어. C’est ce qui donne la lecture liée 한구거.
 - **link-final-k** · batchim · Écoute 한국어 : quel son final se rattache à 어 ?
   - Affiché : — ; audio : 한국어. Choix : ㄱ / ㄴ / ㅇ. Réponse : ㄱ.
-  - Réussite : Tu as bien identifié la finale. Erreur : Repère la consonne en bas du bloc, puis relis la syllabe.
-  - Explication (dans les deux états) : À l’écoute de 한국어, le son qui passe vers 어 vient du ㄱ final de 국. En liaison, 한국 + 어 s’enchaîne donc en 한구거.
+  - Réussite : Bonne réponse. Tu as bien identifié la finale.
+  - Erreur : Mauvaise réponse. À retenir : [ㄱ]. À l’écoute de 한국어, le son qui passe vers 어 vient du ㄱ final de 국. En liaison, 한국 + 어 s’enchaîne donc en 한구거.
 
 ## Banque du bilan — 36 questions
 

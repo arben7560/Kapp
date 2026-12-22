@@ -10,7 +10,7 @@ const ui = JSON.parse(fs.readFileSync('locales/fr/hangul.json', 'utf8'));
 const flat = (o, prefix='') => Object.entries(o).flatMap(([k,v]) => typeof v === 'string' ? [[prefix+k,v]] : flat(v,prefix+k+'.'));
 const uiFlat = Object.fromEntries(flat(ui));
 const counts = {};
-const md = ['# Inventaire effectif des textes français — Hangul', '', 'Extraction après applyHangulEditorialOverrides(). Les identifiants sont stables ; les choix sont présentés avant mélange. Les choix audio sont affichés A/B/C/D dans le cours, jamais « Son n ».', ''];
+const md = ['# Inventaire effectif des textes français — Hangul', '', 'Extraction après applyHangulEditorialOverrides(). Les identifiants sont stables ; les choix sont présentés avant mélange. Les choix audio sont affichés A/B/C/D dans le cours, jamais « Son n ».', '', 'Rendu du cours : réussite = Bonne réponse + feedback.TYPE.correct ; erreur = Mauvaise réponse + À retenir : réponse + explication spécifique. Le feedback.TYPE.incorrect est calculé mais non affiché dans le cours. L’explication spécifique n’est pas affichée après une réussite du cours. Rendu du bilan : Bien vu/À revoir + feedback correct/incorrect + À retenir si erreur + explication dans les deux états. Aucun état de réponse partielle.', ''];
 for (const m of HANGUL_MODULES) {
   md.push(`## ${m.title} — ${m.id}`, '', ...['subtitle','eyebrow','nextLabel'].map(k=>`- ${k} : ${m[k]}`), '');
   for (const s of m.scenes) {
@@ -19,7 +19,7 @@ for (const m of HANGUL_MODULES) {
     md.push('', 'Exercices :', '');
     for (const q of s.questions) {
       counts[q.type]=(counts[q.type]??0)+1;
-      md.push(`- **${q.id}** · ${q.type} · ${q.prompt}`, `  - Affiché : ${q.display??'—'} ; audio : ${q.audio??'—'}. Choix : ${q.options.map(o=>o.audio ? `${o.value} [audio ${o.audio}, repère de position]` : o.label+(o.label!==o.value?' [valeur '+o.value+']':'')).join(' / ')}. Réponse : ${q.answer}.`, `  - Réussite : ${ui.feedback[q.type].correct} Erreur : ${ui.feedback[q.type].incorrect}`, `  - Explication (dans les deux états) : ${q.explanation}`);
+      md.push(`- **${q.id}** · ${q.type} · ${q.prompt}`, `  - Affiché : ${q.display??'—'} ; audio : ${q.audio??'—'}. Choix : ${q.options.map(o=>o.audio ? `Audio ${o.audio} (valeur interne ${o.value}, repère visible A–D selon le mélange)` : o.label+(o.label!==o.value?' [valeur '+o.value+']':'')).join(' / ')}. Réponse : ${q.answer}.`, `  - Réussite : Bonne réponse. ${ui.feedback[q.type].correct}`, `  - Erreur : Mauvaise réponse. À retenir : [${q.options.some(o=>o.audio)?'repère de position de la bonne proposition':q.options.find(o=>o.value===q.answer)?.label ?? q.answer}]. ${q.explanation}`);
     }
     md.push('');
   }

@@ -1,0 +1,10 @@
+{
+  "data/hangul/editorialOverrides.ts": "d07ab8f04ec79fe642a054dc7c336586453df9a7667b224955d94ab498e2af6f",
+  "data/hangul/curriculum.ts": "69b001abead9e70c6d6c56214bfacd5206635ea9f884e4faf8f233797b2e4397",
+  "data/hangul/assessment.ts": "4ac8da744a96cbcbf7a32661f47859e431bcfff6f09e071807739dbd3b3a9a32",
+  "locales/fr/hangul.json": "9a6b7866c2824a708a706c8a2d52069605557db39a9f5390299df4d245103c24",
+  "components/hangul/HangulLessonScreen.tsx": "a6f2306bbc4806f2ab36d932795768181718fc05430b984572b08200f541e551",
+  "app/(tabs)/hangul/index.tsx": "14b85e2309fbf571578dd69b95aa848ad1c07d22de91778d1eb504397409c1d6",
+  "app/(tabs)/hangul/assessment.tsx": "e1a4134e619d863b704b9f7e6ff31fd215cbd84491dfed90e9e0c056fd7df238",
+  "app/(tabs)/hangul/bridge.tsx": "76686505251beb3b6142bcd1809ee90bde654ea878101f31560f6b306aa4cd51"
+}
