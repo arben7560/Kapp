@@ -16,7 +16,7 @@ import { HubModuleAccents } from "../constants/theme";
 import { useResponsiveLayout } from "../hooks/useResponsiveLayout";
 import { useDailyStreak } from "../lib/DailyStreakProvider";
 import { StreakLocalizationProvider, useStreakCopy } from "../lib/i18n/StreakLocalizationProvider";
-import { formatStreakCalendarDate } from "../lib/i18n/streakText";
+import { formatStreakCalendarDate, resolveStreakDayLabel, resolveStreakProtectionHeading } from "../lib/i18n/streakText";
 import {
   STREAK_BADGE_MILESTONES,
   getStreakDateKey,
@@ -46,7 +46,7 @@ const ABSOLUTE_FILL = {
 };
 
 function StreakScreenContent() {
-  const { text } = useStreakCopy();
+  const { locale, text } = useStreakCopy();
   const { applyFreeze, isLoading, streak } = useDailyStreak();
   const responsive = useResponsiveLayout({ maxWidth: 860 });
   const currentStreak = streak?.currentStreak ?? 0;
@@ -115,7 +115,7 @@ function StreakScreenContent() {
               tone="strong"
               style={styles.heroTitle}
             >
-              {currentStreak > 1 ? "jours de suite" : "jour de suite"}
+              {resolveStreakDayLabel(currentStreak, locale)}
             </AppText>
             <AppText variant="body" tone="muted" style={styles.heroText}>
               {isTodayCompleted
@@ -168,7 +168,7 @@ function StreakScreenContent() {
                 tone="strong"
                 style={styles.sectionTitle}
               >
-                Protection de série
+                {resolveStreakProtectionHeading(locale)}
               </AppText>
               <AppText
                 variant="caption"

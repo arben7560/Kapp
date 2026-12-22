@@ -142,7 +142,7 @@ test("Métro Japanese dynamic feedback uses native sentence and option punctuati
 test("Métro service and immersion labels use natural Japanese", () => {
   assert.equal(resolveImmersionText("metro", "Agent", "ja"), "案内役");
   assert.equal(resolveImmersionText("metro", "Côté agent", "ja"), "案内役の表現");
-  assert.equal(resolveImmersionText("metro", "IMMERSION RÉELLE", "ja"), "実践会話モード");
+  assert.equal(resolveImmersionText("metro", "IMMERSION RÉELLE", "ja"), "会話練習モード");
   assert.equal(resolveImmersionText("metro", "Répétez, s'il vous plaît", "ja"), "もう一度言っていただけますか？");
 });
 

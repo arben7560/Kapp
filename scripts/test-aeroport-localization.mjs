@@ -74,7 +74,7 @@ test("AREX and airport arrival dialogues use natural Japanese with appropriate s
     assert.equal(resolveImmersionText("aeroport", source, "ja"), japanese, source);
     assert.equal(resolveImmersionText("aeroport", source, "fr"), source);
   }
-  assert.equal(resolveImmersionText("aeroport", "6 situations à pratiquer", "ja"), "6つの場面を練習");
+  assert.equal(resolveImmersionText("aeroport", "6 situations à pratiquer", "ja"), "6つの場面で会話を練習");
   assert.equal(resolveImmersionText("aeroport", "Parler", "ja"), "話す");
   for (const korean of ["서울역까지 어떻게 가요?", "지하 1층", "승강장은 어디예요?"]) {
     assert.equal(resolveImmersionText("aeroport", korean, "ja"), korean);

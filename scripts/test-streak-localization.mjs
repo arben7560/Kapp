@@ -38,18 +38,18 @@ test("Streak is a registered FR/JA namespace with identical source IDs and place
 test("Natural Japanese display for streaks, validation, records and earned badges", () => {
   for (const [source, expected] of [
     ["Série", "連続学習の記録"],
-    ["HABITUDE QUOTIDIENNE", "毎日の学習習慣"],
-    ["jour de suite", "日連続"],
-    ["jours de suite", "日連続"],
-    ["Jour valide. Ta série est conservée.", "今日の学習を記録しました。"],
+    ["HABITUDE QUOTIDIENNE", "学習の継続状況"],
+    ["jour de suite", "日間連続学習中"],
+    ["jours de suite", "日間連続学習中"],
+    ["Jour valide. Ta série est conservée.", "今日の学習も完了しました。"],
     ["Une petite activité suffit pour conserver ta série.", "練習を一つ終えて、今日の学習を記録しましょう。"],
     ["Record", "最長記録"],
-    ["Aujourd'hui", "今日"],
-    ["Valide", "達成"],
+    ["Aujourd'hui", "今日の学習"],
+    ["Valide", "完了"],
     ["À faire", "未完了"],
-    ["Protection de série", "連続記録の保護"],
+    ["Protection de série", "保護アイテム残数"],
     ["Calendrier", "学習カレンダー"],
-    ["Protection douce", "休んだ日も記録を守る"],
+    ["Protection douce", "1日休んでも記録をキープ"],
     ["Utiliser une protection", "保護アイテムを使う"],
     ["Badges", "達成バッジ"],
     ["Paliers non punitifs", "獲得したバッジは失われません"],
@@ -67,7 +67,7 @@ test("Localized counters preserve raw numeric progress and French output", () =>
   assert.equal(display("{{count}} j", { count: 14 }, "fr"), "14 j");
   assert.equal(display("Derniers {{count}} jours", { count: 35 }, "fr"), "Derniers 35 jours");
   assert.equal(translate("jours"), "日連続");
-  assert.equal(translate("jour de suite"), "日連続");
+  assert.equal(translate("jour de suite"), "日間連続学習中");
 });
 
 test("Calendar accessible labels are localized, including today and freeze states", () => {

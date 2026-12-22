@@ -1,0 +1,11 @@
+{
+  "registryFiles": 5,
+  "unchangedFrenchCatalogues": 15,
+  "validJsonCatalogues": 30,
+  "preservation": "French source keys, registry builders, Korean segments and interpolation parameters unchanged",
+  "preexistingFailure": {
+    "test": "onboarding launches guided missions directly and offers expressions inside each scene",
+    "file": "scripts/test-i18n-first-run.mjs:529",
+    "evidence": "Test, onboarding implementation and shared header are identical to HEAD (line endings normalized); exact assertion also fails against HEAD onboarding source."
+  }
+}

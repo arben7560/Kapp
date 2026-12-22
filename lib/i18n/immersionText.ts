@@ -447,7 +447,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
       metroMatch[1] + "」と言っています。文の形ではなく目的地が違っています。";
   }
   let m = source.match(/^(\d+) situations à pratiquer$/u);
-  if (m) return m[1] + "つの場面を練習";
+  if (m) return m[1] + "つの場面で会話を練習";
   m = source.match(/^(\d+) tentatives avec le même diagnostic$/u);
   if (m) return "同じ指摘が" + m[1] + "回ありました";
   m = source.match(/^(\d+) réponses? validées? sans correction$/u);
@@ -455,7 +455,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^(\d+) difficultés? résolues? pendant la scène$/u);
   if (m) return "このシーンで" + m[1] + "件の課題を解決";
   m = source.match(/^(\d+) missions maîtrisées sur (\d+)$/u);
-  if (m) return "全" + m[2] + "ミッション中、" + m[1] + "ミッションを達成";
+  if (m) return "全" + m[2] + "ミッション中、" + m[1] + "ミッションクリア済み";
   m = source.match(/^Retour depuis les missions (.+)$/u);
   if (m) return (exact(m[1]) ?? m[1]) + "のミッション一覧から戻る";
   m = source.match(/^Lancer la mission (.+)$/u);
@@ -463,7 +463,7 @@ export function resolveImmersionText(module: string, source: string, locale: App
   m = source.match(/^Objectif maîtrisé : (.+)$/u);
   if (m) return "目標達成：" + (exact(m[1]) ?? m[1]);
   m = source.match(/^(\d+) \/ (\d+) maîtrisées$/u);
-  if (m) return m[2] + "件中" + m[1] + "件達成";
+  if (m) return m[2] + "件中" + m[1] + "件クリア済み";
   m = source.match(/^Confirmer (.+)$/u);
   if (m) return "「" + (exact(m[1]) ?? m[1]) + "」と確認する";
   m = source.match(/^(Réécouter|Écouter) (.+)$/u);

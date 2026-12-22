@@ -73,7 +73,7 @@ test("classifier hub copy, premium labels, statuses and accessibility are transl
   assert.match(badge, /label = t\(premium \? "accessBadge\.unlimited" : locked \? "accessBadge\.premium" : "accessBadge\.free"\)/u);
   assert.match(badge, /<AppText[^>]*>\{label\}<\/AppText>/u);
   assert.deepEqual(JSON.parse(read("../locales/ja/common.json")).accessBadge, {
-    free: "無料アクセス", premium: "プレミアム", unlimited: "無制限アクセス",
+    free: "無料アクセス", premium: "プレミアム", unlimited: "プレミアムで利用可能",
   });
   assert.match(card, /translate\(isLocked\s*\?\s*"Accès Premium verrouillé"/u);
   assert.match(card, /translate\(isLocked\s*\?\s*"Découvrir Premium"/u);

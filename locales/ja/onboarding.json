@@ -38,11 +38,11 @@
     "hubButton": "学習ハブを開く",
     "hubAlternative": "自由に学ぶこともできます",
     "hubButtonDescription": "ハングル・単語・学習の進捗",
-    "immersionTab": "イマージョン",
+    "immersionTab": "会話練習",
     "pathTitle": "何から始める？",
     "pathHubTitle": "ホーム",
     "pathHubDescription": "韓国語を基礎から学ぼう",
-    "pathImmersionsTitle": "イマージョン",
+    "pathImmersionsTitle": "会話練習",
     "pathImmersionsDescription": "リアルな日常シーンを体験しよう",
     "pathImmersionsHint": "体験する日常シーンを選ぶ",
     "pathReturn": "始め方の選択に戻る",
@@ -62,7 +62,7 @@
       "title": "地下鉄",
       "subtitle": "ソウルの地下鉄で、目的地へ。",
       "badge": "初級＋",
-      "guidance": "ガイド付きシーン",
+      "guidance": "ガイド付き会話練習",
       "modeDescription": "ソウルの地下鉄を体験しよう"
     },
     "restaurant": {
@@ -70,7 +70,7 @@
       "title": "レストラン",
       "subtitle": "お店で自然に注文してみよう。",
       "badge": "初級＋",
-      "guidance": "ガイド付きシーン",
+      "guidance": "ガイド付き会話練習",
       "modeDescription": "レストランで注文する体験をしよう"
     },
     "airport": {

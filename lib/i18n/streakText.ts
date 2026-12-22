@@ -54,6 +54,21 @@ export function formatStreakText(
   return result;
 }
 
+/** Display contexts sharing the same French label need distinct Japanese copy. */
+export function resolveStreakProtectionHeading(locale: AppLocale): string {
+  return locale === "ja" ? "連続学習記録の保護" : "Protection de série";
+}
+
+/** Zero is a counter, never a claim that learning is already in progress. */
+export function resolveStreakDayLabel(
+  count: number,
+  locale: AppLocale,
+  instance: i18n = appI18n,
+): string {
+  if (locale === "ja" && count === 0) return "日間";
+  return resolveStreakText(count > 1 ? "jours de suite" : "jour de suite", locale, instance);
+}
+
 /** Format only for screen readers; never change YYYY-MM-DD stored streak keys. */
 export function formatStreakCalendarDate(dateKey: string, locale: AppLocale): string {
   const match = dateKey.match(/^(\d{4})-(\d{2})-(\d{2})$/u);
