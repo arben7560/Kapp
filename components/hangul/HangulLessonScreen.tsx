@@ -756,17 +756,17 @@ export function HangulLessonScreen({ moduleId }: { moduleId: string }) {
                     style={({ pressed }) => [
                       styles.tab,
                       isLandscape && styles.tabLandscape,
-                      selected && styles.tabActive,
                       mastered && styles.tabMastered,
+                      selected && styles.tabActive,
                       !unlocked && styles.tabLocked,
-                      pressed && unlocked && styles.tabPressed,
+                      pressed && unlocked && (selected ? styles.tabActivePressed : styles.tabPressed),
                     ]}
                   >
                     <View
                       style={[
                         styles.tabIndex,
-                        selected && styles.tabIndexActive,
                         mastered && styles.tabIndexMastered,
+                        selected && styles.tabIndexActive,
                       ]}
                     >
                       {mastered ? (
@@ -1800,9 +1800,11 @@ const styles = StyleSheet.create({
   },
   tabLandscape: { minHeight: 36, paddingHorizontal: 10 },
   tabActive: {
-    borderColor: HV.cyanBorder,
-    backgroundColor: "rgba(36,55,68,0.92)",
+    borderColor: "#FDBA74",
+    backgroundColor: "#B45309",
+    borderWidth: 1,
   },
+  tabActivePressed: { backgroundColor: "#9A4609" },
   tabMastered: {
     borderColor: HV.successBorder,
     backgroundColor: HV.successSurface,
@@ -1821,17 +1823,17 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(2,5,9,0.72)",
   },
   tabIndexActive: {
-    borderColor: HV.cyanBorder,
-    backgroundColor: "rgba(103,232,249,0.10)",
+    borderColor: "rgba(255,255,255,0.38)",
+    backgroundColor: "rgba(0,0,0,0.22)",
   },
   tabIndexMastered: {
     borderColor: HV.successBorder,
     backgroundColor: HV.successSurfaceSoft,
   },
   tabNumber: { color: "rgba(241,245,249,0.64)" },
-  tabNumberActive: { color: HANGUL_ACCENT },
+  tabNumberActive: { color: "#FFFFFF" },
   tabText: { color: "rgba(241,245,249,0.70)" },
-  tabTextActive: { color: "rgba(241,245,249,0.95)" },
+  tabTextActive: { color: "#FFFFFF", opacity: 1 },
   tabTextLocked: { color: "rgba(148,163,184,0.60)" },
   tabReviewDot: {
     width: 4,
