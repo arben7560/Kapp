@@ -704,7 +704,7 @@ export const GRAMMAR_LESSON_GUIDES = {
   "destination-and-time": {
     stageId: "destination-and-time",
     introduction:
-      "에 peut marquer un point vers lequel on se déplace ou un moment précis. Le verbe qui suit permet de savoir si 에 signifie « à destination de » ou « à telle heure ».",
+      "Pour savoir si 에 indique une heure ou une destination, regarde le mot qui précède la particule. Dans 세 시에 서울역에 가요, 세 시에 indique l’heure (« à trois heures ») et 서울역에 la destination (« à la gare de Séoul »).",
     mainRule:
       "에 indique la destination avec 가요/와요 (서울에 가요, 학교에 와요) ou l’heure et le jour précis (두 시에 만나요, 월요일에 출발해요). Distingue-le de 에서 (origine), 부터 (début) et 까지 (limite).",
     formula: {
@@ -921,7 +921,7 @@ export const GRAMMAR_LESSON_GUIDES = {
         korean: "학생이 아니에요.",
         french: "Je ne suis pas étudiant.",
         parts: [
-          { korean: "학생이", french: "étudiant + sujet", role: "identité niée" },
+          { korean: "학생이", french: "étudiant + particule 이", role: "identité niée" },
           { korean: "아니에요", french: "n’est pas", role: "copule négative" },
         ],
       },
@@ -993,18 +993,18 @@ export const GRAMMAR_LESSON_GUIDES = {
       { mistake: "Généraliser les nombres natifs à tous les classificateurs.", correction: "한 잔 et 두 명 utilisent les nombres natifs ; pour une portion de repas, 2인분 se lit 이 인분 avec un nombre sino-coréen." },
       { mistake: "Confondre une quantité et un rang, ou la forme autonome et la forme courte.", correction: "첫 잔 désigne la première tasse d’une série ; 한 잔 demande une tasse. Sans classificateur, garde 셋 (« trois ») ; devant 개, dis 세 개." },
     ],
-    memoryTip: "Avec un classificateur natif : 한·두·세·네 + 잔/명/개/장. Sans unité : 하나·둘·셋·넷. Pour une portion : 2인분, prononcé 이 인분. 첫 veut dire « premier ».",
+    memoryTip: "Pour compter à voix haute, dis 하나, 둘, 셋, 넷. Devant 잔, 명, 개 ou 장, dis 한, 두, 세, 네. Pour deux portions, dis 이 인분 (2인분). 첫 signifie « premier ».",
   },
   "sino-number-contexts": {
     stageId: "sino-number-contexts",
     introduction:
       "Les nombres sino-coréens servent à lire les prix, les minutes, les mois, les lignes de métro et les chiffres du téléphone. Pour choisir la bonne lecture, regarde toujours l’unité et le contexte.",
     mainRule:
-      "Lis l’unité avant le nombre : 오천 원 = 5 000 wons, 십 분 = dix minutes, 3월 (삼월) = mars, 2호선 (이호선) = ligne 2. Pour 010, prononce chaque chiffre : 공일공 (0-1-0), pas un nombre entier.",
+      "Repère d’abord l’unité. À voix haute, dis le nombre puis l’unité. Compare 오천 원 (5 000 wons), 십 분 (dix minutes), 3월 (삼월, mars) et 2호선 (이호선, ligne 2). Dans un numéro de téléphone, lis chaque chiffre séparément. Ainsi, 010 se lit 공일공.",
     formula: {
       pattern: "nombre sino-coréen + unité ; téléphone : chiffres séparés",
       explanation:
-        "원 indique un prix, 분 une durée en minutes, 월 un mois et 호선 une ligne de métro. Pour 2호선, ne confonds pas avec 2번 출구 (sortie 2) ou 2번 버스 (bus n° 2). Pour 010, 공 se prononce « zéro » ; 영 existe aussi.",
+        "원 désigne le won, 분 la minute, 월 le mois du calendrier et 호선 une ligne numérotée. Distingue 2호선 (ligne 2 du métro), 2번 출구 (sortie 2) et 2번 버스 (bus n° 2). Dans 010, le zéro se lit généralement 공. La lecture 영 est aussi possible.",
     },
     steps: [
       {

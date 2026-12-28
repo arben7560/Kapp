@@ -441,7 +441,7 @@ const NOMINAL_QUESTIONS_STAGE_SIX_DISTRACTORS: Readonly<
 > = {
   "what-object": {
     누구: "누구 demande l’identité d’une personne : avec une photo de quelqu’un, la question pourrait avoir un sens. Ici, tu regardes un objet inconnu : 이거 뭐예요?",
-    몇: "몇 sert à demander un nombre, souvent devant un compteur comme 개. « 이거 몇예요? » ne demande pas naturellement la nature de l’objet : 이거 뭐예요?",
+    몇: "몇 sert à demander un nombre. Comme 몇 se termine par la consonne ㅊ, on ne peut pas y ajouter directement 예요. Pour savoir ce que c’est, demande 이거 뭐예요?",
     어디: "어디 sert à demander un lieu. « 이거 어디예요? » pourrait viser l’endroit montré sur une image ; ici, tu veux savoir ce qu’est cet objet : 이거 뭐예요?",
   },
   "who-person": {
@@ -892,7 +892,7 @@ const POSSESSION_STAGE_THIRTEEN_DISTRACTORS: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
   "my-ticket-employee": {
-    "내": "내 표예요 signifie aussi « c’est mon billet », mais dans un registre familier. Tu parles à un contrôleur : préfère la forme polie 이건 제 표예요.",
+    "내": "Dans 내 표예요, la terminaison -예요 est polie. Tu emploierais plutôt 내 avec un proche. Pour dire « mon billet » au contrôleur, préfère 제 dans 이건 제 표예요.",
     "저": "저 표 signifie « ce billet là-bas » quand 저 précède 표. Tu veux dire « mon billet », pas en montrer un autre : 이건 제 표예요.",
     "제가": "제가 est « moi » marqué comme sujet, pas « mon ». Devant 표, on utilise le possessif 제 : 이건 제 표예요.",
   },
@@ -902,7 +902,7 @@ const POSSESSION_STAGE_THIRTEEN_DISTRACTORS: Readonly<
     "제가": "제가 signifie « moi » en fonction de sujet, comme 제가 마크예요. Devant le nom 이름, il faut « mon » : 제 이름은 마크예요.",
   },
   "my-passport-agent": {
-    "내": "내 여권이에요 signifie bien « c’est mon passeport », mais s’emploie au registre familier. Face à un agent, utilise la forme polie 제 여권이에요.",
+    "내": "Dans 내 여권이에요, la terminaison -이에요 est polie. Pour dire « mon » à un agent que tu ne connais pas, préfère 제 à 내, comme dans 제 여권이에요.",
     "저": "저 여권 peut désigner « ce passeport là-bas », et non « mon passeport ». Tu identifies le document comme le tien : 제 여권이에요.",
     "제가": "제가 signifie « moi » avec la particule de sujet 가. Ce n’est pas un possessif à placer devant 여권 : 제 여권이에요.",
   },
@@ -1026,7 +1026,7 @@ const STAGE_FIFTEEN_DISTRACTOR_FEEDBACK: Readonly<
     "아니에요": "아니에요 sert à nier une identité. Pour dire « je n’étudie pas », place 안 entre 공부 et 해요 dans 공부 안 해요.",
   },
   "not-student": {
-    "가 아니에요": "가 marque la négation de la copule après une voyelle. 학생 se termine par le 받침 ㅇ : 학생이 아니에요.",
+    "가 아니에요": "C’est 아니에요 qui exprime la négation. Devant 아니에요, 가 suit une voyelle et 이 suit une consonne finale. Comme 학생 se termine par ㅇ, dis 학생이 아니에요.",
     "안 이에요": "안 ne se place pas devant 이에요 pour nier une identité. On utilise nom + 이/가 아니에요 : 학생이 아니에요.",
     "이 없어요": "없어요 exprime l’absence ou la non-possession, pas « ne pas être étudiant ». Ici, dis 학생이 아니에요.",
   },
@@ -1171,7 +1171,7 @@ const STAGE_SEVENTEEN_CLASSIFIER_FEEDBACK: Readonly<Record<string, Readonly<Reco
     "장": "장 compte les objets plats, comme les feuilles ou les billets. Trois pommes se comptent normalement avec 개 : 세 개.",
   },
   "portion-count": {
-    "개": "삼겹살 2개 pourrait désigner deux articles ou paquets, non deux portions par personne. Pour deux portions de repas, dis 삼겹살 2인분 주세요.",
+    "개": "삼겹살 2개 peut désigner deux articles ou deux paquets. Pour commander deux portions au total, dis 삼겹살 2인분 주세요.",
     "잔": "잔 sert à compter des verres ou tasses de boisson. Le samgyeopsal est commandé ici en portions de repas : 2인분.",
     "장": "장 servirait à compter des pièces plates, par exemple deux tranches. Ici, tu veux deux portions prévues pour deux personnes : 2인분.",
   },

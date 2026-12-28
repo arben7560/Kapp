@@ -14,6 +14,7 @@ const { resolveCountingText } = await import("../lib/i18n/countingText.ts");
 
 test("Ordinary grammar lessons resolve every visible hint directly in Japanese and keep French intact", () => {
   const hints = new Map();
+  const friendDrills = new Map();
   for (const stage of GRAMMAR_STAGE_IDS) {
     if (stage === "a1-validation") continue;
     // Each new attempt rotates each concept's pool by one drill.
@@ -29,6 +30,7 @@ test("Ordinary grammar lessons resolve every visible hint directly in Japanese a
         assert.equal(localized.length, original.length);
         const drill = getGrammarDrillId(question);
         assert.ok(drill, question.id);
+        if (drill === "friend-vowel") friendDrills.set(stage, question);
         // QuestionDisplay separates the label from each Korean section.
         for (const section of question.display.split("\n\n")) {
           const content = section.split("\n").slice(1).join("\n");
@@ -69,7 +71,15 @@ test("Ordinary grammar lessons resolve every visible hint directly in Japanese a
   })) {
     assert.equal(hints.get(key)?.french, expected, key);
   }
-  assert.deepEqual(hints.get("existence/friend-vowel/한국"), { korean: "한국어", french: "韓国語" });
+  assert.deepEqual(hints.get("existence/friend-vowel/한국어"), { korean: "한국어", french: "韓国語" });
+  assert.ok(!hints.has("existence/friend-vowel/한국"));
+  const country = friendDrills.get("introduce-topic");
+  const language = friendDrills.get("existence");
+  assert.deepEqual(country.vocabulary[1], { korean: "한국", french: "Corée" });
+  assert.deepEqual(language.vocabulary[1], { korean: "한국어", french: "coréen (langue)" });
+  // Saved sessions may still contain the original country hint.
+  const legacy = { ...language, vocabulary: country.vocabulary };
+  assert.deepEqual(getJapaneseGrammarVocabulary(legacy)[1], { korean: "한국어", french: "韓国語" });
 });
 
 test("Reused A1 drills distinguish the country, language and specific tea in context", () => {

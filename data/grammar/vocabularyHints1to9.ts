@@ -12,6 +12,10 @@ export const GRAMMAR_VOCABULARY_HINTS_1_TO_9: Record<
     { korean: "친구", french: "ami" },
     { korean: "한국", french: "Corée" },
   ],
+  "subject-i-ga:friend-vowel": [
+    { korean: "친구", french: "ami" },
+    { korean: "한국어", french: "coréen (langue)" },
+  ],
   "name-batchim": [
     { korean: "이름", french: "nom" },
   ],

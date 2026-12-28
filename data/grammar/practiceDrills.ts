@@ -328,6 +328,8 @@ export const GRAMMAR_PRACTICE_DRILLS: Partial<
       "subject-omission",
       "On te demande « Où allez-vous ? ». Réponds naturellement sans répéter « je » : la personne qui parle est déjà connue.",
       "Choisis une réponse brève, sans « moi » répété, et garde le verbe à la fin.",
+      undefined,
+      "PHRASE À EXPRIMER",
     ),
   ],
 
@@ -341,7 +343,7 @@ export const GRAMMAR_PRACTICE_DRILLS: Partial<
       "학생 se termine par le 받침 ㅇ : au style poli courant, on attache 이에요 sans espace, donc 학생이에요.",
       "batchim",
       "Tu te présentes comme étudiant à une nouvelle connaissance.",
-      "Tu te présentes : choisis la terminaison polie correcte.",
+      "Complète ta présentation avec la terminaison du registre poli courant en -요.",
     ),
     gap(
       "forms",
@@ -352,7 +354,7 @@ export const GRAMMAR_PRACTICE_DRILLS: Partial<
       "의사 se termine par la voyelle ㅏ : au style poli courant, on attache 예요 sans espace, donc 의사예요.",
       "no-batchim",
       "Tu confirmes que la personne montrée est médecin.",
-      "Tu identifies cette personne : choisis la terminaison polie correcte.",
+      "Au registre poli courant en -요, comment dis-tu que cette personne est médecin ?",
     ),
     gap(
       "forms",

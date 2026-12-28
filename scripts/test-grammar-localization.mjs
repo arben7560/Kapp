@@ -154,6 +154,18 @@ test("language changes are display-only and preserve canonical Korean responses"
 });
 
 
+test("The complete reply in lesson 1 and gaps in lesson 15 keep distinct prompts", () => {
+  for (const [stage, drill, label] of [
+    ["sentence-structure", "subject-omission", "PHRASE À EXPRIMER"],
+    ["simple-negation", "not-go-choice", "RÉPLIQUE À COMPLÉTER"],
+  ]) {
+    const question = buildGrammarPracticeQuestions(stage, 1, () => 0.42)
+      .find((q) => q.id.includes(`-${drill}-`));
+    assert.equal(resolveGrammarDisplay(question, "fr").split("\n\n")[1].split("\n")[0], label);
+    assert.equal(resolveGrammarText(stage, label, "ja"), GRAMMAR_COPY_BY_MODULE.shared[label]);
+  }
+});
+
 test("Japanese course copy is written for Japanese learners with consistent Korean-grammar terminology", () => {
   const first = JAPANESE_GRAMMAR_GUIDES["sentence-structure"];
   const copula = JAPANESE_GRAMMAR_GUIDES["identify-with-copula"];
@@ -1022,6 +1034,7 @@ const GRAMMAR_HUB_STATIC_LABELS = [
   "POUR BIEN COMMENCER",
   "Commencer par une phrase simple",
   "Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne.",
+  "Apprends à dire ce que tu fais en ce moment ou tous les jours.",
   "Inclus avec K-App Premium",
   "Retour à l’accueil",
   "Retour à l’écran précédent",

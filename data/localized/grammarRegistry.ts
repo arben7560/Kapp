@@ -840,6 +840,8 @@ export const GRAMMAR_COPY_BY_MODULE: Record<string, Record<string, string>> = {
   shared: SHARED_COPY,
   hub: {
     ...SHARED_COPY,
+    "Apprends à dire ce que tu fais en ce moment ou tous les jours.":
+      SHARED_COPY["Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne."],
     "Commencer par une phrase simple": "簡単な文から始める",
     // Hub-only labels: concept forms are shown in the original Korean, but
     // French metalinguistic descriptions and Latin N/V placeholders are not.

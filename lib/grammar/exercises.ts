@@ -124,8 +124,10 @@ function getConcept(conceptId: GrammarConceptId): GrammarConcept {
   return concept;
 }
 
-function resolveDrillVocabulary(drill: GrammarPracticeDrill) {
-  return GRAMMAR_VOCABULARY_HINTS_10_TO_19[drill.id] ?? drill.vocabulary;
+function resolveDrillVocabulary(conceptId: GrammarConceptId, drill: GrammarPracticeDrill) {
+  // Un même exercice peut employer 한국 ou 한국어 selon la notion, y compris au bilan A1.
+  return GRAMMAR_VOCABULARY_HINTS_10_TO_19[`${conceptId}:${drill.id}`] ??
+    GRAMMAR_VOCABULARY_HINTS_10_TO_19[drill.id] ?? drill.vocabulary;
 }
 
 function buildDrillQuestion(
@@ -138,6 +140,7 @@ function buildDrillQuestion(
   random: RandomSource,
 ): GrammarPracticeQuestion {
   const seed = `${stageId}:${attemptNumber}:drill-${concept.id}-${drill.id}`;
+  const vocabulary = resolveDrillVocabulary(concept.id, drill);
   const options =
     drill.kind === "order"
       ? shuffleDrillOrderTokens(drill.answer, random)
@@ -190,9 +193,7 @@ function buildDrillQuestion(
     ...(drill.ruleAspect ? { ruleAspect: drill.ruleAspect } : {}),
     ...(drill.contrastFamily ? { contrastFamily: drill.contrastFamily } : {}),
     ...(drill.exerciseGroup ? { exerciseGroup: drill.exerciseGroup } : {}),
-    ...(resolveDrillVocabulary(drill)
-      ? { vocabulary: resolveDrillVocabulary(drill) }
-      : {}),
+    ...(vocabulary ? { vocabulary } : {}),
   };
 }
 

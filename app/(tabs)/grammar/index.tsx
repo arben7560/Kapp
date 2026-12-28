@@ -418,7 +418,7 @@ function GrammarStartingPointCard({ onPress }: { onPress: () => void }) {
         <View style={styles.collectionCopy}>
           <AppText variant="sectionLabel" style={styles.featureAction}>POUR BIEN COMMENCER</AppText>
           <AppText variant="sectionTitle" style={styles.white}>Commencer par une phrase simple</AppText>
-          <AppText variant="bodySecondary" style={styles.muted}>Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne.</AppText>
+          <AppText variant="bodySecondary" style={styles.muted}>Apprends à dire ce que tu fais en ce moment ou tous les jours.</AppText>
         </View>
         <CardArrow locked={false} />
       </View>
