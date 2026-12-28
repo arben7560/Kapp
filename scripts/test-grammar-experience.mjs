@@ -558,7 +558,7 @@ test("stage 11–15 guides prepare the actual grammar concepts and wrong-answer 
 test("lesson guides 11–15 keep accurate Korean example decomposition and instructional headings", () => {
   const stages = [
     ["action-location", ["Identifie le verbe", "Marque le lieu selon le verbe", "Distingue destination et direction"]],
-    ["destination-and-time", ["Repère le déplacement", "Repère le moment précis", "Distingue origine, limite et objet"]],
+    ["destination-and-time", ["Repère le déplacement", "Repère le moment précis", "Distingue le début, la limite et l’objet"]],
     ["possession", ["Nomme le possesseur", "Relie les deux noms", "Choisis le registre de « mon »"]],
     ["information-questions", ["Définis l’information recherchée", "Remplace le bon bloc", "Vérifie ce que demande la question"]],
     ["simple-negation", ["Décide ce que tu nies", "Place la négation", "Forme la négation nominale"]],
@@ -2007,7 +2007,11 @@ test("stage 13 explains all selected possessive distractors across five attempts
   assert.match(getGrammarIncorrectFeedback(drill("my-passport-agent"), "제가"), /sujet.*possessif/u);
   assert.match(getGrammarIncorrectFeedback(drill("my-bag-close-friend"), "제"), /grammaticalement correct.*style familier/u);
   assert.match(getGrammarIncorrectFeedback(drill("friends-bag"), "가"), /sujet.*ami est un sac.*친구의 가방이에요/u);
-  assert.match(drill("friends-bag").display, /particule possessive 의/u);
+  const bag = drill("friends-bag");
+  assert.match(bag.display, /sac appartient à un ami/u);
+  assert.match(bag.prompt, /친구.*가방.*particule.*« de »/u);
+  assert.doesNotMatch(bag.display + bag.prompt, /의/u);
+  assert.match(bag.explanation, /친구의 가방이에요.*omettre 의/u);
 });
 
 test("stage 13 has compact exercise display and five individual success messages", () => {
@@ -2230,7 +2234,9 @@ test("stage 16 displays meaningful situations and distinguishes valid indirect r
   assert.match(getGrammarIncorrectFeedback(coffee, "커피를 마셔 주세요."), /boire.*demande une action/u);
   const guide = getGrammarLessonGuide("request-item");
   assert.match(guide.formula.pattern, /좀/u);
-  assert.match(guide.commonMistakes.map(({ correction }) => correction).join(" "), /disponibilité.*besoin|disponibilité.*intention/u);
+  const bagCorrection = guide.commonMistakes[2].correction;
+  assert.match(bagCorrection, /봉투 있어요.*si le magasin a des sacs/u);
+  assert.match(bagCorrection, /peut comprendre.*voudrais un.*directement.*봉투 주세요/u);
   assert.match(guide.commonMistakes.map(({ correction }) => correction).join(" "), /tous les deux corrects.*adoucit/u);
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
@@ -2321,13 +2327,15 @@ test("stage 17 distinguishes ordinal, generic counter, people and meal portions"
   assert.match(people.display, /PHRASE À EXPRIMER/u);
   assert.match(people.display, /personnes composent ton groupe/u);
   assert.match(getGrammarIncorrectFeedback(people, "두 잔이에요."), /verres.*deux personnes.*두 명이에요/u);
-  assert.match(coffee.display, /servi dans une tasse.*compter cette tasse/u);
+  assert.match(coffee.display, /commandes une tasse de café/u);
   assert.match(getGrammarIncorrectFeedback(coffee, "개"), /article vendu.*un autre contexte.*une tasse.*한 잔/u);
-  assert.match(getGrammarIncorrectFeedback(ticket, "개"), /peut servir.*pas forcément incorrect.*두 장/u);
+  assert.match(getGrammarIncorrectFeedback(ticket, "개"), /peux entendre 표 두 개.*deux billets.*objets plats.*표 두 장/u);
   assert.match(apples.display, /trois pommes entières/u);
   assert.match(getGrammarIncorrectFeedback(apples, "잔"), /verres.*pas trois pommes.*사과 세 개/u);
 
-  assert.match(portion.display, /2 se lit 이 devant 인분/u);
+  assert.match(portion.display, /deux portions de samgyeopsal/u);
+  assert.doesNotMatch(portion.display + portion.prompt, /인분/u);
+  assert.match(portion.explanation, /deux portions.*en tout.*이 인분/u);
   assert.match(portion.explanation, /2인분.*sino-coréen 이/u);
   assert.match(getGrammarIncorrectFeedback(portion, "장"), /deux tranches.*deux portions.*2인분/u);
   const guide = getGrammarLessonGuide("request-quantity");
@@ -2551,7 +2559,7 @@ test("stage 19 preserves valid alternatives and explains et, ou, seulement and w
   assert.match(getGrammarIncorrectFeedback(friend, "만"), /Seul l’ami y va.*t’accompagne/u);
   assert.match(getGrammarIncorrectFeedback(student, "랑"), /받침.*이랑/u);
   assert.match(getGrammarIncorrectFeedback(student, "이"), /학생이 가요.*L’étudiant y va.*학생이랑 가요/u);
-  assert.match(getGrammarIncorrectFeedback(student, "만"), /Seul l’étudiant y va.*accompagné/u);
+  assert.match(getGrammarIncorrectFeedback(student, "만"), /Seul l’étudiant y va.*t’accompagne.*이랑.*학생이랑 가요/u);
 
   assert.match(getGrammarIncorrectFeedback(rice, "밥이나 국 주세요."), /« ou ».*deux.*밥이랑 국 주세요/u);
   assert.match(getGrammarIncorrectFeedback(rice, "국만 주세요."), /seulement de la soupe.*manque le riz/u);
@@ -2647,6 +2655,19 @@ test("stage 20 audits every selected alternative and shuffles four answers acros
   assert.ok(changedOrders >= 5, "answer choices should be shuffled");
 });
 
+test("A1 keeps both contrasts in the bread-or-cake feedback for every distractor", () => {
+  const question = Array.from({ length: 10 }, (_, attempt) =>
+    buildGrammarPracticeQuestions("a1-validation", attempt + 1, () => 0.42)
+  ).flat().find(({ id }) => id.includes("-bread-or-cake-batchim-"));
+  assert.ok(question);
+  for (const choice of question.options.filter((option) => option !== question.answer)) {
+    const feedback = getGrammarIncorrectFeedback(question, choice);
+    assert.ok(feedback.length <= 260);
+    assert.ok(feedback.includes(choice));
+    assert.match(feedback, /ㅇ.*이나.*하고.*les deux.*빵만.*seulement du pain/u);
+  }
+});
+
 test("stage 20 distinguishes valid alternatives, addition, restriction and complete clauses", () => {
   const questions = buildGrammarPracticeQuestions("choose-alternative", 1, () => 0.42);
   const find = (id) => questions.find((q) => q.id.includes("-" + id + "-"));
@@ -2665,7 +2686,7 @@ test("stage 20 distinguishes valid alternatives, addition, restriction and compl
 
   assert.match(getGrammarIncorrectFeedback(coffee, "커피이나 차 있어요?"), /voyelle.*이나.*나.*커피나 차 있어요/u);
   assert.match(getGrammarIncorrectFeedback(coffee, "커피하고 차 있어요?"), /ET le thé.*l’un ou l’autre.*커피나 차 있어요/u);
-  assert.match(getGrammarIncorrectFeedback(coffee, "커피만 있어요?"), /seulement.*écarte le thé.*커피나 차 있어요/u);
+  assert.match(getGrammarIncorrectFeedback(coffee, "커피만 있어요?"), /seulement.*seule boisson disponible.*café ou du thé.*커피나 차 있어요/u);
 
   assert.match(getGrammarIncorrectFeedback(bread, "빵나 케이크를 먹어요."), /받침 ㅇ.*consonne finale.*이나.*빵이나 케이크를 먹어요/u);
   assert.match(getGrammarIncorrectFeedback(bread, "빵하고 케이크를 먹어요."), /pain ET du gâteau.*하고.*빵이나 케이크를 먹어요/u);
@@ -2809,8 +2830,8 @@ test("valid Korean alternatives are disambiguated by the requested nuance", () =
   const alternative = buildGrammarPracticeQuestions("choose-alternative", 1, () => 0.42)
     .find(({ options }) => options.includes("하고"));
   assert.ok(alternative);
-  assert.match(alternative.prompt, /alternative/u);
-  assert.match(getGrammarIncorrectFeedback(alternative, "하고"), /correctement.*« et ».*« ou »/u);
+  assert.match(alternative.prompt, /Relie les questions.*proposer un choix/u);
+  assert.match(getGrammarIncorrectFeedback(alternative, "하고"), /하고 relie des noms.*« et ».*« ou ».*deux questions complètes.*아니면/u);
 
   const people = buildGrammarPracticeQuestions("request-quantity", 1, () => 0.42)
     .find(({ ruleAspect }) => ruleAspect === "people-classifier");

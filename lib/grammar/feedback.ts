@@ -840,12 +840,12 @@ const DESTINATION_STAGE_TWELVE_DISTRACTORS: Readonly<
 > = {
   "seoul-destination": {
     "에서": "서울에서 가요 peut être une phrase grammaticale si Séoul est le point de départ. Ici, Séoul est la destination : 서울에 가요.",
-    "을": "을 marque généralement un objet direct ou certains parcours, pas simplement la ville visée avec 가요. Pour dire que tu vas à Séoul : 서울에 가요.",
+    "을": "On peut entendre 서울을 가요 à l’oral. Pour indiquer simplement la destination dans cet exercice, emploie 에 dans 서울에 가요.",
     "부터": "서울부터 indique plutôt un départ depuis Séoul ou le début d’un itinéraire. Ici, Séoul est ton point d’arrivée : 서울에 가요.",
   },
   "school-destination": {
     "에서": "학교에서 와요 pourrait vouloir dire que la personne vient de l’école : 학교 est alors le lieu d’origine. Ici, elle vient à l’école : 학교에 와요.",
-    "를": "를 marque normalement un objet direct, pas le lieu où l’on vient. Dans cette phrase, l’école est le point d’arrivée : 학교에 와요.",
+    "를": "On peut aussi entendre 학교를 와요. Ici, on travaille la particule de destination 에, comme dans 학교에 와요.",
     "까지": "학교까지 와요 est grammatical et souligne que la personne vient jusqu’à l’école, comme limite du trajet. Ici, tu indiques simplement sa destination : 학교에 와요.",
   },
   "two-time": {
@@ -856,12 +856,12 @@ const DESTINATION_STAGE_TWELVE_DISTRACTORS: Readonly<
   "monday-time": {
     "에서": "에서 sert notamment à situer une action dans un lieu, pas à fixer ce départ à un jour précis. Pour dire « je pars lundi » : 월요일에 출발해요.",
     "부터": "월요일부터 veut dire « à partir de lundi » et introduit le début d’une période. Ici, le départ a lieu lundi, un jour précis : 월요일에 출발해요.",
-    "를": "를 est une particule d’objet direct ; lundi n’est pas ce qu’on fait partir. C’est le jour fixé pour le départ : 월요일에 출발해요.",
+    "를": "를 marque généralement un objet direct. 월요일 indique ici le jour du départ et prend 에 dans 월요일에 출발해요.",
   },
   "morning-time": {
-    "에서": "에서 peut indiquer le lieu d’une activité ou un point de départ, pas l’heure exacte du réveil dans cette phrase. Ici : 아침 여덟 시에 일어나요.",
+    "에서": "에서 peut indiquer le lieu d’une activité ou le point de départ. Pour dire à quelle heure tu te lèves, utilise 에 dans 아침 여덟 시에 일어나요.",
     "까지": "아침 여덟 시까지 일어나요 peut vouloir dire que tu te lèves au plus tard à huit heures. Mais tu dis que tu te lèves exactement à huit heures : 아침 여덟 시에 일어나요.",
-    "를": "를 marque un objet direct, tandis que 아침 여덟 시 précise le moment du réveil. Pour une heure exacte, utilise 에 : 아침 여덟 시에 일어나요.",
+    "를": "를 marque généralement un objet direct. 아침 여덟 시 indique ici à quelle heure tu te lèves. Utilise 에 dans 아침 여덟 시에 일어나요.",
   },
 };
 
@@ -897,7 +897,7 @@ const POSSESSION_STAGE_THIRTEEN_DISTRACTORS: Readonly<
     "제가": "제가 est « moi » marqué comme sujet, pas « mon ». Devant 표, on utilise le possessif 제 : 이건 제 표예요.",
   },
   "my-name-professor": {
-    "내": "내 이름은 마크예요 serait grammatical, mais 내 signifie « mon » en style familier. Pour te présenter poliment à ton professeur : 제 이름은 마크예요.",
+    "내": "내 이름은 마크예요 est grammatical. La terminaison -예요 est polie, mais 내 est plus familier. Pour te présenter à ton professeur, préfère 제 dans 제 이름은 마크예요.",
     "저": "저 devant 이름 peut montrer « ce nom-là », mais ce n’est pas le possessif « mon ». Pour donner ton propre nom poliment : 제 이름은 마크예요.",
     "제가": "제가 signifie « moi » en fonction de sujet, comme 제가 마크예요. Devant le nom 이름, il faut « mon » : 제 이름은 마크예요.",
   },
@@ -907,9 +907,9 @@ const POSSESSION_STAGE_THIRTEEN_DISTRACTORS: Readonly<
     "제가": "제가 signifie « moi » avec la particule de sujet 가. Ce n’est pas un possessif à placer devant 여권 : 제 여권이에요.",
   },
   "my-bag-close-friend": {
-    "제": "제 가방 est un possessif poli grammaticalement correct, mais ta phrase finit en -이야 et s’adresse à un proche. Pour garder le style familier : 이건 내 가방이야.",
+    "제": "Le groupe 제 가방 est grammaticalement correct. 제 est une forme respectueuse de « mon ». Ici, tu parles à un ami proche en style familier. Avec la terminaison -이야, choisis 내 dans 이건 내 가방이야.",
     "나": "나 signifie « moi, je » ; pour dire « mon » devant 가방, il faut sa forme possessive 내 : 이건 내 가방이야.",
-    "제가": "제가 signifie « moi » comme sujet poli, pas « mon ». Pour parler de ton sac à un ami proche, utilise 내 : 이건 내 가방이야.",
+    "제가": "제가 signifie « je » et comprend la particule de sujet 가. Pour dire « mon » à un proche, utilise 내 dans 이건 내 가방이야.",
   },
   "friends-bag": {
     "제": "제 signifie « mon » en style poli, mais ton exercice parle du sac de l’ami. Après 친구, il faut relier les deux noms avec 의 : 친구의 가방이에요.",
@@ -1003,7 +1003,7 @@ const STAGE_FIFTEEN_DISTRACTOR_FEEDBACK: Readonly<
   "not-go-choice": {
     "못 가요": "못 가요 exprime un empêchement. Ici, tu peux sortir mais tu décides de ne pas y aller : 안 가요.",
     "가지 않아요": "가지 않아요 est une négation correcte, mais longue. L’exercice demande précisément la forme courte 안 가요.",
-    "아니에요": "아니에요 nie l’identité d’un nom. Pour nier l’action d’aller, utilise 안 devant 가요.",
+    "아니에요": "Après un nom, tu peux employer 아니에요, comme dans 학생이 아니에요 (« je ne suis pas étudiant »). Pour dire « je n’y vais pas », place 안 devant le verbe dans 안 가요.",
   },
   "not-drink-choice": {
     "못 마셔요": "못 마셔요 signifie que tu ne peux pas boire. Ici, tu peux boire du café, mais tu préfères ne pas en boire : 안 마셔요.",
@@ -1032,8 +1032,8 @@ const STAGE_FIFTEEN_DISTRACTOR_FEEDBACK: Readonly<
   },
   "not-doctor": {
     "이 아니에요": "이 convient après un 받침. 의사 se termine par la voyelle ㅏ : 의사가 아니에요.",
-    "안 예요": "안 예요 n’est pas une négation correcte de la copule. On dit 의사가 아니에요.",
-    "가 없어요": "없어요 dirait qu’il n’y a pas de médecin. Tu nies ici la profession d’une personne : 의사가 아니에요.",
+    "안 예요": "On ne met pas 안 devant 예요. Comme 의사 finit par la voyelle ㅏ, ajoute 가 puis 아니에요. Tu obtiens 의사가 아니에요 (« je ne suis pas médecin »).",
+    "가 없어요": "의사가 없어요 signifie « il n’y a pas de médecin ». Pour dire « je ne suis pas médecin », utilise 의사가 아니에요.",
   },
   "not-coffee": {
     "이 아니에요": "이 convient après un 받침. 커피 se termine par une voyelle : 커피가 아니에요.",
@@ -1042,8 +1042,8 @@ const STAGE_FIFTEEN_DISTRACTOR_FEEDBACK: Readonly<
   },
   "not-book": {
     "가 아니에요": "가 s’emploie après une voyelle. 책 finit par le 받침 ㄱ : 책이 아니에요.",
-    "안 예요": "안 예요 n’est pas la négation de la copule. Après 책, on utilise 이 아니에요.",
-    "이 없어요": "책이 없어요 indique l’absence de livre. Tu corriges ici l’identité de l’objet : 책이 아니에요.",
+    "안 예요": "On ne met pas 안 devant 예요. Comme 책 finit par la consonne ㄱ, ajoute 이 puis 아니에요. Tu obtiens 책이 아니에요 (« ce n’est pas un livre »).",
+    "이 없어요": "책이 없어요 signifie « il n’y a pas de livre ». Pour dire « ce n’est pas un livre », utilise 책이 아니에요.",
   },
   "absence-vs-identity": {
     "제 가방이 없어요.": "제 가방이 없어요 signifie « je n’ai pas mon sac ». Mais ici, tu dis qu’il ne s’agit pas de ton sac : 제 가방이 아니에요.",
@@ -1087,17 +1087,17 @@ const STAGE_SIXTEEN_DISTRACTOR_FEEDBACK: Readonly<
   },
   "iced-americano-meaning": {
     "Avez-vous un americano glacé ?": "Cette question vérifierait la disponibilité de la boisson : 아이스 아메리카노 있어요? Mais 주세요 indique une commande : « Un americano glacé, s’il vous plaît. ».",
-    "Je bois un americano glacé.": "Cette affirmation décrirait l’action de boire : 아이스 아메리카노 마셔요. Ici, 주세요 demande qu’on te serve la boisson : « Un americano glacé, s’il vous plaît. ».",
+    "Je bois un americano glacé.": "« Je bois un americano glacé » se dirait 아이스 아메리카노 마셔요. Ici, avec 주세요, le client passe commande. Il dit « Un americano glacé, s’il vous plaît. »",
     "Buvez un americano glacé, s’il vous plaît.": "Tu demanderais à quelqu’un de boire : 아이스 아메리카노 마셔 주세요. Mais le client commande pour lui-même : « Un americano glacé, s’il vous plaît. ».",
   },
   "bag-direct": {
     "봉투 있어요?": "Cette question est naturelle pour vérifier si le magasin a des sacs ; elle peut même servir de demande indirecte. Mais ici, tu dois demander directement qu’on t’en donne un : 봉투 주세요.",
-    "봉투 보여 주세요.": "Cette phrase correcte demande à la caissière de te montrer un sac, sans lui demander de te le remettre : 봉투 주세요.",
+    "봉투 보여 주세요.": "Avec 봉투 보여 주세요, tu demandes à voir un sac. Pour que la caissière t’en donne un, dis 봉투 주세요.",
     "봉투 필요해요.": "Tu exprimes « J’ai besoin d’un sac », ce qui peut faire comprendre ton besoin. Pour formuler la demande directe attendue : 봉투 주세요.",
   },
   "item-request-softened": {
-    "커피 있어요?": "Tu demandes « Avez-vous du café ? ». Cette question est naturelle, mais ne passe pas directement commande. Pour recevoir le café : 커피 좀 주세요.",
-    "커피 마셔요.": "Cette phrase décrit le fait de boire du café ; elle ne sollicite aucune boisson auprès du serveur. Pour commander : 커피 좀 주세요.",
+    "커피 있어요?": "Avec « 커피 있어요? », tu demandes si le café est disponible. Pour en commander directement, dis 커피 좀 주세요. Le mot 좀 adoucit ta demande.",
+    "커피 마셔요.": "커피 마셔요 peut vouloir dire « Je bois du café ». Pour qu’on t’en serve, dis 커피 좀 주세요. Ici, 좀 adoucit la demande.",
     "커피를 마셔 주세요.": "Tu demandes à quelqu’un de boire du café. Avec 마시다, 주세요 demande une action ; pour recevoir le café lui-même : 커피 좀 주세요.",
   },
 };
@@ -1123,22 +1123,22 @@ function getStageSixteenSelectedFeedback(
 const STAGE_SEVENTEEN_NUMBER_FEEDBACK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "one-cup": {
     "하나": "하나 est la forme autonome de « un ». Devant 잔, elle se raccourcit en 한 : 커피 한 잔 주세요.",
-    "일": "일 est le nombre sino-coréen « un », utilisé dans d’autres comptages. Pour une tasse de café, emploie le natif 한 잔.",
+    "일": "일 signifie « un » en sino-coréen. Devant 잔, utilise 한, la forme courte du nombre natif 하나. Tu obtiens 한 잔.",
     "첫": "첫 잔 est grammatical : il s’agit de la première tasse d’une série. Tu commandes une seule tasse, sans préciser son rang : 한 잔.",
   },
   "two-people": {
     "둘": "둘 signifie « deux » quand le nombre est seul. Devant 명, il devient 두 : 두 명이에요.",
-    "이": "이 est « deux » en sino-coréen. Pour compter deux personnes avec 명 dans cette situation, utilise le natif 두 명.",
+    "이": "이 signifie « deux » en sino-coréen. Pour compter les personnes avec 명, emploie 두, la forme courte de 둘. On dit 두 명.",
     "둘째": "둘째 indique un rang, « deuxième », pas une quantité de deux personnes. Devant 명, dis 두 : 두 명이에요.",
   },
   "three-apples": {
     "셋": "셋 est « trois » lorsqu’on compte sans classificateur. Devant 개, on utilise sa forme courte 세 : 사과 세 개 주세요.",
-    "삼": "삼 est « trois » en sino-coréen. Pour commander trois pommes avec 개 au marché, utilise le natif 세 개.",
+    "삼": "삼 signifie « trois » en sino-coréen. Pour commander des pommes, emploie 세, la forme courte de 셋 devant 개. On dit 사과 세 개.",
     "셋째": "셋째 signifie « troisième » dans un ordre. Ici, tu achètes trois pommes, sans désigner la troisième : 세 개.",
   },
   "four-tickets": {
     "넷": "넷 signifie « quatre » sans classificateur. Devant 장, il prend la forme courte 네 : 표 네 장 주세요.",
-    "사": "사 est le « quatre » sino-coréen. Pour compter quatre billets avec 장, emploie le natif 네 장.",
+    "사": "사 signifie « quatre » en sino-coréen. Devant 장, emploie 네, la forme courte de 넷. On dit 표 네 장.",
     "넷째": "넷째 signifie « quatrième » et indique un rang. Tu veux quatre billets, pas le quatrième billet : 네 장.",
   },
   "standalone-three-context": {
@@ -1152,7 +1152,7 @@ const STAGE_SEVENTEEN_NUMBER_FEEDBACK: Readonly<Record<string, Readonly<Record<s
 const STAGE_SEVENTEEN_CLASSIFIER_FEEDBACK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "coffee-cup": {
     "개": "개 peut compter un café comme article vendu : 커피 한 개 peut être naturel dans un autre contexte. Mais ici tu comptes précisément une tasse servie, donc 한 잔.",
-    "명": "명 compte des personnes. Une tasse de café n’est pas une personne : pour une boisson servie, utilise 잔.",
+    "명": "명 sert à compter les personnes. Pour compter les tasses de café, utilise 잔, comme dans 커피 한 잔.",
     "장": "장 compte des objets plats, comme des billets ou des feuilles. Tu commandes une tasse de café : il faut 잔.",
   },
   "people-count-phrase": {
@@ -1161,12 +1161,12 @@ const STAGE_SEVENTEEN_CLASSIFIER_FEEDBACK: Readonly<Record<string, Readonly<Reco
     "두 장이에요.": "장 compte des billets ou des feuilles : « deux objets plats ». Ici, tu comptes deux personnes, donc 두 명이에요.",
   },
   "ticket-count": {
-    "개": "표 두 개 peut servir à compter deux billets comme unités générales, ce n’est pas forcément incorrect. Pour des billets comptés comme supports plats, la forme précise est 표 두 장.",
+    "개": "Tu peux entendre 표 두 개 pour deux billets. Ici, on te demande le classificateur des objets plats, comme les billets en papier. Choisis donc 장 dans 표 두 장.",
     "명": "명 compte les personnes. 표 désigne ici des billets ; pour deux billets, utilise 두 장.",
     "잔": "잔 compte les tasses et les verres de boisson, pas des billets. Au guichet, demande 표 두 장.",
   },
   "apple-count": {
-    "명": "명 compte des personnes. Tu achètes trois pommes entières ; le classificateur usuel des fruits comme unités est 개 : 세 개.",
+    "명": "명 sert à compter les personnes. Pour compter les pommes, utilise 개, comme dans 사과 세 개.",
     "잔": "잔 compte des verres ou des tasses. Trois verres de jus ne sont pas trois pommes entières : 사과 세 개 주세요.",
     "장": "장 compte les objets plats, comme les feuilles ou les billets. Trois pommes se comptent normalement avec 개 : 세 개.",
   },
@@ -1208,14 +1208,14 @@ const STAGE_EIGHTEEN_DISTRACTOR_FEEDBACK: Readonly<
     "다섯 천 원": "Tu utilises 다섯, le « cinq » natif, devant 천. Pour lire le montant écrit 5 000원, emploie le système sino-coréen : 오천 원.",
   },
   "duration-ten-minutes": {
-    "열": "열 est « dix » en nombres natifs ; 열 분 peut aussi compter dix personnes avec 분 honorifique. Ici, 분 signifie « minutes » : le nombre sino-coréen attendu est 십, soit 십 분.",
+    "열": "열 signifie « dix » dans la série des nombres natifs. 열 분 peut désigner dix personnes avec respect. Pour parler de minutes, utilise le nombre sino-coréen 십. On dit 십 분.",
     "구": "구 est bien un nombre sino-coréen, mais il vaut neuf : 구 분 signifie neuf minutes. Le départ est annoncé dans dix minutes : 십 분.",
-    "십일": "십일 est un nombre sino-coréen correct, mais il vaut onze. 십일 분 ferait partir dans onze minutes ; l’annonce indique 십 분, dix minutes.",
+    "십일": "십일 분 signifie « onze minutes ». Dans l’annonce, le départ est prévu dans dix minutes. Choisis 십 pour former 십 분.",
   },
   "line-two-route": {
     "두 호선": "두 est le « deux » natif utilisé devant certains classificateurs, comme 두 명. Une ligne de métro se numérote en sino-coréen : 2호선, lu 이호선.",
     "2번 출구": "2번 출구 désigne bien une sortie de métro, la sortie 2. Tu dois trouver la ligne 2 et non une sortie : 2호선.",
-    "2번 버스": "2번 버스 est un bus portant le numéro 2. Le plan recherché est celui de la ligne 2 du métro : 2호선.",
+    "2번 버스": "2번 버스 désigne le bus numéro 2. Sur le plan du métro, cherche la ligne 2, indiquée par 2호선.",
   },
   "month-march": {
     "세 월": "세 est le nombre natif « trois » utilisé devant certains classificateurs. Pour nommer mars, troisième mois du calendrier, on utilise le sino-coréen 삼 : 3월 (삼월).",
@@ -1223,8 +1223,8 @@ const STAGE_EIGHTEEN_DISTRACTOR_FEEDBACK: Readonly<
     "3일": "3일 correspond au troisième jour du mois, le 3. Ici, tu cherches le troisième mois de l’année : 3월 (삼월).",
   },
   "phone-prefix-010": {
-    "공이공": "공이공 lit les chiffres zéro-deux-zéro (020), pas zéro-un-zéro. Le préfixe affiché est 010 : 공일공.",
-    "공십공": "Tu regroupes le chiffre du milieu en 십 (« dix »). Or un numéro de téléphone se lit chiffre par chiffre : 0-1-0 donne 공일공.",
+    "공이공": "Avec 공이공, tu lis 020 (« zéro-deux-zéro »). 이 correspond à 2. Pour lire le 1 au milieu de 010, utilise 일. Tu obtiens 공일공.",
+    "공십공": "십 signifie « dix ». Dans un numéro de téléphone, lis chaque chiffre séparément. Le 1 au milieu de 010 se lit 일. Tu obtiens 공일공.",
     "공하나공": "하나 est le « un » natif utilisé pour compter. Dans ce numéro, le chiffre 1 se lit 일 : 0-1-0 se prononce 공일공.",
   },
 };
@@ -1265,12 +1265,12 @@ const STAGE_NINETEEN_DISTRACTOR_FEEDBACK: Readonly<
   "friend-with-context": {
     "이랑": "친구 se termine par une voyelle, donc on emploie 랑 sans 이. 친구이랑 n’est pas la forme correcte : pour « avec un ami », dis 친구랑 가요.",
     "가": "친구가 가요. signifie « L’ami y va » : 가 désigne le sujet de l’action. Mais tu y vas toi-même avec cet ami, donc 친구랑 가요.",
-    "만": "친구만 가요. signifie « Seul l’ami y va », avec une restriction sur qui part. Ici, l’ami t’accompagne : 친구랑 가요.",
+    "만": "친구만 가요 signifie « Seul l’ami y va ». Ici, ton ami t’accompagne. Pour dire « avec un ami », utilise 친구랑 dans 친구랑 가요.",
   },
   "student-with-context": {
     "랑": "학생 finit par le 받침 ㅇ : il faut ajouter 이랑, pas 랑 tout seul. Pour « avec un étudiant », dis 학생이랑 가요.",
     "이": "학생이 가요. est une phrase correcte signifiant « L’étudiant y va » ; 이 marque le sujet. Mais tu y vas avec lui : 학생이랑 가요.",
-    "만": "학생만 가요. signifie « Seul l’étudiant y va », et non que tu es accompagné de lui. Pour exprimer l’accompagnement, dis 학생이랑 가요.",
+    "만": "학생만 가요 signifie « Seul l’étudiant y va ». Ici, l’étudiant t’accompagne. Ajoute 이랑 après 학생 pour dire 학생이랑 가요.",
   },
   "rice-soup-order": {
     "밥이나 국 주세요.": "이나 signifie « ou » après 밥 : tu demandes du riz ou de la soupe, sans commander explicitement les deux. Ici, tu veux les deux : 밥이랑 국 주세요.",
@@ -1303,7 +1303,7 @@ const STAGE_TWENTY_DISTRACTOR_FEEDBACK: Readonly<
   "coffee-or-tea-vowel": {
     "커피이나 차 있어요?": "커피 finit par une voyelle. 이나 s’attache à un nom avec consonne finale ; après 커피, il faut 나 : 커피나 차 있어요?",
     "커피하고 차 있어요?": "Cette question demande si le café ET le thé sont disponibles : 하고 réunit les deux. Pour demander si l’un ou l’autre est disponible, dis 커피나 차 있어요?",
-    "커피만 있어요?": "만 signifie « seulement ». Cette question porte sur la disponibilité du café seul et écarte le thé. Pour proposer les deux possibilités, dis 커피나 차 있어요?",
+    "커피만 있어요?": "만 signifie « seulement ». Avec « 커피만 있어요? », tu demandes si le café est la seule boisson disponible. Pour demander s’il y a du café ou du thé, dis 커피나 차 있어요?",
   },
   "bread-or-cake-batchim": {
     "빵나 케이크를 먹어요.": "빵 se termine par le 받침 ㅇ : 나 tout seul ne convient pas ici. Avec une consonne finale, l’alternative devient 이나 : 빵이나 케이크를 먹어요.",
@@ -1312,7 +1312,7 @@ const STAGE_TWENTY_DISTRACTOR_FEEDBACK: Readonly<
   },
   "bus-or-subway-choice": {
     "버스로만 가요.": "만 signifie ici que tu y vas uniquement en bus. Mais le métro est aussi une possibilité dans la consigne : 버스나 지하철로 가요.",
-    "지하철로만 가요.": "Cette phrase exclut le bus et impose seulement le métro. Pour conserver les deux moyens de transport comme options, dis 버스나 지하철로 가요.",
+    "지하철로만 가요.": "Dans 지하철로만 가요, 만 exclut le bus. Tu dis que tu y vas uniquement en métro. Pour garder les deux possibilités, dis 버스나 지하철로 가요.",
     "버스하고 지하철을 타요.": "하고 relie le bus ET le métro : cela suggère que tu utilises les deux. Tu veux garder un choix entre deux moyens, donc 버스나 지하철로 가요.",
   },
   "water-or-tea-choice": {
@@ -1322,7 +1322,7 @@ const STAGE_TWENTY_DISTRACTOR_FEEDBACK: Readonly<
   },
   "two-complete-questions": {
     "이나": "이나 s’attache à un nom avec consonne finale, comme 빵이나 케이크. Ici, tu relies deux questions complètes ; entre elles, utilise 아니면.",
-    "하고": "하고 relie des noms correctement pour signifier « et » ou « avec ». Il ne construit pas l’alternative « ou » entre ces deux questions complètes : ici, utilise 아니면.",
+    "하고": "하고 relie des noms et peut signifier « et », comme dans 커피하고 차. Pour dire « ou » entre deux questions complètes, utilise 아니면.",
     "그리고": "그리고 veut dire « et / puis » et ajoute une deuxième question. Ici, tu demandes de choisir entre partir maintenant et rester à la maison : utilise 아니면.",
   },
 };

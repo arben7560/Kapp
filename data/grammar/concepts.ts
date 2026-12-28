@@ -336,7 +336,7 @@ export const GRAMMAR_CONCEPTS = [
   }),
   defineConcept({
     id: "request-n-juseyo",
-    form: "N 주세요",
+    form: "nom + 주세요",
     shortFunction: "Demander une chose simplement.",
     level: "pre-a1",
     a1Usage: "productive",

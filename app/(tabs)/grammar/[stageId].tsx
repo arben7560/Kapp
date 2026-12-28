@@ -87,7 +87,7 @@ function scoreLabel(score: number) {
 function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
   if (question.stageId === "information-questions") {
     if (question.id.includes("where-toilet")) {
-      return "Oui, 어디 demande où sont les toilettes, sans interroger un horaire.";
+      return "Oui, 어디 remplace le lieu que tu cherches.";
     }
     if (question.id.includes("when-train")) {
       return "Oui, 언제 demande le moment où le train arrive.";
@@ -113,7 +113,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 제 여권이에요 désigne poliment ton propre passeport.";
     }
     if (question.id.includes("my-bag-close-friend")) {
-      return "Oui, 내 가방 est la forme familière naturelle avec 가방이야.";
+      return "Oui, avec un ami proche, 내 convient bien dans 이건 내 가방이야.";
     }
     if (question.id.includes("friends-bag")) {
       return "Oui, 친구의 가방 relie l’ami à ce qui lui appartient avec 의.";
@@ -133,12 +133,12 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 월요일에 fixe le départ au lundi, sans indiquer une période.";
     }
     if (question.id.includes("morning-time")) {
-      return "Oui, 아침 여덟 시에 fixe le réveil à huit heures exactes.";
+      return "Oui, 에 indique à quelle heure tu te lèves.";
     }
   }
   if (question.stageId === "action-location") {
     if (question.id.includes("cafe-action")) {
-      return "Oui, 카페에서 situe l’activité d’étudier au café, et non un déplacement.";
+      return "Oui, 에서 indique où tu étudies.";
     }
     if (question.id.includes("school-static")) {
       return "Oui, 학교에 있어요 situe une personne déjà à l’école, sans décrire une activité.";

@@ -415,7 +415,7 @@ const GRAMMAR_STAGE_DEFINITIONS = [
     number: 15,
     chapterId: "build-a-sentence",
     title: "Dire « ne pas »",
-    communicativeGoal: "Dire « ne pas » et corriger une identité",
+    communicativeGoal: "Dire « je n’y vais pas », « ce n’est pas épicé » ou « je ne suis pas étudiant »",
     conceptIds: ["negation-an", "copula-negation-anieyo"],
     prerequisites: recommendedStages([
       "identify-with-copula",
@@ -509,7 +509,7 @@ const GRAMMAR_STAGE_DEFINITIONS = [
     number: 19,
     chapterId: "daily-actions",
     title: "Commander plusieurs éléments",
-    communicativeGoal: "Relier des objets dans une même commande",
+    communicativeGoal: "Commander plusieurs produits et dire avec qui tu vas quelque part",
     conceptIds: ["noun-link-hago-irang"],
     prerequisites: recommendedStages(["request-item", "request-quantity"]),
     canonicalExamples: [
@@ -527,7 +527,7 @@ const GRAMMAR_STAGE_DEFINITIONS = [
     id: "choose-alternative",
     number: 20,
     chapterId: "daily-actions",
-    title: "Choisir une alternative",
+    title: "Proposer un choix",
     communicativeGoal: "Présenter deux possibilités simples",
     conceptIds: ["alternative-ina-animyeon"],
     prerequisites: recommendedStages(["coordinate-items"]),

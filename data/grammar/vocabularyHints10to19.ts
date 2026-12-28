@@ -147,7 +147,7 @@ export const GRAMMAR_VOCABULARY_HINTS_10_TO_19: Record<
     { korean: "사과", french: "pomme" },
   ],
   "portion-count": [
-    { korean: "삼겹살", french: "samgyeopsal" },
+    { korean: "삼겹살", french: "poitrine de porc" },
   ],
   "coffee-and-cake-direct": [
     { korean: "커피", french: "café" },

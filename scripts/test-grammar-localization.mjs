@@ -350,7 +350,7 @@ test("stage 11–15 Japanese teaching copy covers all guide parts without French
   }
 });
 
-test("stage-15 duplicate French prompts use one faithful Japanese instruction per source string", () => {
+test("stage-15 distinct nominal prompts and saved sessions keep the Japanese drill instructions", () => {
   const stage = JAPANESE_GRAMMAR_DRILLS["simple-negation"];
   const shortNegation = ["not-go-choice", "not-drink-choice", "not-buy-choice"];
   const study = GRAMMAR_PRACTICE_DRILLS["negation-an"].find((item) => item.id === "not-study-choice");
@@ -360,6 +360,20 @@ test("stage-15 duplicate French prompts use one faithful Japanese instruction pe
   const nominalNegation = ["not-student", "not-doctor", "not-coffee", "not-book"];
   assert.equal(new Set(shortNegation.map((id) => stage[id].prompt)).size, 1);
   assert.equal(new Set(nominalNegation.map((id) => stage[id].prompt)).size, 1);
+  const nominalDrills = GRAMMAR_PRACTICE_DRILLS["copula-negation-anieyo"]
+    .filter(({ id }) => nominalNegation.includes(id));
+  assert.equal(new Set(nominalDrills.map(({ prompt }) => prompt)).size, 4);
+  const oldPrompt = "Complète l’identification négative avec la forme de 아니에요 correcte.";
+  for (const { id, prompt } of nominalDrills) {
+    assert.doesNotMatch(prompt, /아니에요/u);
+    const saved = {
+      stageId: "simple-negation",
+      conceptIds: ["copula-negation-anieyo"],
+      id: `simple-negation:1:drill-copula-negation-anieyo-${id}-1`,
+      prompt: oldPrompt,
+    };
+    assert.equal(resolveGrammarPrompt(saved, "ja"), stage[id].prompt);
+  }
   for (const id of [...shortNegation, ...nominalNegation]) {
     const conceptId = shortNegation.includes(id) ? "negation-an" : "copula-negation-anieyo";
     const drill = GRAMMAR_PRACTICE_DRILLS[conceptId].find((item) => item.id === id);
@@ -434,6 +448,17 @@ test("stages 16–20 have Japanese-first guides and complete two-concept countin
   for (const drill of both) {
     assert.equal(Object.keys(JAPANESE_GRAMMAR_WRONG_FEEDBACK["request-quantity"][drill.id]).length, 3);
     assert.ok(JAPANESE_GRAMMAR_CORRECT_FEEDBACK["request-quantity"][drill.id].length > 20);
+  }
+});
+
+test("The transport alternative keeps its Japanese stimulus in saved lessons and A1", () => {
+  const drill = GRAMMAR_PRACTICE_DRILLS["alternative-ina-animyeon"]
+    .find(({ id }) => id === "bus-or-subway-choice");
+  const translated = JAPANESE_GRAMMAR_DRILLS["choose-alternative"][drill.id].stimulus;
+  assert.equal(drill.stimulus, "J’y vais en bus ou en métro.");
+  for (const scope of ["choose-alternative", "a1-validation"]) {
+    assert.equal(resolveGrammarText(scope, "Je vais en bus ou en métro.", "ja"), translated);
+    assert.equal(resolveGrammarText(scope, drill.stimulus, "ja"), translated);
   }
 });
 
@@ -1167,6 +1192,11 @@ test("Grammar hub final: all 41 stage cards, Korean grammar notations and prereq
   }
   assert.equal(assertJapaneseHubCopy("N 주세요", "noun request"),
     "名詞＋주세요");
+  const request = GRAMMAR_CONCEPTS.find(({ id }) => id === "request-n-juseyo");
+  assert.equal(request.form, "nom + 주세요");
+  for (const scope of ["hub", "request-item"]) {
+    assert.equal(resolveGrammarText(scope, request.form, "ja"), "名詞＋주세요");
+  }
   assert.equal(assertJapaneseHubCopy("V-아/어 주세요", "verb request"),
     "動詞＋아/어 주세요");
   // Korean-only expressions remain canonical, without changing the lesson data.
