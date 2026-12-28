@@ -20,7 +20,7 @@ export const GRAMMAR_VOCABULARY_HINTS_1_TO_9: Record<
     { korean: "이름", french: "nom" },
   ],
   "good-daily": [
-    { korean: "좋다", french: "être bon" },
+    { korean: "좋다", french: "convenir, plaire" },
   ],
   "fine-daily": [
     { korean: "괜찮다", french: "aller bien" },
@@ -100,7 +100,7 @@ export const GRAMMAR_VOCABULARY_HINTS_1_TO_9: Record<
   ],
   "floor-existence": [
     { korean: "화장실", french: "toilettes" },
-    { korean: "2층", french: "2e étage" },
+    { korean: "2층", french: "niveau 2" },
   ],
   "home-existence": [
     { korean: "집", french: "maison" },

@@ -913,7 +913,7 @@ test("stage 01 explains each selected distractor and all word-order permutations
     assert.match(subjectOmission.display, /Où allez-vous/u);
     assert.match(
       getGrammarIncorrectFeedback(subjectOmission, "저는 학교에 가요."),
-      /grammaticale.*sujet répété/u,
+      /grammaticale.*sujet sous-entendu.*omettre 저는/u,
     );
   }
 });
@@ -1425,10 +1425,10 @@ test("stage 07 covers both subject particles and existence with selected-answer 
   ).flat();
   const drill = (name) => questions.find(({ id }) => id.includes(name));
   assert.match(getGrammarIncorrectFeedback(drill("rain-vowel"), "는"), /grammatical.*contraste/u);
-  assert.match(getGrammarIncorrectFeedback(drill("book-batchim"), "은"), /grammatical.*livre nouveau/u);
+  assert.match(getGrammarIncorrectFeedback(drill("book-batchim"), "은"), /grammatical.*contraste.*livre pour la première fois.*책이 있어요/u);
   assert.match(getGrammarIncorrectFeedback(drill("menu-available"), "없어요"), /question possible.*disponible/u);
   assert.match(getGrammarIncorrectFeedback(drill("menu-unavailable"), "아니에요"), /identité.*existence/u);
-  assert.match(getGrammarIncorrectFeedback(drill("identity-vs-existence"), "가 있어요"), /présence de café.*identité/u);
+  assert.match(getGrammarIncorrectFeedback(drill("identity-vs-existence"), "가 있어요"), /커피가 있어요.*il y a du café.*boisson servie n’est pas du café.*이건 커피가 아니에요/u);
 });
 
 test("stage 07 presents concise question cards and targeted success messages", () => {
@@ -2790,8 +2790,8 @@ test("valid Korean alternatives are disambiguated by the requested nuance", () =
       answer === "는" && display?.includes("커피__") && options.includes("를")
     );
   assert.ok(topic);
-  assert.match(topic.prompt, /thème contrastif/u);
-  assert.match(topic.display, /opposer explicitement/u);
+  assert.match(topic.prompt, /은 ou 는.*opposer le café aux autres boissons/u);
+  assert.match(topic.display, /Tu bois du thé et de l’eau.*Le café, tu n’en bois pas/u);
   assert.match(
     getGrammarIncorrectFeedback(topic, "를"),
     /particule d’objet.*phrase correcte.*contraste demandé/u,

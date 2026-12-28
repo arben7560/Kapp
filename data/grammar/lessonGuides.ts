@@ -52,11 +52,11 @@ export const GRAMMAR_LESSON_GUIDES = {
     introduction:
       "En coréen, tu annonces souvent de qui ou de quoi tu parles, puis ce qui se passe. Dans une phrase simple, l'action vient à la fin.",
     mainRule:
-      "Pour construire la phrase neutre demandée dans les exercices, place d'abord le thème, puis l'objet, le lieu ou le moment, et termine par le verbe. Tu peux omettre le sujet s'il est déjà compris.",
+      "Dans ces exercices, commence par le thème si tu le précises. Ajoute les compléments utiles, par exemple le lieu et l’objet. Termine par le verbe. Tu peux omettre le sujet si le contexte permet de le comprendre.",
     formula: {
       pattern: "(thème, si nécessaire) + (objet / lieu / moment) + verbe",
       explanation:
-        "Dans 저는 커피를 마셔요, 저는 présente la personne, 커피를 indique ce qu'elle boit et 마셔요 exprime l'action. Dans 집에 가요, le sujet n'est pas écrit.",
+        "Dans 저는 커피를 마셔요, 저는 indique de qui on parle et 커피를 ce qu’on boit. Le verbe 마셔요 exprime l’action. C’est le prédicat de cette phrase. Dans 집에 가요, le sujet est sous-entendu.",
     },
     steps: [
       {
@@ -105,7 +105,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Imagine une phrase comme une scène qui garde son action pour la fin : tout se prépare, puis le prédicat tombe.",
+      "Repère l’action et garde le verbe pour la fin. Pour « je bois du café », termine par 마셔요.",
   },
   "identify-with-copula": {
     stageId: "identify-with-copula",
@@ -132,7 +132,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Attache sans espace",
         explanation:
-          "La copule forme un seul bloc avec le nom : 학생이에요 et 마크예요.",
+          "이에요 et 예요 sont deux formes de la copule, qui correspond ici au verbe « être ». Écris-les directement après le nom, comme dans 학생이에요 et 마크예요.",
       },
     ],
     examples: [
@@ -160,18 +160,18 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
       {
         mistake: "Choisir selon le sens ou l'orthographe française.",
-        correction: "Écoute seulement le dernier son du nom coréen : consonne ou voyelle.",
+        correction: "Regarde la dernière syllabe du nom en coréen. Se termine-t-elle par une consonne ?",
       },
     ],
     memoryTip:
-      "Une consonne finale demande le petit pont 이 avant 에요 ; après une voyelle, 예요 suffit.",
+      "Compare 책이에요 et 친구예요. 책 finit par la consonne ㄱ, donc tu ajoutes 이에요. 친구 finit par la voyelle ㅜ, donc tu ajoutes 예요.",
   },
   "polite-register": {
     stageId: "polite-register",
     introduction:
       "Avec un serveur, un collègue ou une connaissance, le style poli courant est naturel. Tu le reconnais souvent à la terminaison en -요.",
     mainRule:
-      "Dans les exercices, choisis la forme au présent poli courant : 좋아요, 괜찮아요, 먹어요 ou 가요. Ne colle pas simplement 요 à la forme du dictionnaire.",
+      "Pour les verbes et adjectifs de ces exercices, ajoute 요 à la forme familière du présent. Ainsi, 먹어 devient 먹어요. Pour dire « je suis étudiant », choisis 학생이에요. 학생입니다 est aussi poli, mais plus formel.",
     formula: {
       pattern: "base conjuguée + 요",
       explanation:
@@ -186,7 +186,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Conjugue le prédicat",
         explanation:
-          "Transforme le verbe ou l'adjectif dans sa forme polie courante, par exemple 괜찮다 devient 괜찮아요.",
+          "Avec 괜찮다, enlève 다 et ajoute 아 pour obtenir 괜찮아. Ajoute ensuite 요 pour dire 괜찮아요.",
       },
       {
         title: "Vérifie la fin",
@@ -215,7 +215,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     commonMistakes: [
       {
         mistake: "Ajouter 요 directement à la forme du dictionnaire, comme 괜찮다요.",
-        correction: "Conjugue d'abord la base : 괜찮아요.",
+        correction: "Pour dire « ça va » poliment, ajoute 요 à 괜찮아. Tu obtiens 괜찮아요.",
       },
       {
         mistake: "Employer le registre familier parce que la phrase est courte.",
@@ -223,7 +223,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Entends 요 comme un atterrissage en douceur : il se place tout à la fin et rend la phrase socialement sûre.",
+      "Compare 좋아 et 좋아요. Pour répondre poliment à une personne que tu connais peu, garde le 요 final de 좋아요.",
   },
   "introduce-topic": {
     stageId: "introduce-topic",
@@ -250,7 +250,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Ajoute le commentaire",
         explanation:
-          "Dis ensuite ce que tu veux apprendre ou affirmer sur ce thème. La particule ne se traduit pas toujours mot à mot.",
+          "Dis ensuite ce que tu veux préciser à propos de ce thème. Tu n’as pas toujours besoin de traduire 은 ou 는 en français.",
       },
     ],
     examples: [
@@ -283,7 +283,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "은/는 ouvre un dossier : « à propos de ceci… ». Tout ce qui suit vient remplir ce dossier.",
+      "Pour repérer le thème, essaie de commencer par « quant à… ». Dans 오늘은 쉬어요, « aujourd’hui » est le thème. Selon le contexte, on peut ainsi l’opposer aux autres jours.",
   },
   demonstratives: {
     stageId: "demonstratives",
@@ -300,7 +300,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Situe la chose",
         explanation:
-          "Quand tu parles, prends ton propre point de vue : 이 pour ce que tu tiens, 그 pour ce qui est près de la personne en face et 저 pour ce qui est éloigné des deux.",
+          "Où se trouve l’objet ? S’il est près de toi, choisis 이. Près de l’autre personne, choisis 그. Loin de vous deux, choisis 저.",
       },
       {
         title: "Regarde si le nom est dit",
@@ -308,15 +308,15 @@ export const GRAMMAR_LESSON_GUIDES = {
           "Si le nom suit, garde 이/그/저. S'il est remplacé par « cette chose », choisis 이거/그거/저거.",
       },
       {
-        title: "Complète normalement",
+        title: "Pose une question ou nomme l’objet",
         explanation:
-          "Ajoute ensuite la question ou l'identification, souvent avec 뭐예요? ou 이에요/예요.",
+          "Pour demander ce que c’est, dis par exemple 이거 뭐예요? Pour nommer un objet, ajoute 이에요 ou 예요 au nom, comme dans 저 가방이에요.",
       },
     ],
     examples: [
       {
         korean: "이거 뭐예요?",
-        french: "Qu'est-ce que cet objet-ci ?",
+        french: "Ça, qu’est-ce que c’est ?",
         parts: [
           { korean: "이거", french: "cette chose-ci", role: "près de moi" },
           { korean: "뭐예요?", french: "qu'est-ce que c'est ?", role: "question" },
@@ -342,14 +342,14 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Trace trois halos : 이 ici avec moi, 그 de ton côté, 저 là-bas au loin.",
+      "Imagine trois sacs. Pour celui qui est près de toi, dis 이 가방. Pour celui qui est près de la personne à qui tu parles, dis 그 가방. Pour celui qui est loin de vous deux, dis 저 가방.",
   },
   "nominal-questions": {
     stageId: "nominal-questions",
     introduction:
       "Au restaurant ou dans un magasin, tu peux demander ce qu'est un objet, qui est une personne ou combien il en faut.",
     mainRule:
-      "Choisis 뭐 pour « quoi », 누구 pour « qui » et 몇 pour « combien ». Pour compter, mets 몇 devant le mot adapté : 몇 명 (personnes) ou 몇 장 (billets, feuilles).",
+      "Choisis 뭐 pour « quoi », 누구 pour « qui » et 몇 pour « combien ». Dans 몇 명 et 몇 장, le mot qui suit 몇 précise ce qu’on compte. On l’appelle un classificateur. Emploie 명 pour des personnes et 장 pour des billets ou des feuilles.",
     formula: {
       pattern: "quoi : 뭐 · qui : 누구 · combien : 몇 + 명/장",
       explanation:
@@ -359,7 +359,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Identifie l'inconnue",
         explanation:
-          "Choisis 뭐/무엇 pour une chose, 누구 pour une personne et 몇 pour demander combien.",
+          "Pour une chose, emploie 뭐, la forme courte de 무엇. Pour une personne, choisis 누구. Pour demander un nombre, emploie 몇.",
       },
       {
         title: "Garde sa place naturelle",
@@ -387,13 +387,13 @@ export const GRAMMAR_LESSON_GUIDES = {
         parts: [
           { korean: "몇", french: "combien", role: "quantité inconnue" },
           { korean: "명", french: "personnes", role: "classificateur" },
-          { korean: "이에요?", french: "est-ce ?", role: "copule polie" },
+          { korean: "이에요?", french: "ici, « êtes-vous ? »", role: "copule polie" },
         ],
       },
     ],
     commonMistakes: [
       {
-        mistake: "Placer systématiquement le mot interrogatif au tout début comme en français.",
+        mistake: "Toujours placer le mot interrogatif au début de la question.",
         correction: "Place-le dans le bloc que la réponse viendrait remplacer.",
       },
       {
@@ -402,27 +402,27 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Construis d'abord la réponse, puis remplace seulement le morceau inconnu par 뭐, 누구 ou 몇.",
+      "Pars de la réponse 커피예요. Pour demander ce que c’est, remplace 커피 par 뭐 et dis 뭐예요? Pour choisir entre 이에요 et 예요, vérifie la dernière syllabe du mot qui précède.",
   },
   existence: {
     stageId: "existence",
     introduction:
       "Pour dire qu'un menu est disponible ou que tu n'as pas le temps, utilise 있어요 ou 없어요. Tu vas aussi apprendre à marquer ce qui existe ou arrive.",
     mainRule:
-      "Attache 이 après une consonne finale (시간이, 책이) et 가 après une voyelle (메뉴가, 버스가). Utilise 있어요 si quelque chose est présent, 없어요 s'il manque.",
+      "Pour marquer le sujet, ajoute 이 après une consonne finale (시간이, 책이) et 가 après une voyelle (메뉴가, 버스가). Emploie 있어요 pour dire que quelque chose est là ou disponible et 없어요 pour dire que cela manque.",
     formula: {
       pattern: "nom + 이/가 + 있어요 / 없어요",
       explanation:
-        "이/가 marque aussi ce qui arrive : 버스가 와요 (le bus arrive). Pour nier une identité, emploie 아니에요, pas 없어요.",
+        "Dans 버스가 와요 (« le bus arrive »), 가 marque le sujet 버스. Compare 커피가 아니에요 (« ce n’est pas du café ») et 커피가 없어요 (« il n’y a pas de café »).",
     },
     steps: [
       {
-        title: "Nomme ce qui compte",
+        title: "Nomme ce qui est là ou ce qui manque",
         explanation:
           "Repère la personne, la chose, le temps ou le service dont tu veux signaler la présence ou l'absence.",
       },
       {
-        title: "Marque avec 이/가",
+        title: "Marque le sujet avec 이 ou 가",
         explanation:
           "Ajoute 이 après une consonne finale et 가 après une voyelle pour présenter l'élément qui existe ou manque.",
       },
@@ -453,7 +453,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     commonMistakes: [
       {
         mistake: "Traduire « avoir » mot à mot avec une structure française.",
-        correction: "Pense plutôt : « du temps existe / n'existe pas » dans la situation.",
+        correction: "Pour dire « je n’ai pas le temps », pars de 시간, « le temps ». Avec 이 et 없어요, tu obtiens 시간이 없어요.",
       },
       {
         mistake: "Employer 없어요 pour nier une identité, alors que la chose est bien présente.",
@@ -461,7 +461,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Pose une question très concrète à la scène : « Est-ce que cet élément est là ? » 있어요 oui, 없어요 non.",
+      "Si le restaurant propose un menu végétarien, dis 채식 메뉴가 있어요. S’il n’en propose pas, dis 채식 메뉴가 없어요.",
   },
   "locate-thing": {
     stageId: "locate-thing",
@@ -472,7 +472,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     formula: {
       pattern: "élément + 은/는 ou 이/가 + lieu + 에 + 있어요",
       explanation:
-        "Dans 화장실은 2층에 있어요, 2층 est le deuxième étage et 에 marque le lieu. Les exercices opposent 에 à 에서, qui sert notamment quand une action se déroule sur place.",
+        "Dans 화장실은 2층에 있어요, 에 indique où se trouvent les toilettes. En Corée, le rez-de-chaussée est généralement le niveau 1 (1층). Le niveau 2 (2층) est juste au-dessus. Pour situer une action, on emploie souvent 에서.",
     },
     steps: [
       {
@@ -483,7 +483,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Marque le lieu avec 에",
         explanation:
-          "Attache 에 directement au lieu : 2층에 « au deuxième étage », 가방에 « dans le sac ».",
+          "Attache 에 au nom du lieu. 2층에 signifie « au niveau 2 » et 가방에 « dans le sac ».",
       },
       {
         title: "Ferme avec 있어요",
@@ -494,10 +494,10 @@ export const GRAMMAR_LESSON_GUIDES = {
     examples: [
       {
         korean: "화장실은 2층에 있어요.",
-        french: "Les toilettes sont au deuxième étage.",
+        french: "Les toilettes sont au niveau 2.",
         parts: [
           { korean: "화장실은", french: "quant aux toilettes", role: "élément situé" },
-          { korean: "2층에", french: "au deuxième étage", role: "lieu" },
+          { korean: "2층에", french: "au niveau 2", role: "lieu" },
           { korean: "있어요", french: "se trouvent", role: "position" },
         ],
       },
@@ -529,7 +529,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     introduction:
       "Tu peux parler d'une action en cours ou d'une habitude avec le présent poli courant : manger, aller quelque part, boire, lire ou étudier.",
     mainRule:
-      "Pour les verbes réguliers de cette leçon, enlève 다 ; si la dernière voyelle du radical est ㅏ ou ㅗ, utilise 아요, sinon 어요. Les verbes en 하다 deviennent 해요.",
+      "Si le verbe se termine par 하다, remplace 하다 par 해요. Pour les autres verbes de la leçon, enlève 다 pour trouver le radical. Ajoute 아요 si sa dernière voyelle est ㅏ ou ㅗ. Sinon, ajoute 어요. Par exemple, 먹다 donne 먹어요 et 공부하다 donne 공부해요.",
     formula: {
       pattern: "radical + 아요 / 어요  ·  하다 → 해요",
       explanation:
@@ -544,7 +544,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Choisis la terminaison",
         explanation:
-          "Avec ㅏ ou ㅗ, choisis 아요 : 가다 → 가요. Avec une autre voyelle, choisis 어요 : 먹다 → 먹어요, 마시다 → 마셔요.",
+          "Pour les verbes de cette leçon qui ne finissent pas en 하다, regarde la dernière voyelle du radical. Avec ㅏ ou ㅗ, choisis 아요 (가다 → 가요). Sinon, choisis 어요 (먹다 → 먹어요, 마시다 → 마셔요).",
       },
       {
         title: "Vérifie la forme polie",
@@ -586,13 +586,13 @@ export const GRAMMAR_LESSON_GUIDES = {
   "object-actions": {
     stageId: "object-actions",
     introduction:
-      "Pour dire ce que tu bois, lis, manges, regardes ou étudies, le coréen ajoute une particule au nom qui reçoit directement l'action.",
+      "Dans 커피를 마셔요 (« je bois du café »), 커피 désigne ce que tu bois. C’est le complément d’objet direct du verbe. Tu vas apprendre à le marquer avec 을 ou 를.",
     mainRule:
       "Dans ces phrases sans contraste, choisis 을 après une consonne finale (책을, 밥을) et 를 après une voyelle (커피를, 한국어를), puis mets le verbe à la fin.",
     formula: {
       pattern: "(sujet / thème) + objet + 을/를 + verbe",
       explanation:
-        "La particule suit l'objet, sans espace. Dans 책을 읽어요, 책 est ce que l'on lit. Les exercices distinguent cet objet neutre d'un thème marqué par 은/는.",
+        "Écris la particule juste après le nom, sans espace. Dans 책을 읽어요, 책 désigne ce que tu lis. Avec 은/는, tu indiques le thème de la phrase. Par exemple, 책은 permet de comparer le livre à autre chose.",
     },
     steps: [
       {
@@ -608,7 +608,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Place le verbe en dernier",
         explanation:
-          "Après l’objet marqué, ajoute l’action conjuguée : 커피를 마셔요 signifie littéralement « le café, je le bois ».",
+          "Dans 커피를 마셔요 (« je bois du café »), 커피를 indique ce que tu bois. Le verbe 마셔요 vient à la fin.",
       },
     ],
     examples: [
@@ -616,7 +616,7 @@ export const GRAMMAR_LESSON_GUIDES = {
         korean: "커피를 마셔요.",
         french: "Je bois du café.",
         parts: [
-          { korean: "커피를", french: "du café", role: "objet après voyelle" },
+          { korean: "커피를", french: "du café", role: "objet · 를 après une voyelle" },
           { korean: "마셔요", french: "je bois", role: "action" },
         ],
       },
@@ -624,7 +624,7 @@ export const GRAMMAR_LESSON_GUIDES = {
         korean: "책을 읽어요.",
         french: "Je lis un livre.",
         parts: [
-          { korean: "책을", french: "un livre", role: "objet après consonne" },
+          { korean: "책을", french: "un livre", role: "objet · 을 après une consonne finale" },
           { korean: "읽어요", french: "je lis", role: "action" },
         ],
       },
@@ -632,7 +632,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     commonMistakes: [
       {
         mistake: "Employer 이/가 ou 은/는 pour répondre à « Que lis-tu ? » sans contraste.",
-        correction: "Dans les exercices, l'objet direct neutre reçoit 을/를 : 책을 읽어요, 커피를 마셔요.",
+        correction: "Dans ces réponses sans contraste, marque ce que tu lis ou bois avec 을 ou 를, comme dans 책을 읽어요 et 커피를 마셔요.",
       },
       {
         mistake: "Placer la particule après le verbe ou oublier qu’elle dépend du dernier son.",
@@ -640,7 +640,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Avant de conjuguer, pose la question « quoi ? » au verbe : la réponse prend 을 ou 를, puis l’action ferme la phrase.",
+      "En français, pose la question « quoi ? » après le verbe. Tu lis quoi ? Un livre. En coréen, ajoute 을 à 책, qui finit par ㄱ, puis place le verbe à la fin pour former 책을 읽어요.",
   },
   "action-location": {
     stageId: "action-location",

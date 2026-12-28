@@ -409,7 +409,7 @@ function FeaturedGrammarCard({ stageId, isResume, premiumLocked, prerequisiteLoc
 function GrammarStartingPointCard({ onPress }: { onPress: () => void }) {
   const translate = useVocabularyText();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={translate("Commencer par une phrase simple")} onPress={onPress}
+    <Pressable accessibilityRole="button" accessibilityLabel={translate("Commencer par le présent")} onPress={onPress}
       style={({ pressed }) => [styles.collectionCard, styles.includedCard, styles.startingCard, pressed && styles.pressed]}>
       <LinearGradient colors={["#263844", "#22243D", "#171B30"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill} pointerEvents="none" />
@@ -417,7 +417,7 @@ function GrammarStartingPointCard({ onPress }: { onPress: () => void }) {
         <View style={styles.startingIcon}><Sparkles size={19} color={CYAN} strokeWidth={1.8} /></View>
         <View style={styles.collectionCopy}>
           <AppText variant="sectionLabel" style={styles.featureAction}>POUR BIEN COMMENCER</AppText>
-          <AppText variant="sectionTitle" style={styles.white}>Commencer par une phrase simple</AppText>
+          <AppText variant="sectionTitle" style={styles.white}>Commencer par le présent</AppText>
           <AppText variant="bodySecondary" style={styles.muted}>Apprends à dire ce que tu fais en ce moment ou tous les jours.</AppText>
         </View>
         <CardArrow locked={false} />

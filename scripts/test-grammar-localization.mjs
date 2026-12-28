@@ -154,6 +154,22 @@ test("language changes are display-only and preserve canonical Korean responses"
 });
 
 
+test("Saved context and explanation still resolve in the lesson and A1 review", () => {
+  const previous = {
+    context: "Dans un magasin, un client demande où sont les toilettes. Elles se trouvent au deuxième étage ; tu donnes leur position, pas un itinéraire.",
+    explanation: "화장실은 2층에 있어요 situe les toilettes au deuxième étage. 2층으로 signifierait « vers le deuxième étage » avec un déplacement, pas leur position.",
+  };
+  const japanese = JAPANESE_GRAMMAR_DRILLS["locate-thing"]["floor-existence"];
+  const drill = GRAMMAR_PRACTICE_DRILLS["location-e"].find(({ id }) => id === "floor-existence");
+  for (const stage of ["locate-thing", "a1-validation"]) {
+    for (const field of ["context", "explanation"]) {
+      assert.match(drill[field], /niveau 2/u);
+      assert.equal(resolveGrammarText(stage, drill[field], "ja"), japanese[field]);
+      assert.equal(resolveGrammarText(stage, previous[field], "ja"), japanese[field]);
+    }
+  }
+});
+
 test("The complete reply in lesson 1 and gaps in lesson 15 keep distinct prompts", () => {
   for (const [stage, drill, label] of [
     ["sentence-structure", "subject-omission", "PHRASE À EXPRIMER"],
@@ -1033,6 +1049,7 @@ const GRAMMAR_HUB_STATIC_LABELS = [
   "COMMENCER LA LEÇON",
   "POUR BIEN COMMENCER",
   "Commencer par une phrase simple",
+  "Commencer par le présent",
   "Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne.",
   "Apprends à dire ce que tu fais en ce moment ou tous les jours.",
   "Inclus avec K-App Premium",
@@ -1061,7 +1078,7 @@ test("Grammar hub final: static visual labels, CTAs, statuses and accessibility 
   assert.equal(getContentLocalizationScope("/grammar/index").module, "hub");
   for (const source of GRAMMAR_HUB_STATIC_LABELS) assertJapaneseHubCopy(source, "hub label");
   assert.match(assertJapaneseHubCopy("Pont après le Hangul", "Hangul prerequisite"), /ハングル/u);
-  assert.match(assertJapaneseHubCopy("Commencer par une phrase simple", "accessibility"),
+  assert.match(assertJapaneseHubCopy("Commencer par le présent", "accessibility"),
     /簡単な文/u);
 
   const screen=read("../app/(tabs)/grammar/index.tsx");
@@ -1071,7 +1088,7 @@ test("Grammar hub final: static visual labels, CTAs, statuses and accessibility 
   assert.match(screen, /useVocabularyText\(\)/u);
   assert.match(screen, /<KappHeader onBack=\{back\} backLabel=\{translate\("Retour à l’écran précédent"\)\}/u);
   assert.match(read("../components/ui/kapp-header.tsx"), /accessibilityLabel=\{backLabel\}/u);
-  assert.match(screen, /accessibilityLabel=\{translate\("Commencer par une phrase simple"\)\}/u);
+  assert.match(screen, /accessibilityLabel=\{translate\("Commencer par le présent"\)\}/u);
   assert.match(text, /typeof child === "string" && vocabularyText \? vocabularyText\(child\)/u);
   assert.match(screen, /\.map\(\(form\) => translate\(form\)\)/u,
     "Each grammar concept notation must be localized BEFORE concatenation.");
@@ -1142,6 +1159,12 @@ test("Grammar hub final: all 41 stage cards, Korean grammar notations and prereq
     "grammatical syntax description"),"述語は文末・主語は省略できる");
   assert.equal(assertJapaneseHubCopy("N에 있어요", "noun+location"),
     "名詞＋에 있어요");
+  const syntax = "verbe ou adjectif à la fin · sujet souvent omis";
+  assert.equal(assertJapaneseHubCopy(syntax, "syntax"), "述語は文末・主語は省略できる");
+  assert.equal(resolveGrammarText("sentence-structure", syntax, "ja"), "述語は最後・主語は省略できる");
+  for (const scope of ["hub", "locate-thing"]) {
+    assert.equal(resolveGrammarText(scope, "nom de lieu + 에 + 있어요", "ja"), "名詞＋에 있어요");
+  }
   assert.equal(assertJapaneseHubCopy("N 주세요", "noun request"),
     "名詞＋주세요");
   assert.equal(assertJapaneseHubCopy("V-아/어 주세요", "verb request"),

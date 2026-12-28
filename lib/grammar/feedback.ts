@@ -81,7 +81,7 @@ const SENTENCE_ORDER_STAGE_ONE_DISTRACTORS: Readonly<
     "가요 저는 집에.":
       "가요 arrive avant le thème 저는 et la destination 집에. Pour l'ordre neutre demandé, le verbe doit terminer la phrase.",
     "저는 가요 집에.":
-      "집에, la destination, est placé après 가요. Dans cette phrase neutre, il doit précéder le verbe.",
+      "Tu as placé la destination 집에 après 가요. Dans l’ordre neutre demandé, place 집에 avant le verbe.",
     "집에 가요 저는.":
       "저는 est ajouté après le verbe : c'est une reprise possible à l'oral, mais pas l'ordre neutre thème → destination → verbe.",
   },
@@ -103,7 +103,7 @@ const SENTENCE_ORDER_STAGE_ONE_DISTRACTORS: Readonly<
   },
   "subject-omission": {
     "저는 학교에 가요.":
-      "Cette phrase est grammaticale, mais 저는 répète « moi » alors que la question indique déjà qui répond. On demandait une réponse sans sujet répété.",
+      "Cette phrase est grammaticale. Comme on sait déjà que tu parles de toi, la consigne demande de laisser le sujet sous-entendu. Tu peux donc omettre 저는.",
     "학교에 가요 저는.":
       "저는 après 가요 forme une reprise marquée et inutile ici. La consigne demandait une réponse brève, sans répéter le sujet.",
     "가요 학교에.":
@@ -217,7 +217,7 @@ const COPULA_STAGE_TWO_DISTRACTORS: Readonly<
     이예요:
       "« 친구이예요 » n'est pas la graphie standard. Après la voyelle finale ㅜ de 친구, on utilise 예요 : 친구예요.",
     아니에요:
-      "« 친구아니에요 » n'est pas une négation complète : on dirait 친구가 아니에요. Or, ici, tu confirmes que c'est ton ami : 친구예요.",
+      "아니에요 exprime la négation. Pour dire « ce n’est pas mon ami », on peut écrire 친구가 아니에요, avec un espace avant 아니에요. Ici, tu confirmes que c’est ton ami. Dis 친구예요.",
   },
   "name-batchim": {
     예요: "수진 finit par ㄴ (받침) : « 수진예요 » ne convient pas. La terminaison du poli courant est 이에요 : 이름은 수진이에요.",
@@ -257,8 +257,8 @@ const POLITE_REGISTER_STAGE_THREE_DISTRACTORS: Readonly<
 > = {
   "good-daily": {
     좋습니다:
-      "좋습니다 signifie « c'est bien » au présent, mais au registre formel. Ici, avec le serveur, on demande le poli courant 좋아요.",
-    좋아: "좋아 dit bien « c'est bien », mais au registre familier. Pour répondre poliment au serveur, on dit 좋아요.",
+      "좋습니다 exprime ton accord au registre formel. Pour dire « ça me convient » au registre poli courant, choisis 좋아요.",
+    좋아: "좋아 exprime ton accord au registre familier. Pour dire « ça me va » poliment, choisis 좋아요.",
     좋았어요:
       "좋았어요 est poli, mais au passé : « c'était bien ». Ici, tu parles de la proposition actuelle : 좋아요.",
   },
@@ -331,7 +331,7 @@ const TOPIC_STAGE_FOUR_DISTRACTORS: Readonly<
   },
   "today-batchim": {
     는: "오늘 finit par la consonne ㄹ (받침). 는 suit une voyelle : « 오늘는 » ne convient pas. Pour opposer aujourd’hui aux autres jours, dis 오늘은 쉬어요.",
-    을: "을 marque normalement l’objet d’une action. Ici, tu ne fais pas quelque chose à « aujourd’hui » : tu le mets en contraste avec les autres jours. Dis 오늘은 쉬어요.",
+    을: "을 peut marquer un complément d’objet. Ici, tu veux opposer aujourd’hui aux autres jours. Comme 오늘 finit par ㄹ, choisis 은 dans 오늘은 쉬어요.",
     이: "이 marque le sujet. Avec « 오늘이 쉬어요 », tu attribuerais l’action de se reposer au jour lui-même. Ici, c’est toi qui te reposes aujourd’hui : 오늘은 쉬어요.",
   },
   "coffee-vowel": {
@@ -347,7 +347,7 @@ const TOPIC_STAGE_FOUR_DISTRACTORS: Readonly<
   "friend-vowel": {
     은: "친구 finit par la voyelle ㅜ. 은 s’utilise après une consonne finale ; pour reprendre ton ami comme thème, dis 친구는 한국 사람이에요.",
     를: "를 marquerait un objet direct, alors que 한국 사람이에요 décrit l’identité de ton ami, sans action exercée sur lui. Ici, dis 친구는 한국 사람이에요.",
-    가: "« 친구가 한국 사람이에요 » est grammatical si tu soulignes « qui est coréen ? ». Ici, vous parlez déjà de ton ami : pour ajouter une information à ce thème, dis 친구는 한국 사람이에요.",
+    가: "La phrase 친구가 한국 사람이에요 est grammaticale. Elle convient pour répondre à « Qui est coréen ? » Ici, ton ami est déjà le thème. Reprends-le avec 는 dans 친구는 한국 사람이에요.",
   },
 };
 
@@ -384,7 +384,7 @@ const DEMONSTRATIVES_STAGE_FIVE_DISTRACTORS: Readonly<
   "this-bag": {
     그: "그 가방 désignerait plutôt un sac près de ton interlocuteur ou déjà mentionné. Tu montres ici le sac dans ta main, pour la première fois : 이 가방이에요.",
     저: "저 가방 viserait un sac loin de vous deux. Mais celui-ci est dans ta main : pour le nom 가방, choisis 이 가방이에요.",
-    거기: "거기 désigne un endroit proche de ton interlocuteur, pas un déterminant devant 가방. Pour le sac que tu tiens, dis 이 가방이에요.",
+    거기: "거기 désigne un lieu près de la personne à qui tu parles. Pour montrer le sac que tu tiens, place 이 devant 가방 et dis 이 가방이에요.",
   },
   "that-shoes": {
     이: "이 신발 désignerait des chaussures près de toi. Ici, elles sont près de la vendeuse, ton interlocutrice : 그 신발이에요.",
@@ -393,17 +393,17 @@ const DEMONSTRATIVES_STAGE_FIVE_DISTRACTORS: Readonly<
   },
   "far-building": {
     이: "이 건물 désignerait un bâtiment près de toi. Celui dont vous parlez est au loin, loin de vous deux : 저 건물이에요.",
-    그: "그 건물 pourrait désigner un bâtiment déjà évoqué ou proche de l'autre personne. Ici, il est loin de vous deux et nouveau : 저 건물이에요.",
+    그: "그 건물 pourrait désigner un bâtiment déjà évoqué ou près de l’autre personne. Ici, tu le montres pour la première fois et il est loin de vous deux. Dis 저 건물이에요.",
     저기: "저기 signifie « là-bas » et désigne un lieu. Devant le nom 건물, il faut le déterminant 저 : 저 건물이에요.",
   },
   "this-object-pronoun": {
-    그거: "그거 pourrait désigner un objet près de l'autre personne ou déjà évoqué. Tu tiens cet objet nouveau dans ta main : 이거 뭐예요?",
+    그거: "그거 peut désigner un objet près de l’autre personne ou déjà évoqué. Tu montres pour la première fois l’objet que tu tiens. Demande 이거 뭐예요?",
     저거: "저거 désigne un objet loin de vous deux. Mais l'objet est dans ta main, tout près : 이거 뭐예요?",
     거기: "거기 désigne un lieu près de l'autre personne. « 거기 뭐예요? » interrogerait plutôt ce qui se trouve là ; ici, tu demandes ce qu'est l'objet dans ta main : 이거 뭐예요?",
   },
   "far-object-pronoun": {
     이거: "이거 désigne un objet tout près de toi. Or celui-ci est loin de vous deux, derrière la vitrine : 저거 뭐예요?",
-    그거: "그거 désignerait plutôt un objet près de l'autre personne ou déjà évoqué. Celui-ci est nouveau et loin de vous deux : 저거 뭐예요?",
+    그거: "그거 peut désigner un objet près de l’autre personne ou déjà évoqué. Ici, vous n’avez pas encore parlé de l’objet et il est loin de vous deux. Demande 저거 뭐예요?",
     저기: "저기 signifie « là-bas », pour un endroit. « 저기 뭐예요? » peut être naturel pour demander ce qu'il y a là-bas ; ici, tu désignes cet objet précis : 저거 뭐예요?",
   },
 };
@@ -450,18 +450,18 @@ const NOMINAL_QUESTIONS_STAGE_SIX_DISTRACTORS: Readonly<
     어디: "어디 demande un lieu. Pour demander où se trouve cette personne, on dirait 어디에 있어요? Ici, tu veux savoir qui elle est : 저 사람은 누구예요?",
   },
   "how-many-people": {
-    뭐: "뭐 veut dire « quoi », pas « combien ». Devant le compteur de personnes 명, il faut 몇 pour demander la taille du groupe : 몇 명이에요?",
+    뭐: "뭐 veut dire « quoi ». Pour demander combien de personnes viennent, place 몇 devant le classificateur 명. Dis 몇 명이에요?",
     누구: "누구 demande qui est une personne, pas combien de personnes viennent. Pour compter le groupe avec 명, utilise 몇 : 몇 명이에요?",
     얼마: "얼마 sert notamment à demander un prix ou un montant ; « 얼마 명 » ne se dit pas pour compter un groupe. Ici : 몇 명이에요?",
   },
   "how-many-tickets": {
     뭐: "뭐 demanderait « quoi », pas le nombre de billets. Comme 장 compte les billets, mets 몇 devant : 표 몇 장이에요?",
-    누구: "누구 demande « qui », par exemple à qui appartient quelque chose. Ici, tu vérifies la quantité avec le compteur 장 : 표 몇 장이에요?",
+    누구: "누구 signifie « qui ». Pour demander le nombre de billets, place 몇 devant le classificateur 장. Dis 표 몇 장이에요?",
     얼마: "얼마 convient pour demander un prix : 표 얼마예요? Mais « 얼마 장 » ne compte pas les billets. Ici, on demande le nombre : 표 몇 장이에요?",
   },
   "what-food": {
     누구: "누구 demande « qui » ; pour demander qui mange, on dirait 누가 먹어요? Tu veux identifier l’aliment, pas la personne : 뭐 먹어요?",
-    몇: "몇 demande un nombre, mais il faudrait un compteur, par exemple 몇 개 먹어요? Ici, tu demandes quel aliment ton ami mange : 뭐 먹어요?",
+    몇: "몇 sert à demander un nombre, par exemple avec le classificateur 개 dans 몇 개 먹어요? Ici, tu veux savoir ce que ton ami mange. Demande 뭐 먹어요?",
     어디: "어디 demande « où ». Pour demander le lieu du repas, on dirait 어디에서 먹어요? Ici, tu demandes ce qu’il mange : 뭐 먹어요?",
   },
 };
@@ -504,7 +504,7 @@ const SUBJECT_STAGE_SEVEN_DISTRACTORS: Readonly<
     를: "를 marque un objet direct, alors que 비 est le sujet de 와요 (« tomber, venir »). « 비를 와요 » ne convient pas : 비가 와요.",
   },
   "time-batchim": {
-    가: "시간 se termine par le 받침 ㄴ : « 시간가 없어요 » ne convient pas. Avec un sujet après consonne, dis 시간이 없어요.",
+    가: "시간 se termine par la consonne ㄴ. Après cette consonne, marque le sujet avec 이 et dis 시간이 없어요.",
     은: "시간은 없어요 est grammatical avec un thème ou un contraste (« du temps, je n’en ai pas »). Ici, tu réponds simplement que tu n’as pas le temps : 시간이 없어요.",
     을: "을 marque normalement un objet direct. Avec 없어요, 시간 est ce qui manque, pas l’objet d’une action : 시간이 없어요.",
   },
@@ -515,7 +515,7 @@ const SUBJECT_STAGE_SEVEN_DISTRACTORS: Readonly<
   },
   "book-batchim": {
     가: "책 finit par la consonne ㄱ : « 책가 있어요 » est incorrect. Pour annoncer la présence du livre, dis 책이 있어요.",
-    은: "책은 있어요 est grammatical si tu opposes le livre à d’autres objets (« le livre, au moins, est là »). Ici, tu annonces un livre nouveau : 책이 있어요.",
+    은: "책은 있어요 est grammatical et peut marquer un contraste, comme dans « Le livre, au moins, est là ». Ici, tu mentionnes un livre pour la première fois. Dis 책이 있어요.",
     을: "을 marque un objet direct, mais 있어요 annonce ici la présence du livre. « 책을 있어요 » ne convient pas : 책이 있어요.",
   },
   "friend-vowel": {
@@ -530,7 +530,7 @@ const EXISTENCE_STAGE_SEVEN_DISTRACTORS: Readonly<
 > = {
   "menu-available": {
     없어요:
-      "채식 메뉴가 없어요? est une question possible, mais elle suppose plutôt que le menu manque. Ici, tu demandes neutrement s’il est disponible : 채식 메뉴가 있어요?",
+      "채식 메뉴가 없어요? est une question possible si tu t’étonnes de ne pas trouver de menu végétarien. Pour demander simplement si ce menu est disponible, dis 채식 메뉴가 있어요?",
     아니에요:
       "채식 메뉴가 아니에요? remettrait en question l’identité d’un menu, pas sa disponibilité. Ici, tu veux savoir s’il y en a : 채식 메뉴가 있어요?",
     해요: "해요 signifie « faire » ; le menu n’est pas celui qui réalise une action. Pour demander si un menu végétarien est proposé : 채식 메뉴가 있어요?",
@@ -541,7 +541,7 @@ const EXISTENCE_STAGE_SEVEN_DISTRACTORS: Readonly<
     아니에요:
       "채식 메뉴가 아니에요 nie l’identité d’un élément (« ce n’est pas un menu végétarien »), pas son existence. Ici : 채식 메뉴가 없어요.",
     "안 해요":
-      "안 해요 nie l’action de faire, mais le sujet 채식 메뉴가 ne décrit pas un serveur qui cuisine. Pour signaler l’absence de menu : 채식 메뉴가 없어요.",
+      "안 해요 signifie « ne pas faire ». Ici, 채식 메뉴가 désigne ce qui manque. Pour dire qu’il n’y a pas de menu végétarien, emploie 채식 메뉴가 없어요.",
   },
   "time-have": {
     없어요:
@@ -552,7 +552,7 @@ const EXISTENCE_STAGE_SEVEN_DISTRACTORS: Readonly<
   },
   "time-none": {
     있어요:
-      "시간이 있어요 signifie que tu as du temps, mais la réunion t’en empêche. Pour dire « je n’ai pas le temps » : 시간이 없어요.",
+      "시간이 있어요 signifie « j’ai le temps ». Ta réunion t’empêche de venir. Pour dire « je n’ai pas le temps », choisis 시간이 없어요.",
     아니에요:
       "시간이 아니에요 ne signifie pas « je n’ai pas le temps » ; cela peut plutôt évoquer « ce n’est pas le moment ». Ici : 시간이 없어요.",
     "안 해요":
@@ -562,7 +562,7 @@ const EXISTENCE_STAGE_SEVEN_DISTRACTORS: Readonly<
     "가 없어요":
       "이건 커피가 없어요 parlerait plutôt d’absence de café, pas de la nature de la boisson servie. Tu dis « ce n’est pas du café » : 이건 커피가 아니에요.",
     "가 있어요":
-      "이건 커피가 있어요 pourrait évoquer la présence de café dans quelque chose, pas nier l’identité du verre servi. Ici : 이건 커피가 아니에요.",
+      "커피가 있어요 indique qu’il y a du café. Pour dire que la boisson servie n’est pas du café, emploie 이건 커피가 아니에요.",
     "를 안 해요":
       "커피를 안 해요 nie une action liée au café, sans dire ce qu’est cette boisson. Pour nier son identité, utilise 이건 커피가 아니에요.",
   },
@@ -613,17 +613,17 @@ const LOCATION_STAGE_EIGHT_DISTRACTORS: Readonly<
   "bag-existence": {
     에서: "가방에서 pourrait marquer le lieu d’une action ou l’origine d’un objet sorti du sac. Ici, la carte est simplement dedans : 카드가 가방에 있어요.",
     으로: "가방으로 indique une direction vers le sac, par exemple pour y déplacer la carte. Mais elle s’y trouve déjà : 카드가 가방에 있어요.",
-    를: "를 marque un objet direct, par exemple 가방을 들다 (porter un sac) avec 을 après 가방. Ici, le sac est un lieu : 카드가 가방에 있어요.",
+    를: "를 marque un objet direct après une voyelle. Après la consonne finale ㅇ de 가방, on aurait 을, comme dans 가방을 들다 (« porter un sac »). Ici, le sac indique un lieu. Dis 카드가 가방에 있어요.",
   },
   "floor-existence": {
-    에서: "2층에서 situe une action au deuxième étage. Ici, les toilettes s’y trouvent : on marque cette position avec 에, donc 화장실은 2층에 있어요.",
-    으로: "2층으로 signifie « vers le deuxième étage », notamment avec 가요. Tu donnes leur emplacement, pas une direction : 화장실은 2층에 있어요.",
+    에서: "2층에서 indique qu’une action a lieu au niveau 2. Pour dire où se trouvent les toilettes, choisis 에 dans 화장실은 2층에 있어요.",
+    으로: "Avec 가요, 2층으로 signifie « vers le niveau 2 ». Ici, tu indiques l’emplacement des toilettes. Dis 화장실은 2층에 있어요.",
     을: "을 marque un objet direct, pas l’étage où se trouvent les toilettes. Pour indiquer leur position : 화장실은 2층에 있어요.",
   },
   "home-existence": {
     에서: "집에서 peut situer une action faite à la maison, comme 집에서 공부해요. Ici, tu dis seulement où se trouve Minsu : 민수는 집에 있어요.",
-    으로: "집으로 indique une direction « vers la maison », avec un verbe de mouvement. Minsu est déjà chez elle : 민수는 집에 있어요.",
-    를: "집을 pourrait marquer l’objet d’une action, comme 집을 청소해요. Ici, la maison est le lieu où est Minsu : 민수는 집에 있어요.",
+    으로: "Avec un verbe de mouvement, 집으로 signifie « vers la maison ». Minsu est déjà chez lui. Dis 민수는 집에 있어요.",
+    를: "를 marque un objet direct après une voyelle. Après le ㅂ de 집, on emploierait 을, comme dans 집을 청소해요 (« je nettoie la maison »). Ici, tu indiques où se trouve Minsu. Dis 민수는 집에 있어요.",
   },
 };
 
@@ -686,7 +686,7 @@ const PRESENT_ACTIONS_STAGE_NINE_DISTRACTORS: Readonly<
     공부했어요:
       "공부했어요 est le passé poli : « j’ai étudié ». Pour dire que tu étudies tous les jours au présent : 공부해요.",
     "공부할 거예요":
-      "공부할 거예요 annonce des études futures : « je vais étudier ». Ici, tu décris ton habitude au présent : 공부해요.",
+      "공부할 거예요 exprime le futur et signifie « je vais étudier ». Pour décrire ton habitude au présent, choisis 공부해요.",
   },
   "read-present": {
     읽아요:
@@ -730,7 +730,7 @@ const OBJECT_ACTIONS_STAGE_TEN_DISTRACTORS: Readonly<
 > = {
   "book-batchim": {
     를: "책 finit par le 받침 ㄱ : 를 suit une voyelle. Pour dire que tu lis un livre, l’objet prend 을 : 책을 읽어요.",
-    은: "책은 읽어요 est grammatical si tu mets le livre en thème ou en contraste, par exemple « les livres, j’en lis ». Ici, tu réponds sans contraste à « Que lis-tu ? » : 책을 읽어요.",
+    은: "책은 읽어요 est grammatical. Avec 은, tu peux marquer un contraste, par exemple « Les livres, j’en lis ». Ici, pour répondre simplement à « Que lis-tu ? », dis 책을 읽어요.",
     이: "이 marquerait 책 comme sujet, comme si le livre effectuait lui-même l’action de lire. Tu lis le livre : il est l’objet, donc 책을 읽어요.",
   },
   "coffee-vowel": {
@@ -740,7 +740,7 @@ const OBJECT_ACTIONS_STAGE_TEN_DISTRACTORS: Readonly<
   },
   "meal-batchim": {
     를: "밥 finit par le 받침 ㅂ : la particule d’objet après consonne est 을, pas 를. Pour dire que tu manges ton repas : 밥을 먹어요.",
-    은: "밥은 먹어요 est grammatical si tu mets le repas en thème ou en contraste (« au moins, je mange »). Ici, tu indiques seulement ce que tu manges : 밥을 먹어요.",
+    은: "Avec 밥은 먹어요, tu peux dire « Au moins, je mange ». Ici, tu précises simplement ce que tu manges. Choisis 밥을 먹어요.",
     이: "이 ferait de 밥 le sujet de 먹어요, comme si le repas mangeait lui-même. Tu manges le repas, donc 밥 est l’objet : 밥을 먹어요.",
   },
   "korean-vowel": {
@@ -750,7 +750,7 @@ const OBJECT_ACTIONS_STAGE_TEN_DISTRACTORS: Readonly<
   },
   "film-vowel": {
     을: "영화 finit par la voyelle ㅏ : 을 suit une consonne finale. Ici, 영화 est l’objet du verbe 봐요 et prend 를 : 영화를 봐요.",
-    는: "영화는 봐요 est possible pour mettre les films en thème ou en contraste avec d’autres contenus. Ici, tu dis simplement ce que tu regardes : 영화를 봐요.",
+    는: "Avec 영화는 봐요, tu fais des films le thème de la phrase. Tu peux marquer un contraste avec les séries, par exemple « Les films, j’en regarde ». Pour répondre simplement à « Que regardes-tu ? », dis 영화를 봐요.",
     가: "가 ferait du film le sujet qui regarde, au lieu de l’objet que tu regardes. Ici, choisis la particule d’objet 를 : 영화를 봐요.",
   },
 };

@@ -484,6 +484,7 @@ const SHARED_COPY: Record<string, string> = {
 const CONCEPT_COPY: Record<string, Record<string, string>> = {
   "sentence-structure": {
     "prédicat final ; sujet souvent omis": "述語は最後・主語は省略できる",
+    "verbe ou adjectif à la fin · sujet souvent omis": "述語は最後・主語は省略できる",
     "Organiser une phrase coréenne.": "韓国語の語順を理解する。",
     "Le verbe ou l’adjectif se place à la fin. Le sujet peut être omis quand le contexte suffit.": "動詞や形容詞は文の最後に来ます。誰のことか分かるときは、主語を省くこともできます。",
     "Au café, tu expliques simplement ce que tu bois.": "カフェで自分が飲んでいる物を伝えます。",
@@ -541,6 +542,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "locate-thing": {
     "Situer une personne ou une chose.": "人や物のいる場所・ある場所を伝える。",
+    "nom de lieu + 에 + 있어요": "名詞＋에 있어요",
     "Les toilettes sont au deuxième étage.": "トイレは２階にあります。",
     "La carte est dans le sac.": "カードはかばんの中にあります。",
   },
@@ -843,10 +845,13 @@ export const GRAMMAR_COPY_BY_MODULE: Record<string, Record<string, string>> = {
     "Apprends à dire ce que tu fais en ce moment ou tous les jours.":
       SHARED_COPY["Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne."],
     "Commencer par une phrase simple": "簡単な文から始める",
+    "Commencer par le présent": SHARED_COPY["Commencer par une phrase simple"],
     // Hub-only labels: concept forms are shown in the original Korean, but
     // French metalinguistic descriptions and Latin N/V placeholders are not.
     "prédicat final ; sujet souvent omis": "述語は文末・主語は省略できる",
+    "verbe ou adjectif à la fin · sujet souvent omis": "述語は文末・主語は省略できる",
     "N에 있어요": "名詞＋에 있어요",
+    "nom de lieu + 에 + 있어요": "名詞＋에 있어요",
     "N 주세요": "名詞＋주세요",
     "V-아/어 주세요": "動詞＋아/어 주세요",
     // The only content prerequisite currently referenced by grammar stages.
@@ -1062,6 +1067,56 @@ for (const stageId of Object.keys(STAGE_CONCEPTS) as (keyof typeof STAGE_CONCEPT
     const originalPrompt = `BILAN A1 · ${slot.family.toUpperCase()}\n${entry.source.prompt}`;
     add(stageId, originalPrompt, `A1総復習・${slot.japaneseFamily}\n${entry.ja.prompt}`);
   }
+}
+
+// Saved questions keep their original French context and explanation.
+// Prompts already resolve by drill ID, including in the A1 review.
+for (const [stage, source, japanese] of [
+  ["sentence-structure", "Puisque la question indique déjà qui répond, 학교에 가요 suffit. 저는 학교에 가요. est grammatical, mais répète inutilement le sujet dans ce contexte.",
+    JAPANESE_GRAMMAR_DRILLS["sentence-structure"]["subject-omission"].explanation],
+  ["polite-register", "Pendant le déjeuner, tu parles de ce que tu manges maintenant à un collègue.",
+    JAPANESE_GRAMMAR_DRILLS["polite-register"]["eat-daily"].context],
+  ["introduce-topic", "Tu te présentes à une nouvelle connaissance : 'Quant à moi, je suis étudiant.",
+    JAPANESE_GRAMMAR_DRILLS["introduce-topic"]["je-vowel"].context],
+  ["introduce-topic", "Tu bois d’autres boissons, mais tu veux opposer explicitement le café, que tu ne bois pas.",
+    JAPANESE_GRAMMAR_DRILLS["introduce-topic"]["coffee-vowel"].context],
+  ["introduce-topic", "친구 finit par la voyelle ㅜ. Comme vous parlez déjà de ton ami, 친구는 한국 사람이에요 reprend ce thème ; 친구가 focaliserait plutôt « qui est coréen ? ».",
+    JAPANESE_GRAMMAR_DRILLS["introduce-topic"]["friend-vowel"].explanation],
+  ["demonstratives", "이 se place devant un nom proche de la personne qui parle : ce sac, dans ta main, est 이 가방. 그 ou 저 changeraient la distance désignée.",
+    JAPANESE_GRAMMAR_DRILLS["demonstratives"]["this-bag"].explanation],
+  ["demonstratives", "그 se place devant un nom proche de ton interlocutrice : les chaussures sont près de la vendeuse, donc 그 신발. 이 viserait près de toi, 저 loin de vous deux.",
+    JAPANESE_GRAMMAR_DRILLS["demonstratives"]["that-shoes"].explanation],
+  ["demonstratives", "저 est le déterminant à placer devant un nom éloigné des deux personnes : 저 건물. 저기 désignerait plutôt un endroit là-bas, pas directement ce bâtiment.",
+    JAPANESE_GRAMMAR_DRILLS["demonstratives"]["far-building"].explanation],
+  ["nominal-questions", "몇 명이에요? demande le nombre de personnes. 몇 signifie « combien » et précède 명, le compteur courant des personnes.",
+    JAPANESE_GRAMMAR_DRILLS["nominal-questions"]["how-many-people"].explanation],
+  ["nominal-questions", "표 몇 장이에요? porte sur le nombre de billets : 몇 est placé devant 장, le compteur utilisé ici pour les billets. Pour le prix, on demanderait plutôt 표 얼마예요?",
+    JAPANESE_GRAMMAR_DRILLS["nominal-questions"]["how-many-tickets"].explanation],
+  ["existence", "En regardant dehors, tu annonces simplement qu’il pleut maintenant, sans opposer la pluie à une autre météo.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["rain-vowel"].context],
+  ["existence", "Quelqu’un demande « Qu’est-ce qui arrive ? ». Tu identifies le bus comme réponse nouvelle, sans le comparer à un autre véhicule.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["bus-vowel"].context],
+  ["existence", "책 se termine par le 받침 ㄱ : 책이 있어요 annonce la présence d’un livre. 책은 있어요 pourrait signifier « quant au livre, il y en a », avec contraste.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["book-batchim"].explanation],
+  ["existence", "Quelqu’un demande ce qui est disponible. Tu annonces pour la première fois qu’un livre est présent, sans opposer ce livre à d’autres objets.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["book-batchim"].context],
+  ["existence", "On te demande précisément « Qui étudie le coréen ? ». Tu identifies ton ami comme réponse nouvelle, et non comme thème déjà connu.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["friend-vowel"].context],
+  ["existence", "Au restaurant, tu demandes de façon neutre si un menu végétarien est proposé, sans présupposer qu’il manque.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["menu-available"].context],
+  ["existence", "이건 커피가 아니에요 nie l’identité de la boisson : « ce n’est pas du café ». 커피가 없어요 parlerait plutôt de l’absence de café.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["identity-vs-existence"].explanation],
+  ["existence", "On t’a servi une boisson dans un verre. Elle est bien présente, mais ce n’est pas du café : tu corriges son identité, pas sa disponibilité.",
+    JAPANESE_GRAMMAR_DRILLS["existence"]["identity-vs-existence"].context],
+  ["locate-thing", "화장실은 2층에 있어요 situe les toilettes au deuxième étage. 2층으로 signifierait « vers le deuxième étage » avec un déplacement, pas leur position.",
+    JAPANESE_GRAMMAR_DRILLS["locate-thing"]["floor-existence"].explanation],
+  ["locate-thing", "Dans un magasin, un client demande où sont les toilettes. Elles se trouvent au deuxième étage ; tu donnes leur position, pas un itinéraire.",
+    JAPANESE_GRAMMAR_DRILLS["locate-thing"]["floor-existence"].context],
+  ["present-actions", "Tu expliques à une connaissance que tu étudies tous les jours, poliment et au présent.",
+    JAPANESE_GRAMMAR_DRILLS["present-actions"]["study-present"].context],
+] as const) {
+  add(stage, source, japanese);
+  add("a1-validation", source, japanese);
 }
 
 export function grammarCopyId(module: string, sourceText: string): string {

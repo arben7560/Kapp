@@ -184,7 +184,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 공부하다 suit la conjugaison 하다 → 해요 : 공부해요.";
     }
     if (question.id.includes("read-present")) {
-      return "Oui, 읽어요 prend -어요 après la voyelle ㅣ du radical 읽-.";
+      return "Oui, pour former 읽어요, tu ajoutes 어요 au radical 읽-.";
     }
   }
   if (question.stageId === "locate-thing") {
@@ -198,7 +198,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 가방에 있어요 indique que la carte est dans le sac.";
     }
     if (question.id.includes("floor-existence")) {
-      return "Oui, 2층에 있어요 situe les toilettes au deuxième étage.";
+      return "Oui, dans 2층에, la particule 에 indique le lieu.";
     }
     if (question.id.includes("home-existence")) {
       return "Oui, 집에 있어요 indique où est Minsu, pas où il va.";
@@ -212,7 +212,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 시간이 없어요 annonce le manque de temps avec 이 après ㄴ.";
     }
     if (question.id.includes("bus-vowel")) {
-      return "Oui, 버스가 와요 identifie le bus comme nouvelle information.";
+      return "Oui, 가 indique ici que c’est le bus qui arrive.";
     }
     if (question.id.includes("book-batchim")) {
       return "Oui, 책이 있어요 annonce la présence d’un livre sans le mettre en contraste.";
@@ -221,10 +221,10 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 친구가 répond directement à « qui étudie le coréen ? ».";
     }
     if (question.id.includes("menu-available")) {
-      return "Oui, 채식 메뉴가 있어요? demande neutrement si le menu existe.";
+      return "Oui, avec « 있어요? », tu demandes si le restaurant propose un menu végétarien.";
     }
     if (question.id.includes("menu-unavailable")) {
-      return "Oui, 채식 메뉴가 없어요 annonce que le menu manque.";
+      return "Oui, le serveur indique qu’il n’y a pas de menu végétarien aujourd’hui.";
     }
     if (question.id.includes("time-have")) {
       return "Oui, 시간이 있어요 confirme que tu as du temps disponible.";
@@ -233,18 +233,18 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 시간이 없어요 indique que tu n’as pas le temps.";
     }
     if (question.id.includes("identity-vs-existence")) {
-      return "Oui, 이건 커피가 아니에요 nie l’identité de la boisson, pas son existence.";
+      return "Oui, avec 아니에요, tu corriges la personne qui a pris ta boisson pour du café.";
     }
   }
   if (question.stageId === "nominal-questions") {
     if (question.id.includes("what-object")) {
-      return "Oui, 뭐 demande la nature de l’objet dans 이거 뭐예요?.";
+      return "Oui, dans « 이거 뭐예요? », 뭐 signifie « quoi ».";
     }
     if (question.id.includes("who-person")) {
       return "Oui, 누구 demande l’identité de la personne, et non son emplacement.";
     }
     if (question.id.includes("how-many-people")) {
-      return "Oui, 몇 vient devant le compteur 명 pour demander un nombre de personnes.";
+      return "Oui, pour demander combien de personnes viennent, place 몇 devant 명.";
     }
     if (question.id.includes("how-many-tickets")) {
       return "Oui, 몇 précède 장 pour compter les billets, et non demander leur prix.";
@@ -326,7 +326,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, tu as placé le thème, l’objet et le verbe dans l’ordre neutre demandé.";
     }
     if (question.ruleAspect === "subject-omission") {
-      return "Oui, ta réponse va directement au lieu puis au verbe, sans répéter « moi ».";
+      return "Oui, même sans 저는, on comprend que tu parles de toi.";
     }
     return "Oui, tu as gardé le verbe à la fin, comme demandé dans cette phrase neutre.";
   }

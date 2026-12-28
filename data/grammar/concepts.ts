@@ -29,7 +29,7 @@ function defineConcept(
 export const GRAMMAR_CONCEPTS = [
   defineConcept({
     id: "sentence-order",
-    form: "prédicat final ; sujet souvent omis",
+    form: "verbe ou adjectif à la fin · sujet souvent omis",
     shortFunction: "Organiser une phrase coréenne.",
     level: "pre-a1",
     a1Usage: "productive",
@@ -190,7 +190,7 @@ export const GRAMMAR_CONCEPTS = [
   }),
   defineConcept({
     id: "location-e",
-    form: "N에 있어요",
+    form: "nom de lieu + 에 + 있어요",
     shortFunction: "Situer une personne ou une chose.",
     level: "pre-a1",
     a1Usage: "productive",
