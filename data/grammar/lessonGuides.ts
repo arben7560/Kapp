@@ -97,7 +97,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     commonMistakes: [
       {
         mistake: "Reproduire automatiquement l'ordre français sujet + verbe + objet.",
-        correction: "Regroupe d'abord le contexte et les compléments, puis place le prédicat à la fin.",
+        correction: "Dans « Je bois du café », le verbe précède l’objet. En coréen, place ici l’objet 커피를 avant le verbe 마셔요.",
       },
       {
         mistake: "Chercher un sujet écrit dans chaque phrase.",
@@ -116,7 +116,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     formula: {
       pattern: "nom + 이에요 (après consonne) / nom + 예요 (après voyelle)",
       explanation:
-        "Applique ce choix au nom coréen, et non à sa traduction : 학생이에요, 의사예요, 책이에요 et 친구예요. Ce sont les mêmes formes que tu dois reconnaître dans les exercices.",
+        "Regarde la fin du nom coréen. Après une consonne, on écrit 학생이에요 et 책이에요. Après une voyelle, on écrit 의사예요 et 친구예요.",
     },
     steps: [
       {
@@ -127,7 +127,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Choisis la bonne forme",
         explanation:
-          "Après une consonne, emploie 이에요. Après une voyelle, emploie la forme plus légère 예요.",
+          "Après une consonne finale, emploie 이에요. Après une voyelle, emploie 예요.",
       },
       {
         title: "Attache sans espace",
@@ -303,7 +303,7 @@ export const GRAMMAR_LESSON_GUIDES = {
           "Où se trouve l’objet ? S’il est près de toi, choisis 이. Près de l’autre personne, choisis 그. Loin de vous deux, choisis 저.",
       },
       {
-        title: "Regarde si le nom est dit",
+        title: "Vérifie si un nom suit",
         explanation:
           "Si le nom suit, garde 이/그/저. S'il est remplacé par « cette chose », choisis 이거/그거/저거.",
       },
@@ -357,7 +357,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     },
     steps: [
       {
-        title: "Identifie l'inconnue",
+        title: "Repère ce que tu veux savoir",
         explanation:
           "Pour une chose, emploie 뭐, la forme courte de 무엇. Pour une personne, choisis 누구. Pour demander un nombre, emploie 몇.",
       },
@@ -486,7 +486,7 @@ export const GRAMMAR_LESSON_GUIDES = {
           "Attache 에 au nom du lieu. 2층에 signifie « au niveau 2 » et 가방에 « dans le sac ».",
       },
       {
-        title: "Ferme avec 있어요",
+        title: "Place 있어요 à la fin",
         explanation:
           "Termine par 있어요 pour indiquer une présence : 친구가 카페에 있어요. Ici, le lieu n'est pas celui d'une action.",
       },
@@ -549,7 +549,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Vérifie la forme polie",
         explanation:
-          "Un verbe en 하다 devient 해요 : 공부하다 → 공부해요. Le prédicat conjugué reste à la fin de la phrase.",
+          "Pour les verbes en 하다, remplace 하다 par 해요, comme dans 공부하다 → 공부해요. Place le verbe conjugué en fin de phrase.",
       },
     ],
     examples: [
@@ -581,7 +581,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       },
     ],
     memoryTip:
-      "Commence par enlever 다, puis écoute la dernière voyelle : ㅏ/ㅗ appellent 아요, les autres appellent 어요, et 하다 devient 해요.",
+      "Retiens d’abord 하다 → 해요. Pour les autres verbes de la leçon, enlève 다 et repère la dernière voyelle. Avec ㅏ ou ㅗ, choisis 아요. Sinon, choisis 어요.",
   },
   "object-actions": {
     stageId: "object-actions",
@@ -657,7 +657,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Identifie le verbe",
         explanation:
-          "공부해요, 먹어요 et 만나요 sont des activités ; 있어요 indique une présence ou une position. Regarde le verbe avant de choisir la particule.",
+          "Regarde le verbe. Avec 공부해요, 먹어요 ou 만나요, tu dis où l’activité a lieu. Avec 있어요, tu dis ici où se trouve quelqu’un ou quelque chose.",
       },
       {
         title: "Marque le lieu selon le verbe",
@@ -694,7 +694,7 @@ export const GRAMMAR_LESSON_GUIDES = {
         correction: "Le café est le lieu de l’action : 카페에서 공부해요. 에 conviendrait avec 카페에 있어요.",
       },
       {
-        mistake: "Employer 에서 pour une position, ou 로/으로 ou 까지 pour situer une activité.",
+        mistake: "Choisir 에서 pour une simple présence. Utiliser 로/으로 ou 까지 pour situer une activité.",
         correction: "Pour une position : 학교에 있어요. Pour une activité : 집에서 밥을 먹어요. 로/으로 indique plutôt la direction ; 까지, la limite d’un trajet.",
       },
     ],
@@ -839,9 +839,9 @@ export const GRAMMAR_LESSON_GUIDES = {
           "Demande-toi ce qui te manque. Un lieu ? 어디. Un moment ? 언제. Une raison ? 왜. Un moyen ? 어떻게. Un prix ? 얼마. Pour demander « à quel point », on emploie plutôt 얼마나.",
       },
       {
-        title: "Remplace le bon bloc",
+        title: "Place le mot interrogatif",
         explanation:
-          "Ne place pas systématiquement le mot au début : 화장실이 어디예요?, 기차가 언제 와요?, 서울에 어떻게 가요?. 왜 peut se placer naturellement avant l’action : 왜 택시를 타요?.",
+          "Le mot interrogatif reste souvent à la place de la réponse. Compare 기차가 언제 와요? et 기차가 두 시에 와요. 왜 peut aussi se placer au début, comme dans 왜 택시를 타요?",
       },
       {
         title: "Vérifie ce que demande la question",
@@ -870,7 +870,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     commonMistakes: [
       {
         mistake: "Traduire l’ordre français et déplacer systématiquement le mot interrogatif au début.",
-        correction: "Remplace seulement l’information inconnue à sa place coréenne : 기차가 언제 와요? « Quand arrive le train ? ».",
+        correction: "Dans 기차가 언제 와요? (« Quand arrive le train ? »), 언제 se place après 기차가, à l’endroit où tu donnerais l’heure.",
       },
       {
         mistake: "Choisir une question grammaticale qui ne répond pas à la consigne, ou employer 무슨 sans nom.",
@@ -959,7 +959,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       { mistake: "Confondre l’objet à recevoir et l’action de l’autre.", correction: "물 주세요 demande de l’eau ; 물 마셔 주세요 demanderait à quelqu’un de boire de l’eau. 영수증 보여 주세요 demande qu’on te montre le reçu, pas qu’on te le remette." },
       { mistake: "Utiliser nom + 주세요 pour demander une action.", correction: "Pour demander une action, utilise la forme du verbe en -아/어 suivie de 주세요. Avec 열다 (« ouvrir »), tu obtiens 문을 열어 주세요 (« Ouvrez la porte, s’il vous plaît »)." },
       { mistake: "Confondre « en avez-vous ? » avec une commande directe.", correction: "Avec « 봉투 있어요? », tu demandes si le magasin a des sacs. La caissière peut comprendre que tu en voudrais un. Pour en demander un directement, dis 봉투 주세요." },
-      { mistake: "Croire que 좀 est obligatoire.", correction: "커피 주세요. et 커피 좀 주세요. sont tous les deux corrects ; 좀 adoucit la demande sans changer l’objet demandé." },
+      { mistake: "Croire que 좀 est obligatoire.", correction: "커피 주세요 et 커피 좀 주세요 sont tous les deux corrects. Le mot 좀 adoucit la demande." },
     ],
     memoryTip: "Pour demander un article, ajoute (좀) 주세요 à son nom. Pour savoir si on en a, pose la question « 있어요? ». Pour demander une action, utilise le verbe en -아/어 suivi de 주세요.",
   },
@@ -968,7 +968,7 @@ export const GRAMMAR_LESSON_GUIDES = {
     introduction:
       "Dans 커피 한 잔 (« une tasse de café »), 잔 vient après le nombre 한 et précise ce qu’on compte. On appelle ce mot un classificateur. Ici, 잔 sert à compter les tasses ou les verres de boisson.",
     mainRule: "Pour compter, dis 하나, 둘, 셋, 넷. Devant 잔, 개, 명 et 장, ces nombres natifs deviennent 한, 두, 세, 네. Ainsi, 셋 devient 세 dans 세 개. 한 잔 signifie « une tasse » et 첫 잔 « la première tasse ». Pour deux portions, 2인분 se lit 이 인분 avec le nombre sino-coréen 이.",
-    formula: { pattern: "nom + nombre adapté + classificateur + 주세요", explanation: "La quantité se place avant son unité : 커피 한 잔, 표 두 장, 사과 세 개. 2인분 utilise le nombre sino-coréen 이. Pour compter seul « un, deux, trois », on dit 하나, 둘, 셋 sans formes raccourcies." },
+    formula: { pattern: "nom + nombre adapté + classificateur + 주세요", explanation: "Place le nombre juste avant le classificateur, comme dans 커피 한 잔, 표 두 장 ou 사과 세 개. Pour deux portions, lis 2인분 avec le nombre sino-coréen 이. Quand tu comptes sans classificateur, tu dis 하나, 둘, 셋." },
     steps: [
       { title: "Choisis l’unité", explanation: "Utilise 잔 pour compter les tasses ou les verres, 명 pour les personnes, 개 pour les pommes, 장 pour les billets et 인분 pour les portions de repas. On entend aussi 개 quand on compte les articles d’une commande." },
       { title: "Choisis la forme du nombre", explanation: "Devant 잔, 개, 명, 장 : 한, 두, 세, 네. Pour compter à voix haute sans unité : 하나, 둘, 셋, 넷. 첫 잔 signifie « première tasse », pas simplement « une tasse ». Pour 2인분, prononce 이 인분." },
@@ -1063,9 +1063,9 @@ export const GRAMMAR_LESSON_GUIDES = {
           "3월 (삼월) indique mars, 삼 개월 une durée de trois mois. 3일 peut désigner le 3 du mois dans une date, mais aussi une durée de trois jours : le contexte compte. 2호선 est une ligne de métro, 2번 출구 une sortie.",
       },
       {
-        mistake: "Regrouper les chiffres d’un téléphone comme un nombre entier.",
+        mistake: "Lire un numéro de téléphone comme un seul nombre.",
         correction:
-          "Lis les chiffres d’un téléphone dans l’ordre : 010 devient 공일공. Le zéro se dit couramment 공 dans ce contexte ; 영 est également possible, mais le QCM demande explicitement la lecture avec 공.",
+          "Dans un numéro de téléphone, lis chaque chiffre séparément. Le zéro se lit souvent 공, parfois 영. Dans cet exercice, lis 010 en utilisant 공, ce qui donne 공일공.",
       },
     ],
     memoryTip:
@@ -1091,7 +1091,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Choisis la forme après le nom",
         explanation:
-          "하고 reste identique après les noms. Pour (이)랑, regarde la dernière syllabe du nom : 친구랑 (voyelle), 학생이랑 ou 밥이랑 (consonne finale). 친구이랑 et 학생랑 ne sont pas les formes attendues.",
+          "하고 ne change pas. Pour (이)랑, regarde comment le nom se termine. Après une voyelle, ajoute 랑, comme dans 친구랑. Après une consonne, ajoute 이랑, comme dans 학생이랑 ou 밥이랑.",
       },
       {
         title: "Vérifie le sens de la phrase",
@@ -1131,7 +1131,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         mistake: "Croire que 하고 signifie toujours « et » et (이)랑 toujours « avec ».",
         correction:
-          "커피하고 케이크 주세요. et 커피랑 케이크 주세요. sont deux façons naturelles de commander les deux produits. 친구랑 가요. et 친구하고 가요. peuvent tous deux exprimer « avec un ami ».",
+          "Pour commander les deux produits, tu peux dire 커피하고 케이크 주세요 ou 커피랑 케이크 주세요. Pour dire « J’y vais avec un ami », tu peux dire 친구랑 가요 ou 친구하고 가요.",
       },
       {
         mistake: "Choisir 랑 ou 이랑 sans regarder le nom.",
@@ -1146,7 +1146,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         mistake: "Confondre « J’y vais avec un ami », « L’ami y va » et « Seul l’ami y va ».",
         correction:
-          "친구랑 가요. signifie « J’y vais avec un ami » dans le contexte. 친구가 가요. dit que l’ami y va ; 친구만 가요. dit que seul l’ami y va.",
+          "친구랑 가요 signifie ici « J’y vais avec un ami ». 친구가 가요 signifie « L’ami y va » et 친구만 가요, « Seul l’ami y va ».",
       },
     ],
     memoryTip:
@@ -1172,7 +1172,7 @@ export const GRAMMAR_LESSON_GUIDES = {
       {
         title: "Regarde la fin du premier nom",
         explanation:
-          "커피 et 버스 finissent par une voyelle : 커피나, 버스나. 빵 et 물 finissent par une consonne finale : 빵이나, 물이나. 커피이나 et 빵나 ne conviennent pas à ces noms.",
+          "커피 et 버스 se terminent par une voyelle. On dit donc 커피나 et 버스나. 빵 et 물 se terminent par une consonne. On dit donc 빵이나 et 물이나.",
       },
       {
         title: "Pour deux questions, propose l’autre option",

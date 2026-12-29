@@ -54,7 +54,7 @@ export const GRAMMAR_VOCABULARY_HINTS_10_TO_19: Record<
     { korean: "여덟 시", french: "huit heures" },
   ],
   "my-ticket-employee": [
-    { korean: "표", french: "ticket" },
+    { korean: "표", french: "billet" },
   ],
   "my-name-professor": [
     { korean: "이름", french: "nom" },
@@ -135,13 +135,13 @@ export const GRAMMAR_VOCABULARY_HINTS_10_TO_19: Record<
     { korean: "사과", french: "pomme" },
   ],
   "four-tickets": [
-    { korean: "표", french: "ticket" },
+    { korean: "표", french: "billet" },
   ],
   "coffee-cup": [
     { korean: "커피", french: "café" },
   ],
   "ticket-count": [
-    { korean: "표", french: "ticket" },
+    { korean: "표", french: "billet" },
   ],
   "apple-count": [
     { korean: "사과", french: "pomme" },

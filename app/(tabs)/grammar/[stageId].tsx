@@ -104,7 +104,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
   }
   if (question.stageId === "possession") {
     if (question.id.includes("my-ticket-employee")) {
-      return "Oui, 제 표 désigne ton billet en registre poli devant le contrôleur.";
+      return "Oui, avec un contrôleur que tu ne connais pas, 제 convient pour dire « mon ».";
     }
     if (question.id.includes("my-name-professor")) {
       return "Oui, 제 이름은 마크예요 emploie « mon » au registre poli.";
@@ -144,7 +144,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 학교에 있어요 situe une personne déjà à l’école, sans décrire une activité.";
     }
     if (question.id.includes("home-action")) {
-      return "Oui, 집에서 밥을 먹어요 situe le repas chez toi, là où tu manges.";
+      return "Oui, 에서 marque le lieu du repas.";
     }
     if (question.id.includes("library-static")) {
       return "Oui, 도서관에 있어요 indique où se trouve le livre, sans action.";
@@ -209,7 +209,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 비 finit par une voyelle : 비가 와요 annonce simplement qu’il pleut.";
     }
     if (question.id.includes("time-batchim")) {
-      return "Oui, 시간이 없어요 annonce le manque de temps avec 이 après ㄴ.";
+      return "Oui, 시간이 없어요 signifie ici « je n’ai pas le temps ».";
     }
     if (question.id.includes("bus-vowel")) {
       return "Oui, 가 indique ici que c’est le bus qui arrive.";
@@ -218,7 +218,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 책이 있어요 annonce la présence d’un livre sans le mettre en contraste.";
     }
     if (question.id.includes("friend-vowel")) {
-      return "Oui, 친구가 répond directement à « qui étudie le coréen ? ».";
+      return "Oui, avec 친구가, tu précises qui étudie le coréen.";
     }
     if (question.id.includes("menu-available")) {
       return "Oui, avec « 있어요? », tu demandes si le restaurant propose un menu végétarien.";
@@ -281,7 +281,7 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 커피는 met le café en contraste avec les autres boissons.";
     }
     if (question.id.includes("book-batchim")) {
-      return "Oui, 책은 reprend le livre déjà évoqué comme thème, sans le présenter comme une découverte.";
+      return "Oui, 책은 reprend le livre dont vous parliez.";
     }
     if (question.id.includes("friend-vowel")) {
       return "Oui, 친구는 reprend ton ami comme thème déjà connu dans la conversation.";
@@ -295,10 +295,10 @@ function getCorrectFeedbackLead(question: GrammarPracticeQuestion) {
       return "Oui, 괜찮아요 répond poliment à la question « ça va ? » au présent.";
     }
     if (question.id.includes("eat-daily")) {
-      return "Oui, 먹어요 est le présent poli courant de 먹다.";
+      return "Oui, 먹어 devient 먹어요 quand tu ajoutes la marque de politesse 요.";
     }
     if (question.id.includes("go-daily")) {
-      return "Oui, 가요 est le présent poli courant de 가다, sans registre formel.";
+      return "Oui, en ajoutant 요 à 가, tu obtiens la forme polie 가요.";
     }
     if (question.id.includes("daily-vs-formal")) {
       return "Oui, 학생이에요 te présente poliment au présent, sans passer au style formel.";
@@ -1023,8 +1023,8 @@ function LessonOverview({
           : "Relis les repères de cette leçon"}
       </AppText>
       <AppText variant="bodySecondary" tone="muted">
-        L’explication s’ouvre dans une mini-leçon dédiée. Tu pourras la
-        consulter à nouveau pendant les exercices sans perdre ta progression.
+        Tu peux revoir l’explication à tout moment pendant
+        les exercices sans perdre ta progression.
       </AppText>
       {onStartExercises ? (
         <>
@@ -1455,7 +1455,7 @@ function LessonResult({
             : "Revois les corrections ci-dessous, puis essaie de nouveau."}
         </AppText>
         <View style={styles.resultMetrics}>
-          <Metric value={`${Math.round(ratio * 100)}%`} label="PRÉCISION" />
+          <Metric value={`${Math.round(ratio * 100)}%`} label="TAUX DE RÉUSSITE" />
           <Metric value={`${wrongResponses.length}`} label="POINTS À REVOIR" />
           <Metric value={`${session.attemptNumber}`} label="TENTATIVE" />
         </View>

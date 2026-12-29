@@ -60,7 +60,7 @@ export const GRAMMAR_VOCABULARY_HINTS_1_TO_9: Record<
     { korean: "사람", french: "personne" },
   ],
   "how-many-tickets": [
-    { korean: "표", french: "ticket" },
+    { korean: "표", french: "billet" },
   ],
   "what-food": [
     { korean: "먹어요", french: "manger" },

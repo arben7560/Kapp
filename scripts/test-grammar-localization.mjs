@@ -1578,3 +1578,21 @@ test("smartphone regressions: bread stimulus and honorific prompt resolve in new
     }
   }
 });
+
+test("shared grammar headings and results retain their Japanese translations", () => {
+  const labels = [
+    ["Une construction en trois mouvements", "Suis ces trois étapes"],
+    ["Compare le réflexe et la forme juste", "Compare chaque erreur avec sa correction"],
+    ["L’explication s’ouvre dans une mini-leçon dédiée. Tu pourras la consulter à nouveau pendant les exercices sans perdre ta progression.", "Tu peux revoir l’explication à tout moment pendant les exercices sans perdre ta progression."],
+    ["PRÉCISION", "TAUX DE RÉUSSITE"],
+  ];
+  for (const stage of Object.keys(GRAMMAR_STAGE_BY_ID)) {
+    assert.equal(GRAMMAR_LESSON_GUIDES[stage].steps.length, 3);
+    for (const [previous, current] of labels) {
+      const expected = resolveGrammarText(stage, previous, "ja");
+      assert.match(expected, /[ぁ-んァ-ン一-龠]/u);
+      assert.equal(resolveGrammarText(stage, current, "ja"), expected);
+      assert.equal(resolveGrammarText(stage, current, "fr"), current);
+    }
+  }
+});

@@ -272,7 +272,7 @@ const POLITE_REGISTER_STAGE_THREE_DISTRACTORS: Readonly<
   },
   "eat-daily": {
     먹습니다:
-      "먹습니다 parle de manger au présent, mais au registre formel. Pour cette conversation ordinaire entre collègues, dis 먹어요.",
+      "먹습니다 appartient au registre formel. Ici, on te demande le présent poli courant, 먹어요.",
     먹어: "먹어 est le présent au registre familier de 먹다. Ici, la consigne demande le poli courant 먹어요.",
     먹었어요:
       "먹었어요 veut dire « j'ai mangé » au passé. Ici, tu décris ce que tu manges maintenant : 먹어요.",
@@ -282,7 +282,7 @@ const POLITE_REGISTER_STAGE_THREE_DISTRACTORS: Readonly<
       "갑니다 est grammatical au présent, mais dans le registre formel. Pour cette conversation polie courante, dis 가요.",
     가: "가 est une forme au registre familier de 가다. Pour répondre poliment à cette connaissance au présent, choisis 가요.",
     갔어요:
-      "갔어요 veut dire « je suis allé(e) » au passé. Ici, tu parles d'où tu vas maintenant : 가요.",
+      "갔어요 est au passé et signifie « je suis allé(e) ». Ici, tu dis où tu vas maintenant. Choisis 가요.",
   },
   "daily-vs-formal": {
     "학생입니다.":
@@ -392,7 +392,7 @@ const DEMONSTRATIVES_STAGE_FIVE_DISTRACTORS: Readonly<
     거기: "거기 signifie « là, près de l'autre » pour un lieu ; il ne se place pas comme déterminant devant 신발. Ici : 그 신발이에요.",
   },
   "far-building": {
-    이: "이 건물 désignerait un bâtiment près de toi. Celui dont vous parlez est au loin, loin de vous deux : 저 건물이에요.",
+    이: "이 건물 désignerait un bâtiment près de toi. Celui que tu montres est loin de vous deux. Dis 저 건물이에요.",
     그: "그 건물 pourrait désigner un bâtiment déjà évoqué ou près de l’autre personne. Ici, tu le montres pour la première fois et il est loin de vous deux. Dis 저 건물이에요.",
     저기: "저기 signifie « là-bas » et désigne un lieu. Devant le nom 건물, il faut le déterminant 저 : 저 건물이에요.",
   },
@@ -666,7 +666,7 @@ const PRESENT_ACTIONS_STAGE_NINE_DISTRACTORS: Readonly<
   },
   "go-present": {
     가어요:
-      "가어요 n’est pas la conjugaison standard : 가- contient ㅏ, prend -아요 et se contracte en 가요. Ici, choisis 가요.",
+      "Le radical 가- contient ㅏ. Il prend donc -아요, et les deux ㅏ se fondent en un seul dans 가요.",
     갔어요:
       "갔어요 est le passé poli de 가다 : « je suis allé(e) ». Tu annonces où tu vas maintenant, donc choisis 가요.",
     "갈 거예요":
@@ -684,7 +684,7 @@ const PRESENT_ACTIONS_STAGE_NINE_DISTRACTORS: Readonly<
     공부하요:
       "공부하요 n’est pas la forme standard : les verbes en 하다 prennent 해요 au présent poli courant. On dit 공부해요.",
     공부했어요:
-      "공부했어요 est le passé poli : « j’ai étudié ». Pour dire que tu étudies tous les jours au présent : 공부해요.",
+      "공부했어요 est au passé et signifie « j’ai étudié ». Pour décrire ton habitude actuelle, utilise 공부해요.",
     "공부할 거예요":
       "공부할 거예요 exprime le futur et signifie « je vais étudier ». Pour décrire ton habitude au présent, choisis 공부해요.",
   },
@@ -785,9 +785,9 @@ const ACTION_LOCATION_STAGE_ELEVEN_DISTRACTORS: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
   "cafe-action": {
-    "에": "카페에 있어요 signifie « je suis au café » : 에 situe une présence. Mais 공부해요 décrit l’activité d’étudier ; pour dire où tu étudies, utilise 카페에서 공부해요.",
+    "에": "카페에 있어요 indique ta présence au café. Pour y situer une activité, remplace 에 par 에서, comme dans 카페에서 공부해요 (« J’étudie au café »).",
     "로": "카페로 signifie « vers le café » avec un verbe comme 가요. Tu es déjà au café et tu y étudies : 카페에서 공부해요 situe l’activité, pas le trajet.",
-    "까지": "카페까지 marque une limite ou un point d’arrivée, « jusqu’au café ». Ici, tu précises où se déroule l’étude : 카페에서 공부해요.",
+    "까지": "카페까지 signifie « jusqu’au café ». Ici, tu précises où tu étudies avec 카페에서 공부해요.",
   },
   "school-static": {
     "에서": "학교에서 공부해요 situe une action à l’école. Ici, 있어요 indique simplement où est ton ami, sans activité précisée : 학교에 있어요.",
@@ -802,7 +802,7 @@ const ACTION_LOCATION_STAGE_ELEVEN_DISTRACTORS: Readonly<
   "library-static": {
     "에서": "도서관에서 책을 읽어요 situe une lecture à la bibliothèque. Mais ici, tu dis seulement où le livre se trouve : 도서관에 있어요.",
     "으로": "도서관으로 désigne une direction « vers la bibliothèque ». Or le livre s’y trouve déjà : 도서관에 있어요 indique sa position.",
-    "까지": "도서관까지 marque « jusqu’à la bibliothèque », une limite de déplacement ou d’étendue. Tu situes simplement le livre : 도서관에 있어요.",
+    "까지": "도서관까지 signifie « jusqu’à la bibliothèque ». Pour dire où est le livre, utilise 에 dans 도서관에 있어요.",
   },
   "restaurant-action": {
     "에": "식당에 있어요 situerait une présence au restaurant. Mais avec 친구를 만나요, tu indiques où se déroule une rencontre : 식당에서 친구를 만나요.",
@@ -953,17 +953,17 @@ const INFORMATION_QUESTIONS_STAGE_FOURTEEN_DISTRACTORS: Readonly<
   "when-train": {
     "어디": "어디 demande « où » : pour préciser le lieu d’arrivée, on pourrait dire 기차가 어디에 와요? Tu connais le quai et demandes l’heure : 기차가 언제 와요?",
     "왜": "기차가 왜 와요? est grammatical et demande pourquoi le train arrive. Mais tu veux connaître le moment de son arrivée : 기차가 언제 와요?",
-    "어떻게": "기차가 어떻게 와요? peut demander comment le train arrive, pas à quelle heure. Pour demander son moment d’arrivée : 기차가 언제 와요?",
+    "어떻게": "Avec 어떻게, tu demandes comment le train arrive. Pour demander à quelle heure il arrive, choisis 언제 dans 기차가 언제 와요?",
   },
   "why-taxi": {
     "어디": "어디 veut dire « où ». Pour demander où prendre un taxi, on dirait plutôt 어디에서 택시를 타요? Ici, tu demandes la raison du choix : 왜 택시를 타요?",
     "언제": "언제 택시를 타요? est grammatical et demande à quel moment ton ami prend un taxi. Tu veux savoir pourquoi il a choisi ce moyen : 왜 택시를 타요?",
-    "어떻게": "어떻게 택시를 타요? peut demander comment prendre un taxi. Mais tu veux la raison de ce choix plutôt que sa méthode : 왜 택시를 타요?",
+    "어떻게": "어떻게 택시를 타요? peut servir à demander comment prendre un taxi. Pour savoir pourquoi ton ami a choisi le taxi, demande 왜 택시를 타요?",
   },
   "how-go": {
     "어디": "어디 demande « où ». Pour demander où exactement à Séoul, on dirait plutôt 서울 어디에 가요? Mais tu connais la destination et demandes le moyen : 서울에 어떻게 가요?",
-    "언제": "서울에 언제 가요? est correct, mais demande « quand vas-tu à Séoul ? ». Ici, tu cherches le moyen de transport : 서울에 어떻게 가요?",
-    "왜": "서울에 왜 가요? est correct, mais demande « pourquoi vas-tu à Séoul ? ». Ici, tu demandes comment s’y rendre : 서울에 어떻게 가요?",
+    "언제": "서울에 언제 가요? est correct si tu demandes quand la personne va à Séoul. Pour connaître son moyen de transport, demande 서울에 어떻게 가요?",
+    "왜": "Avec 왜, tu demandes pourquoi la personne va à Séoul. Pour connaître son moyen de transport, demande 서울에 어떻게 가요?",
   },
   "how-much-item": {
     "어디": "이거 어디예요? pourrait viser un lieu montré, mais pas le prix de l’article que tu tiens. Pour savoir combien il coûte : 이거 얼마예요?",
@@ -1076,24 +1076,24 @@ const STAGE_SIXTEEN_DISTRACTOR_FEEDBACK: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
   "water-item": {
-    "마셔 주세요": "물 마셔 주세요. demande à ton interlocuteur de boire de l’eau, et non de t’en apporter. Pour recevoir l’eau, dis 물 주세요.",
-    "마시세요": "물 마시세요. est une instruction ou une invitation polie à boire de l’eau. Ici, c’est le serveur qui doit t’en donner : 물 주세요.",
-    "있어요": "물 있어요. constate qu’il y a de l’eau ; cette affirmation ne passe pas commande. Pour la demander, dis 물 주세요.",
+    "마셔 주세요": "Avec 물 마셔 주세요, tu demandes à la personne de boire de l’eau. Pour qu’elle t’en apporte, dis 물 주세요.",
+    "마시세요": "Avec 물 마시세요, tu invites la personne à boire de l’eau ou tu lui donnes une consigne polie. Pour qu’on te serve de l’eau, dis 물 주세요.",
+    "있어요": "물 있어요 signifie « Il y a de l’eau ». Pour en demander au serveur, dis 물 주세요.",
   },
   "receipt-item": {
-    "보여 주세요": "영수증 보여 주세요. est correct pour dire « Montrez-moi le reçu ». Ici, tu veux que le vendeur te remette le papier : 영수증 주세요.",
-    "보세요": "영수증 보세요. invite l’autre à regarder le reçu. Après ton paiement, c’est toi qui veux le récupérer : 영수증 주세요.",
-    "있어요": "영수증 있어요. dit que le reçu est disponible ou présent ; cela ne demande pas qu’on te le remette : 영수증 주세요.",
+    "보여 주세요": "영수증 보여 주세요 signifie « Montrez-moi le reçu, s’il vous plaît ». Pour qu’on te le remette, dis 영수증 주세요.",
+    "보세요": "Avec 영수증 보세요, tu invites la personne à regarder le reçu. Pour qu’elle te le remette, dis 영수증 주세요.",
+    "있어요": "영수증 있어요 indique qu’il y a un reçu. Pour demander qu’on te le donne, dis 영수증 주세요.",
   },
   "iced-americano-meaning": {
-    "Avez-vous un americano glacé ?": "Cette question vérifierait la disponibilité de la boisson : 아이스 아메리카노 있어요? Mais 주세요 indique une commande : « Un americano glacé, s’il vous plaît. ».",
+    "Avez-vous un americano glacé ?": "Pour vérifier la disponibilité de la boisson, tu dirais 아이스 아메리카노 있어요? Ici, 주세요 sert à passer commande. La phrase signifie « Un americano glacé, s’il vous plaît ».",
     "Je bois un americano glacé.": "« Je bois un americano glacé » se dirait 아이스 아메리카노 마셔요. Ici, avec 주세요, le client passe commande. Il dit « Un americano glacé, s’il vous plaît. »",
-    "Buvez un americano glacé, s’il vous plaît.": "Tu demanderais à quelqu’un de boire : 아이스 아메리카노 마셔 주세요. Mais le client commande pour lui-même : « Un americano glacé, s’il vous plaît. ».",
+    "Buvez un americano glacé, s’il vous plaît.": "Pour demander à quelqu’un de boire un americano glacé, tu dirais 아이스 아메리카노 마셔 주세요. Ici, le client commande une boisson en disant « Un americano glacé, s’il vous plaît ».",
   },
   "bag-direct": {
     "봉투 있어요?": "Cette question est naturelle pour vérifier si le magasin a des sacs ; elle peut même servir de demande indirecte. Mais ici, tu dois demander directement qu’on t’en donne un : 봉투 주세요.",
     "봉투 보여 주세요.": "Avec 봉투 보여 주세요, tu demandes à voir un sac. Pour que la caissière t’en donne un, dis 봉투 주세요.",
-    "봉투 필요해요.": "Tu exprimes « J’ai besoin d’un sac », ce qui peut faire comprendre ton besoin. Pour formuler la demande directe attendue : 봉투 주세요.",
+    "봉투 필요해요.": "Avec 봉투 필요해요, tu dis que tu as besoin d’un sac. Pour faire une demande directe, dis 봉투 주세요.",
   },
   "item-request-softened": {
     "커피 있어요?": "Avec « 커피 있어요? », tu demandes si le café est disponible. Pour en commander directement, dis 커피 좀 주세요. Le mot 좀 adoucit ta demande.",
@@ -1254,8 +1254,8 @@ const STAGE_NINETEEN_DISTRACTOR_FEEDBACK: Readonly<
 > = {
   "coffee-and-cake-direct": {
     "커피나 케이크 주세요.": "나 signifie « ou » après 커피 : tu proposes le café ou le gâteau, pas nécessairement les deux. Pour les commander ensemble, dis 커피하고 케이크 주세요.",
-    "커피만 주세요.": "만 limite la commande au café : le gâteau disparaît. Tu veux recevoir les deux produits, donc 커피하고 케이크 주세요.",
-    "케이크만 주세요.": "만 limite la commande au gâteau : le café disparaît. Pour obtenir le café et le gâteau ensemble, dis 커피하고 케이크 주세요.",
+    "커피만 주세요.": "Avec 커피만, tu commandes seulement un café. Pour ajouter le gâteau, relie les deux noms avec 하고. Dis 커피하고 케이크 주세요.",
+    "케이크만 주세요.": "Avec 케이크만, tu commandes seulement un gâteau. Pour commander aussi le café, relie les deux noms avec 하고. Dis 커피하고 케이크 주세요.",
   },
   "bread-milk-order": {
     "빵이나 우유 주세요.": "이나, après le nom 빵 qui finit par une consonne, veut dire « ou » : le pain ou le lait. Ici, tu demandes les deux, donc 빵하고 우유 주세요.",
@@ -1264,12 +1264,12 @@ const STAGE_NINETEEN_DISTRACTOR_FEEDBACK: Readonly<
   },
   "friend-with-context": {
     "이랑": "친구 se termine par une voyelle, donc on emploie 랑 sans 이. 친구이랑 n’est pas la forme correcte : pour « avec un ami », dis 친구랑 가요.",
-    "가": "친구가 가요. signifie « L’ami y va » : 가 désigne le sujet de l’action. Mais tu y vas toi-même avec cet ami, donc 친구랑 가요.",
+    "가": "친구가 가요 signifie « L’ami y va ». 가 marque le sujet. Pour dire que ton ami t’accompagne, choisis 랑 dans 친구랑 가요.",
     "만": "친구만 가요 signifie « Seul l’ami y va ». Ici, ton ami t’accompagne. Pour dire « avec un ami », utilise 친구랑 dans 친구랑 가요.",
   },
   "student-with-context": {
     "랑": "학생 finit par le 받침 ㅇ : il faut ajouter 이랑, pas 랑 tout seul. Pour « avec un étudiant », dis 학생이랑 가요.",
-    "이": "학생이 가요. est une phrase correcte signifiant « L’étudiant y va » ; 이 marque le sujet. Mais tu y vas avec lui : 학생이랑 가요.",
+    "이": "학생이 가요 signifie « L’étudiant y va ». 이 marque le sujet. Pour dire que l’étudiant t’accompagne, choisis 이랑 dans 학생이랑 가요.",
     "만": "학생만 가요 signifie « Seul l’étudiant y va ». Ici, l’étudiant t’accompagne. Ajoute 이랑 après 학생 pour dire 학생이랑 가요.",
   },
   "rice-soup-order": {

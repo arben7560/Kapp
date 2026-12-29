@@ -237,7 +237,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
         <SectionHeading
           index={isQuickGuide ? "02" : "03"}
           label="ÉTAPE PAR ÉTAPE"
-          detail="Une construction en trois mouvements"
+          detail="Suis ces trois étapes"
         />
         <View
           style={[
@@ -404,7 +404,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
         <SectionHeading
           index={guide.stageId === "a1-validation" ? "06" : isQuickGuide ? "04" : "05"}
           label="ERREURS FRÉQUENTES"
-          detail="Compare le réflexe et la forme juste"
+          detail="Compare chaque erreur avec sa correction"
         />
         <View
           style={[

@@ -560,7 +560,7 @@ test("lesson guides 11–15 keep accurate Korean example decomposition and instr
     ["action-location", ["Identifie le verbe", "Marque le lieu selon le verbe", "Distingue destination et direction"]],
     ["destination-and-time", ["Repère le déplacement", "Repère le moment précis", "Distingue le début, la limite et l’objet"]],
     ["possession", ["Nomme le possesseur", "Relie les deux noms", "Choisis le registre de « mon »"]],
-    ["information-questions", ["Définis l’information recherchée", "Remplace le bon bloc", "Vérifie ce que demande la question"]],
+    ["information-questions", ["Définis l’information recherchée", "Place le mot interrogatif", "Vérifie ce que demande la question"]],
     ["simple-negation", ["Décide ce que tu nies", "Place la négation", "Forme la négation nominale"]],
   ];
 
@@ -2325,7 +2325,7 @@ test("stage 17 distinguishes ordinal, generic counter, people and meal portions"
   assert.match(getGrammarIncorrectFeedback(standalone, "세 번째"), /troisième.*rang.*셋/u);
 
   assert.match(people.display, /PHRASE À EXPRIMER/u);
-  assert.match(people.display, /personnes composent ton groupe/u);
+  assert.match(people.display, /le serveur te demande combien vous êtes.*Nous sommes deux personnes/su);
   assert.match(getGrammarIncorrectFeedback(people, "두 잔이에요."), /verres.*deux personnes.*두 명이에요/u);
   assert.match(coffee.display, /commandes une tasse de café/u);
   assert.match(getGrammarIncorrectFeedback(coffee, "개"), /article vendu.*un autre contexte.*une tasse.*한 잔/u);
@@ -2543,14 +2543,14 @@ test("stage 19 preserves valid alternatives and explains et, ou, seulement and w
   const rice = find("rice-soup-order");
   assert.ok(coffee && bread && friend && student && rice);
 
-  assert.match(coffee.display, /deux produits.*café et un gâteau/u);
-  assert.match(bread.display, /les deux produits.*pain et du lait/u);
+  assert.match(coffee.display, /à la fois une boisson et un dessert.*Un café et un gâteau/su);
+  assert.match(bread.display, /tu demandes du pain et du lait.*Du pain et du lait/su);
   assert.match(friend.display, /avec un ami.*t’accompagne/u);
-  assert.match(student.display, /avec un étudiant.*accompagné/u);
-  assert.match(rice.display, /deux accompagnements.*riz et de la soupe/u);
+  assert.match(student.display, /un étudiant t’accompagne à une activité.*학생__ 가요/su);
+  assert.match(rice.display, /tu commandes du riz et de la soupe.*Du riz et de la soupe/su);
 
   assert.match(getGrammarIncorrectFeedback(coffee, "커피나 케이크 주세요."), /나 signifie « ou ».*pas nécessairement les deux/u);
-  assert.match(getGrammarIncorrectFeedback(coffee, "케이크만 주세요."), /gâteau.*café disparaît/u);
+  assert.match(getGrammarIncorrectFeedback(coffee, "케이크만 주세요."), /seulement un gâteau.*aussi le café.*하고.*커피하고 케이크 주세요/u);
   assert.match(getGrammarIncorrectFeedback(bread, "빵이나 우유 주세요."), /이나.*« ou ».*deux/u);
   assert.match(getGrammarIncorrectFeedback(bread, "우유만 주세요."), /seulement du lait.*pain est exclu/u);
 
@@ -2682,7 +2682,7 @@ test("stage 20 distinguishes valid alternatives, addition, restriction and compl
   assert.match(bread.display, /goûter.*du pain ou du gâteau/u);
   assert.match(transport.display, /choisir le bus ou le métro/u);
   assert.match(drink.display, /eau ou du thé/u);
-  assert.match(clauses.display, /deux questions complètes/u);
+  assert.match(clauses.display, /part maintenant ou s’il reste à la maison.*지금 가요\? __ 집에 있어요\?/su);
 
   assert.match(getGrammarIncorrectFeedback(coffee, "커피이나 차 있어요?"), /voyelle.*이나.*나.*커피나 차 있어요/u);
   assert.match(getGrammarIncorrectFeedback(coffee, "커피하고 차 있어요?"), /ET le thé.*l’un ou l’autre.*커피나 차 있어요/u);
@@ -2836,7 +2836,7 @@ test("valid Korean alternatives are disambiguated by the requested nuance", () =
   const people = buildGrammarPracticeQuestions("request-quantity", 1, () => 0.42)
     .find(({ ruleAspect }) => ruleAspect === "people-classifier");
   assert.ok(people);
-  assert.match(people.display, /personnes composent ton groupe/u);
+  assert.match(people.display, /le serveur te demande combien vous êtes.*Nous sommes deux personnes/su);
 
   const rangeStart = buildGrammarPracticeQuestions("range-and-limit", 1, () => 0.42)
     .find(({ ruleAspect, display }) => ruleAspect === "range-start" && display?.includes("아홉 시"));
