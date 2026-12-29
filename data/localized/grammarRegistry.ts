@@ -387,6 +387,7 @@ const SHARED_COPY: Record<string, string> = {
   "Une construction en trois mouvements": "３つの手順で組み立てよう",
   "EXEMPLES DÉCOMPOSÉS": "文を分けて見よう",
   "Lis la phrase comme une architecture": "一つひとつの役割を確かめよう",
+  "Repère le rôle de chaque groupe de mots": "一つひとつの役割を確かめよう",
   "ERREURS FRÉQUENTES": "よくある間違い",
   "Compare le réflexe et la forme juste": "間違いやすい形と正しい形を比べよう",
   "À ÉVITER": "ここに注意",
@@ -873,6 +874,8 @@ for (const stageId of Object.keys(STAGE_CONCEPTS) as (keyof typeof STAGE_CONCEPT
   const translatedGuide = JAPANESE_GRAMMAR_GUIDES[stageId];
   const concept = GRAMMAR_CONCEPTS.find((item) => item.id === STAGE_CONCEPTS[stageId]);
 
+  // Ordinary lessons retain their specific Japanese caption. A1 uses the shared one.
+  add(stageId, "RÉPONSE ATTENDUE", SHARED_COPY["POUR CET EXERCICE"]);
   add(stageId, stage.title, stageTranslation.title);
   add("hub", stage.title, stageTranslation.title);
   add(stageId, stage.communicativeGoal, stageTranslation.goal);

@@ -220,6 +220,32 @@ test("grammar feedback is varied and retains a rule for every correct and incorr
   assert.match(JAPANESE_GRAMMAR_WRONG_FEEDBACK["demonstratives"]["this-bag"]["거기"], /「そこ」/u);
 });
 
+test("Grammar guide, correction box and both score labels resolve in every lesson", () => {
+  const screen = read("../app/(tabs)/grammar/[stageId].tsx");
+  const guide = read("../components/grammar/GrammarLessonGuide.tsx");
+  const detail = "Repère le rôle de chaque groupe de mots";
+  assert.ok(guide.includes(`detail="${detail}"`));
+  assert.match(screen, /styles\.correctAnswerBox[\s\S]*?RÉPONSE ATTENDUE[\s\S]*?answerLabel\(question\.answer\)/u);
+  assert.doesNotMatch(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /const plural = score > 1 \? "s" : ""/u);
+  assert.equal(screen.match(/scoreLabel\(session\.score\)/gu)?.length, 2);
+
+  for (const stage of Object.keys(GRAMMAR_STAGE_BY_ID)) {
+    const total = buildGrammarPracticeQuestions(stage, 1, () => 0.42).length;
+    assert.equal(resolveGrammarText(stage, detail, "ja"), "一つひとつの役割を確かめよう");
+    assert.equal(resolveGrammarText(stage, "RÉPONSE ATTENDUE", "ja"),
+      stage === "a1-validation" ? "正解" : "この問題の正解");
+    for (let score = 0; score <= total; score++) {
+      const label = score < 2 ? `${score} réponse correcte` : `${score} réponses correctes`;
+      const summary = `${label} sur ${total}.`;
+      assert.equal(resolveGrammarText(stage, label, "fr"), label);
+      assert.equal(resolveGrammarText(stage, summary, "fr"), summary);
+      assert.equal(resolveGrammarText(stage, label, "ja"), `${score}問正解`);
+      assert.equal(resolveGrammarText(stage, summary, "ja"), `${total}問中${score}問正解`);
+    }
+  }
+});
+
 test("Japanese UI translates assembled labels, score and screen-reader descriptions without leaking French fragments", () => {
   const examples = [
     ["hub", "2 / 41 étapes", "2／41ステップ"],
@@ -1332,7 +1358,8 @@ test("A1 success result localizes varying question counts and keeps French sourc
     "全{{count}}問のA1文法テストに合格しました。もう一度挑戦すると、別の文法項目も出題されます。ただし、この結果はリスニング力を測るものではありません。",
   );
   for (const [source, ja] of [
-    ["0 réponses correctes sur 25.", "25問中0問正解"],
+    ["0 réponse correcte sur 25.", "25問中0問正解"],
+    ["0 réponses correctes sur 25.", "25問中0問正解"], // Legacy wording
     ["1 réponse correcte sur 5.", "5問中1問正解"],
     ["20 réponses correctes sur 25.", "25問中20問正解"],
     ["25 réponses correctes sur 25.", "25問中25問正解"],

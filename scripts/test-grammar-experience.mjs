@@ -1720,7 +1720,7 @@ test("stage 10 keeps compact exercise cards and tailored positive responses", ()
     assert.ok(screen.includes('question.id.includes("' + id + '")'), id);
   }
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
   assert.match(exercises, /stageId === "object-actions"/u);
 });
 
@@ -1820,7 +1820,7 @@ test("stage 11 uses compact practice cards and situation-specific correct feedba
     assert.ok(screen.includes('question.id.includes("' + drillId + '")'), drillId);
   }
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
   assert.match(exercises, /stageId === "action-location"/u);
 });
 
@@ -1921,7 +1921,7 @@ test("stage 12 has compact presentation and five contextual correct-answer messa
     assert.ok(screen.includes('question.id.includes("' + id + '")'), id);
   }
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
   assert.match(exercises, /stageId === "destination-and-time"/u);
 });
 
@@ -2026,7 +2026,7 @@ test("stage 13 has compact exercise display and five individual success messages
     assert.ok(screen.includes('question.id.includes("' + id + '")'), id);
   }
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
   assert.match(exercises, /stageId === "possession"/u);
 });
 
@@ -2125,7 +2125,7 @@ test("stage 14 keeps compact question cards and five specific correct-answer lea
     assert.ok(screen.includes('question.id.includes("' + id + '")'), id);
   }
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
   assert.match(exercises, /stageId === "information-questions"/u);
 });
 
@@ -2240,7 +2240,7 @@ test("stage 16 displays meaningful situations and distinguishes valid indirect r
   assert.match(guide.commonMistakes.map(({ correction }) => correction).join(" "), /tous les deux corrects.*adoucit/u);
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
 });
 
 test("stage 17 audits every selected numeral and classifier across five attempts", () => {
@@ -2346,7 +2346,7 @@ test("stage 17 distinguishes ordinal, generic counter, people and meal portions"
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /getGrammarIncorrectFeedback\(question, response\.answer\)/u);
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
 });
 
 test("stage 18 checks every number choice and explanation across rotating attempts", () => {
@@ -2457,7 +2457,7 @@ test("stage 18 teaches price values, ten minutes, metro lines, calendar and phon
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /getGrammarIncorrectFeedback\(question, response\.answer\)/u);
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
 });
 
 test("stage 19 explains every selected connector answer across rotating attempts", () => {
@@ -2576,7 +2576,7 @@ test("stage 19 preserves valid alternatives and explains et, ou, seulement and w
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /getGrammarIncorrectFeedback\(question, response\.answer\)/u);
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
 });
 
 test("stage 20 audits every selected alternative and shuffles four answers across attempts", () => {
@@ -2718,7 +2718,7 @@ test("stage 20 distinguishes valid alternatives, addition, restriction and compl
   const screen = readFileSync(join(projectRoot, "app/(tabs)/grammar/[stageId].tsx"), "utf8");
   assert.match(screen, /getGrammarIncorrectFeedback\(question, response\.answer\)/u);
   assert.match(screen, /TON CHOIX EXPLIQUÉ/u);
-  assert.match(screen, /POUR CET EXERCICE/u);
+  assert.match(screen, /RÉPONSE ATTENDUE/u);
 });
 
 test("stages 15 to 40 keep concise exercise prompts and their own display context", () => {

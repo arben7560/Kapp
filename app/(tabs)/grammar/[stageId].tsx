@@ -80,7 +80,7 @@ function answerLabel(answer: GrammarPracticeAnswer) {
 }
 
 function scoreLabel(score: number) {
-  const plural = score === 1 ? "" : "s";
+  const plural = score > 1 ? "s" : "";
   return `${score} réponse${plural} correcte${plural}`;
 }
 
@@ -1370,23 +1370,7 @@ function FeedbackCard({
       {!response.correct ? (
         <View style={styles.correctAnswerBox}>
           <AppText variant="caption" tone="soft">
-            {question.stageId === "sentence-structure" ||
-            question.stageId === "identify-with-copula" ||
-            question.stageId === "polite-register" ||
-            question.stageId === "introduce-topic" ||
-            question.stageId === "demonstratives" ||
-            question.stageId === "nominal-questions" ||
-            question.stageId === "existence" ||
-            question.stageId === "locate-thing" ||
-            question.stageId === "present-actions" ||
-            question.stageId === "object-actions" ||
-            question.stageId === "action-location" ||
-            question.stageId === "destination-and-time" ||
-            question.stageId === "possession" ||
-            question.stageId === "information-questions" ||
-            question.stageId !== "a1-validation"
-              ? "POUR CET EXERCICE"
-              : "RÉPONSE ATTENDUE"}
+            RÉPONSE ATTENDUE
           </AppText>
           <AppText variant="bodyStrong">{answerLabel(question.answer)}</AppText>
         </View>

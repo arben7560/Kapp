@@ -281,7 +281,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
           <SectionHeading
             index={isQuickGuide ? "03" : "04"}
             label="EXEMPLES DÉCOMPOSÉS"
-            detail="Lis la phrase comme une architecture"
+            detail="Repère le rôle de chaque groupe de mots"
           />
           <View style={styles.countPill}>
             <AppText variant="caption" style={styles.accentText}>
