@@ -205,7 +205,7 @@ const COPULA_STAGE_TWO_DISTRACTORS: Readonly<
       "« 의사입니다 » est une présentation grammaticalement correcte, mais formelle. Ici, dans une conversation courante, on dit 의사예요.",
   },
   "book-batchim": {
-    예요: "책 se termine par ㄱ (받침). « 책예요 » omet le 이 nécessaire après une consonne finale : dis 책이에요.",
+    예요: "Le mot 책 se termine par une consonne finale ㄱ (받침). Après une consonne finale, on utilise 이에요, et non 예요. La forme correcte est donc 책이에요 (« C'est un livre »).",
     이예요:
       "« 책이예요 » n'est pas la bonne graphie. Après la consonne finale ㄱ de 책, utilise 이에요 : 책이에요.",
     아니에요:
