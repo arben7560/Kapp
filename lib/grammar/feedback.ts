@@ -198,7 +198,7 @@ const COPULA_STAGE_TWO_DISTRACTORS: Readonly<
   },
   "doctor-vowel": {
     이에요:
-      "의사 se termine par ㅏ, une voyelle. « 의사이에요 » ajoute un 이 inutile : au style poli courant, on dit 의사예요.",
+      "Le mot 의사 se termine par la voyelle ㅏ. Après une voyelle, on utilise 예요, et non 이에요. La forme correcte est donc 의사예요.",
     이예요:
       "« 의사이예요 » n'est pas la forme standard. 의사 finit par la voyelle ㅏ : attache directement 예요, donc 의사예요.",
     입니다:
@@ -213,7 +213,7 @@ const COPULA_STAGE_TWO_DISTRACTORS: Readonly<
   },
   "friend-vowel": {
     이에요:
-      "친구 se termine par la voyelle ㅜ. « 친구이에요 » ajoute un 이 inutile ; pour confirmer que c'est ton ami, dis 친구예요.",
+      "Le mot 친구 se termine par la voyelle ㅜ. Après une voyelle, on utilise 예요, et non 이에요. Pour confirmer que c'est ton ami, dis 친구예요.",
     이예요:
       "« 친구이예요 » n'est pas la graphie standard. Après la voyelle finale ㅜ de 친구, on utilise 예요 : 친구예요.",
     아니에요:
