@@ -88,7 +88,7 @@ const STAGE_COPY = {
   },
   "existence": {
     title: "ある・ないを伝える",
-    goal: "人や物、時間の有無を伝える",
+    goal: "이／가 で主語を示し、있어요／없어요 で人や物、時間の有無を伝える",
     examples: ["時間がありません。"],
   },
   "locate-thing": {
@@ -148,7 +148,7 @@ const STAGE_COPY = {
   },
   "coordinate-items": {
     title: "品物を「と」でつなぐ",
-    goal: "複数の品物を一緒に注文する",
+    goal: "複数の品物をまとめて注文したり、誰と一緒に行くかを伝えたりする",
     examples: ["コーヒーとケーキをください。"],
   },
   "choose-alternative": {
@@ -547,7 +547,7 @@ const CONCEPT_COPY: Record<string, Record<string, string>> = {
   },
   "locate-thing": {
     "Situer une personne ou une chose.": "人や物のいる場所・ある場所を伝える。",
-    "nom de lieu + 에 + 있어요": "名詞＋에 있어요",
+    "nom de lieu + 에 + 있어요": "場所を表す名詞＋에＋있어요",
     "Les toilettes sont au deuxième étage.": "トイレは２階にあります。",
     "La carte est dans le sac.": "カードはかばんの中にあります。",
   },
@@ -849,15 +849,15 @@ export const GRAMMAR_COPY_BY_MODULE: Record<string, Record<string, string>> = {
   hub: {
     ...SHARED_COPY,
     "Apprends à dire ce que tu fais en ce moment ou tous les jours.":
-      SHARED_COPY["Avant d’étudier la grammaire, découvre d’abord la structure de la phrase coréenne."],
+      "今していることや、ふだんすることを韓国語で言ってみましょう。",
     "Commencer par une phrase simple": "簡単な文から始める",
-    "Commencer par le présent": SHARED_COPY["Commencer par une phrase simple"],
+    "Commencer par le présent": "現在形から始めよう",
     // Hub-only labels: concept forms are shown in the original Korean, but
     // French metalinguistic descriptions and Latin N/V placeholders are not.
     "prédicat final ; sujet souvent omis": "述語は文末・主語は省略できる",
     "verbe ou adjectif à la fin · sujet souvent omis": "述語は文末・主語は省略できる",
     "N에 있어요": "名詞＋에 있어요",
-    "nom de lieu + 에 + 있어요": "名詞＋에 있어요",
+    "nom de lieu + 에 + 있어요": "場所を表す名詞＋에＋있어요",
     "N 주세요": "名詞＋주세요",
     "nom + 주세요": "名詞＋주세요",
     "V-아/어 주세요": "動詞＋아/어 주세요",

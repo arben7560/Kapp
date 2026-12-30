@@ -2,6 +2,8 @@ import "./i18n-node-loader.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import React from "react";
+import ts from "typescript";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const { localizedContent } = await import("../data/localized/index.ts");
@@ -385,7 +387,12 @@ test("stage-15 distinct nominal prompts and saved sessions keep the Japanese dri
   assert.equal(resolveGrammarText("simple-negation", study.prompt, "ja"), stage[study.id].prompt);
   const nominalNegation = ["not-student", "not-doctor", "not-coffee", "not-book"];
   assert.equal(new Set(shortNegation.map((id) => stage[id].prompt)).size, 1);
-  assert.equal(new Set(nominalNegation.map((id) => stage[id].prompt)).size, 1);
+  assert.equal(new Set(nominalNegation.map((id) => stage[id].prompt)).size, 4);
+  for (const [index, noun] of ["学生", "医者", "コーヒー", "本"].entries()) {
+    const prompt = stage[nominalNegation[index]].prompt;
+    assert.ok(prompt.includes(noun + "ではありません"));
+    assert.doesNotMatch(prompt, /아니에요|없어요/u);
+  }
   const nominalDrills = GRAMMAR_PRACTICE_DRILLS["copula-negation-anieyo"]
     .filter(({ id }) => nominalNegation.includes(id));
   assert.equal(new Set(nominalDrills.map(({ prompt }) => prompt)).size, 4);
@@ -399,6 +406,8 @@ test("stage-15 distinct nominal prompts and saved sessions keep the Japanese dri
       prompt: oldPrompt,
     };
     assert.equal(resolveGrammarPrompt(saved, "ja"), stage[id].prompt);
+    const review = { ...saved, stageId: "a1-validation", id: saved.id.replace("simple-negation", "a1-validation") };
+    assert.equal(resolveGrammarPrompt(review, "ja").split("\n").at(-1), stage[id].prompt);
   }
   for (const id of [...shortNegation, ...nominalNegation]) {
     const conceptId = shortNegation.includes(id) ? "negation-an" : "copula-negation-anieyo";
@@ -1130,7 +1139,11 @@ test("Grammar hub final: static visual labels, CTAs, statuses and accessibility 
   for (const source of GRAMMAR_HUB_STATIC_LABELS) assertJapaneseHubCopy(source, "hub label");
   assert.match(assertJapaneseHubCopy("Pont après le Hangul", "Hangul prerequisite"), /ハングル/u);
   assert.match(assertJapaneseHubCopy("Commencer par le présent", "accessibility"),
-    /簡単な文/u);
+    /現在形/u);
+  assert.match(assertJapaneseHubCopy("Apprends à dire ce que tu fais en ce moment ou tous les jours.",
+    "present tense shortcut"), /今していること.*ふだんすること/u);
+  assert.equal(assertJapaneseHubCopy("Commencer par une phrase simple", "legacy shortcut"),
+    "簡単な文から始める");
 
   const screen=read("../app/(tabs)/grammar/index.tsx");
   const layout=read("../app/(tabs)/grammar/_layout.tsx");
@@ -1214,7 +1227,7 @@ test("Grammar hub final: all 41 stage cards, Korean grammar notations and prereq
   assert.equal(assertJapaneseHubCopy(syntax, "syntax"), "述語は文末・主語は省略できる");
   assert.equal(resolveGrammarText("sentence-structure", syntax, "ja"), "述語は最後・主語は省略できる");
   for (const scope of ["hub", "locate-thing"]) {
-    assert.equal(resolveGrammarText(scope, "nom de lieu + 에 + 있어요", "ja"), "名詞＋에 있어요");
+    assert.equal(resolveGrammarText(scope, "nom de lieu + 에 + 있어요", "ja"), "場所を表す名詞＋에＋있어요");
   }
   assert.equal(assertJapaneseHubCopy("N 주세요", "noun request"),
     "名詞＋주세요");
@@ -1593,6 +1606,104 @@ test("shared grammar headings and results retain their Japanese translations", (
       assert.match(expected, /[ぁ-んァ-ン一-龠]/u);
       assert.equal(resolveGrammarText(stage, current, "ja"), expected);
       assert.equal(resolveGrammarText(stage, current, "fr"), current);
+    }
+  }
+});
+
+test("numbered example headings reach AppText as one translatable JSX child in all 41 guides", () => {
+  // Compile the actual children: translating a pre-joined string would miss split JSX labels.
+  const source = read("../components/grammar/GrammarLessonGuide.tsx");
+  const header = source.match(/styles\.exampleHeader\}>\s*<AppText[^>]*>([\s\S]*?)<\/AppText>/u);
+  assert.ok(header);
+  const compiled = ts.transpileModule("return <span>" + header[1] + "</span>", {
+    fileName: "heading.tsx",
+    compilerOptions: { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ESNext },
+  });
+  const render = new Function("React", "exampleIndex", compiled.outputText);
+  assert.equal(Object.keys(GRAMMAR_STAGE_BY_ID).length, 41);
+  for (const stage of Object.keys(GRAMMAR_STAGE_BY_ID)) {
+    const { examples } = GRAMMAR_LESSON_GUIDES[stage];
+    assert.ok(examples.length > 0, stage);
+    for (const index of examples.keys()) {
+      const children = React.Children.toArray(render(React, index).props.children);
+      const number = String(index + 1).padStart(2, "0");
+      assert.deepEqual(children, ["EXEMPLE " + number], stage);
+      assert.equal(resolveGrammarText(stage, children[0], "fr"), "EXEMPLE " + number);
+      assert.equal(resolveGrammarText(stage, children[0], "ja"), "例文 " + number);
+    }
+  }
+});
+
+test("Japanese grammar objectives and guides preserve the distinctions taught in practice", () => {
+  for (const [stage, pattern] of [
+    ["existence", /이／가.*主語.*있어요／없어요/u],
+    ["coordinate-items", /注文.*誰と一緒に行く/u],
+  ]) {
+    for (const scope of [stage, "hub"]) {
+      assert.match(resolveGrammarText(scope, GRAMMAR_STAGE_BY_ID[stage].communicativeGoal, "ja"), pattern);
+    }
+  }
+  const part = GRAMMAR_LESSON_GUIDES["simple-negation"].examples[1].parts[0];
+  assert.equal(part.korean, "학생이");
+  assert.equal(resolveGrammarText("simple-negation", part.french, "ja"), "学生＋助詞 이");
+  assert.equal(resolveGrammarText("simple-negation", part.role, "ja"), "아니에요 で否定する名詞");
+  const time = GRAMMAR_LESSON_GUIDES["destination-and-time"];
+  for (const text of [time.steps[2].explanation, time.commonMistakes[1].correction]) {
+    assert.match(resolveGrammarText(time.stageId, text, "ja"), /여덟 시까지 일어나요.*８時までに/u);
+  }
+  const numbers = GRAMMAR_LESSON_GUIDES["sino-number-contexts"];
+  assert.match(resolveGrammarText(numbers.stageId, numbers.introduction, "ja"), /하나、둘、셋.*일、이、삼.*漢数詞/u);
+  assert.match(resolveGrammarText(numbers.stageId, numbers.steps[1].explanation, "ja"), /백（百）.*천（千）.*만（万）/u);
+  const request = GRAMMAR_LESSON_GUIDES["request-item"];
+  assert.match(resolveGrammarText(request.stageId, request.commonMistakes[2].correction, "ja"),
+    /レジ.*袋が欲しい.*直接.*봉투 주세요/u);
+});
+
+test("Japanese prompts, contexts and displayed feedback work in lessons and reused A1 drills", () => {
+  const questions = (stage, attempts) => Array.from({ length: attempts }, (_, i) =>
+    buildGrammarPracticeQuestions(stage, i + 1, () => 0.42)).flat();
+  const review = questions("a1-validation", 30);
+  function variants(stage, id) {
+    const matches = (q) => q.id.includes("-" + id + "-");
+    const direct = questions(stage, 5).find(matches);
+    assert.ok(direct, id);
+    if (stage === "request-item" || stage === "destination-and-time") return [direct];
+    const reused = review.find((q) => q.conceptIds[0] === direct.conceptIds[0] && matches(q));
+    assert.ok(reused, "A1 " + id);
+    return [direct, reused];
+  }
+  for (const [id, pattern] of [
+    ["student-batchim", /ヘヨ体.*自己紹介/u], ["doctor-vowel", /ヘヨ体.*医者/u],
+    ["friend-vowel", /「友達です」と答える/u],
+  ]) {
+    for (const q of variants("identify-with-copula", id)) {
+      assert.match(resolveGrammarPrompt(q, "ja"), pattern);
+    }
+  }
+  for (const [stage, id, answer, meaning] of [
+    ["possession", "friends-bag", "의", /友達のもの/u],
+    ["request-item", "item-request-softened", "좀", /やわらかい/u],
+  ]) {
+    for (const q of variants(stage, id)) {
+      const context = q.display.split("\n\n")[0].split("\n")[1];
+      const localized = resolveGrammarText(q.stageId, context, "ja");
+      assert.match(localized, meaning);
+      assert.ok(!localized.includes(answer));
+    }
+  }
+  for (const [stage, id, selected, pattern] of [
+    ["nominal-questions", "what-object", "몇", /ㅊ.*예요.*뭐예요/u],
+    ["destination-and-time", "morning-time", "에", /８時に.*８時までに.*여덟 시까지/u],
+    ["destination-and-time", "seoul-destination", "을", /会話.*서울을 가요.*서울에 가요/u],
+    ["destination-and-time", "school-destination", "를", /会話.*학교를 와요.*학교에 와요/u],
+    ["information-questions", "where-toilet", "어떻게", /어디예요.*어때요/u],
+    ["request-item", "bag-direct", "봉투 있어요?", /レジ.*袋が欲しい.*봉투 주세요.*直接/u],
+  ]) {
+    for (const q of variants(stage, id)) {
+      assert.ok(q.options.includes(selected), id);
+      const correct = areGrammarAnswersEqual(selected, q.answer);
+      assert.equal(correct, id === "morning-time");
+      assert.match(getJapaneseGrammarFeedbackOrFallback(q, selected, correct), pattern, id);
     }
   }
 });

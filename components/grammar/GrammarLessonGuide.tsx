@@ -314,7 +314,7 @@ export function GrammarLessonGuide({ guide }: GrammarLessonGuideProps) {
 
               <View style={styles.exampleHeader}>
                 <AppText variant="sectionLabel" style={styles.accentText}>
-                  EXEMPLE {String(exampleIndex + 1).padStart(2, "0")}
+                  {`EXEMPLE ${String(exampleIndex + 1).padStart(2, "0")}`}
                 </AppText>
                 <View style={styles.decompositionMark}>
                   <View style={styles.decompositionDot} />
